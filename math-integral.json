@@ -1,0 +1,2898 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "integral",
+  "title": "Integral"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 19,
+  "cards": 95,
+  "formulas": 474
+ },
+ "subtopics": [
+  {
+   "id": "rules",
+   "title": "Rules",
+   "cards": [
+    {
+     "id": "integral.r-def",
+     "title": "Antiderivatives",
+     "info": "$F'(x)=f(x)$; $C$ is an arbitrary constant.",
+     "formulas": [
+      {
+       "label": "Indefinite integral",
+       "tex": "\\int f(x)\\,dx=F(x)+C\\iff F'(x)=f(x)"
+      },
+      {
+       "label": "Derivative of an integral",
+       "tex": "\\dfrac{d}{dx}\\int f(x)\\,dx=f(x)"
+      },
+      {
+       "label": "Integral of a derivative",
+       "tex": "\\int F'(x)\\,dx=F(x)+C"
+      },
+      {
+       "label": "Constant",
+       "tex": "\\int k\\,dx=kx+C"
+      },
+      {
+       "label": "Zero",
+       "tex": "\\int0\\,dx=C"
+      }
+     ],
+     "subtopic": "rules",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.r-basic",
+     "title": "Basic rules",
+     "info": "$k$ is a constant.",
+     "formulas": [
+      {
+       "label": "Constant multiple",
+       "tex": "\\int k\\,f(x)\\,dx=k\\int f(x)\\,dx"
+      },
+      {
+       "label": "Sum and difference",
+       "tex": "\\int\\big(f(x)\\pm g(x)\\big)dx=\\int f\\,dx\\pm\\int g\\,dx"
+      },
+      {
+       "label": "Power rule ($n\\ne-1$)",
+       "tex": "\\int x^n\\,dx=\\dfrac{x^{n+1}}{n+1}+C"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\int\\dfrac{dx}x=\\ln|x|+C"
+      }
+     ],
+     "example": {
+      "q": "$\\int(3x^2-4x+5)\\,dx$",
+      "a": "$x^3-2x^2+5x+C$."
+     },
+     "subtopic": "rules",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.r-linear",
+     "title": "Linear argument",
+     "info": "$a\\ne0$; $F$ is an antiderivative of $f$.",
+     "formulas": [
+      {
+       "label": "General rule",
+       "tex": "\\int f(ax+b)\\,dx=\\dfrac1a\\,F(ax+b)+C"
+      },
+      {
+       "label": "Power",
+       "tex": "\\int(ax+b)^n\\,dx=\\dfrac{(ax+b)^{n+1}}{a(n+1)}+C\\quad(n\\ne-1)"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\int\\dfrac{dx}{ax+b}=\\dfrac1a\\ln|ax+b|+C"
+      },
+      {
+       "label": "Exponential",
+       "tex": "\\int e^{ax+b}\\,dx=\\dfrac{e^{ax+b}}a+C"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\int\\sin(ax+b)\\,dx=-\\dfrac{\\cos(ax+b)}a+C"
+      }
+     ],
+     "subtopic": "rules",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.r-riemann",
+     "title": "Riemann sums",
+     "info": "$\\Delta x=\\dfrac{b-a}n$, $x_i=a+i\\,\\Delta x$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\int_a^bf(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}f(x_i^*)\\,\\Delta x"
+      },
+      {
+       "label": "Sum of integers",
+       "tex": "\\sum_{i=1}^{n}i=\\dfrac{n(n+1)}2"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "\\sum_{i=1}^{n}i^2=\\dfrac{n(n+1)(2n+1)}6"
+      },
+      {
+       "label": "Sum of cubes",
+       "tex": "\\sum_{i=1}^{n}i^3=\\left[\\dfrac{n(n+1)}2\\right]^2"
+      },
+      {
+       "label": "Constant",
+       "tex": "\\sum_{i=1}^{n}c=cn"
+      }
+     ],
+     "subtopic": "rules",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "common",
+   "title": "Common integrals",
+   "cards": [
+    {
+     "id": "integral.ci-alg",
+     "title": "Powers and roots",
+     "info": "Add $+C$ to each.",
+     "formulas": [
+      {
+       "label": "Power ($n\\ne-1$)",
+       "tex": "\\int x^n\\,dx=\\dfrac{x^{n+1}}{n+1}"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\int\\sqrt x\\,dx=\\dfrac23x^{3/2}"
+      },
+      {
+       "label": "Inverse square root",
+       "tex": "\\int\\dfrac{dx}{\\sqrt x}=2\\sqrt x"
+      },
+      {
+       "label": "Inverse square",
+       "tex": "\\int\\dfrac{dx}{x^2}=-\\dfrac1x"
+      },
+      {
+       "label": "Logarithmic case",
+       "tex": "\\int\\dfrac{dx}x=\\ln|x|"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ci-exp",
+     "title": "Exponentials and logarithms",
+     "info": "$a>0$, $a\\ne1$.",
+     "formulas": [
+      {
+       "label": "Natural exponential",
+       "tex": "\\int e^x\\,dx=e^x"
+      },
+      {
+       "label": "General exponential",
+       "tex": "\\int a^x\\,dx=\\dfrac{a^x}{\\ln a}"
+      },
+      {
+       "label": "Natural logarithm",
+       "tex": "\\int\\ln x\\,dx=x\\ln x-x"
+      },
+      {
+       "label": "Logarithm base $a$",
+       "tex": "\\int\\log_ax\\,dx=\\dfrac{x\\ln x-x}{\\ln a}"
+      },
+      {
+       "label": "Product with $x$",
+       "tex": "\\int xe^x\\,dx=(x-1)e^x"
+      },
+      {
+       "label": "Power times log",
+       "tex": "\\int x\\ln x\\,dx=\\dfrac{x^2}2\\ln x-\\dfrac{x^2}4"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.ci-trig",
+     "title": "Trigonometric functions",
+     "info": "Direct antiderivatives.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\int\\sin x\\,dx=-\\cos x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\int\\cos x\\,dx=\\sin x"
+      },
+      {
+       "label": "Secant squared",
+       "tex": "\\int\\sec^2x\\,dx=\\tan x"
+      },
+      {
+       "label": "Cosecant squared",
+       "tex": "\\int\\csc^2x\\,dx=-\\cot x"
+      },
+      {
+       "label": "Secant tangent",
+       "tex": "\\int\\sec x\\tan x\\,dx=\\sec x"
+      },
+      {
+       "label": "Cosecant cotangent",
+       "tex": "\\int\\csc x\\cot x\\,dx=-\\csc x"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.ci-trig2",
+     "title": "Tangent, cotangent, secant, cosecant",
+     "info": "Logarithmic results.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "\\int\\tan x\\,dx=-\\ln|\\cos x|=\\ln|\\sec x|"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "\\int\\cot x\\,dx=\\ln|\\sin x|"
+      },
+      {
+       "label": "Secant",
+       "tex": "\\int\\sec x\\,dx=\\ln|\\sec x+\\tan x|"
+      },
+      {
+       "label": "Cosecant",
+       "tex": "\\int\\csc x\\,dx=-\\ln|\\csc x+\\cot x|=\\ln\\left|\\tan\\dfrac x2\\right|"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ci-inv",
+     "title": "Algebraic forms with $a>0$",
+     "info": "Inverse trigonometric and logarithmic results.",
+     "formulas": [
+      {
+       "label": "Arctangent",
+       "tex": "\\int\\dfrac{dx}{a^2+x^2}=\\dfrac1a\\arctan\\dfrac xa"
+      },
+      {
+       "label": "Arcsine",
+       "tex": "\\int\\dfrac{dx}{\\sqrt{a^2-x^2}}=\\arcsin\\dfrac xa"
+      },
+      {
+       "label": "Difference of squares",
+       "tex": "\\int\\dfrac{dx}{a^2-x^2}=\\dfrac1{2a}\\ln\\left|\\dfrac{a+x}{a-x}\\right|"
+      },
+      {
+       "label": "Quadratic with minus",
+       "tex": "\\int\\dfrac{dx}{x^2-a^2}=\\dfrac1{2a}\\ln\\left|\\dfrac{x-a}{x+a}\\right|"
+      },
+      {
+       "label": "Root of sum",
+       "tex": "\\int\\dfrac{dx}{\\sqrt{x^2+a^2}}=\\ln\\left(x+\\sqrt{x^2+a^2}\\right)"
+      },
+      {
+       "label": "Root of difference",
+       "tex": "\\int\\dfrac{dx}{\\sqrt{x^2-a^2}}=\\ln\\left|x+\\sqrt{x^2-a^2}\\right|"
+      },
+      {
+       "label": "Arcsecant",
+       "tex": "\\int\\dfrac{dx}{x\\sqrt{x^2-a^2}}=\\dfrac1a\\operatorname{arcsec}\\dfrac{|x|}a"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 7
+    },
+    {
+     "id": "integral.ci-hyp",
+     "title": "Hyperbolic functions",
+     "info": "Direct antiderivatives.",
+     "formulas": [
+      {
+       "label": "Hyperbolic sine",
+       "tex": "\\int\\sinh x\\,dx=\\cosh x"
+      },
+      {
+       "label": "Hyperbolic cosine",
+       "tex": "\\int\\cosh x\\,dx=\\sinh x"
+      },
+      {
+       "label": "Hyperbolic secant squared",
+       "tex": "\\int\\operatorname{sech}^2x\\,dx=\\tanh x"
+      },
+      {
+       "label": "Hyperbolic cosecant squared",
+       "tex": "\\int\\operatorname{csch}^2x\\,dx=-\\coth x"
+      },
+      {
+       "label": "Hyperbolic tangent",
+       "tex": "\\int\\tanh x\\,dx=\\ln\\cosh x"
+      },
+      {
+       "label": "Hyperbolic cotangent",
+       "tex": "\\int\\coth x\\,dx=\\ln|\\sinh x|"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.ci-sqrt",
+     "title": "Integrals of square roots",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Root of $a^2-x^2$",
+       "tex": "\\int\\sqrt{a^2-x^2}\\,dx=\\dfrac x2\\sqrt{a^2-x^2}+\\dfrac{a^2}2\\arcsin\\dfrac xa"
+      },
+      {
+       "label": "Root of $x^2+a^2$",
+       "tex": "\\int\\sqrt{x^2+a^2}\\,dx=\\dfrac x2\\sqrt{x^2+a^2}+\\dfrac{a^2}2\\ln\\left(x+\\sqrt{x^2+a^2}\\right)"
+      },
+      {
+       "label": "Root of $x^2-a^2$",
+       "tex": "\\int\\sqrt{x^2-a^2}\\,dx=\\dfrac x2\\sqrt{x^2-a^2}-\\dfrac{a^2}2\\ln\\left|x+\\sqrt{x^2-a^2}\\right|"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "techniques",
+   "title": "Techniques",
+   "cards": [
+    {
+     "id": "integral.te-over",
+     "title": "Main methods",
+     "info": "Choose by the form of the integrand.",
+     "formulas": [
+      {
+       "label": "Substitution",
+       "tex": "\\int f\\big(g(x)\\big)g'(x)\\,dx=F\\big(g(x)\\big)+C"
+      },
+      {
+       "label": "By parts",
+       "tex": "\\int u\\,dv=uv-\\int v\\,du"
+      },
+      {
+       "label": "LIATE order for $u$",
+       "tex": "\\text{Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential}"
+      },
+      {
+       "label": "Weierstrass substitution",
+       "tex": "t=\\tan\\dfrac x2:\\ \\sin x=\\dfrac{2t}{1+t^2},\\ \\cos x=\\dfrac{1-t^2}{1+t^2},\\ dx=\\dfrac{2\\,dt}{1+t^2}"
+      },
+      {
+       "label": "Exponential substitution",
+       "tex": "t=e^x,\\quad dx=\\dfrac{dt}t"
+      }
+     ],
+     "subtopic": "techniques",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.te-recog",
+     "title": "Recognizing forms",
+     "info": "$f$ differentiable.",
+     "formulas": [
+      {
+       "label": "Log of function",
+       "tex": "\\int\\dfrac{f'(x)}{f(x)}\\,dx=\\ln|f(x)|+C"
+      },
+      {
+       "label": "Power of function",
+       "tex": "\\int f(x)^nf'(x)\\,dx=\\dfrac{f(x)^{n+1}}{n+1}+C"
+      },
+      {
+       "label": "Root",
+       "tex": "\\int\\dfrac{f'(x)}{\\sqrt{f(x)}}\\,dx=2\\sqrt{f(x)}+C"
+      },
+      {
+       "label": "Exponential trick",
+       "tex": "\\int e^x\\big(f(x)+f'(x)\\big)dx=e^xf(x)+C"
+      },
+      {
+       "label": "Product trick",
+       "tex": "\\int\\big(f(x)+xf'(x)\\big)dx=xf(x)+C"
+      }
+     ],
+     "subtopic": "techniques",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.te-red",
+     "title": "Reduction formulas",
+     "info": "$n\\ge2$.",
+     "formulas": [
+      {
+       "label": "Powers of sine",
+       "tex": "\\int\\sin^nx\\,dx=-\\dfrac{\\sin^{n-1}x\\cos x}n+\\dfrac{n-1}n\\int\\sin^{n-2}x\\,dx"
+      },
+      {
+       "label": "Powers of cosine",
+       "tex": "\\int\\cos^nx\\,dx=\\dfrac{\\cos^{n-1}x\\sin x}n+\\dfrac{n-1}n\\int\\cos^{n-2}x\\,dx"
+      },
+      {
+       "label": "Powers of tangent",
+       "tex": "\\int\\tan^nx\\,dx=\\dfrac{\\tan^{n-1}x}{n-1}-\\int\\tan^{n-2}x\\,dx"
+      },
+      {
+       "label": "Powers of secant",
+       "tex": "\\int\\sec^nx\\,dx=\\dfrac{\\sec^{n-2}x\\tan x}{n-1}+\\dfrac{n-2}{n-1}\\int\\sec^{n-2}x\\,dx"
+      },
+      {
+       "label": "Polynomial times exponential",
+       "tex": "\\int x^ne^{ax}dx=\\dfrac{x^ne^{ax}}a-\\dfrac na\\int x^{n-1}e^{ax}dx"
+      },
+      {
+       "label": "Powers of log",
+       "tex": "\\int(\\ln x)^n\\,dx=x(\\ln x)^n-n\\int(\\ln x)^{n-1}dx"
+      }
+     ],
+     "subtopic": "techniques",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.te-quad",
+     "title": "Quadratic denominators",
+     "info": "$x^2+bx+c$ with completing the square.",
+     "formulas": [
+      {
+       "label": "Completing the square",
+       "tex": "x^2+bx+c=\\left(x+\\dfrac b2\\right)^2+c-\\dfrac{b^2}4"
+      },
+      {
+       "label": "Derivative in numerator",
+       "tex": "\\int\\dfrac{2x+b}{x^2+bx+c}\\,dx=\\ln|x^2+bx+c|"
+      },
+      {
+       "label": "Reduction for $(x^2+a^2)^n$",
+       "tex": "I_n=\\dfrac{x}{2a^2(n-1)(x^2+a^2)^{n-1}}+\\dfrac{2n-3}{2a^2(n-1)}I_{n-1}"
+      },
+      {
+       "label": "Definition of $I_n$",
+       "tex": "I_n=\\int\\dfrac{dx}{(x^2+a^2)^n}"
+      }
+     ],
+     "subtopic": "techniques",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.te-symm",
+     "title": "Symmetry and periodicity",
+     "info": "Shortcuts for definite integrals.",
+     "formulas": [
+      {
+       "label": "Even function",
+       "tex": "\\int_{-a}^{a}f(x)\\,dx=2\\int_0^af(x)\\,dx"
+      },
+      {
+       "label": "Odd function",
+       "tex": "\\int_{-a}^{a}f(x)\\,dx=0"
+      },
+      {
+       "label": "Reflection",
+       "tex": "\\int_a^bf(x)\\,dx=\\int_a^bf(a+b-x)\\,dx"
+      },
+      {
+       "label": "Periodic function",
+       "tex": "\\int_0^{nT}f(x)\\,dx=n\\int_0^Tf(x)\\,dx"
+      },
+      {
+       "label": "Sine and cosine swap",
+       "tex": "\\int_0^{\\pi/2}f(\\sin x)\\,dx=\\int_0^{\\pi/2}f(\\cos x)\\,dx"
+      }
+     ],
+     "subtopic": "techniques",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Applications",
+   "cards": [
+    {
+     "id": "integral.ap-motion",
+     "title": "Motion",
+     "info": "Position $s$, velocity $v$, acceleration $a$.",
+     "formulas": [
+      {
+       "label": "Velocity from acceleration",
+       "tex": "v(t)=v_0+\\int_0^ta(\\tau)\\,d\\tau"
+      },
+      {
+       "label": "Position from velocity",
+       "tex": "s(t)=s_0+\\int_0^tv(\\tau)\\,d\\tau"
+      },
+      {
+       "label": "Displacement",
+       "tex": "\\Delta s=\\int_{t_1}^{t_2}v(t)\\,dt"
+      },
+      {
+       "label": "Total distance",
+       "tex": "D=\\int_{t_1}^{t_2}|v(t)|\\,dt"
+      },
+      {
+       "label": "Constant acceleration",
+       "tex": "s=s_0+v_0t+\\tfrac12at^2"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ap-accum",
+     "title": "Accumulated change",
+     "info": "Rate $r(t)$ integrates to a total.",
+     "formulas": [
+      {
+       "label": "Net change",
+       "tex": "F(b)-F(a)=\\int_a^bF'(x)\\,dx"
+      },
+      {
+       "label": "Quantity from rate",
+       "tex": "Q(t)=Q_0+\\int_0^tr(\\tau)\\,d\\tau"
+      },
+      {
+       "label": "Cost from marginal cost",
+       "tex": "C(x)=C_0+\\int_0^xC'(q)\\,dq"
+      },
+      {
+       "label": "Total revenue",
+       "tex": "R(x)=\\int_0^xR'(q)\\,dq"
+      },
+      {
+       "label": "Volume of flow",
+       "tex": "V=\\int_0^Tr(t)\\,dt"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ap-prob",
+     "title": "Probability",
+     "info": "Density $f$ of a continuous random variable $X$.",
+     "formulas": [
+      {
+       "label": "Normalization",
+       "tex": "\\int_{-\\infty}^{\\infty}f(x)\\,dx=1"
+      },
+      {
+       "label": "Probability of an interval",
+       "tex": "P(a\\le X\\le b)=\\int_a^bf(x)\\,dx"
+      },
+      {
+       "label": "Mean",
+       "tex": "\\mu=\\int_{-\\infty}^{\\infty}xf(x)\\,dx"
+      },
+      {
+       "label": "Variance",
+       "tex": "\\sigma^2=\\int(x-\\mu)^2f(x)\\,dx=E[X^2]-\\mu^2"
+      },
+      {
+       "label": "Cumulative distribution",
+       "tex": "F(x)=\\int_{-\\infty}^xf(t)\\,dt"
+      },
+      {
+       "label": "Median $m$",
+       "tex": "\\int_{-\\infty}^mf(x)\\,dx=\\tfrac12"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.ap-phys",
+     "title": "Physics",
+     "info": "Standard integral laws.",
+     "formulas": [
+      {
+       "label": "Work",
+       "tex": "W=\\int_a^bF(x)\\,dx"
+      },
+      {
+       "label": "Charge",
+       "tex": "Q=\\int I\\,dt"
+      },
+      {
+       "label": "Impulse",
+       "tex": "J=\\int F\\,dt"
+      },
+      {
+       "label": "Energy from power",
+       "tex": "E=\\int P\\,dt"
+      },
+      {
+       "label": "Spring",
+       "tex": "W=\\int_0^xkx\\,dx=\\tfrac12kx^2"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ap-econ",
+     "title": "Economics and finance",
+     "info": "Demand $D(q)$, supply $S(q)$, equilibrium $(q^*,p^*)$.",
+     "formulas": [
+      {
+       "label": "Consumer surplus",
+       "tex": "CS=\\int_0^{q^*}\\big(D(q)-p^*\\big)dq"
+      },
+      {
+       "label": "Producer surplus",
+       "tex": "PS=\\int_0^{q^*}\\big(p^*-S(q)\\big)dq"
+      },
+      {
+       "label": "Present value of a flow",
+       "tex": "PV=\\int_0^TR(t)\\,e^{-rt}\\,dt"
+      },
+      {
+       "label": "Constant flow",
+       "tex": "PV=\\dfrac Rr\\left(1-e^{-rT}\\right)"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "definite",
+   "title": "Definite integrals",
+   "cards": [
+    {
+     "id": "integral.di-props",
+     "title": "Properties",
+     "info": "$f,g$ integrable.",
+     "formulas": [
+      {
+       "label": "Same limits",
+       "tex": "\\int_a^af(x)\\,dx=0"
+      },
+      {
+       "label": "Reverse limits",
+       "tex": "\\int_a^bf\\,dx=-\\int_b^af\\,dx"
+      },
+      {
+       "label": "Additivity",
+       "tex": "\\int_a^bf\\,dx=\\int_a^cf\\,dx+\\int_c^bf\\,dx"
+      },
+      {
+       "label": "Linearity",
+       "tex": "\\int_a^b(\\alpha f+\\beta g)\\,dx=\\alpha\\int_a^bf\\,dx+\\beta\\int_a^bg\\,dx"
+      },
+      {
+       "label": "Change of variable",
+       "tex": "\\int_a^bf(x)\\,dx=\\int_a^bf(t)\\,dt"
+      }
+     ],
+     "subtopic": "definite",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.di-est",
+     "title": "Estimates and inequalities",
+     "info": "On $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Monotonicity",
+       "tex": "f\\le g\\Rightarrow\\int_a^bf\\,dx\\le\\int_a^bg\\,dx"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "\\left|\\int_a^bf\\,dx\\right|\\le\\int_a^b|f|\\,dx"
+      },
+      {
+       "label": "Bounds",
+       "tex": "m\\le f\\le M\\Rightarrow m(b-a)\\le\\int_a^bf\\,dx\\le M(b-a)"
+      },
+      {
+       "label": "Cauchy–Schwarz",
+       "tex": "\\left(\\int_a^bfg\\,dx\\right)^2\\le\\int_a^bf^2dx\\int_a^bg^2dx"
+      }
+     ],
+     "subtopic": "definite",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.di-wallis",
+     "title": "Wallis integrals",
+     "info": "$n\\ge0$ integer.",
+     "formulas": [
+      {
+       "label": "Equality",
+       "tex": "\\int_0^{\\pi/2}\\sin^nx\\,dx=\\int_0^{\\pi/2}\\cos^nx\\,dx"
+      },
+      {
+       "label": "$n$ even",
+       "tex": "\\dfrac{(n-1)!!}{n!!}\\cdot\\dfrac\\pi2"
+      },
+      {
+       "label": "$n$ odd",
+       "tex": "\\dfrac{(n-1)!!}{n!!}"
+      },
+      {
+       "label": "Recurrence",
+       "tex": "W_n=\\dfrac{n-1}nW_{n-2}"
+      }
+     ],
+     "subtopic": "definite",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.di-gamma",
+     "title": "Gamma and Beta functions",
+     "info": "Euler integrals.",
+     "formulas": [
+      {
+       "label": "Gamma function",
+       "tex": "\\Gamma(z)=\\int_0^\\infty t^{z-1}e^{-t}\\,dt\\quad(z>0)"
+      },
+      {
+       "label": "Factorial",
+       "tex": "\\Gamma(n+1)=n!"
+      },
+      {
+       "label": "Recurrence",
+       "tex": "\\Gamma(z+1)=z\\,\\Gamma(z)"
+      },
+      {
+       "label": "Half",
+       "tex": "\\Gamma\\!\\left(\\tfrac12\\right)=\\sqrt\\pi"
+      },
+      {
+       "label": "Beta function",
+       "tex": "B(p,q)=\\int_0^1t^{p-1}(1-t)^{q-1}dt=\\dfrac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)}"
+      },
+      {
+       "label": "Trigonometric form",
+       "tex": "\\int_0^{\\pi/2}\\sin^{2p-1}x\\cos^{2q-1}x\\,dx=\\tfrac12B(p,q)"
+      }
+     ],
+     "subtopic": "definite",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.di-vals",
+     "title": "Standard values",
+     "info": "Frequently used.",
+     "formulas": [
+      {
+       "label": "Power",
+       "tex": "\\int_0^1x^n\\,dx=\\dfrac1{n+1}"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\int_0^1\\ln x\\,dx=-1"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\int_0^1\\dfrac{dx}{1+x^2}=\\dfrac\\pi4"
+      },
+      {
+       "label": "Harmonic",
+       "tex": "\\int_0^1\\dfrac{dx}{1+x}=\\ln2"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\int_0^\\pi\\sin x\\,dx=2"
+      },
+      {
+       "label": "Beta integral",
+       "tex": "\\int_0^1x^m(1-x)^n\\,dx=\\dfrac{m!\\,n!}{(m+n+1)!}"
+      },
+      {
+       "label": "Log sine",
+       "tex": "\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\dfrac\\pi2\\ln2"
+      }
+     ],
+     "subtopic": "definite",
+     "formula_count": 7
+    }
+   ]
+  },
+  {
+   "id": "improper",
+   "title": "Improper integrals",
+   "cards": [
+    {
+     "id": "integral.im-def",
+     "title": "Definitions",
+     "info": "Limits of proper integrals.",
+     "formulas": [
+      {
+       "label": "Infinite upper limit",
+       "tex": "\\int_a^\\infty f\\,dx=\\lim_{t\\to\\infty}\\int_a^tf\\,dx"
+      },
+      {
+       "label": "Infinite lower limit",
+       "tex": "\\int_{-\\infty}^bf\\,dx=\\lim_{t\\to-\\infty}\\int_t^bf\\,dx"
+      },
+      {
+       "label": "Both infinite",
+       "tex": "\\int_{-\\infty}^{\\infty}f\\,dx=\\int_{-\\infty}^cf\\,dx+\\int_c^{\\infty}f\\,dx"
+      },
+      {
+       "label": "Singularity at $a$",
+       "tex": "\\int_a^bf\\,dx=\\lim_{t\\to a^+}\\int_t^bf\\,dx"
+      },
+      {
+       "label": "Singularity at $c\\in(a,b)$",
+       "tex": "\\int_a^bf\\,dx=\\int_a^cf\\,dx+\\int_c^bf\\,dx"
+      }
+     ],
+     "subtopic": "improper",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.im-p",
+     "title": "The $p$-tests and basic cases",
+     "info": "Convergence depends on $p$.",
+     "formulas": [
+      {
+       "label": "At infinity",
+       "tex": "\\int_1^\\infty\\dfrac{dx}{x^p}=\\dfrac1{p-1}\\quad(p>1)"
+      },
+      {
+       "label": "Near zero",
+       "tex": "\\int_0^1\\dfrac{dx}{x^p}=\\dfrac1{1-p}\\quad(p<1)"
+      },
+      {
+       "label": "Exponential",
+       "tex": "\\int_a^\\infty e^{-kx}\\,dx=\\dfrac{e^{-ka}}k\\quad(k>0)"
+      },
+      {
+       "label": "Gamma",
+       "tex": "\\int_0^\\infty x^ne^{-x}\\,dx=n!"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\int_{-\\infty}^{\\infty}\\dfrac{dx}{1+x^2}=\\pi"
+      }
+     ],
+     "subtopic": "improper",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.im-tests",
+     "title": "Convergence tests",
+     "info": "$f,g$ continuous and nonnegative.",
+     "formulas": [
+      {
+       "label": "Comparison",
+       "tex": "0\\le f\\le g,\\ \\int g\\text{ converges}\\Rightarrow\\int f\\text{ converges}"
+      },
+      {
+       "label": "Divergence by comparison",
+       "tex": "0\\le f\\le g,\\ \\int f\\text{ diverges}\\Rightarrow\\int g\\text{ diverges}"
+      },
+      {
+       "label": "Limit comparison",
+       "tex": "\\lim\\dfrac{f}{g}=L\\in(0,\\infty)\\Rightarrow\\text{same behavior}"
+      },
+      {
+       "label": "Absolute convergence",
+       "tex": "\\int|f|\\text{ converges}\\Rightarrow\\int f\\text{ converges}"
+      }
+     ],
+     "subtopic": "improper",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.im-class",
+     "title": "Classic values",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Dirichlet",
+       "tex": "\\int_0^\\infty\\dfrac{\\sin x}x\\,dx=\\dfrac\\pi2"
+      },
+      {
+       "label": "Gauss",
+       "tex": "\\int_{-\\infty}^{\\infty}e^{-ax^2}dx=\\sqrt{\\dfrac\\pi a}"
+      },
+      {
+       "label": "Laplace of cosine",
+       "tex": "\\int_0^\\infty e^{-ax}\\cos bx\\,dx=\\dfrac a{a^2+b^2}"
+      },
+      {
+       "label": "Laplace of sine",
+       "tex": "\\int_0^\\infty e^{-ax}\\sin bx\\,dx=\\dfrac b{a^2+b^2}"
+      },
+      {
+       "label": "Euler",
+       "tex": "\\int_0^\\infty\\dfrac{x^{s-1}}{1+x}\\,dx=\\dfrac\\pi{\\sin\\pi s}\\quad(0<s<1)"
+      },
+      {
+       "label": "Frullani",
+       "tex": "\\int_0^\\infty\\dfrac{f(ax)-f(bx)}x\\,dx=\\big(f(0)-f(\\infty)\\big)\\ln\\dfrac ba"
+      }
+     ],
+     "subtopic": "improper",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "areavol",
+   "title": "Area and volume",
+   "cards": [
+    {
+     "id": "integral.av-area",
+     "title": "Area between curves",
+     "info": "$f\\ge g$ on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Between curves",
+       "tex": "A=\\int_a^b\\big(f(x)-g(x)\\big)dx"
+      },
+      {
+       "label": "In terms of $y$",
+       "tex": "A=\\int_c^d\\big(x_R(y)-x_L(y)\\big)dy"
+      },
+      {
+       "label": "Under a curve",
+       "tex": "A=\\int_a^b|f(x)|\\,dx"
+      },
+      {
+       "label": "Parametric",
+       "tex": "A=\\int_{t_1}^{t_2}y(t)\\,x'(t)\\,dt"
+      },
+      {
+       "label": "Polar",
+       "tex": "A=\\tfrac12\\int_\\alpha^\\beta r^2\\,d\\theta"
+      },
+      {
+       "label": "Between polar curves",
+       "tex": "A=\\tfrac12\\int_\\alpha^\\beta\\big(r_o^2-r_i^2\\big)d\\theta"
+      }
+     ],
+     "subtopic": "areavol",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.av-cross",
+     "title": "Cross-sections",
+     "info": "Slices perpendicular to the $x$-axis.",
+     "formulas": [
+      {
+       "label": "General",
+       "tex": "V=\\int_a^bA(x)\\,dx"
+      },
+      {
+       "label": "Square",
+       "tex": "A(x)=s(x)^2"
+      },
+      {
+       "label": "Semicircle on diameter $s$",
+       "tex": "A(x)=\\dfrac\\pi8s(x)^2"
+      },
+      {
+       "label": "Equilateral triangle on side $s$",
+       "tex": "A(x)=\\dfrac{\\sqrt3}4s(x)^2"
+      },
+      {
+       "label": "Cavalieri's principle",
+       "tex": "A_1(x)=A_2(x)\\ \\forall x\\Rightarrow V_1=V_2"
+      }
+     ],
+     "subtopic": "areavol",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.av-solids",
+     "title": "Volumes of standard solids",
+     "info": "Radius $r$, height $h$.",
+     "formulas": [
+      {
+       "label": "Sphere",
+       "tex": "V=\\dfrac43\\pi r^3"
+      },
+      {
+       "label": "Cone",
+       "tex": "V=\\dfrac13\\pi r^2h"
+      },
+      {
+       "label": "Pyramid",
+       "tex": "V=\\dfrac13Bh"
+      },
+      {
+       "label": "Spherical cap",
+       "tex": "V=\\dfrac{\\pi h^2(3r-h)}3"
+      },
+      {
+       "label": "Ellipsoid",
+       "tex": "V=\\dfrac43\\pi abc"
+      },
+      {
+       "label": "Torus",
+       "tex": "V=2\\pi^2Rr^2"
+      }
+     ],
+     "subtopic": "areavol",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.av-pappus",
+     "title": "Pappus's theorems",
+     "info": "$\\rho$ is the distance from the centroid to the axis.",
+     "formulas": [
+      {
+       "label": "Volume",
+       "tex": "V=2\\pi\\rho\\,A"
+      },
+      {
+       "label": "Surface area",
+       "tex": "S=2\\pi\\rho\\,L"
+      },
+      {
+       "label": "Torus volume",
+       "tex": "V=2\\pi R\\cdot\\pi r^2"
+      },
+      {
+       "label": "Torus surface",
+       "tex": "S=2\\pi R\\cdot2\\pi r"
+      }
+     ],
+     "subtopic": "areavol",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.av-curves",
+     "title": "Areas of famous figures",
+     "info": "$a,b>0$.",
+     "formulas": [
+      {
+       "label": "Ellipse",
+       "tex": "A=\\pi ab"
+      },
+      {
+       "label": "Cycloid arch",
+       "tex": "A=3\\pi a^2"
+      },
+      {
+       "label": "Astroid",
+       "tex": "A=\\dfrac{3\\pi a^2}8"
+      },
+      {
+       "label": "Cardioid $r=a(1+\\cos\\theta)$",
+       "tex": "A=\\dfrac{3\\pi a^2}2"
+      },
+      {
+       "label": "Lemniscate $r^2=a^2\\cos2\\theta$",
+       "tex": "A=a^2"
+      },
+      {
+       "label": "Rose $r=a\\cos n\\theta$",
+       "tex": "A=\\dfrac{\\pi a^2}4\\ (n\\text{ odd}),\\quad\\dfrac{\\pi a^2}2\\ (n\\text{ even})"
+      }
+     ],
+     "subtopic": "areavol",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "Integration by parts",
+   "cards": [
+    {
+     "id": "integral.ip-form",
+     "title": "Formula",
+     "info": "$u,v$ differentiable.",
+     "formulas": [
+      {
+       "label": "Indefinite",
+       "tex": "\\int u\\,dv=uv-\\int v\\,du"
+      },
+      {
+       "label": "With derivatives",
+       "tex": "\\int u\\,v'\\,dx=uv-\\int u'v\\,dx"
+      },
+      {
+       "label": "Definite",
+       "tex": "\\int_a^bu\\,dv=\\big[uv\\big]_a^b-\\int_a^bv\\,du"
+      },
+      {
+       "label": "Choice of $u$",
+       "tex": "\\text{LIATE: log, inverse trig, algebraic, trig, exponential}"
+      }
+     ],
+     "example": {
+      "q": "$\\int x\\cos x\\,dx$",
+      "a": "$u=x$, $dv=\\cos x\\,dx$: $x\\sin x+\\cos x+C$."
+     },
+     "subtopic": "parts",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ip-std",
+     "title": "Standard results",
+     "info": "$a\\ne0$.",
+     "formulas": [
+      {
+       "label": "Exponential",
+       "tex": "\\int xe^{ax}dx=e^{ax}\\left(\\dfrac xa-\\dfrac1{a^2}\\right)"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\int x\\sin ax\\,dx=\\dfrac{\\sin ax}{a^2}-\\dfrac{x\\cos ax}a"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\int x\\cos ax\\,dx=\\dfrac{\\cos ax}{a^2}+\\dfrac{x\\sin ax}a"
+      },
+      {
+       "label": "Power times log",
+       "tex": "\\int x^n\\ln x\\,dx=\\dfrac{x^{n+1}}{n+1}\\left(\\ln x-\\dfrac1{n+1}\\right)"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\int\\arctan x\\,dx=x\\arctan x-\\tfrac12\\ln(1+x^2)"
+      },
+      {
+       "label": "Arcsine",
+       "tex": "\\int\\arcsin x\\,dx=x\\arcsin x+\\sqrt{1-x^2}"
+      },
+      {
+       "label": "Square times exponential",
+       "tex": "\\int x^2e^xdx=e^x(x^2-2x+2)"
+      }
+     ],
+     "subtopic": "parts",
+     "formula_count": 7
+    },
+    {
+     "id": "integral.ip-cyc",
+     "title": "Cyclic integrals",
+     "info": "Apply parts twice and solve for the integral.",
+     "formulas": [
+      {
+       "label": "Exponential sine",
+       "tex": "\\int e^{ax}\\sin bx\\,dx=\\dfrac{e^{ax}(a\\sin bx-b\\cos bx)}{a^2+b^2}"
+      },
+      {
+       "label": "Exponential cosine",
+       "tex": "\\int e^{ax}\\cos bx\\,dx=\\dfrac{e^{ax}(a\\cos bx+b\\sin bx)}{a^2+b^2}"
+      },
+      {
+       "label": "Secant cubed",
+       "tex": "\\int\\sec^3x\\,dx=\\tfrac12\\big(\\sec x\\tan x+\\ln|\\sec x+\\tan x|\\big)"
+      },
+      {
+       "label": "Sine of log",
+       "tex": "\\int\\sin(\\ln x)\\,dx=\\dfrac x2\\big(\\sin\\ln x-\\cos\\ln x\\big)"
+      },
+      {
+       "label": "Cosine of log",
+       "tex": "\\int\\cos(\\ln x)\\,dx=\\dfrac x2\\big(\\sin\\ln x+\\cos\\ln x\\big)"
+      }
+     ],
+     "subtopic": "parts",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ip-tab",
+     "title": "Tabular method",
+     "info": "$P$ is a polynomial; derivatives of $P$ and repeated antiderivatives.",
+     "formulas": [
+      {
+       "label": "General form",
+       "tex": "\\int fg\\,dx=fG_1-f'G_2+f''G_3-\\cdots,\\quad G_k'=G_{k-1},\\ G_0=g"
+      },
+      {
+       "label": "Polynomial times exponential",
+       "tex": "\\int P(x)e^{ax}dx=e^{ax}\\sum_{k\\ge0}\\dfrac{(-1)^kP^{(k)}(x)}{a^{k+1}}"
+      },
+      {
+       "label": "Cubic times exponential",
+       "tex": "\\int x^3e^xdx=e^x(x^3-3x^2+6x-6)"
+      },
+      {
+       "label": "Polynomial times sine",
+       "tex": "\\int x^2\\sin x\\,dx=-x^2\\cos x+2x\\sin x+2\\cos x"
+      }
+     ],
+     "subtopic": "parts",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ip-def",
+     "title": "Definite examples",
+     "info": "Evaluate $[uv]-\\int v\\,du$.",
+     "formulas": [
+      {
+       "label": "Exponential",
+       "tex": "\\int_0^1xe^x\\,dx=1"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\int_0^\\pi x\\sin x\\,dx=\\pi"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\int_0^{\\pi/2}x\\cos x\\,dx=\\dfrac\\pi2-1"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\int_1^e\\ln x\\,dx=1"
+      },
+      {
+       "label": "Power times log",
+       "tex": "\\int_0^1x\\ln x\\,dx=-\\dfrac14"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\int_0^1\\arctan x\\,dx=\\dfrac\\pi4-\\tfrac12\\ln2"
+      }
+     ],
+     "subtopic": "parts",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "subst",
+   "title": "Substitution",
+   "cards": [
+    {
+     "id": "integral.su-method",
+     "title": "Method",
+     "info": "$u=g(x)$, $du=g'(x)\\,dx$.",
+     "formulas": [
+      {
+       "label": "Indefinite",
+       "tex": "\\int f\\big(g(x)\\big)g'(x)\\,dx=\\int f(u)\\,du"
+      },
+      {
+       "label": "Definite",
+       "tex": "\\int_a^bf\\big(g(x)\\big)g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du"
+      },
+      {
+       "label": "Linear substitution",
+       "tex": "u=ax+b\\Rightarrow dx=\\dfrac{du}a"
+      },
+      {
+       "label": "Inverse substitution",
+       "tex": "x=\\varphi(t)\\Rightarrow\\int f(x)\\,dx=\\int f(\\varphi(t))\\varphi'(t)\\,dt"
+      }
+     ],
+     "example": {
+      "q": "$\\int2xe^{x^2}dx$",
+      "a": "$u=x^2$: $e^{x^2}+C$."
+     },
+     "subtopic": "subst",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.su-forms",
+     "title": "Recurring forms",
+     "info": "$f$ differentiable.",
+     "formulas": [
+      {
+       "label": "Logarithmic",
+       "tex": "\\int\\dfrac{f'}{f}\\,dx=\\ln|f|"
+      },
+      {
+       "label": "Power",
+       "tex": "\\int f^nf'\\,dx=\\dfrac{f^{n+1}}{n+1}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "\\int e^{f}f'\\,dx=e^{f}"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\int\\dfrac{f'}{1+f^2}\\,dx=\\arctan f"
+      },
+      {
+       "label": "Arcsine",
+       "tex": "\\int\\dfrac{f'}{\\sqrt{1-f^2}}\\,dx=\\arcsin f"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\int\\sin f\\;f'\\,dx=-\\cos f"
+      }
+     ],
+     "subtopic": "subst",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.su-ex",
+     "title": "Worked results",
+     "info": "Each by one substitution.",
+     "formulas": [
+      {
+       "label": "$\\int\\tan x\\,dx$",
+       "tex": "-\\ln|\\cos x|"
+      },
+      {
+       "label": "$\\int\\dfrac x{x^2+1}dx$",
+       "tex": "\\tfrac12\\ln(x^2+1)"
+      },
+      {
+       "label": "$\\int\\dfrac{\\ln x}x\\,dx$",
+       "tex": "\\tfrac12(\\ln x)^2"
+      },
+      {
+       "label": "$\\int\\dfrac{dx}{x\\ln x}$",
+       "tex": "\\ln|\\ln x|"
+      },
+      {
+       "label": "$\\int\\cos x\\,e^{\\sin x}dx$",
+       "tex": "e^{\\sin x}"
+      },
+      {
+       "label": "$\\int\\dfrac{e^x}{1+e^x}dx$",
+       "tex": "\\ln(1+e^x)"
+      },
+      {
+       "label": "$\\int\\dfrac{dx}{e^x+1}$",
+       "tex": "x-\\ln(1+e^x)"
+      }
+     ],
+     "subtopic": "subst",
+     "formula_count": 7
+    },
+    {
+     "id": "integral.su-special",
+     "title": "Special substitutions",
+     "info": "For rational functions of trigonometric and exponential functions.",
+     "formulas": [
+      {
+       "label": "Odd in $\\sin x$",
+       "tex": "t=\\cos x"
+      },
+      {
+       "label": "Odd in $\\cos x$",
+       "tex": "t=\\sin x"
+      },
+      {
+       "label": "Even in both",
+       "tex": "t=\\tan x,\\quad dx=\\dfrac{dt}{1+t^2},\\quad\\sin^2x=\\dfrac{t^2}{1+t^2}"
+      },
+      {
+       "label": "Universal",
+       "tex": "t=\\tan\\dfrac x2,\\quad\\tan x=\\dfrac{2t}{1-t^2}"
+      },
+      {
+       "label": "Root of a Möbius map",
+       "tex": "t=\\sqrt[n]{\\dfrac{ax+b}{cx+d}}"
+      }
+     ],
+     "subtopic": "subst",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.su-king",
+     "title": "Definite integral tricks",
+     "info": "Substitute $x\\to a-x$ or $x\\to\\pi-x$.",
+     "formulas": [
+      {
+       "label": "King's rule",
+       "tex": "\\int_0^af(x)\\,dx=\\int_0^af(a-x)\\,dx"
+      },
+      {
+       "label": "Sine over sum",
+       "tex": "\\int_0^{\\pi/2}\\dfrac{\\sin^nx}{\\sin^nx+\\cos^nx}\\,dx=\\dfrac\\pi4"
+      },
+      {
+       "label": "Sine factor",
+       "tex": "\\int_0^\\pi xf(\\sin x)\\,dx=\\dfrac\\pi2\\int_0^\\pi f(\\sin x)\\,dx"
+      },
+      {
+       "label": "Logarithm case",
+       "tex": "\\int_0^{\\pi/4}\\ln(1+\\tan x)\\,dx=\\dfrac\\pi8\\ln2"
+      }
+     ],
+     "subtopic": "subst",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "numeric",
+   "title": "Numerical integration",
+   "cards": [
+    {
+     "id": "integral.ni-rect",
+     "title": "Rectangle and midpoint rules",
+     "info": "$\\Delta x=\\dfrac{b-a}n$, $x_i=a+i\\,\\Delta x$.",
+     "formulas": [
+      {
+       "label": "Left sum",
+       "tex": "L_n=\\Delta x\\sum_{i=0}^{n-1}f(x_i)"
+      },
+      {
+       "label": "Right sum",
+       "tex": "R_n=\\Delta x\\sum_{i=1}^{n}f(x_i)"
+      },
+      {
+       "label": "Midpoint",
+       "tex": "M_n=\\Delta x\\sum_{i=1}^{n}f\\!\\left(\\dfrac{x_{i-1}+x_i}2\\right)"
+      },
+      {
+       "label": "Left or right error",
+       "tex": "|E|\\le\\dfrac{K_1(b-a)^2}{2n},\\quad K_1=\\max|f'|"
+      },
+      {
+       "label": "Midpoint error",
+       "tex": "|E_M|\\le\\dfrac{K_2(b-a)^3}{24n^2},\\quad K_2=\\max|f''|"
+      }
+     ],
+     "subtopic": "numeric",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ni-trap",
+     "title": "Trapezoidal rule",
+     "info": "$f_i=f(x_i)$.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "T_n=\\dfrac{\\Delta x}2\\big[f_0+2f_1+2f_2+\\cdots+2f_{n-1}+f_n\\big]"
+      },
+      {
+       "label": "Average of sums",
+       "tex": "T_n=\\dfrac{L_n+R_n}2"
+      },
+      {
+       "label": "Error bound",
+       "tex": "|E_T|\\le\\dfrac{K_2(b-a)^3}{12n^2}"
+      },
+      {
+       "label": "Euler–Maclaurin correction",
+       "tex": "T_n-I\\approx\\dfrac{\\Delta x^2}{12}\\big(f'(b)-f'(a)\\big)"
+      }
+     ],
+     "subtopic": "numeric",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ni-simp",
+     "title": "Simpson's rule",
+     "info": "$n$ even.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "S_n=\\dfrac{\\Delta x}3\\big[f_0+4f_1+2f_2+4f_3+\\cdots+4f_{n-1}+f_n\\big]"
+      },
+      {
+       "label": "Error bound",
+       "tex": "|E_S|\\le\\dfrac{K_4(b-a)^5}{180n^4},\\quad K_4=\\max|f^{(4)}|"
+      },
+      {
+       "label": "Combination",
+       "tex": "S_{2n}=\\dfrac{2M_n+T_n}3"
+      },
+      {
+       "label": "Exactness",
+       "tex": "\\text{exact for polynomials of degree}\\le3"
+      },
+      {
+       "label": "Simpson's 3/8 rule",
+       "tex": "\\dfrac{3h}8\\big[f_0+3f_1+3f_2+f_3\\big]"
+      }
+     ],
+     "subtopic": "numeric",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ni-adv",
+     "title": "Advanced rules",
+     "info": "Higher accuracy.",
+     "formulas": [
+      {
+       "label": "Boole's rule",
+       "tex": "\\dfrac{2h}{45}\\big(7f_0+32f_1+12f_2+32f_3+7f_4\\big)"
+      },
+      {
+       "label": "Gauss–Legendre, 2 points",
+       "tex": "\\int_{-1}^{1}f\\,dx\\approx f\\!\\left(-\\tfrac1{\\sqrt3}\\right)+f\\!\\left(\\tfrac1{\\sqrt3}\\right)"
+      },
+      {
+       "label": "Gauss–Legendre, 3 points",
+       "tex": "\\int_{-1}^{1}f\\,dx\\approx\\tfrac59f\\!\\left(-\\sqrt{\\tfrac35}\\right)+\\tfrac89f(0)+\\tfrac59f\\!\\left(\\sqrt{\\tfrac35}\\right)"
+      },
+      {
+       "label": "Change of interval",
+       "tex": "\\int_a^bf\\,dx\\approx\\dfrac{b-a}2\\sum_iw_if\\!\\left(\\dfrac{b-a}2x_i+\\dfrac{a+b}2\\right)"
+      },
+      {
+       "label": "Romberg",
+       "tex": "R_{k,j}=\\dfrac{4^{j-1}R_{k,j-1}-R_{k-1,j-1}}{4^{j-1}-1}"
+      }
+     ],
+     "subtopic": "numeric",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ni-err",
+     "title": "Choosing $n$",
+     "info": "Tolerance $\\varepsilon$.",
+     "formulas": [
+      {
+       "label": "Trapezoid",
+       "tex": "n\\ge\\sqrt{\\dfrac{K_2(b-a)^3}{12\\varepsilon}}"
+      },
+      {
+       "label": "Midpoint",
+       "tex": "n\\ge\\sqrt{\\dfrac{K_2(b-a)^3}{24\\varepsilon}}"
+      },
+      {
+       "label": "Simpson",
+       "tex": "n\\ge\\left(\\dfrac{K_4(b-a)^5}{180\\varepsilon}\\right)^{1/4}"
+      },
+      {
+       "label": "Monte Carlo",
+       "tex": "\\int_a^bf\\,dx\\approx\\dfrac{b-a}N\\sum_{i=1}^{N}f(x_i),\\quad x_i\\sim U[a,b]"
+      }
+     ],
+     "subtopic": "numeric",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "arclen",
+   "title": "Arc length and surface area",
+   "cards": [
+    {
+     "id": "integral.al-len",
+     "title": "Arc length",
+     "info": "Smooth curves.",
+     "formulas": [
+      {
+       "label": "Graph $y=f(x)$",
+       "tex": "L=\\int_a^b\\sqrt{1+f'(x)^2}\\,dx"
+      },
+      {
+       "label": "Graph $x=g(y)$",
+       "tex": "L=\\int_c^d\\sqrt{1+g'(y)^2}\\,dy"
+      },
+      {
+       "label": "Parametric",
+       "tex": "L=\\int_{t_1}^{t_2}\\sqrt{x'(t)^2+y'(t)^2}\\,dt"
+      },
+      {
+       "label": "Polar",
+       "tex": "L=\\int_\\alpha^\\beta\\sqrt{r^2+r'(\\theta)^2}\\,d\\theta"
+      },
+      {
+       "label": "Space curve",
+       "tex": "L=\\int_{t_1}^{t_2}|\\vec r\\,'(t)|\\,dt"
+      }
+     ],
+     "subtopic": "arclen",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.al-surf",
+     "title": "Surface of revolution",
+     "info": "Rotate a smooth curve.",
+     "formulas": [
+      {
+       "label": "About the $x$-axis",
+       "tex": "S=2\\pi\\int_a^by\\sqrt{1+y'^2}\\,dx"
+      },
+      {
+       "label": "About the $y$-axis",
+       "tex": "S=2\\pi\\int_a^bx\\sqrt{1+y'^2}\\,dx"
+      },
+      {
+       "label": "Parametric, about $x$-axis",
+       "tex": "S=2\\pi\\int_{t_1}^{t_2}y(t)\\sqrt{x'^2+y'^2}\\,dt"
+      },
+      {
+       "label": "Polar axis",
+       "tex": "S=2\\pi\\int_\\alpha^\\beta r\\sin\\theta\\sqrt{r^2+r'^2}\\,d\\theta"
+      },
+      {
+       "label": "Via arc element",
+       "tex": "S=2\\pi\\int\\rho\\,ds"
+      }
+     ],
+     "subtopic": "arclen",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.al-classic",
+     "title": "Classic lengths",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "L=2\\pi r"
+      },
+      {
+       "label": "Circular arc",
+       "tex": "L=r\\theta"
+      },
+      {
+       "label": "Catenary $y=a\\cosh\\frac xa$, from $0$ to $x$",
+       "tex": "L=a\\sinh\\dfrac xa"
+      },
+      {
+       "label": "Parabola $y=x^2$, from $0$ to $x$",
+       "tex": "L=\\dfrac x2\\sqrt{1+4x^2}+\\dfrac14\\operatorname{arsinh}(2x)"
+      },
+      {
+       "label": "Cycloid arch",
+       "tex": "L=8a"
+      },
+      {
+       "label": "Astroid",
+       "tex": "L=6a"
+      },
+      {
+       "label": "Cardioid $r=a(1+\\cos\\theta)$",
+       "tex": "L=8a"
+      },
+      {
+       "label": "Ellipse (Ramanujan)",
+       "tex": "L\\approx\\pi\\left[3(a+b)-\\sqrt{(3a+b)(a+3b)}\\right]"
+      }
+     ],
+     "subtopic": "arclen",
+     "formula_count": 8
+    },
+    {
+     "id": "integral.al-spiral",
+     "title": "Spirals",
+     "info": "Polar curves.",
+     "formulas": [
+      {
+       "label": "Archimedean $r=a\\theta$",
+       "tex": "L=\\dfrac a2\\left[\\theta\\sqrt{1+\\theta^2}+\\operatorname{arsinh}\\theta\\right]"
+      },
+      {
+       "label": "Logarithmic $r=ae^{b\\theta}$",
+       "tex": "L=\\dfrac{\\sqrt{1+b^2}}b\\big(r_2-r_1\\big)"
+      },
+      {
+       "label": "Circle $r=2a\\cos\\theta$",
+       "tex": "L=2\\pi a"
+      }
+     ],
+     "subtopic": "arclen",
+     "formula_count": 3
+    },
+    {
+     "id": "integral.al-surfs",
+     "title": "Classic surface areas",
+     "info": "Radius $r$, height $h$.",
+     "formulas": [
+      {
+       "label": "Sphere",
+       "tex": "S=4\\pi r^2"
+      },
+      {
+       "label": "Spherical zone",
+       "tex": "S=2\\pi rh"
+      },
+      {
+       "label": "Cone (lateral)",
+       "tex": "S=\\pi r\\ell,\\quad\\ell=\\sqrt{r^2+h^2}"
+      },
+      {
+       "label": "Cylinder (lateral)",
+       "tex": "S=2\\pi rh"
+      },
+      {
+       "label": "Torus",
+       "tex": "S=4\\pi^2Rr"
+      }
+     ],
+     "subtopic": "arclen",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inttrig",
+   "title": "Integrals of trig functions",
+   "cards": [
+    {
+     "id": "integral.it-basic",
+     "title": "Basic integrals",
+     "info": "Add $+C$ to each.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\int\\sin x\\,dx=-\\cos x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\int\\cos x\\,dx=\\sin x"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\int\\tan x\\,dx=-\\ln|\\cos x|"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "\\int\\cot x\\,dx=\\ln|\\sin x|"
+      },
+      {
+       "label": "Secant",
+       "tex": "\\int\\sec x\\,dx=\\ln|\\sec x+\\tan x|"
+      },
+      {
+       "label": "Cosecant",
+       "tex": "\\int\\csc x\\,dx=-\\ln|\\csc x+\\cot x|"
+      }
+     ],
+     "subtopic": "inttrig",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.it-pow",
+     "title": "Powers",
+     "info": "Use identities or reduction.",
+     "formulas": [
+      {
+       "label": "Sine squared",
+       "tex": "\\int\\sin^2x\\,dx=\\dfrac x2-\\dfrac{\\sin2x}4"
+      },
+      {
+       "label": "Cosine squared",
+       "tex": "\\int\\cos^2x\\,dx=\\dfrac x2+\\dfrac{\\sin2x}4"
+      },
+      {
+       "label": "Tangent squared",
+       "tex": "\\int\\tan^2x\\,dx=\\tan x-x"
+      },
+      {
+       "label": "Cotangent squared",
+       "tex": "\\int\\cot^2x\\,dx=-\\cot x-x"
+      },
+      {
+       "label": "Sine cubed",
+       "tex": "\\int\\sin^3x\\,dx=-\\cos x+\\dfrac{\\cos^3x}3"
+      },
+      {
+       "label": "Cosine cubed",
+       "tex": "\\int\\cos^3x\\,dx=\\sin x-\\dfrac{\\sin^3x}3"
+      },
+      {
+       "label": "Sine to the fourth",
+       "tex": "\\int\\sin^4x\\,dx=\\dfrac{3x}8-\\dfrac{\\sin2x}4+\\dfrac{\\sin4x}{32}"
+      },
+      {
+       "label": "Cosine to the fourth",
+       "tex": "\\int\\cos^4x\\,dx=\\dfrac{3x}8+\\dfrac{\\sin2x}4+\\dfrac{\\sin4x}{32}"
+      }
+     ],
+     "subtopic": "inttrig",
+     "formula_count": 8
+    },
+    {
+     "id": "integral.it-prod",
+     "title": "Products",
+     "info": "$m\\ne\\pm n$.",
+     "formulas": [
+      {
+       "label": "Product to sum",
+       "tex": "\\sin A\\cos B=\\tfrac12\\big[\\sin(A+B)+\\sin(A-B)\\big]"
+      },
+      {
+       "label": "Sine times sine",
+       "tex": "\\int\\sin mx\\sin nx\\,dx=\\dfrac12\\left[\\dfrac{\\sin(m-n)x}{m-n}-\\dfrac{\\sin(m+n)x}{m+n}\\right]"
+      },
+      {
+       "label": "Cosine times cosine",
+       "tex": "\\int\\cos mx\\cos nx\\,dx=\\dfrac12\\left[\\dfrac{\\sin(m-n)x}{m-n}+\\dfrac{\\sin(m+n)x}{m+n}\\right]"
+      },
+      {
+       "label": "Sine times cosine",
+       "tex": "\\int\\sin mx\\cos nx\\,dx=-\\dfrac12\\left[\\dfrac{\\cos(m+n)x}{m+n}+\\dfrac{\\cos(m-n)x}{m-n}\\right]"
+      }
+     ],
+     "subtopic": "inttrig",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.it-strat",
+     "title": "Strategy for powers",
+     "info": "Integrals $\\int\\sin^mx\\cos^nx\\,dx$ and $\\int\\tan^mx\\sec^nx\\,dx$.",
+     "formulas": [
+      {
+       "label": "Odd power of sine",
+       "tex": "m\\text{ odd}:\\ u=\\cos x"
+      },
+      {
+       "label": "Odd power of cosine",
+       "tex": "n\\text{ odd}:\\ u=\\sin x"
+      },
+      {
+       "label": "Both even",
+       "tex": "\\sin^2x=\\dfrac{1-\\cos2x}2,\\quad\\cos^2x=\\dfrac{1+\\cos2x}2"
+      },
+      {
+       "label": "Even power of secant",
+       "tex": "\\sec^nx,\\ n\\text{ even}:\\ u=\\tan x"
+      },
+      {
+       "label": "Odd power of tangent",
+       "tex": "\\tan^mx,\\ m\\text{ odd}:\\ u=\\sec x"
+      },
+      {
+       "label": "Direct case",
+       "tex": "\\int\\sin^nx\\cos x\\,dx=\\dfrac{\\sin^{n+1}x}{n+1}"
+      }
+     ],
+     "subtopic": "inttrig",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.it-rat",
+     "title": "Rational trigonometric forms",
+     "info": "Standard integrals.",
+     "formulas": [
+      {
+       "label": "Cosine in denominator",
+       "tex": "\\int\\dfrac{dx}{1+\\cos x}=\\tan\\dfrac x2"
+      },
+      {
+       "label": "Cosine, minus",
+       "tex": "\\int\\dfrac{dx}{1-\\cos x}=-\\cot\\dfrac x2"
+      },
+      {
+       "label": "Sine in denominator",
+       "tex": "\\int\\dfrac{dx}{1+\\sin x}=\\tan x-\\sec x"
+      },
+      {
+       "label": "Sine, minus",
+       "tex": "\\int\\dfrac{dx}{1-\\sin x}=\\tan x+\\sec x"
+      },
+      {
+       "label": "Product",
+       "tex": "\\int\\dfrac{dx}{\\sin x\\cos x}=\\ln|\\tan x|"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "\\int\\dfrac{dx}{a^2\\sin^2x+b^2\\cos^2x}=\\dfrac1{ab}\\arctan\\!\\left(\\dfrac ab\\tan x\\right)"
+      },
+      {
+       "label": "Linear combination",
+       "tex": "\\int(a\\sin x+b\\cos x)\\,dx=-a\\cos x+b\\sin x"
+      }
+     ],
+     "subtopic": "inttrig",
+     "formula_count": 7
+    },
+    {
+     "id": "integral.it-orth",
+     "title": "Orthogonality on $[0,2\\pi]$",
+     "info": "Integers $m,n\\ge1$.",
+     "formulas": [
+      {
+       "label": "Sine and cosine",
+       "tex": "\\int_0^{2\\pi}\\sin mx\\cos nx\\,dx=0"
+      },
+      {
+       "label": "Sines",
+       "tex": "\\int_0^{2\\pi}\\sin mx\\sin nx\\,dx=\\pi\\,\\delta_{mn}"
+      },
+      {
+       "label": "Cosines",
+       "tex": "\\int_0^{2\\pi}\\cos mx\\cos nx\\,dx=\\pi\\,\\delta_{mn}"
+      },
+      {
+       "label": "Squares over a period",
+       "tex": "\\int_0^{2\\pi}\\sin^2x\\,dx=\\int_0^{2\\pi}\\cos^2x\\,dx=\\pi"
+      },
+      {
+       "label": "Full period",
+       "tex": "\\int_0^{2\\pi}\\sin x\\,dx=\\int_0^{2\\pi}\\cos x\\,dx=0"
+      }
+     ],
+     "subtopic": "inttrig",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "intrat",
+   "title": "Integrals of rational functions",
+   "cards": [
+    {
+     "id": "integral.ir-basic",
+     "title": "Simple denominators",
+     "info": "$a\\ne b$, $a>0$.",
+     "formulas": [
+      {
+       "label": "Linear",
+       "tex": "\\int\\dfrac{dx}{ax+b}=\\dfrac1a\\ln|ax+b|"
+      },
+      {
+       "label": "Power of linear",
+       "tex": "\\int\\dfrac{dx}{(ax+b)^n}=-\\dfrac1{a(n-1)(ax+b)^{n-1}}\\quad(n\\ge2)"
+      },
+      {
+       "label": "Two linear factors",
+       "tex": "\\int\\dfrac{dx}{(x+a)(x+b)}=\\dfrac1{b-a}\\ln\\left|\\dfrac{x+a}{x+b}\\right|"
+      },
+      {
+       "label": "With $x$",
+       "tex": "\\int\\dfrac{dx}{x(x+a)}=\\dfrac1a\\ln\\left|\\dfrac x{x+a}\\right|"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "\\int\\dfrac{x\\,dx}{x^2+a^2}=\\tfrac12\\ln(x^2+a^2)"
+      },
+      {
+       "label": "Difference of squares",
+       "tex": "\\int\\dfrac{x\\,dx}{x^2-a^2}=\\tfrac12\\ln|x^2-a^2|"
+      }
+     ],
+     "subtopic": "intrat",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.ir-quad",
+     "title": "General quadratic denominator",
+     "info": "$\\Delta=b^2-4ac$.",
+     "formulas": [
+      {
+       "label": "Negative discriminant",
+       "tex": "\\int\\dfrac{dx}{ax^2+bx+c}=\\dfrac2{\\sqrt{-\\Delta}}\\arctan\\dfrac{2ax+b}{\\sqrt{-\\Delta}}\\quad(\\Delta<0)"
+      },
+      {
+       "label": "Positive discriminant",
+       "tex": "\\int\\dfrac{dx}{ax^2+bx+c}=\\dfrac1{\\sqrt\\Delta}\\ln\\left|\\dfrac{2ax+b-\\sqrt\\Delta}{2ax+b+\\sqrt\\Delta}\\right|\\quad(\\Delta>0)"
+      },
+      {
+       "label": "Zero discriminant",
+       "tex": "\\int\\dfrac{dx}{ax^2+bx+c}=-\\dfrac2{2ax+b}\\quad(\\Delta=0)"
+      }
+     ],
+     "subtopic": "intrat",
+     "formula_count": 3
+    },
+    {
+     "id": "integral.ir-lin",
+     "title": "Linear numerator",
+     "info": "Split into derivative and constant parts.",
+     "formulas": [
+      {
+       "label": "Splitting",
+       "tex": "\\int\\dfrac{px+q}{ax^2+bx+c}\\,dx=\\dfrac p{2a}\\ln|ax^2+bx+c|+\\left(q-\\dfrac{pb}{2a}\\right)\\int\\dfrac{dx}{ax^2+bx+c}"
+      },
+      {
+       "label": "Example",
+       "tex": "\\int\\dfrac{x+1}{x^2+4}\\,dx=\\tfrac12\\ln(x^2+4)+\\tfrac12\\arctan\\dfrac x2"
+      },
+      {
+       "label": "Special case",
+       "tex": "\\int\\dfrac{2x+b}{x^2+bx+c}\\,dx=\\ln|x^2+bx+c|"
+      }
+     ],
+     "subtopic": "intrat",
+     "formula_count": 3
+    },
+    {
+     "id": "integral.ir-pow",
+     "title": "Powers of quadratics",
+     "info": "$a>0$, $n\\ge2$.",
+     "formulas": [
+      {
+       "label": "Square",
+       "tex": "\\int\\dfrac{dx}{(x^2+a^2)^2}=\\dfrac x{2a^2(x^2+a^2)}+\\dfrac1{2a^3}\\arctan\\dfrac xa"
+      },
+      {
+       "label": "With $x$",
+       "tex": "\\int\\dfrac{x\\,dx}{(x^2+a^2)^n}=-\\dfrac1{2(n-1)(x^2+a^2)^{n-1}}"
+      },
+      {
+       "label": "Three halves",
+       "tex": "\\int\\dfrac{dx}{(x^2+a^2)^{3/2}}=\\dfrac x{a^2\\sqrt{x^2+a^2}}"
+      }
+     ],
+     "subtopic": "intrat",
+     "formula_count": 3
+    },
+    {
+     "id": "integral.ir-long",
+     "title": "Long division and other cases",
+     "info": "If $\\deg P\\ge\\deg Q$, divide first.",
+     "formulas": [
+      {
+       "label": "Division",
+       "tex": "\\dfrac PQ=S+\\dfrac RQ,\\quad\\deg R<\\deg Q"
+      },
+      {
+       "label": "Linear over linear",
+       "tex": "\\int\\dfrac{x}{x+a}\\,dx=x-a\\ln|x+a|"
+      },
+      {
+       "label": "Quadratic over quadratic",
+       "tex": "\\int\\dfrac{x^2}{x^2+a^2}\\,dx=x-a\\arctan\\dfrac xa"
+      },
+      {
+       "label": "Cubic denominator",
+       "tex": "\\int\\dfrac{dx}{x(x^2+1)}=\\ln|x|-\\tfrac12\\ln(x^2+1)"
+      },
+      {
+       "label": "Fourth power",
+       "tex": "\\int\\dfrac{dx}{1+x^4}=\\dfrac1{4\\sqrt2}\\ln\\dfrac{x^2+\\sqrt2x+1}{x^2-\\sqrt2x+1}+\\dfrac1{2\\sqrt2}\\left[\\arctan(\\sqrt2x+1)+\\arctan(\\sqrt2x-1)\\right]"
+      }
+     ],
+     "subtopic": "intrat",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "trigsub",
+   "title": "Trigonometric substitution",
+   "cards": [
+    {
+     "id": "integral.ts-table",
+     "title": "Substitution table",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "For $\\sqrt{a^2-x^2}$",
+       "tex": "x=a\\sin\\theta,\\quad dx=a\\cos\\theta\\,d\\theta,\\quad\\sqrt{a^2-x^2}=a\\cos\\theta"
+      },
+      {
+       "label": "For $\\sqrt{a^2+x^2}$",
+       "tex": "x=a\\tan\\theta,\\quad dx=a\\sec^2\\theta\\,d\\theta,\\quad\\sqrt{a^2+x^2}=a\\sec\\theta"
+      },
+      {
+       "label": "For $\\sqrt{x^2-a^2}$",
+       "tex": "x=a\\sec\\theta,\\quad dx=a\\sec\\theta\\tan\\theta\\,d\\theta,\\quad\\sqrt{x^2-a^2}=a\\tan\\theta"
+      },
+      {
+       "label": "Domains",
+       "tex": "\\theta\\in\\left[-\\tfrac\\pi2,\\tfrac\\pi2\\right],\\ \\left(-\\tfrac\\pi2,\\tfrac\\pi2\\right),\\ \\left[0,\\tfrac\\pi2\\right)\\text{ respectively}"
+      }
+     ],
+     "subtopic": "trigsub",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ts-back",
+     "title": "Back-substitution",
+     "info": "Read the triangle.",
+     "formulas": [
+      {
+       "label": "Sine case",
+       "tex": "\\sin\\theta=\\dfrac xa,\\quad\\cos\\theta=\\dfrac{\\sqrt{a^2-x^2}}a"
+      },
+      {
+       "label": "Tangent case",
+       "tex": "\\tan\\theta=\\dfrac xa,\\quad\\sin\\theta=\\dfrac x{\\sqrt{x^2+a^2}}"
+      },
+      {
+       "label": "Secant case",
+       "tex": "\\sec\\theta=\\dfrac xa,\\quad\\tan\\theta=\\dfrac{\\sqrt{x^2-a^2}}a"
+      },
+      {
+       "label": "Angle",
+       "tex": "\\theta=\\arcsin\\dfrac xa,\\quad\\arctan\\dfrac xa,\\quad\\operatorname{arcsec}\\dfrac xa"
+      }
+     ],
+     "subtopic": "trigsub",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ts-res",
+     "title": "Typical results",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Inverse square times root",
+       "tex": "\\int\\dfrac{dx}{x^2\\sqrt{a^2-x^2}}=-\\dfrac{\\sqrt{a^2-x^2}}{a^2x}"
+      },
+      {
+       "label": "Square over root",
+       "tex": "\\int\\dfrac{x^2dx}{\\sqrt{a^2-x^2}}=\\dfrac{a^2}2\\arcsin\\dfrac xa-\\dfrac x2\\sqrt{a^2-x^2}"
+      },
+      {
+       "label": "Three halves, plus",
+       "tex": "\\int\\dfrac{dx}{(a^2+x^2)^{3/2}}=\\dfrac x{a^2\\sqrt{a^2+x^2}}"
+      },
+      {
+       "label": "Inverse square, plus",
+       "tex": "\\int\\dfrac{dx}{x^2\\sqrt{x^2+a^2}}=-\\dfrac{\\sqrt{x^2+a^2}}{a^2x}"
+      },
+      {
+       "label": "Three halves, minus",
+       "tex": "\\int\\dfrac{dx}{(x^2-a^2)^{3/2}}=-\\dfrac x{a^2\\sqrt{x^2-a^2}}"
+      },
+      {
+       "label": "Root over $x$",
+       "tex": "\\int\\dfrac{\\sqrt{x^2-a^2}}x\\,dx=\\sqrt{x^2-a^2}-a\\operatorname{arcsec}\\dfrac xa"
+      }
+     ],
+     "subtopic": "trigsub",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.ts-hyp",
+     "title": "Hyperbolic and Euler substitutions",
+     "info": "Alternatives to trigonometric substitution.",
+     "formulas": [
+      {
+       "label": "For $\\sqrt{x^2+a^2}$",
+       "tex": "x=a\\sinh t,\\quad\\sqrt{x^2+a^2}=a\\cosh t"
+      },
+      {
+       "label": "For $\\sqrt{x^2-a^2}$",
+       "tex": "x=a\\cosh t,\\quad\\sqrt{x^2-a^2}=a\\sinh t"
+      },
+      {
+       "label": "Euler, first substitution",
+       "tex": "\\sqrt{ax^2+bx+c}=t-\\sqrt a\\,x\\quad(a>0)"
+      },
+      {
+       "label": "Completing the square",
+       "tex": "ax^2+bx+c=a\\left[\\left(x+\\dfrac b{2a}\\right)^2+\\dfrac{4ac-b^2}{4a^2}\\right]"
+      }
+     ],
+     "subtopic": "trigsub",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ts-def",
+     "title": "Definite values",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Quarter circle",
+       "tex": "\\int_0^a\\sqrt{a^2-x^2}\\,dx=\\dfrac{\\pi a^2}4"
+      },
+      {
+       "label": "Weighted quarter circle",
+       "tex": "\\int_0^ax^2\\sqrt{a^2-x^2}\\,dx=\\dfrac{\\pi a^4}{16}"
+      },
+      {
+       "label": "Three halves",
+       "tex": "\\int_0^a\\dfrac{dx}{(a^2+x^2)^{3/2}}=\\dfrac1{\\sqrt2\\,a^2}"
+      },
+      {
+       "label": "Ellipse area",
+       "tex": "4\\cdot\\dfrac ba\\int_0^a\\sqrt{a^2-x^2}\\,dx=\\pi ab"
+      }
+     ],
+     "subtopic": "trigsub",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "partial",
+   "title": "Partial fractions integration",
+   "cards": [
+    {
+     "id": "integral.pf-forms",
+     "title": "Decomposition forms",
+     "info": "$\\deg P<\\deg Q$ after division.",
+     "formulas": [
+      {
+       "label": "Distinct linear factors",
+       "tex": "\\dfrac{P}{(x-a)(x-b)}=\\dfrac A{x-a}+\\dfrac B{x-b}"
+      },
+      {
+       "label": "Repeated linear factor",
+       "tex": "\\dfrac P{(x-a)^2}=\\dfrac A{x-a}+\\dfrac B{(x-a)^2}"
+      },
+      {
+       "label": "Irreducible quadratic",
+       "tex": "\\dfrac P{(x-a)(x^2+bx+c)}=\\dfrac A{x-a}+\\dfrac{Bx+C}{x^2+bx+c}"
+      },
+      {
+       "label": "Repeated quadratic",
+       "tex": "\\dfrac P{(x^2+bx+c)^2}=\\dfrac{Ax+B}{x^2+bx+c}+\\dfrac{Cx+D}{(x^2+bx+c)^2}"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.pf-cover",
+     "title": "Finding coefficients",
+     "info": "Simple and repeated roots.",
+     "formulas": [
+      {
+       "label": "Cover-up for a simple root",
+       "tex": "A=\\left[(x-a)\\dfrac{P(x)}{Q(x)}\\right]_{x=a}=\\dfrac{P(a)}{Q'(a)}"
+      },
+      {
+       "label": "Top coefficient, repeated root",
+       "tex": "B=\\left[(x-a)^m\\dfrac{P(x)}{Q(x)}\\right]_{x=a}"
+      },
+      {
+       "label": "Next coefficient",
+       "tex": "\\dfrac{d}{dx}\\left[(x-a)^m\\dfrac{P(x)}{Q(x)}\\right]_{x=a}"
+      },
+      {
+       "label": "Compare coefficients",
+       "tex": "\\text{equate powers of }x\\text{ in the numerator}"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.pf-int",
+     "title": "Integrals of the terms",
+     "info": "$a>0$, $n\\ge2$.",
+     "formulas": [
+      {
+       "label": "Simple pole",
+       "tex": "\\int\\dfrac A{x-a}\\,dx=A\\ln|x-a|"
+      },
+      {
+       "label": "Repeated pole",
+       "tex": "\\int\\dfrac A{(x-a)^n}\\,dx=-\\dfrac A{(n-1)(x-a)^{n-1}}"
+      },
+      {
+       "label": "Quadratic term",
+       "tex": "\\int\\dfrac{Ax+B}{x^2+a^2}\\,dx=\\dfrac A2\\ln(x^2+a^2)+\\dfrac Ba\\arctan\\dfrac xa"
+      },
+      {
+       "label": "Quadratic with $c$",
+       "tex": "\\int\\dfrac{Ax+B}{x^2+bx+c}\\,dx=\\dfrac A2\\ln|x^2+bx+c|+\\left(B-\\dfrac{Ab}2\\right)\\int\\dfrac{dx}{x^2+bx+c}"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.pf-ex",
+     "title": "Worked results",
+     "info": "Decompose and integrate.",
+     "formulas": [
+      {
+       "label": "$\\dfrac{3x+5}{(x-1)(x+3)}$",
+       "tex": "\\dfrac2{x-1}+\\dfrac1{x+3}\\Rightarrow2\\ln|x-1|+\\ln|x+3|"
+      },
+      {
+       "label": "$\\dfrac1{x^2(x+1)}$",
+       "tex": "\\dfrac1{x^2}-\\dfrac1x+\\dfrac1{x+1}\\Rightarrow-\\dfrac1x-\\ln|x|+\\ln|x+1|"
+      },
+      {
+       "label": "$\\dfrac1{x(x-1)}$",
+       "tex": "\\dfrac1{x-1}-\\dfrac1x\\Rightarrow\\ln\\left|\\dfrac{x-1}x\\right|"
+      },
+      {
+       "label": "$\\dfrac1{1-x^2}$",
+       "tex": "\\tfrac12\\ln\\left|\\dfrac{1+x}{1-x}\\right|"
+      },
+      {
+       "label": "$\\dfrac1{x^3+x}$",
+       "tex": "\\dfrac1x-\\dfrac x{x^2+1}\\Rightarrow\\ln|x|-\\tfrac12\\ln(x^2+1)"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.pf-useful",
+     "title": "Useful decompositions",
+     "info": "$a\\ne b$.",
+     "formulas": [
+      {
+       "label": "Difference of squares",
+       "tex": "\\dfrac1{x^2-a^2}=\\dfrac1{2a}\\left(\\dfrac1{x-a}-\\dfrac1{x+a}\\right)"
+      },
+      {
+       "label": "Two linear factors",
+       "tex": "\\dfrac1{(x+a)(x+b)}=\\dfrac1{b-a}\\left(\\dfrac1{x+a}-\\dfrac1{x+b}\\right)"
+      },
+      {
+       "label": "With $x$",
+       "tex": "\\dfrac1{x(x+a)}=\\dfrac1a\\left(\\dfrac1x-\\dfrac1{x+a}\\right)"
+      },
+      {
+       "label": "Two quadratics",
+       "tex": "\\dfrac1{(x^2+a^2)(x^2+b^2)}=\\dfrac1{b^2-a^2}\\left(\\dfrac1{x^2+a^2}-\\dfrac1{x^2+b^2}\\right)"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "ftc",
+   "title": "Fundamental theorem of calculus",
+   "cards": [
+    {
+     "id": "integral.ft-1",
+     "title": "Part 1",
+     "info": "$f$ continuous on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Accumulation function",
+       "tex": "F(x)=\\int_a^xf(t)\\,dt\\Rightarrow F'(x)=f(x)"
+      },
+      {
+       "label": "Variable upper limit",
+       "tex": "\\dfrac{d}{dx}\\int_a^{g(x)}f(t)\\,dt=f\\big(g(x)\\big)g'(x)"
+      },
+      {
+       "label": "Variable lower limit",
+       "tex": "\\dfrac{d}{dx}\\int_x^bf(t)\\,dt=-f(x)"
+      },
+      {
+       "label": "Both limits variable",
+       "tex": "\\dfrac{d}{dx}\\int_{h(x)}^{g(x)}f(t)\\,dt=f(g)g'-f(h)h'"
+      },
+      {
+       "label": "Leibniz rule",
+       "tex": "\\dfrac{d}{dx}\\int_{a(x)}^{b(x)}f(x,t)\\,dt=f(x,b)b'-f(x,a)a'+\\int_{a(x)}^{b(x)}\\dfrac{\\partial f}{\\partial x}\\,dt"
+      }
+     ],
+     "subtopic": "ftc",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ft-2",
+     "title": "Part 2",
+     "info": "$F'=f$ on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Evaluation",
+       "tex": "\\int_a^bf(x)\\,dx=F(b)-F(a)"
+      },
+      {
+       "label": "Bracket notation",
+       "tex": "F(b)-F(a)=\\big[F(x)\\big]_a^b"
+      },
+      {
+       "label": "Net change",
+       "tex": "\\int_a^bF'(x)\\,dx=F(b)-F(a)"
+      },
+      {
+       "label": "Substitution of limits",
+       "tex": "\\int_a^bf\\big(g(x)\\big)g'(x)\\,dx=\\big[F(g(x))\\big]_a^b"
+      }
+     ],
+     "example": {
+      "q": "$\\int_0^1x^2dx$",
+      "a": "$\\left[\\dfrac{x^3}3\\right]_0^1=\\dfrac13$."
+     },
+     "subtopic": "ftc",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ft-mvt",
+     "title": "Mean value theorem for integrals",
+     "info": "$f$ continuous on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Statement",
+       "tex": "\\exists\\,c\\in[a,b]:\\ \\int_a^bf\\,dx=f(c)(b-a)"
+      },
+      {
+       "label": "Average value",
+       "tex": "f(c)=\\dfrac1{b-a}\\int_a^bf\\,dx"
+      },
+      {
+       "label": "Weighted version",
+       "tex": "\\int_a^bfg\\,dx=f(c)\\int_a^bg\\,dx\\quad(g\\ge0)"
+      },
+      {
+       "label": "Zero integral",
+       "tex": "\\int_a^xf\\,dt=0\\ \\forall x\\Rightarrow f\\equiv0"
+      }
+     ],
+     "subtopic": "ftc",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.ft-ex",
+     "title": "Worked derivatives",
+     "info": "Apply Part 1.",
+     "formulas": [
+      {
+       "label": "Simple limit",
+       "tex": "\\dfrac{d}{dx}\\int_0^x\\sin(t^2)\\,dt=\\sin(x^2)"
+      },
+      {
+       "label": "Upper limit $x^2$",
+       "tex": "\\dfrac{d}{dx}\\int_1^{x^2}e^t\\,dt=2xe^{x^2}"
+      },
+      {
+       "label": "Lower limit",
+       "tex": "\\dfrac{d}{dx}\\int_x^{0}\\sqrt{1+t^4}\\,dt=-\\sqrt{1+x^4}"
+      },
+      {
+       "label": "Both limits",
+       "tex": "\\dfrac{d}{dx}\\int_x^{x^2}\\dfrac{dt}t=\\dfrac1x"
+      },
+      {
+       "label": "L'Hôpital use",
+       "tex": "\\lim_{x\\to0}\\dfrac1x\\int_0^x\\cos t^2\\,dt=1"
+      }
+     ],
+     "subtopic": "ftc",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.ft-gen",
+     "title": "Generalizations",
+     "info": "Higher-dimensional versions.",
+     "formulas": [
+      {
+       "label": "Line integral of a gradient",
+       "tex": "\\int_C\\nabla f\\cdot d\\vec r=f(B)-f(A)"
+      },
+      {
+       "label": "Green's theorem",
+       "tex": "\\oint_CP\\,dx+Q\\,dy=\\iint_D\\left(\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}\\right)dA"
+      },
+      {
+       "label": "Stokes' theorem",
+       "tex": "\\iint_S(\\nabla\\times\\vec F)\\cdot d\\vec S=\\oint_{\\partial S}\\vec F\\cdot d\\vec r"
+      },
+      {
+       "label": "Divergence theorem",
+       "tex": "\\iiint_V\\nabla\\cdot\\vec F\\,dV=\\oiint_{\\partial V}\\vec F\\cdot d\\vec S"
+      },
+      {
+       "label": "General Stokes",
+       "tex": "\\int_\\Omega d\\omega=\\int_{\\partial\\Omega}\\omega"
+      }
+     ],
+     "subtopic": "ftc",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "avg",
+   "title": "Average value",
+   "cards": [
+    {
+     "id": "integral.va-def",
+     "title": "Definition",
+     "info": "$f$ continuous on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Average value",
+       "tex": "f_{\\text{avg}}=\\dfrac1{b-a}\\int_a^bf(x)\\,dx"
+      },
+      {
+       "label": "Rectangle with equal area",
+       "tex": "\\int_a^bf\\,dx=f_{\\text{avg}}(b-a)"
+      },
+      {
+       "label": "Attained value",
+       "tex": "f(c)=f_{\\text{avg}}\\ \\text{for some}\\ c\\in[a,b]"
+      },
+      {
+       "label": "Weighted average",
+       "tex": "\\dfrac{\\int_a^bf(x)w(x)\\,dx}{\\int_a^bw(x)\\,dx}"
+      },
+      {
+       "label": "Over a region",
+       "tex": "f_{\\text{avg}}=\\dfrac1{\\text{Area}(D)}\\iint_Df\\,dA"
+      }
+     ],
+     "subtopic": "avg",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.va-common",
+     "title": "Standard averages",
+     "info": "On the stated intervals.",
+     "formulas": [
+      {
+       "label": "Power on $[0,a]$",
+       "tex": "\\dfrac{a^n}{n+1}"
+      },
+      {
+       "label": "Identity on $[a,b]$",
+       "tex": "\\dfrac{a+b}2"
+      },
+      {
+       "label": "Reciprocal on $[a,b]$",
+       "tex": "\\dfrac{\\ln(b/a)}{b-a}"
+      },
+      {
+       "label": "Sine on $[0,\\pi]$",
+       "tex": "\\dfrac2\\pi"
+      },
+      {
+       "label": "Exponential on $[0,1]$",
+       "tex": "e-1"
+      },
+      {
+       "label": "Square root on $[0,1]$",
+       "tex": "\\dfrac23"
+      }
+     ],
+     "subtopic": "avg",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.va-rms",
+     "title": "Root mean square",
+     "info": "Used for alternating signals.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "f_{\\text{rms}}=\\sqrt{\\dfrac1{b-a}\\int_a^bf(x)^2dx}"
+      },
+      {
+       "label": "Sinusoid of amplitude $A$",
+       "tex": "f_{\\text{rms}}=\\dfrac A{\\sqrt2}"
+      },
+      {
+       "label": "Square wave",
+       "tex": "f_{\\text{rms}}=A"
+      },
+      {
+       "label": "Triangle or sawtooth wave",
+       "tex": "f_{\\text{rms}}=\\dfrac A{\\sqrt3}"
+      },
+      {
+       "label": "Mean square of a sinusoid",
+       "tex": "\\dfrac1T\\int_0^T\\sin^2\\omega t\\,dt=\\dfrac12"
+      }
+     ],
+     "subtopic": "avg",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.va-phys",
+     "title": "Physical averages",
+     "info": "Averages over time or position.",
+     "formulas": [
+      {
+       "label": "Average velocity",
+       "tex": "\\bar v=\\dfrac1T\\int_0^Tv(t)\\,dt=\\dfrac{\\Delta s}T"
+      },
+      {
+       "label": "Average acceleration",
+       "tex": "\\bar a=\\dfrac1T\\int_0^Ta(t)\\,dt=\\dfrac{\\Delta v}T"
+      },
+      {
+       "label": "Average power",
+       "tex": "\\bar P=\\dfrac1T\\int_0^TP(t)\\,dt"
+      },
+      {
+       "label": "Average force over time",
+       "tex": "\\bar F=\\dfrac1T\\int_0^TF(t)\\,dt=\\dfrac JT"
+      },
+      {
+       "label": "Expected value",
+       "tex": "E[X]=\\int xf(x)\\,dx"
+      }
+     ],
+     "subtopic": "avg",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "diskshell",
+   "title": "Volume by disks and shells",
+   "cards": [
+    {
+     "id": "integral.vd-disk",
+     "title": "Disk method",
+     "info": "Region under $y=f(x)$, $a\\le x\\le b$.",
+     "formulas": [
+      {
+       "label": "About the $x$-axis",
+       "tex": "V=\\pi\\int_a^b[f(x)]^2\\,dx"
+      },
+      {
+       "label": "About the $y$-axis, $x=g(y)$",
+       "tex": "V=\\pi\\int_c^d[g(y)]^2\\,dy"
+      },
+      {
+       "label": "About the line $y=k$",
+       "tex": "V=\\pi\\int_a^b\\big(f(x)-k\\big)^2dx"
+      },
+      {
+       "label": "About the line $x=h$",
+       "tex": "V=\\pi\\int_c^d\\big(g(y)-h\\big)^2dy"
+      }
+     ],
+     "subtopic": "diskshell",
+     "formula_count": 4
+    },
+    {
+     "id": "integral.vd-wash",
+     "title": "Washer method",
+     "info": "$f\\ge g\\ge0$ on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "About the $x$-axis",
+       "tex": "V=\\pi\\int_a^b\\big([f(x)]^2-[g(x)]^2\\big)dx"
+      },
+      {
+       "label": "Outer and inner radii",
+       "tex": "V=\\pi\\int_a^b\\big(R^2-r^2\\big)\\,dx"
+      },
+      {
+       "label": "About the line $y=k$",
+       "tex": "V=\\pi\\int_a^b\\big[(f-k)^2-(g-k)^2\\big]dx"
+      }
+     ],
+     "subtopic": "diskshell",
+     "formula_count": 3
+    },
+    {
+     "id": "integral.vd-shell",
+     "title": "Shell method",
+     "info": "Cylinders of radius $x$ and height $f(x)$.",
+     "formulas": [
+      {
+       "label": "About the $y$-axis",
+       "tex": "V=2\\pi\\int_a^bx\\,f(x)\\,dx"
+      },
+      {
+       "label": "About the line $x=h$",
+       "tex": "V=2\\pi\\int_a^b|x-h|\\,f(x)\\,dx"
+      },
+      {
+       "label": "Region between curves",
+       "tex": "V=2\\pi\\int_a^bx\\big(f(x)-g(x)\\big)dx"
+      },
+      {
+       "label": "About the $x$-axis, $x=g(y)$",
+       "tex": "V=2\\pi\\int_c^dy\\,g(y)\\,dy"
+      },
+      {
+       "label": "Shell element",
+       "tex": "dV=2\\pi\\,r\\,h\\,dr"
+      }
+     ],
+     "subtopic": "diskshell",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.vd-ex",
+     "title": "Worked volumes",
+     "info": "Each solid from a region of revolution.",
+     "formulas": [
+      {
+       "label": "Sphere of radius $r$",
+       "tex": "V=\\pi\\int_{-r}^{r}(r^2-x^2)\\,dx=\\dfrac43\\pi r^3"
+      },
+      {
+       "label": "Paraboloid $y=x^2$, $0\\le y\\le h$",
+       "tex": "V=\\pi\\int_0^hy\\,dy=\\dfrac{\\pi h^2}2"
+      },
+      {
+       "label": "$y=\\sqrt x$, $0\\le x\\le4$, about $x$-axis",
+       "tex": "V=\\pi\\int_0^4x\\,dx=8\\pi"
+      },
+      {
+       "label": "$y=x^2$, $0\\le x\\le1$, about $y$-axis",
+       "tex": "V=2\\pi\\int_0^1x^3dx=\\dfrac\\pi2"
+      },
+      {
+       "label": "$y=x^2$, $0\\le x\\le1$, about $x$-axis",
+       "tex": "V=\\pi\\int_0^1x^4dx=\\dfrac\\pi5"
+      },
+      {
+       "label": "Torus (shells)",
+       "tex": "V=2\\pi^2Rr^2"
+      }
+     ],
+     "subtopic": "diskshell",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.vd-par",
+     "title": "Parametric, polar and infinite solids",
+     "info": "Revolution about an axis.",
+     "formulas": [
+      {
+       "label": "Parametric about the $x$-axis",
+       "tex": "V=\\pi\\int_{t_1}^{t_2}y(t)^2\\,x'(t)\\,dt"
+      },
+      {
+       "label": "Polar about the polar axis",
+       "tex": "V=\\dfrac{2\\pi}3\\int_\\alpha^\\beta r^3\\sin\\theta\\,d\\theta"
+      },
+      {
+       "label": "Gabriel's horn volume",
+       "tex": "V=\\pi\\int_1^\\infty\\dfrac{dx}{x^2}=\\pi"
+      },
+      {
+       "label": "Gabriel's horn surface",
+       "tex": "S=2\\pi\\int_1^\\infty\\dfrac{\\sqrt{1+x^{-4}}}x\\,dx=\\infty"
+      }
+     ],
+     "subtopic": "diskshell",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "Work and center of mass",
+   "cards": [
+    {
+     "id": "integral.wc-work",
+     "title": "Work",
+     "info": "Force $F$ along the path.",
+     "formulas": [
+      {
+       "label": "Variable force",
+       "tex": "W=\\int_a^bF(x)\\,dx"
+      },
+      {
+       "label": "Spring (Hooke's law)",
+       "tex": "W=\\int_{x_1}^{x_2}kx\\,dx=\\tfrac12k\\left(x_2^2-x_1^2\\right)"
+      },
+      {
+       "label": "Gas expansion",
+       "tex": "W=\\int_{V_1}^{V_2}p\\,dV"
+      },
+      {
+       "label": "Gravitational field",
+       "tex": "W=GMm\\left(\\dfrac1{r_1}-\\dfrac1{r_2}\\right)"
+      },
+      {
+       "label": "Along a path",
+       "tex": "W=\\int_C\\vec F\\cdot d\\vec r"
+      }
+     ],
+     "subtopic": "work",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.wc-fluid",
+     "title": "Pumping and hydrostatic force",
+     "info": "Density $\\rho$, gravity $g$, depth $y$, width $w(y)$.",
+     "formulas": [
+      {
+       "label": "Lifting a layer",
+       "tex": "dW=\\rho g\\,A(y)\\,(h-y)\\,dy"
+      },
+      {
+       "label": "Pumping out a tank",
+       "tex": "W=\\rho g\\int_0^HA(y)\\,(h-y)\\,dy"
+      },
+      {
+       "label": "Hydrostatic pressure",
+       "tex": "p=\\rho g\\,y"
+      },
+      {
+       "label": "Force on a vertical plate",
+       "tex": "F=\\rho g\\int_a^by\\,w(y)\\,dy"
+      },
+      {
+       "label": "Hanging chain or rope",
+       "tex": "W=\\int_0^L\\rho g\\,(L-y)\\,dy=\\tfrac12\\rho gL^2"
+      }
+     ],
+     "subtopic": "work",
+     "formula_count": 5
+    },
+    {
+     "id": "integral.wc-cent",
+     "title": "Centroid of a region",
+     "info": "Under $y=f(x)$, $a\\le x\\le b$, area $A$.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\int_a^bf(x)\\,dx"
+      },
+      {
+       "label": "Coordinate $\\bar x$",
+       "tex": "\\bar x=\\dfrac1A\\int_a^bx\\,f(x)\\,dx"
+      },
+      {
+       "label": "Coordinate $\\bar y$",
+       "tex": "\\bar y=\\dfrac1{2A}\\int_a^b[f(x)]^2\\,dx"
+      },
+      {
+       "label": "Between $f\\ge g$",
+       "tex": "\\bar x=\\dfrac1A\\int_a^bx(f-g)\\,dx,\\quad\\bar y=\\dfrac1{2A}\\int_a^b(f^2-g^2)\\,dx"
+      },
+      {
+       "label": "1D rod",
+       "tex": "\\bar x=\\dfrac{\\int x\\,\\rho(x)\\,dx}{\\int\\rho(x)\\,dx}"
+      },
+      {
+       "label": "Discrete masses",
+       "tex": "\\bar x=\\dfrac{\\sum m_ix_i}{\\sum m_i}"
+      }
+     ],
+     "subtopic": "work",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.wc-std",
+     "title": "Standard centroids",
+     "info": "Radius $r$, height $h$.",
+     "formulas": [
+      {
+       "label": "Semicircular region",
+       "tex": "\\bar y=\\dfrac{4r}{3\\pi}"
+      },
+      {
+       "label": "Semicircular arc",
+       "tex": "\\bar y=\\dfrac{2r}\\pi"
+      },
+      {
+       "label": "Solid hemisphere",
+       "tex": "\\bar y=\\dfrac{3r}8"
+      },
+      {
+       "label": "Solid cone",
+       "tex": "\\bar y=\\dfrac h4\\ \\text{(from the base)}"
+      },
+      {
+       "label": "Triangle",
+       "tex": "\\bar y=\\dfrac h3\\ \\text{(from the base)}"
+      },
+      {
+       "label": "Region under $y=x^2$ on $[0,1]$",
+       "tex": "(\\bar x,\\bar y)=\\left(\\dfrac34,\\dfrac3{10}\\right)"
+      }
+     ],
+     "subtopic": "work",
+     "formula_count": 6
+    },
+    {
+     "id": "integral.wc-inertia",
+     "title": "Moment of inertia",
+     "info": "Mass $m$, length $L$, radius $r$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "I=\\int r^2\\,dm"
+      },
+      {
+       "label": "Rod about its center",
+       "tex": "I=\\dfrac{mL^2}{12}"
+      },
+      {
+       "label": "Rod about its end",
+       "tex": "I=\\dfrac{mL^2}3"
+      },
+      {
+       "label": "Disk",
+       "tex": "I=\\tfrac12mr^2"
+      },
+      {
+       "label": "Solid sphere",
+       "tex": "I=\\tfrac25mr^2"
+      },
+      {
+       "label": "Parallel axis theorem",
+       "tex": "I=I_{\\text{cm}}+md^2"
+      },
+      {
+       "label": "Radius of gyration",
+       "tex": "k=\\sqrt{I/m}"
+      }
+     ],
+     "subtopic": "work",
+     "formula_count": 7
+    }
+   ]
+  }
+ ]
+}

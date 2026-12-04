@@ -1,0 +1,2452 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "trigonometry",
+  "title": "Trigonometry"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 19,
+  "cards": 93,
+  "formulas": 352
+ },
+ "subtopics": [
+  {
+   "id": "basic-ratios",
+   "title": "Basic ratios",
+   "cards": [
+    {
+     "id": "trigonometry.br-main",
+     "title": "The three ratios",
+     "info": "A right triangle with acute angle $\\theta$: opposite, adjacent and hypotenuse sides.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin\\theta=\\frac{\\text{opposite}}{\\text{hypotenuse}}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\theta=\\frac{\\text{adjacent}}{\\text{hypotenuse}}"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\theta=\\frac{\\text{opposite}}{\\text{adjacent}}"
+      },
+      {
+       "label": "Memory aid",
+       "tex": "\\text{SOH-CAH-TOA}"
+      }
+     ],
+     "example": {
+      "q": "In a 3-4-5 triangle, find the ratios for the angle opposite 3.",
+      "a": "sin = 3/5, cos = 4/5, tan = 3/4."
+     },
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><polygon points=\"40,170 240,170 240,40\" fill=\"none\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><rect x=\"222\" y=\"152\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#9a9a9a\"/><text x=\"140\" y=\"194\" fill=\"#6cb8f6\" text-anchor=\"middle\">adjacent</text><text x=\"262\" y=\"110\" fill=\"#ef7b7b\" text-anchor=\"start\">opp</text><text x=\"120\" y=\"92\" fill=\"#e6e6e6\" text-anchor=\"middle\">hyp</text><text x=\"78\" y=\"160\" fill=\"#e6e6e6\" text-anchor=\"middle\">θ</text></svg>",
+     "subtopic": "basic-ratios",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.br-recip",
+     "title": "Reciprocal ratios",
+     "info": "Defined when the denominator is not zero.",
+     "formulas": [
+      {
+       "label": "Cosecant",
+       "tex": "\\csc\\theta=\\frac1{\\sin\\theta}=\\frac{\\text{hyp}}{\\text{opp}}"
+      },
+      {
+       "label": "Secant",
+       "tex": "\\sec\\theta=\\frac1{\\cos\\theta}=\\frac{\\text{hyp}}{\\text{adj}}"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "\\cot\\theta=\\frac1{\\tan\\theta}=\\frac{\\text{adj}}{\\text{opp}}"
+      }
+     ],
+     "subtopic": "basic-ratios",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.br-values",
+     "title": "Exact values",
+     "info": "Memorize these angles.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin0^\\circ=0,\\;\\sin30^\\circ=\\tfrac12,\\;\\sin45^\\circ=\\tfrac{\\sqrt2}2,\\;\\sin60^\\circ=\\tfrac{\\sqrt3}2,\\;\\sin90^\\circ=1"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos0^\\circ=1,\\;\\cos30^\\circ=\\tfrac{\\sqrt3}2,\\;\\cos45^\\circ=\\tfrac{\\sqrt2}2,\\;\\cos60^\\circ=\\tfrac12,\\;\\cos90^\\circ=0"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan0^\\circ=0,\\;\\tan30^\\circ=\\tfrac1{\\sqrt3},\\;\\tan45^\\circ=1,\\;\\tan60^\\circ=\\sqrt3,\\;\\tan90^\\circ\\text{ undefined}"
+      },
+      {
+       "label": "Pattern for sine",
+       "tex": "\\sin\\theta=\\tfrac{\\sqrt{k}}{2},\\;k=0,1,2,3,4\\text{ for }0^\\circ,30^\\circ,45^\\circ,60^\\circ,90^\\circ"
+      }
+     ],
+     "subtopic": "basic-ratios",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.br-rel",
+     "title": "Relations between the ratios",
+     "info": "Acute angle $\\theta$.",
+     "formulas": [
+      {
+       "label": "Quotient",
+       "tex": "\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}"
+      },
+      {
+       "label": "Pythagorean",
+       "tex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1"
+      },
+      {
+       "label": "Complementary",
+       "tex": "\\sin\\theta=\\cos(90^\\circ-\\theta),\\;\\tan\\theta=\\cot(90^\\circ-\\theta)"
+      },
+      {
+       "label": "In terms of $\\tan$",
+       "tex": "\\sin\\theta=\\frac{\\tan\\theta}{\\sqrt{1+\\tan^{2}\\theta}},\\;\\cos\\theta=\\frac{1}{\\sqrt{1+\\tan^{2}\\theta}}"
+      }
+     ],
+     "subtopic": "basic-ratios",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.br-solve",
+     "title": "Solving a right triangle",
+     "info": "Hypotenuse $c$, legs $a$ (opposite $A$) and $b$.",
+     "formulas": [
+      {
+       "label": "Opposite",
+       "tex": "a=c\\sin A"
+      },
+      {
+       "label": "Adjacent",
+       "tex": "b=c\\cos A"
+      },
+      {
+       "label": "Opposite from adjacent",
+       "tex": "a=b\\tan A"
+      },
+      {
+       "label": "Angle",
+       "tex": "A=\\arctan\\frac ab=\\arcsin\\frac ac"
+      },
+      {
+       "label": "Other angle",
+       "tex": "B=90^\\circ-A"
+      }
+     ],
+     "subtopic": "basic-ratios",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "identities",
+   "title": "Identities",
+   "cards": [
+    {
+     "id": "trigonometry.id-pyth",
+     "title": "Pythagorean identities",
+     "info": "Valid for all angles where the functions are defined.",
+     "formulas": [
+      {
+       "label": "Basic",
+       "tex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1"
+      },
+      {
+       "label": "Tangent",
+       "tex": "1+\\tan^{2}\\theta=\\sec^{2}\\theta"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "1+\\cot^{2}\\theta=\\csc^{2}\\theta"
+      }
+     ],
+     "subtopic": "identities",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.id-quot",
+     "title": "Quotient and reciprocal identities",
+     "info": "Definitions of the six functions.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}"
+      },
+      {
+       "label": "Reciprocals",
+       "tex": "\\csc\\theta=\\frac1{\\sin\\theta},\\;\\sec\\theta=\\frac1{\\cos\\theta},\\;\\cot\\theta=\\frac1{\\tan\\theta}"
+      }
+     ],
+     "subtopic": "identities",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.id-parity",
+     "title": "Even and odd",
+     "info": "Negative angles.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin(-\\theta)=-\\sin\\theta"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos(-\\theta)=\\cos\\theta"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan(-\\theta)=-\\tan\\theta"
+      },
+      {
+       "label": "Others",
+       "tex": "\\csc,\\cot,\\sec:\\ \\csc(-\\theta)=-\\csc\\theta,\\;\\cot(-\\theta)=-\\cot\\theta,\\;\\sec(-\\theta)=\\sec\\theta"
+      }
+     ],
+     "subtopic": "identities",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.id-period",
+     "title": "Periodicity",
+     "info": "$k$ is any integer.",
+     "formulas": [
+      {
+       "label": "Sine and cosine",
+       "tex": "\\sin(\\theta+2\\pi k)=\\sin\\theta,\\quad\\cos(\\theta+2\\pi k)=\\cos\\theta"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan(\\theta+\\pi k)=\\tan\\theta"
+      },
+      {
+       "label": "Period",
+       "tex": "\\text{sin, cos, csc, sec: }2\\pi;\\ \\text{tan, cot: }\\pi"
+      }
+     ],
+     "subtopic": "identities",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.id-shift",
+     "title": "Shifts by $\\pi$ and $\\pi/2$",
+     "info": "Reduce any angle to the first quadrant.",
+     "formulas": [
+      {
+       "label": "Supplementary",
+       "tex": "\\sin(\\pi-\\theta)=\\sin\\theta,\\;\\cos(\\pi-\\theta)=-\\cos\\theta"
+      },
+      {
+       "label": "Add $\\pi$",
+       "tex": "\\sin(\\pi+\\theta)=-\\sin\\theta,\\;\\cos(\\pi+\\theta)=-\\cos\\theta,\\;\\tan(\\pi+\\theta)=\\tan\\theta"
+      },
+      {
+       "label": "Subtract from $2\\pi$",
+       "tex": "\\sin(2\\pi-\\theta)=-\\sin\\theta,\\;\\cos(2\\pi-\\theta)=\\cos\\theta"
+      },
+      {
+       "label": "Quarter turn",
+       "tex": "\\sin\\left(\\tfrac\\pi2+\\theta\\right)=\\cos\\theta,\\;\\cos\\left(\\tfrac\\pi2+\\theta\\right)=-\\sin\\theta"
+      }
+     ],
+     "subtopic": "identities",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.id-prove",
+     "title": "Proving identities",
+     "info": "Work on one side only.",
+     "formulas": [
+      {
+       "label": "1",
+       "tex": "\\text{rewrite everything in }\\sin\\text{ and }\\cos"
+      },
+      {
+       "label": "2",
+       "tex": "\\text{combine fractions over a common denominator}"
+      },
+      {
+       "label": "3",
+       "tex": "\\text{use }\\sin^{2}+\\cos^{2}=1\\text{ to switch forms}"
+      },
+      {
+       "label": "4",
+       "tex": "\\text{multiply by a conjugate when a denominator is }1\\pm\\sin\\theta"
+      }
+     ],
+     "example": {
+      "q": "Show (1 − cos²θ)/sinθ = sinθ",
+      "a": "1 − cos²θ = sin²θ, so the left side is sin²θ/sinθ = sinθ."
+     },
+     "subtopic": "identities",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "laws",
+   "title": "Laws of sines and cosines",
+   "cards": [
+    {
+     "id": "trigonometry.lw-sines",
+     "title": "Law of sines",
+     "info": "Sides $a,b,c$ opposite angles $A,B,C$; $R$ is the circumradius.",
+     "formulas": [
+      {
+       "label": "Law of sines",
+       "tex": "\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R"
+      },
+      {
+       "label": "Side",
+       "tex": "a=\\frac{b\\sin A}{\\sin B}"
+      },
+      {
+       "label": "Angle",
+       "tex": "\\sin A=\\frac{a\\sin B}{b}"
+      }
+     ],
+     "example": {
+      "q": "a = 10, A = 40°, B = 60°",
+      "a": "b = 10 sin 60° / sin 40° ≈ 13.47."
+     },
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><polygon points=\"40,170 260,170 190,40\" fill=\"none\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><text x=\"34\" y=\"188\" fill=\"#ef7b7b\" text-anchor=\"middle\">A</text><text x=\"268\" y=\"188\" fill=\"#6cb8f6\" text-anchor=\"middle\">B</text><text x=\"190\" y=\"32\" fill=\"#e6e6e6\" text-anchor=\"middle\">C</text><text x=\"150\" y=\"192\" fill=\"#e6e6e6\" text-anchor=\"middle\">c</text><text x=\"238\" y=\"100\" fill=\"#ef7b7b\" text-anchor=\"start\">a</text><text x=\"100\" y=\"92\" fill=\"#6cb8f6\" text-anchor=\"middle\">b</text></svg>",
+     "subtopic": "laws",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.lw-cosines",
+     "title": "Law of cosines",
+     "info": "Generalizes Pythagoras.",
+     "formulas": [
+      {
+       "label": "Side",
+       "tex": "c^{2}=a^{2}+b^{2}-2ab\\cos C"
+      },
+      {
+       "label": "Angle",
+       "tex": "\\cos C=\\frac{a^{2}+b^{2}-c^{2}}{2ab}"
+      },
+      {
+       "label": "Right angle",
+       "tex": "C=90^\\circ\\Rightarrow c^{2}=a^{2}+b^{2}"
+      }
+     ],
+     "subtopic": "laws",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.lw-area",
+     "title": "Area and radii",
+     "info": "$s=\\frac{a+b+c}{2}$.",
+     "formulas": [
+      {
+       "label": "Two sides and the angle",
+       "tex": "A=\\tfrac12ab\\sin C"
+      },
+      {
+       "label": "Using $R$",
+       "tex": "A=\\frac{abc}{4R}=2R^{2}\\sin A\\sin B\\sin C"
+      },
+      {
+       "label": "Heron",
+       "tex": "A=\\sqrt{s(s-a)(s-b)(s-c)}"
+      },
+      {
+       "label": "Inradius",
+       "tex": "r=\\frac As=4R\\sin\\tfrac A2\\sin\\tfrac B2\\sin\\tfrac C2"
+      }
+     ],
+     "subtopic": "laws",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.lw-cases",
+     "title": "Which law to use",
+     "info": "Given parts of a triangle.",
+     "formulas": [
+      {
+       "label": "AAS or ASA",
+       "tex": "\\text{law of sines}"
+      },
+      {
+       "label": "SAS",
+       "tex": "\\text{law of cosines for the third side, then sines}"
+      },
+      {
+       "label": "SSS",
+       "tex": "\\text{law of cosines for an angle}"
+      },
+      {
+       "label": "SSA",
+       "tex": "\\text{law of sines (ambiguous case)}"
+      }
+     ],
+     "subtopic": "laws",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.lw-ambig",
+     "title": "The ambiguous case (SSA)",
+     "info": "Given $a$, $b$ and angle $A$ opposite $a$; $h=b\\sin A$.",
+     "formulas": [
+      {
+       "label": "No triangle",
+       "tex": "a<h"
+      },
+      {
+       "label": "One right triangle",
+       "tex": "a=h"
+      },
+      {
+       "label": "Two triangles",
+       "tex": "h<a<b"
+      },
+      {
+       "label": "One triangle",
+       "tex": "a\\ge b"
+      },
+      {
+       "label": "Second angle",
+       "tex": "B_2=180^\\circ-B_1"
+      }
+     ],
+     "subtopic": "laws",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.lw-proj",
+     "title": "Projection and half-angle formulas",
+     "info": "More relations in a triangle.",
+     "formulas": [
+      {
+       "label": "Projection",
+       "tex": "a=b\\cos C+c\\cos B"
+      },
+      {
+       "label": "Half-angle sine",
+       "tex": "\\sin\\tfrac A2=\\sqrt{\\frac{(s-b)(s-c)}{bc}}"
+      },
+      {
+       "label": "Half-angle cosine",
+       "tex": "\\cos\\tfrac A2=\\sqrt{\\frac{s(s-a)}{bc}}"
+      },
+      {
+       "label": "Half-angle tangent",
+       "tex": "\\tan\\tfrac A2=\\sqrt{\\frac{(s-b)(s-c)}{s(s-a)}}=\\frac{r}{s-a}"
+      },
+      {
+       "label": "Angle sum",
+       "tex": "A+B+C=180^\\circ"
+      }
+     ],
+     "subtopic": "laws",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Inverse functions",
+   "cards": [
+    {
+     "id": "trigonometry.iv-def",
+     "title": "Definitions and ranges",
+     "info": "Principal values.",
+     "formulas": [
+      {
+       "label": "$\\arcsin x$",
+       "tex": "y=\\arcsin x\\iff\\sin y=x,\\;y\\in\\left[-\\tfrac\\pi2,\\tfrac\\pi2\\right],\\;x\\in[-1,1]"
+      },
+      {
+       "label": "$\\arccos x$",
+       "tex": "y=\\arccos x\\iff\\cos y=x,\\;y\\in[0,\\pi],\\;x\\in[-1,1]"
+      },
+      {
+       "label": "$\\arctan x$",
+       "tex": "y=\\arctan x\\iff\\tan y=x,\\;y\\in\\left(-\\tfrac\\pi2,\\tfrac\\pi2\\right)"
+      },
+      {
+       "label": "$\\operatorname{arccot}x$",
+       "tex": "y\\in(0,\\pi)"
+      },
+      {
+       "label": "$\\operatorname{arcsec}x$, $\\operatorname{arccsc}x$",
+       "tex": "|x|\\ge1"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.iv-comp",
+     "title": "Composition rules",
+     "info": "Check the domain.",
+     "formulas": [
+      {
+       "label": "Direct",
+       "tex": "\\sin(\\arcsin x)=x\\;(|x|\\le1),\\;\\cos(\\arccos x)=x,\\;\\tan(\\arctan x)=x"
+      },
+      {
+       "label": "Reverse",
+       "tex": "\\arcsin(\\sin x)=x\\;\\text{for }x\\in\\left[-\\tfrac\\pi2,\\tfrac\\pi2\\right]"
+      },
+      {
+       "label": "Reverse cosine",
+       "tex": "\\arccos(\\cos x)=x\\;\\text{for }x\\in[0,\\pi]"
+      },
+      {
+       "label": "Reverse tangent",
+       "tex": "\\arctan(\\tan x)=x\\;\\text{for }x\\in\\left(-\\tfrac\\pi2,\\tfrac\\pi2\\right)"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.iv-id",
+     "title": "Identities",
+     "info": "Relations between the inverse functions.",
+     "formulas": [
+      {
+       "label": "Complement",
+       "tex": "\\arcsin x+\\arccos x=\\tfrac\\pi2"
+      },
+      {
+       "label": "Negatives",
+       "tex": "\\arcsin(-x)=-\\arcsin x,\\;\\arccos(-x)=\\pi-\\arccos x,\\;\\arctan(-x)=-\\arctan x"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\arctan x+\\arctan\\tfrac1x=\\tfrac\\pi2\\;(x>0)"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\arctan x+\\arctan y=\\arctan\\frac{x+y}{1-xy}\\;(xy<1)"
+      }
+     ],
+     "example": {
+      "q": "arctan 1 + arctan 2 + arctan 3",
+      "a": "π, since arctan 1 + arctan 2 = π − arctan 3."
+     },
+     "subtopic": "inverse",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.iv-alg",
+     "title": "Trigonometric functions of inverses",
+     "info": "Right-triangle method.",
+     "formulas": [
+      {
+       "label": "$\\cos(\\arcsin x)$",
+       "tex": "\\sqrt{1-x^{2}}"
+      },
+      {
+       "label": "$\\sin(\\arccos x)$",
+       "tex": "\\sqrt{1-x^{2}}"
+      },
+      {
+       "label": "$\\tan(\\arcsin x)$",
+       "tex": "\\frac{x}{\\sqrt{1-x^{2}}}"
+      },
+      {
+       "label": "$\\sin(\\arctan x)$",
+       "tex": "\\frac{x}{\\sqrt{1+x^{2}}}"
+      },
+      {
+       "label": "$\\cos(\\arctan x)$",
+       "tex": "\\frac{1}{\\sqrt{1+x^{2}}}"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.iv-deriv",
+     "title": "Derivatives and integrals",
+     "info": "For $|x|<1$ where needed.",
+     "formulas": [
+      {
+       "label": "$\\arcsin$",
+       "tex": "\\frac{d}{dx}\\arcsin x=\\frac1{\\sqrt{1-x^{2}}}"
+      },
+      {
+       "label": "$\\arccos$",
+       "tex": "\\frac{d}{dx}\\arccos x=-\\frac1{\\sqrt{1-x^{2}}}"
+      },
+      {
+       "label": "$\\arctan$",
+       "tex": "\\frac{d}{dx}\\arctan x=\\frac1{1+x^{2}}"
+      },
+      {
+       "label": "Integral",
+       "tex": "\\int\\frac{dx}{\\sqrt{a^{2}-x^{2}}}=\\arcsin\\frac xa+C,\\quad\\int\\frac{dx}{a^{2}+x^{2}}=\\frac1a\\arctan\\frac xa+C"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "hyperbolic",
+   "title": "Hyperbolic functions",
+   "cards": [
+    {
+     "id": "trigonometry.hy-def",
+     "title": "Definitions",
+     "info": "Built from the exponential function.",
+     "formulas": [
+      {
+       "label": "Sinh",
+       "tex": "\\sinh x=\\frac{e^{x}-e^{-x}}{2}"
+      },
+      {
+       "label": "Cosh",
+       "tex": "\\cosh x=\\frac{e^{x}+e^{-x}}{2}"
+      },
+      {
+       "label": "Tanh",
+       "tex": "\\tanh x=\\frac{\\sinh x}{\\cosh x}=\\frac{e^{x}-e^{-x}}{e^{x}+e^{-x}}"
+      },
+      {
+       "label": "Others",
+       "tex": "\\operatorname{sech}x=\\frac1{\\cosh x},\\;\\operatorname{csch}x=\\frac1{\\sinh x},\\;\\coth x=\\frac{\\cosh x}{\\sinh x}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "e^{x}=\\cosh x+\\sinh x"
+      }
+     ],
+     "subtopic": "hyperbolic",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.hy-id",
+     "title": "Identities",
+     "info": "Similar to trigonometry, with sign changes.",
+     "formulas": [
+      {
+       "label": "Basic",
+       "tex": "\\cosh^{2}x-\\sinh^{2}x=1"
+      },
+      {
+       "label": "Tanh",
+       "tex": "1-\\tanh^{2}x=\\operatorname{sech}^{2}x"
+      },
+      {
+       "label": "Parity",
+       "tex": "\\sinh(-x)=-\\sinh x,\\;\\cosh(-x)=\\cosh x"
+      },
+      {
+       "label": "Cotanh",
+       "tex": "\\coth^{2}x-1=\\operatorname{csch}^{2}x"
+      }
+     ],
+     "subtopic": "hyperbolic",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.hy-add",
+     "title": "Addition and multiple angles",
+     "info": "Analogs of the trigonometric formulas.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "\\sinh(x\\pm y)=\\sinh x\\cosh y\\pm\\cosh x\\sinh y"
+      },
+      {
+       "label": "Cosh sum",
+       "tex": "\\cosh(x\\pm y)=\\cosh x\\cosh y\\pm\\sinh x\\sinh y"
+      },
+      {
+       "label": "Double",
+       "tex": "\\sinh2x=2\\sinh x\\cosh x,\\;\\cosh2x=\\cosh^{2}x+\\sinh^{2}x=2\\cosh^{2}x-1"
+      },
+      {
+       "label": "Tanh sum",
+       "tex": "\\tanh(x\\pm y)=\\frac{\\tanh x\\pm\\tanh y}{1\\pm\\tanh x\\tanh y}"
+      }
+     ],
+     "subtopic": "hyperbolic",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.hy-link",
+     "title": "Link to trigonometric functions",
+     "info": "Through complex numbers.",
+     "formulas": [
+      {
+       "label": "Cosine",
+       "tex": "\\cosh(ix)=\\cos x"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\sinh(ix)=i\\sin x"
+      },
+      {
+       "label": "Osborn's rule",
+       "tex": "\\text{replace }\\sin^{2}\\to-\\sinh^{2}\\text{ in a trig identity (each product of two sines flips sign)}"
+      }
+     ],
+     "subtopic": "hyperbolic",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.hy-calc",
+     "title": "Derivatives, integrals and uses",
+     "info": "Calculus and applications.",
+     "formulas": [
+      {
+       "label": "Derivatives",
+       "tex": "(\\sinh x)'=\\cosh x,\\;(\\cosh x)'=\\sinh x,\\;(\\tanh x)'=\\operatorname{sech}^{2}x"
+      },
+      {
+       "label": "Integrals",
+       "tex": "\\int\\sinh x\\,dx=\\cosh x+C,\\;\\int\\cosh x\\,dx=\\sinh x+C"
+      },
+      {
+       "label": "Catenary",
+       "tex": "y=a\\cosh\\frac xa"
+      },
+      {
+       "label": "Arc length of the catenary",
+       "tex": "s=a\\sinh\\frac xa"
+      }
+     ],
+     "subtopic": "hyperbolic",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "unit-circle",
+   "title": "Unit circle",
+   "cards": [
+    {
+     "id": "trigonometry.uc-def",
+     "title": "Definition",
+     "info": "The circle $x^2+y^2=1$; $P$ is the point at angle $\\theta$ from the positive $x$-axis.",
+     "formulas": [
+      {
+       "label": "Coordinates",
+       "tex": "P=(\\cos\\theta,\\ \\sin\\theta)"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\theta=\\frac yx"
+      },
+      {
+       "label": "Equation",
+       "tex": "\\cos^{2}\\theta+\\sin^{2}\\theta=1"
+      },
+      {
+       "label": "Arc length",
+       "tex": "s=\\theta\\ (\\text{radians, radius }1)"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 240\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><circle cx=\"130\" cy=\"120\" r=\"90\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><line x1=\"20\" y1=\"120\" x2=\"240\" y2=\"120\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"220\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"130\" y1=\"120\" x2=\"194\" y2=\"56\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"194\" y1=\"56\" x2=\"194\" y2=\"120\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><line x1=\"130\" y1=\"120\" x2=\"194\" y2=\"120\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><circle cx=\"194\" cy=\"56\" r=\"4\" fill=\"#e6e6e6\"/><text x=\"214\" y=\"50\" fill=\"#e6e6e6\" text-anchor=\"middle\">P</text><text x=\"162\" y=\"138\" fill=\"#6cb8f6\" text-anchor=\"middle\">cos θ</text><text x=\"222\" y=\"92\" fill=\"#ef7b7b\" text-anchor=\"middle\">sin θ</text><text x=\"152\" y=\"108\" fill=\"#e6e6e6\" text-anchor=\"middle\">θ</text></svg>",
+     "subtopic": "unit-circle",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.uc-table",
+     "title": "Key angles",
+     "info": "Coordinates $(\\cos\\theta,\\sin\\theta)$.",
+     "formulas": [
+      {
+       "label": "0, 30°, 45°",
+       "tex": "(1,0),\\;\\left(\\tfrac{\\sqrt3}2,\\tfrac12\\right),\\;\\left(\\tfrac{\\sqrt2}2,\\tfrac{\\sqrt2}2\\right)"
+      },
+      {
+       "label": "60°, 90°",
+       "tex": "\\left(\\tfrac12,\\tfrac{\\sqrt3}2\\right),\\;(0,1)"
+      },
+      {
+       "label": "120°, 135°, 150°",
+       "tex": "\\left(-\\tfrac12,\\tfrac{\\sqrt3}2\\right),\\;\\left(-\\tfrac{\\sqrt2}2,\\tfrac{\\sqrt2}2\\right),\\;\\left(-\\tfrac{\\sqrt3}2,\\tfrac12\\right)"
+      },
+      {
+       "label": "180°, 270°",
+       "tex": "(-1,0),\\;(0,-1)"
+      },
+      {
+       "label": "Radians",
+       "tex": "30^\\circ=\\tfrac\\pi6,\\;45^\\circ=\\tfrac\\pi4,\\;60^\\circ=\\tfrac\\pi3,\\;90^\\circ=\\tfrac\\pi2,\\;180^\\circ=\\pi"
+      }
+     ],
+     "subtopic": "unit-circle",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.uc-signs",
+     "title": "Signs by quadrant",
+     "info": "All Students Take Calculus.",
+     "formulas": [
+      {
+       "label": "Quadrant I",
+       "tex": "\\text{all positive}"
+      },
+      {
+       "label": "Quadrant II",
+       "tex": "\\text{only }\\sin\\text{ (and csc) positive}"
+      },
+      {
+       "label": "Quadrant III",
+       "tex": "\\text{only }\\tan\\text{ (and cot) positive}"
+      },
+      {
+       "label": "Quadrant IV",
+       "tex": "\\text{only }\\cos\\text{ (and sec) positive}"
+      }
+     ],
+     "subtopic": "unit-circle",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.uc-ref",
+     "title": "Reference angles",
+     "info": "$\\theta$ measured in radians from $0$ to $2\\pi$.",
+     "formulas": [
+      {
+       "label": "Quadrant I",
+       "tex": "\\theta'=\\theta"
+      },
+      {
+       "label": "Quadrant II",
+       "tex": "\\theta'=\\pi-\\theta"
+      },
+      {
+       "label": "Quadrant III",
+       "tex": "\\theta'=\\theta-\\pi"
+      },
+      {
+       "label": "Quadrant IV",
+       "tex": "\\theta'=2\\pi-\\theta"
+      },
+      {
+       "label": "Value",
+       "tex": "\\sin\\theta=\\pm\\sin\\theta',\\;\\cos\\theta=\\pm\\cos\\theta'"
+      }
+     ],
+     "example": {
+      "q": "sin 210°",
+      "a": "Reference angle 30°, quadrant III, so −1/2."
+     },
+     "subtopic": "unit-circle",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.uc-extra",
+     "title": "Angles beyond one turn",
+     "info": "Coterminal angles.",
+     "formulas": [
+      {
+       "label": "Coterminal",
+       "tex": "\\theta+360^\\circ k\\ \\ (\\text{or }\\theta+2\\pi k)"
+      },
+      {
+       "label": "Negative angle",
+       "tex": "-\\theta\\text{ is the clockwise turn}"
+      },
+      {
+       "label": "Reduce",
+       "tex": "\\theta_{\\text{red}}=\\theta\\bmod360^\\circ"
+      }
+     ],
+     "subtopic": "unit-circle",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "trig-eq",
+   "title": "Trigonometric equations",
+   "cards": [
+    {
+     "id": "trigonometry.te-basic",
+     "title": "Basic solutions",
+     "info": "$k$ is any integer.",
+     "formulas": [
+      {
+       "label": "$\\sin x=a$",
+       "tex": "x=\\arcsin a+2\\pi k\\ \\text{or}\\ x=\\pi-\\arcsin a+2\\pi k"
+      },
+      {
+       "label": "$\\cos x=a$",
+       "tex": "x=\\pm\\arccos a+2\\pi k"
+      },
+      {
+       "label": "$\\tan x=a$",
+       "tex": "x=\\arctan a+\\pi k"
+      },
+      {
+       "label": "Existence",
+       "tex": "|a|\\le1\\text{ for sine and cosine}"
+      }
+     ],
+     "example": {
+      "q": "sin x = 1/2",
+      "a": "x = π/6 + 2πk or 5π/6 + 2πk."
+     },
+     "subtopic": "trig-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.te-special",
+     "title": "Special cases",
+     "info": "Common simple equations.",
+     "formulas": [
+      {
+       "label": "$\\sin x=0$",
+       "tex": "x=\\pi k"
+      },
+      {
+       "label": "$\\cos x=0$",
+       "tex": "x=\\tfrac\\pi2+\\pi k"
+      },
+      {
+       "label": "$\\sin x=1$",
+       "tex": "x=\\tfrac\\pi2+2\\pi k"
+      },
+      {
+       "label": "$\\sin x=-1$",
+       "tex": "x=-\\tfrac\\pi2+2\\pi k"
+      },
+      {
+       "label": "$\\cos x=1$",
+       "tex": "x=2\\pi k"
+      },
+      {
+       "label": "$\\cos x=-1$",
+       "tex": "x=\\pi+2\\pi k"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 6
+    },
+    {
+     "id": "trigonometry.te-equal",
+     "title": "Equal functions",
+     "info": "Same function on both sides.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin x=\\sin y\\iff x=y+2\\pi k\\ \\text{or}\\ x=\\pi-y+2\\pi k"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos x=\\cos y\\iff x=\\pm y+2\\pi k"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan x=\\tan y\\iff x=y+\\pi k"
+      },
+      {
+       "label": "Sine = cosine",
+       "tex": "\\sin x=\\cos x\\iff\\tan x=1\\iff x=\\tfrac\\pi4+\\pi k"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.te-harm",
+     "title": "Equations $a\\sin x+b\\cos x=c$",
+     "info": "Rewrite as a single sine.",
+     "formulas": [
+      {
+       "label": "Single sine",
+       "tex": "a\\sin x+b\\cos x=R\\sin(x+\\varphi)"
+      },
+      {
+       "label": "Amplitude and phase",
+       "tex": "R=\\sqrt{a^{2}+b^{2}},\\quad\\varphi=\\operatorname{atan2}(b,a)"
+      },
+      {
+       "label": "Solution",
+       "tex": "\\sin(x+\\varphi)=\\frac cR\\;\\text{solvable iff }|c|\\le R"
+      },
+      {
+       "label": "Half-angle substitution",
+       "tex": "t=\\tan\\tfrac x2:\\ \\sin x=\\tfrac{2t}{1+t^{2}},\\;\\cos x=\\tfrac{1-t^{2}}{1+t^{2}}"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.te-method",
+     "title": "Standard methods",
+     "info": "Reduce to a basic equation.",
+     "formulas": [
+      {
+       "label": "Quadratic in one function",
+       "tex": "2\\sin^{2}x+\\sin x-1=0\\to u=\\sin x"
+      },
+      {
+       "label": "Factoring",
+       "tex": "\\sin x\\cos x=\\sin x\\Rightarrow\\sin x(\\cos x-1)=0"
+      },
+      {
+       "label": "Double angle",
+       "tex": "\\sin2x=\\cos x\\Rightarrow\\cos x(2\\sin x-1)=0"
+      },
+      {
+       "label": "Multiple angle",
+       "tex": "\\sin nx=a\\Rightarrow nx=\\ldots\\Rightarrow x=\\frac{\\ldots}{n}"
+      },
+      {
+       "label": "Sum to product",
+       "tex": "\\sin3x+\\sin x=0\\Rightarrow2\\sin2x\\cos x=0"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.te-interval",
+     "title": "Solutions in an interval",
+     "info": "Substitute integer values of $k$.",
+     "formulas": [
+      {
+       "label": "In $[0,2\\pi)$",
+       "tex": "\\sin x=a:\\ x_1=\\arcsin a\\ (\\bmod2\\pi),\\;x_2=\\pi-x_1"
+      },
+      {
+       "label": "Count",
+       "tex": "\\sin x=a,\\ |a|<1:\\ 2\\text{ solutions per period}"
+      },
+      {
+       "label": "Multiple angle",
+       "tex": "\\sin nx=a:\\ 2n\\text{ solutions in }[0,2\\pi)"
+      }
+     ],
+     "example": {
+      "q": "2cos²x − 1 = 0 in [0, 2π)",
+      "a": "cos 2x = 0, so x = π/4, 3π/4, 5π/4, 7π/4."
+     },
+     "subtopic": "trig-eq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "title": "Graphs of trig functions",
+   "cards": [
+    {
+     "id": "trigonometry.gr-sine",
+     "title": "Sine and cosine graphs",
+     "info": "$y=A\\sin\\big(B(x-C)\\big)+D$.",
+     "formulas": [
+      {
+       "label": "Amplitude",
+       "tex": "|A|"
+      },
+      {
+       "label": "Period",
+       "tex": "T=\\frac{2\\pi}{|B|}"
+      },
+      {
+       "label": "Phase shift",
+       "tex": "C\\ \\text{(right if positive)}"
+      },
+      {
+       "label": "Midline",
+       "tex": "y=D"
+      },
+      {
+       "label": "Range",
+       "tex": "[D-|A|,\\ D+|A|]"
+      },
+      {
+       "label": "Cosine as shifted sine",
+       "tex": "\\cos x=\\sin\\left(x+\\tfrac\\pi2\\right)"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"100\" x2=\"340\" y2=\"100\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"180\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><polyline points=\"20.0,100.0 23.2,95.6 26.4,91.2 29.6,86.9 32.8,82.6 36.0,78.4 39.2,74.2 42.4,70.2 45.6,66.3 48.8,62.5 52.0,58.9 55.2,55.4 58.4,52.1 61.6,49.0 64.8,46.1 68.0,43.4 71.2,40.9 74.4,38.7 77.6,36.7 80.8,34.9 84.0,33.4 87.2,32.2 90.4,31.2 93.6,30.6 96.8,30.1 100.0,30.0 103.2,30.1 106.4,30.6 109.6,31.2 112.8,32.2 116.0,33.4 119.2,34.9 122.4,36.7 125.6,38.7 128.8,40.9 132.0,43.4 135.2,46.1 138.4,49.0 141.6,52.1 144.8,55.4 148.0,58.9 151.2,62.5 154.4,66.3 157.6,70.2 160.8,74.2 164.0,78.4 167.2,82.6 170.4,86.9 173.6,91.2 176.8,95.6 180.0,100.0 183.2,104.4 186.4,108.8 189.6,113.1 192.8,117.4 196.0,121.6 199.2,125.8 202.4,129.8 205.6,133.7 208.8,137.5 212.0,141.1 215.2,144.6 218.4,147.9 221.6,151.0 224.8,153.9 228.0,156.6 231.2,159.1 234.4,161.3 237.6,163.3 240.8,165.1 244.0,166.6 247.2,167.8 250.4,168.8 253.6,169.4 256.8,169.9 260.0,170.0 263.2,169.9 266.4,169.4 269.6,168.8 272.8,167.8 276.0,166.6 279.2,165.1 282.4,163.3 285.6,161.3 288.8,159.1 292.0,156.6 295.2,153.9 298.4,151.0 301.6,147.9 304.8,144.6 308.0,141.1 311.2,137.5 314.4,133.7 317.6,129.8 320.8,125.8 324.0,121.6 327.2,117.4 330.4,113.1 333.6,108.8 336.8,104.4 340.0,100.0\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><line x1=\"180\" y1=\"100\" x2=\"180\" y2=\"30\" stroke=\"#ef7b7b\" stroke-width=\"1\"/><text x=\"200\" y=\"56\" fill=\"#ef7b7b\" text-anchor=\"start\">amplitude</text><text x=\"180\" y=\"126\" fill=\"#e6e6e6\" text-anchor=\"middle\">T = 2π/B</text><text x=\"340\" y=\"120\" fill=\"#9a9a9a\" text-anchor=\"middle\">x</text></svg>",
+     "subtopic": "graphs",
+     "formula_count": 6
+    },
+    {
+     "id": "trigonometry.gr-tan",
+     "title": "Tangent and cotangent",
+     "info": "Unbounded graphs.",
+     "formulas": [
+      {
+       "label": "Period",
+       "tex": "\\pi"
+      },
+      {
+       "label": "$\\tan x$ asymptotes",
+       "tex": "x=\\tfrac\\pi2+\\pi k"
+      },
+      {
+       "label": "$\\cot x$ asymptotes",
+       "tex": "x=\\pi k"
+      },
+      {
+       "label": "$y=A\\tan(Bx)$ period",
+       "tex": "\\frac{\\pi}{|B|}"
+      },
+      {
+       "label": "Zeros of $\\tan$",
+       "tex": "x=\\pi k"
+      }
+     ],
+     "subtopic": "graphs",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.gr-recip",
+     "title": "Secant and cosecant",
+     "info": "Reciprocals of cosine and sine.",
+     "formulas": [
+      {
+       "label": "Period",
+       "tex": "2\\pi"
+      },
+      {
+       "label": "Range",
+       "tex": "|y|\\ge1"
+      },
+      {
+       "label": "$\\sec x$ asymptotes",
+       "tex": "x=\\tfrac\\pi2+\\pi k"
+      },
+      {
+       "label": "$\\csc x$ asymptotes",
+       "tex": "x=\\pi k"
+      }
+     ],
+     "subtopic": "graphs",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.gr-wave",
+     "title": "Frequency and waves",
+     "info": "Time-based waves.",
+     "formulas": [
+      {
+       "label": "Frequency",
+       "tex": "f=\\frac1T"
+      },
+      {
+       "label": "Angular frequency",
+       "tex": "\\omega=2\\pi f=\\frac{2\\pi}{T}"
+      },
+      {
+       "label": "Wave",
+       "tex": "y=A\\sin(\\omega t+\\varphi)"
+      },
+      {
+       "label": "Traveling wave",
+       "tex": "y=A\\sin(kx-\\omega t),\\;k=\\tfrac{2\\pi}\\lambda,\\;v=\\tfrac\\omega k=f\\lambda"
+      }
+     ],
+     "subtopic": "graphs",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.gr-sum",
+     "title": "Sum of sinusoids",
+     "info": "Same frequency.",
+     "formulas": [
+      {
+       "label": "Single sinusoid",
+       "tex": "A_1\\sin(x+\\varphi_1)+A_2\\sin(x+\\varphi_2)=A\\sin(x+\\varphi)"
+      },
+      {
+       "label": "Amplitude",
+       "tex": "A=\\sqrt{A_1^{2}+A_2^{2}+2A_1A_2\\cos(\\varphi_1-\\varphi_2)}"
+      },
+      {
+       "label": "Beats",
+       "tex": "\\sin\\omega_1t+\\sin\\omega_2t=2\\sin\\tfrac{\\omega_1+\\omega_2}2t\\cos\\tfrac{\\omega_1-\\omega_2}2t"
+      }
+     ],
+     "subtopic": "graphs",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "right-apps",
+   "title": "Right triangle applications",
+   "cards": [
+    {
+     "id": "trigonometry.ra-height",
+     "title": "Heights and distances",
+     "info": "Angle of elevation $\\theta$ at horizontal distance $d$.",
+     "formulas": [
+      {
+       "label": "Height",
+       "tex": "h=d\\tan\\theta"
+      },
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{h}{\\tan\\theta}"
+      },
+      {
+       "label": "Line of sight",
+       "tex": "L=\\frac{h}{\\sin\\theta}"
+      },
+      {
+       "label": "Depression",
+       "tex": "\\text{angle of depression}=\\text{angle of elevation from below}"
+      }
+     ],
+     "example": {
+      "q": "A tower is seen at 35° from 80 m away",
+      "a": "h = 80 tan 35° ≈ 56.0 m."
+     },
+     "subtopic": "right-apps",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.ra-two",
+     "title": "Two observation points",
+     "info": "Elevation angles $\\alpha<\\beta$ from points a distance $d$ apart on a line towards the object.",
+     "formulas": [
+      {
+       "label": "Height",
+       "tex": "h=\\frac{d}{\\cot\\alpha-\\cot\\beta}"
+      },
+      {
+       "label": "Equivalent",
+       "tex": "h=\\frac{d\\tan\\alpha\\tan\\beta}{\\tan\\beta-\\tan\\alpha}"
+      },
+      {
+       "label": "Distance to the nearer point",
+       "tex": "x=h\\cot\\beta"
+      }
+     ],
+     "subtopic": "right-apps",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.ra-slope",
+     "title": "Slopes and ramps",
+     "info": "Incline angle $\\theta$.",
+     "formulas": [
+      {
+       "label": "Gradient",
+       "tex": "\\text{gradient}=\\tan\\theta=\\frac{\\text{rise}}{\\text{run}}"
+      },
+      {
+       "label": "Percent grade",
+       "tex": "100\\tan\\theta"
+      },
+      {
+       "label": "Length of ramp",
+       "tex": "L=\\frac{\\text{rise}}{\\sin\\theta}"
+      },
+      {
+       "label": "Run",
+       "tex": "\\text{run}=L\\cos\\theta"
+      }
+     ],
+     "subtopic": "right-apps",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.ra-ladder",
+     "title": "Ladders and shadows",
+     "info": "Ladder of length $L$ at angle $\\theta$ with the ground.",
+     "formulas": [
+      {
+       "label": "Height reached",
+       "tex": "h=L\\sin\\theta"
+      },
+      {
+       "label": "Foot distance",
+       "tex": "d=L\\cos\\theta"
+      },
+      {
+       "label": "Sun elevation",
+       "tex": "\\tan\\theta=\\frac{\\text{object height}}{\\text{shadow length}}"
+      }
+     ],
+     "example": {
+      "q": "A 6 m ladder at 70°",
+      "a": "It reaches 6 sin 70° ≈ 5.64 m."
+     },
+     "subtopic": "right-apps",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.ra-incl",
+     "title": "Inclined plane",
+     "info": "Weight $W$ on a slope of angle $\\theta$ (physics link).",
+     "formulas": [
+      {
+       "label": "Along the slope",
+       "tex": "W\\sin\\theta"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "W\\cos\\theta"
+      },
+      {
+       "label": "Slope length from height",
+       "tex": "L=\\frac{h}{\\sin\\theta}"
+      }
+     ],
+     "subtopic": "right-apps",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "rad-deg",
+   "title": "Radians and degrees",
+   "cards": [
+    {
+     "id": "trigonometry.rd-conv",
+     "title": "Converting",
+     "info": "$\\pi\\text{ rad}=180^\\circ$.",
+     "formulas": [
+      {
+       "label": "Degrees to radians",
+       "tex": "\\theta_{\\text{rad}}=\\theta^\\circ\\cdot\\frac{\\pi}{180}"
+      },
+      {
+       "label": "Radians to degrees",
+       "tex": "\\theta^\\circ=\\theta_{\\text{rad}}\\cdot\\frac{180}{\\pi}"
+      },
+      {
+       "label": "One radian",
+       "tex": "1\\text{ rad}=\\frac{180^\\circ}{\\pi}\\approx57.2958^\\circ"
+      },
+      {
+       "label": "One degree",
+       "tex": "1^\\circ=\\frac{\\pi}{180}\\approx0.017453\\text{ rad}"
+      },
+      {
+       "label": "Full turn",
+       "tex": "360^\\circ=2\\pi\\text{ rad}"
+      }
+     ],
+     "example": {
+      "q": "225° in radians",
+      "a": "225π/180 = 5π/4."
+     },
+     "subtopic": "rad-deg",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.rd-arc",
+     "title": "Arc length and sector",
+     "info": "$\\theta$ in radians.",
+     "formulas": [
+      {
+       "label": "Arc length",
+       "tex": "s=r\\theta"
+      },
+      {
+       "label": "Sector area",
+       "tex": "A=\\tfrac12r^{2}\\theta"
+      },
+      {
+       "label": "Chord",
+       "tex": "c=2r\\sin\\tfrac\\theta2"
+      },
+      {
+       "label": "Segment area",
+       "tex": "A=\\tfrac12r^{2}(\\theta-\\sin\\theta)"
+      }
+     ],
+     "subtopic": "rad-deg",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.rd-motion",
+     "title": "Angular motion",
+     "info": "Uniform circular motion.",
+     "formulas": [
+      {
+       "label": "Angular speed",
+       "tex": "\\omega=\\frac\\theta t"
+      },
+      {
+       "label": "Linear speed",
+       "tex": "v=r\\omega"
+      },
+      {
+       "label": "Revolutions",
+       "tex": "\\omega=2\\pi f=\\frac{2\\pi n}{60}\\;(n\\text{ in rpm})"
+      },
+      {
+       "label": "Period",
+       "tex": "T=\\frac{2\\pi}{\\omega}"
+      }
+     ],
+     "subtopic": "rad-deg",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.rd-small",
+     "title": "Small-angle approximations",
+     "info": "$\\theta$ in radians and small.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin\\theta\\approx\\theta"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\theta\\approx\\theta"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\theta\\approx1-\\tfrac{\\theta^{2}}2"
+      },
+      {
+       "label": "Error",
+       "tex": "\\text{good to about }1\\%\\text{ for }\\theta<0.2\\text{ rad}"
+      }
+     ],
+     "subtopic": "rad-deg",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.rd-units",
+     "title": "Other angle units",
+     "info": "Reference.",
+     "formulas": [
+      {
+       "label": "Degrees, minutes, seconds",
+       "tex": "1^\\circ=60',\\;1'=60''"
+      },
+      {
+       "label": "Gradians",
+       "tex": "90^\\circ=100\\text{ grad}"
+      },
+      {
+       "label": "Milliradian",
+       "tex": "1\\text{ mrad}=0.001\\text{ rad}"
+      },
+      {
+       "label": "Military mil (NATO)",
+       "tex": "6400\\text{ mil}=360^\\circ"
+      }
+     ],
+     "subtopic": "rad-deg",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "sum-prod",
+   "title": "Sum and product formulas",
+   "cards": [
+    {
+     "id": "trigonometry.sp-add",
+     "title": "Addition formulas",
+     "info": "For any angles $\\alpha,\\beta$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan(\\alpha\\pm\\beta)=\\frac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "\\cot(\\alpha\\pm\\beta)=\\frac{\\cot\\alpha\\cot\\beta\\mp1}{\\cot\\beta\\pm\\cot\\alpha}"
+      }
+     ],
+     "example": {
+      "q": "sin 75°",
+      "a": "sin(45° + 30°) = (√6 + √2)/4."
+     },
+     "subtopic": "sum-prod",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.sp-prod",
+     "title": "Product to sum",
+     "info": "Turn products into sums.",
+     "formulas": [
+      {
+       "label": "$\\sin\\alpha\\cos\\beta$",
+       "tex": "\\tfrac12\\left[\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)\\right]"
+      },
+      {
+       "label": "$\\cos\\alpha\\cos\\beta$",
+       "tex": "\\tfrac12\\left[\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)\\right]"
+      },
+      {
+       "label": "$\\sin\\alpha\\sin\\beta$",
+       "tex": "\\tfrac12\\left[\\cos(\\alpha-\\beta)-\\cos(\\alpha+\\beta)\\right]"
+      },
+      {
+       "label": "$\\cos\\alpha\\sin\\beta$",
+       "tex": "\\tfrac12\\left[\\sin(\\alpha+\\beta)-\\sin(\\alpha-\\beta)\\right]"
+      }
+     ],
+     "subtopic": "sum-prod",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.sp-sum",
+     "title": "Sum to product",
+     "info": "Turn sums into products.",
+     "formulas": [
+      {
+       "label": "$\\sin\\alpha+\\sin\\beta$",
+       "tex": "2\\sin\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}"
+      },
+      {
+       "label": "$\\sin\\alpha-\\sin\\beta$",
+       "tex": "2\\cos\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}"
+      },
+      {
+       "label": "$\\cos\\alpha+\\cos\\beta$",
+       "tex": "2\\cos\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}"
+      },
+      {
+       "label": "$\\cos\\alpha-\\cos\\beta$",
+       "tex": "-2\\sin\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}"
+      },
+      {
+       "label": "$\\tan\\alpha+\\tan\\beta$",
+       "tex": "\\frac{\\sin(\\alpha+\\beta)}{\\cos\\alpha\\cos\\beta}"
+      }
+     ],
+     "subtopic": "sum-prod",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.sp-harm",
+     "title": "Combining sine and cosine",
+     "info": "One wave from two.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "a\\sin x+b\\cos x=R\\sin(x+\\varphi)"
+      },
+      {
+       "label": "Amplitude",
+       "tex": "R=\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Phase",
+       "tex": "\\cos\\varphi=\\tfrac aR,\\;\\sin\\varphi=\\tfrac bR"
+      },
+      {
+       "label": "Maximum and minimum",
+       "tex": "\\pm R"
+      }
+     ],
+     "example": {
+      "q": "Maximum of 3 sin x + 4 cos x",
+      "a": "R = 5."
+     },
+     "subtopic": "sum-prod",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.sp-special",
+     "title": "Useful special results",
+     "info": "Often used in evaluation.",
+     "formulas": [
+      {
+       "label": "$\\sin 15^\\circ$",
+       "tex": "\\frac{\\sqrt6-\\sqrt2}{4}"
+      },
+      {
+       "label": "$\\cos 15^\\circ$",
+       "tex": "\\frac{\\sqrt6+\\sqrt2}{4}"
+      },
+      {
+       "label": "$\\tan 15^\\circ$",
+       "tex": "2-\\sqrt3"
+      },
+      {
+       "label": "$\\sin 18^\\circ$",
+       "tex": "\\frac{\\sqrt5-1}{4}"
+      },
+      {
+       "label": "$\\cos 36^\\circ$",
+       "tex": "\\frac{1+\\sqrt5}{4}"
+      }
+     ],
+     "subtopic": "sum-prod",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "polar-complex",
+   "title": "Polar and complex form",
+   "cards": [
+    {
+     "id": "trigonometry.pc-euler",
+     "title": "Euler's formula",
+     "info": "Exponential form of trig functions.",
+     "formulas": [
+      {
+       "label": "Euler",
+       "tex": "e^{i\\theta}=\\cos\\theta+i\\sin\\theta"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\theta=\\frac{e^{i\\theta}+e^{-i\\theta}}{2}"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\sin\\theta=\\frac{e^{i\\theta}-e^{-i\\theta}}{2i}"
+      },
+      {
+       "label": "Identity",
+       "tex": "e^{i\\pi}+1=0"
+      }
+     ],
+     "subtopic": "polar-complex",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.pc-complex",
+     "title": "Complex numbers in polar form",
+     "info": "$z=a+bi$.",
+     "formulas": [
+      {
+       "label": "Modulus and argument",
+       "tex": "r=\\sqrt{a^{2}+b^{2}},\\;\\theta=\\operatorname{atan2}(b,a)"
+      },
+      {
+       "label": "Polar",
+       "tex": "z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta}"
+      },
+      {
+       "label": "Product",
+       "tex": "z_1z_2=r_1r_2\\,e^{i(\\theta_1+\\theta_2)}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{z_1}{z_2}=\\frac{r_1}{r_2}e^{i(\\theta_1-\\theta_2)}"
+      }
+     ],
+     "subtopic": "polar-complex",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.pc-demoivre",
+     "title": "De Moivre and roots",
+     "info": "Powers and roots.",
+     "formulas": [
+      {
+       "label": "De Moivre",
+       "tex": "(\\cos\\theta+i\\sin\\theta)^{n}=\\cos n\\theta+i\\sin n\\theta"
+      },
+      {
+       "label": "Roots",
+       "tex": "z^{1/n}=r^{1/n}\\left[\\cos\\frac{\\theta+2\\pi k}{n}+i\\sin\\frac{\\theta+2\\pi k}{n}\\right]"
+      },
+      {
+       "label": "Multiple angles",
+       "tex": "\\cos n\\theta=\\operatorname{Re}(\\cos\\theta+i\\sin\\theta)^{n}"
+      }
+     ],
+     "example": {
+      "q": "cos 3θ",
+      "a": "Real part of (c + is)³ = c³ − 3cs², so 4cos³θ − 3cosθ."
+     },
+     "subtopic": "polar-complex",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.pc-polar",
+     "title": "Polar coordinates",
+     "info": "Point $(r,\\theta)$.",
+     "formulas": [
+      {
+       "label": "To rectangular",
+       "tex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta"
+      },
+      {
+       "label": "To polar",
+       "tex": "r=\\sqrt{x^{2}+y^{2}},\\quad\\theta=\\operatorname{atan2}(y,x)"
+      },
+      {
+       "label": "Distance",
+       "tex": "d=\\sqrt{r_1^{2}+r_2^{2}-2r_1r_2\\cos(\\theta_1-\\theta_2)}"
+      }
+     ],
+     "subtopic": "polar-complex",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.pc-curves",
+     "title": "Polar curves",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Circle at origin",
+       "tex": "r=a"
+      },
+      {
+       "label": "Circle through origin",
+       "tex": "r=2a\\cos\\theta"
+      },
+      {
+       "label": "Cardioid",
+       "tex": "r=a(1+\\cos\\theta)"
+      },
+      {
+       "label": "Rose",
+       "tex": "r=a\\cos n\\theta"
+      },
+      {
+       "label": "Spiral",
+       "tex": "r=a\\theta"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12\\int_\\alpha^\\beta r^{2}\\,d\\theta"
+      }
+     ],
+     "subtopic": "polar-complex",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "reciprocal",
+   "title": "Reciprocal functions",
+   "cards": [
+    {
+     "id": "trigonometry.rc-def",
+     "title": "Definitions",
+     "info": "Cosecant, secant and cotangent.",
+     "formulas": [
+      {
+       "label": "$\\csc x$",
+       "tex": "\\frac1{\\sin x}"
+      },
+      {
+       "label": "$\\sec x$",
+       "tex": "\\frac1{\\cos x}"
+      },
+      {
+       "label": "$\\cot x$",
+       "tex": "\\frac1{\\tan x}=\\frac{\\cos x}{\\sin x}"
+      }
+     ],
+     "subtopic": "reciprocal",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.rc-dom",
+     "title": "Domain and range",
+     "info": "$k$ is any integer.",
+     "formulas": [
+      {
+       "label": "$\\csc x$",
+       "tex": "x\\ne\\pi k;\\ |y|\\ge1"
+      },
+      {
+       "label": "$\\sec x$",
+       "tex": "x\\ne\\tfrac\\pi2+\\pi k;\\ |y|\\ge1"
+      },
+      {
+       "label": "$\\cot x$",
+       "tex": "x\\ne\\pi k;\\ y\\in\\mathbb R"
+      }
+     ],
+     "subtopic": "reciprocal",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.rc-id",
+     "title": "Identities",
+     "info": "Pythagorean and calculus forms.",
+     "formulas": [
+      {
+       "label": "Pythagorean",
+       "tex": "1+\\tan^{2}x=\\sec^{2}x,\\;1+\\cot^{2}x=\\csc^{2}x"
+      },
+      {
+       "label": "Derivatives",
+       "tex": "(\\sec x)'=\\sec x\\tan x,\\;(\\csc x)'=-\\csc x\\cot x,\\;(\\cot x)'=-\\csc^{2}x"
+      },
+      {
+       "label": "Integrals",
+       "tex": "\\int\\sec^{2}x\\,dx=\\tan x+C,\\;\\int\\csc^{2}x\\,dx=-\\cot x+C"
+      }
+     ],
+     "subtopic": "reciprocal",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.rc-express",
+     "title": "Expressing one in terms of another",
+     "info": "Acute angle.",
+     "formulas": [
+      {
+       "label": "$\\sin$ from $\\cos$",
+       "tex": "\\sin x=\\sqrt{1-\\cos^{2}x}"
+      },
+      {
+       "label": "$\\tan$ from $\\sin$",
+       "tex": "\\tan x=\\frac{\\sin x}{\\sqrt{1-\\sin^{2}x}}"
+      },
+      {
+       "label": "$\\sec$ from $\\tan$",
+       "tex": "\\sec x=\\sqrt{1+\\tan^{2}x}"
+      },
+      {
+       "label": "$\\csc$ from $\\cot$",
+       "tex": "\\csc x=\\sqrt{1+\\cot^{2}x}"
+      }
+     ],
+     "subtopic": "reciprocal",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "double-half",
+   "title": "Double and half angle",
+   "cards": [
+    {
+     "id": "trigonometry.dh-double",
+     "title": "Double angle",
+     "info": "Doubling an angle.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin2\\theta=2\\sin\\theta\\cos\\theta"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos2\\theta=\\cos^{2}\\theta-\\sin^{2}\\theta=2\\cos^{2}\\theta-1=1-2\\sin^{2}\\theta"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan2\\theta=\\frac{2\\tan\\theta}{1-\\tan^{2}\\theta}"
+      },
+      {
+       "label": "In $t=\\tan\\theta$",
+       "tex": "\\sin2\\theta=\\frac{2t}{1+t^{2}},\\;\\cos2\\theta=\\frac{1-t^{2}}{1+t^{2}}"
+      }
+     ],
+     "subtopic": "double-half",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.dh-triple",
+     "title": "Triple angle",
+     "info": "Tripling an angle.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin3\\theta=3\\sin\\theta-4\\sin^{3}\\theta"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos3\\theta=4\\cos^{3}\\theta-3\\cos\\theta"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan3\\theta=\\frac{3\\tan\\theta-\\tan^{3}\\theta}{1-3\\tan^{2}\\theta}"
+      }
+     ],
+     "subtopic": "double-half",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.dh-half",
+     "title": "Half angle",
+     "info": "The sign depends on the quadrant of $\\theta/2$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin\\tfrac\\theta2=\\pm\\sqrt{\\frac{1-\\cos\\theta}{2}}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\tfrac\\theta2=\\pm\\sqrt{\\frac{1+\\cos\\theta}{2}}"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\tfrac\\theta2=\\frac{1-\\cos\\theta}{\\sin\\theta}=\\frac{\\sin\\theta}{1+\\cos\\theta}=\\pm\\sqrt{\\frac{1-\\cos\\theta}{1+\\cos\\theta}}"
+      }
+     ],
+     "example": {
+      "q": "sin 15°",
+      "a": "√((1 − cos 30°)/2) = √(2 − √3)/2 ≈ 0.2588."
+     },
+     "subtopic": "double-half",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.dh-power",
+     "title": "Power reduction",
+     "info": "Lower the exponent.",
+     "formulas": [
+      {
+       "label": "Sine squared",
+       "tex": "\\sin^{2}\\theta=\\frac{1-\\cos2\\theta}{2}"
+      },
+      {
+       "label": "Cosine squared",
+       "tex": "\\cos^{2}\\theta=\\frac{1+\\cos2\\theta}{2}"
+      },
+      {
+       "label": "Tangent squared",
+       "tex": "\\tan^{2}\\theta=\\frac{1-\\cos2\\theta}{1+\\cos2\\theta}"
+      },
+      {
+       "label": "Sine cubed",
+       "tex": "\\sin^{3}\\theta=\\frac{3\\sin\\theta-\\sin3\\theta}{4}"
+      },
+      {
+       "label": "Cosine cubed",
+       "tex": "\\cos^{3}\\theta=\\frac{3\\cos\\theta+\\cos3\\theta}{4}"
+      }
+     ],
+     "subtopic": "double-half",
+     "formula_count": 5
+    },
+    {
+     "id": "trigonometry.dh-weier",
+     "title": "Tangent half-angle substitution",
+     "info": "$t=\\tan\\frac{x}{2}$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin x=\\frac{2t}{1+t^{2}}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos x=\\frac{1-t^{2}}{1+t^{2}}"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan x=\\frac{2t}{1-t^{2}}"
+      },
+      {
+       "label": "Differential",
+       "tex": "dx=\\frac{2\\,dt}{1+t^{2}}"
+      }
+     ],
+     "subtopic": "double-half",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.dh-multi",
+     "title": "Multiple-angle products",
+     "info": "Telescoping product.",
+     "formulas": [
+      {
+       "label": "Product of cosines",
+       "tex": "\\prod_{k=0}^{n-1}\\cos2^{k}\\theta=\\frac{\\sin2^{n}\\theta}{2^{n}\\sin\\theta}"
+      },
+      {
+       "label": "Sum of sines",
+       "tex": "\\sum_{k=1}^{n}\\sin k\\theta=\\frac{\\sin\\frac{n\\theta}{2}\\sin\\frac{(n+1)\\theta}{2}}{\\sin\\frac\\theta2}"
+      },
+      {
+       "label": "Sum of cosines",
+       "tex": "\\sum_{k=1}^{n}\\cos k\\theta=\\frac{\\sin\\frac{n\\theta}{2}\\cos\\frac{(n+1)\\theta}{2}}{\\sin\\frac\\theta2}"
+      }
+     ],
+     "subtopic": "double-half",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "cofunction",
+   "title": "Co-function identities",
+   "cards": [
+    {
+     "id": "trigonometry.cf-main",
+     "title": "Co-function pairs",
+     "info": "Complementary angles: $\\theta+(90^\\circ-\\theta)=90^\\circ$.",
+     "formulas": [
+      {
+       "label": "Sine and cosine",
+       "tex": "\\sin\\theta=\\cos(90^\\circ-\\theta),\\quad\\cos\\theta=\\sin(90^\\circ-\\theta)"
+      },
+      {
+       "label": "Tangent and cotangent",
+       "tex": "\\tan\\theta=\\cot(90^\\circ-\\theta),\\quad\\cot\\theta=\\tan(90^\\circ-\\theta)"
+      },
+      {
+       "label": "Secant and cosecant",
+       "tex": "\\sec\\theta=\\csc(90^\\circ-\\theta),\\quad\\csc\\theta=\\sec(90^\\circ-\\theta)"
+      }
+     ],
+     "example": {
+      "q": "sin 70° in terms of cos",
+      "a": "cos 20°."
+     },
+     "subtopic": "cofunction",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.cf-rad",
+     "title": "In radians",
+     "info": "Same identities with $\\pi/2$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin\\left(\\tfrac\\pi2-x\\right)=\\cos x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\left(\\tfrac\\pi2-x\\right)=\\sin x"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\left(\\tfrac\\pi2-x\\right)=\\cot x"
+      }
+     ],
+     "subtopic": "cofunction",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.cf-shift",
+     "title": "Quarter-turn shifts",
+     "info": "Add or subtract $\\pi/2$ or $3\\pi/2$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin\\left(x+\\tfrac\\pi2\\right)=\\cos x,\\;\\sin\\left(x+\\tfrac{3\\pi}2\\right)=-\\cos x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\left(x+\\tfrac\\pi2\\right)=-\\sin x,\\;\\cos\\left(x+\\tfrac{3\\pi}2\\right)=\\sin x"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\left(x+\\tfrac\\pi2\\right)=-\\cot x"
+      }
+     ],
+     "subtopic": "cofunction",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "law-tangents",
+   "title": "Law of tangents",
+   "cards": [
+    {
+     "id": "trigonometry.lt-main",
+     "title": "Law of tangents",
+     "info": "Sides $a,b$ opposite angles $A,B$.",
+     "formulas": [
+      {
+       "label": "Law",
+       "tex": "\\frac{a-b}{a+b}=\\frac{\\tan\\frac{A-B}{2}}{\\tan\\frac{A+B}{2}}"
+      },
+      {
+       "label": "Half sum",
+       "tex": "\\frac{A+B}{2}=90^\\circ-\\frac C2"
+      }
+     ],
+     "example": {
+      "q": "a = 8, b = 5, C = 60°",
+      "a": "(A + B)/2 = 60°, tan((A−B)/2) = (3/13)·tan 60° ⇒ A − B ≈ 43.6°."
+     },
+     "subtopic": "law-tangents",
+     "formula_count": 2
+    },
+    {
+     "id": "trigonometry.lt-moll",
+     "title": "Mollweide's equations",
+     "info": "Check solutions of triangles.",
+     "formulas": [
+      {
+       "label": "First",
+       "tex": "\\frac{a+b}{c}=\\frac{\\cos\\frac{A-B}{2}}{\\sin\\frac C2}"
+      },
+      {
+       "label": "Second",
+       "tex": "\\frac{a-b}{c}=\\frac{\\sin\\frac{A-B}{2}}{\\cos\\frac C2}"
+      }
+     ],
+     "subtopic": "law-tangents",
+     "formula_count": 2
+    },
+    {
+     "id": "trigonometry.lt-half",
+     "title": "Half-angle tangents",
+     "info": "$s=\\frac{a+b+c}{2}$; $r$ is the inradius.",
+     "formulas": [
+      {
+       "label": "Tangent of half-angle",
+       "tex": "\\tan\\frac A2=\\sqrt{\\frac{(s-b)(s-c)}{s(s-a)}}=\\frac{r}{s-a}"
+      },
+      {
+       "label": "Product",
+       "tex": "\\tan\\tfrac A2\\tan\\tfrac B2+\\tan\\tfrac B2\\tan\\tfrac C2+\\tan\\tfrac C2\\tan\\tfrac A2=1"
+      }
+     ],
+     "subtopic": "law-tangents",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "trig-sub",
+   "title": "Trig substitutions",
+   "cards": [
+    {
+     "id": "trigonometry.ts-rad",
+     "title": "Substitutions for radicals",
+     "info": "Remove square roots using a right triangle.",
+     "formulas": [
+      {
+       "label": "$\\sqrt{a^2-x^2}$",
+       "tex": "x=a\\sin\\theta\\Rightarrow\\sqrt{a^{2}-x^{2}}=a\\cos\\theta"
+      },
+      {
+       "label": "$\\sqrt{a^2+x^2}$",
+       "tex": "x=a\\tan\\theta\\Rightarrow\\sqrt{a^{2}+x^{2}}=a\\sec\\theta"
+      },
+      {
+       "label": "$\\sqrt{x^2-a^2}$",
+       "tex": "x=a\\sec\\theta\\Rightarrow\\sqrt{x^{2}-a^{2}}=a\\tan\\theta"
+      },
+      {
+       "label": "Differentials",
+       "tex": "dx=a\\cos\\theta\\,d\\theta,\\;a\\sec^{2}\\theta\\,d\\theta,\\;a\\sec\\theta\\tan\\theta\\,d\\theta"
+      }
+     ],
+     "subtopic": "trig-sub",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.ts-int",
+     "title": "Resulting integrals",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Arcsine",
+       "tex": "\\int\\frac{dx}{\\sqrt{a^{2}-x^{2}}}=\\arcsin\\frac xa+C"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\int\\frac{dx}{a^{2}+x^{2}}=\\frac1a\\arctan\\frac xa+C"
+      },
+      {
+       "label": "Arcsecant",
+       "tex": "\\int\\frac{dx}{x\\sqrt{x^{2}-a^{2}}}=\\frac1a\\operatorname{arcsec}\\left|\\frac xa\\right|+C"
+      },
+      {
+       "label": "Area of a circle",
+       "tex": "\\int\\sqrt{a^{2}-x^{2}}\\,dx=\\tfrac x2\\sqrt{a^{2}-x^{2}}+\\tfrac{a^{2}}2\\arcsin\\tfrac xa+C"
+      }
+     ],
+     "subtopic": "trig-sub",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.ts-half",
+     "title": "Rational functions of $\\sin x,\\cos x$",
+     "info": "Weierstrass substitution $t=\\tan\\frac x2$.",
+     "formulas": [
+      {
+       "label": "Substitution",
+       "tex": "\\sin x=\\tfrac{2t}{1+t^{2}},\\;\\cos x=\\tfrac{1-t^{2}}{1+t^{2}},\\;dx=\\tfrac{2dt}{1+t^{2}}"
+      },
+      {
+       "label": "Example",
+       "tex": "\\int\\frac{dx}{1+\\cos x}=\\tan\\frac x2+C"
+      }
+     ],
+     "subtopic": "trig-sub",
+     "formula_count": 2
+    },
+    {
+     "id": "trigonometry.ts-hyp",
+     "title": "Hyperbolic substitutions",
+     "info": "Alternatives.",
+     "formulas": [
+      {
+       "label": "$\\sqrt{x^2+a^2}$",
+       "tex": "x=a\\sinh u\\Rightarrow\\sqrt{x^{2}+a^{2}}=a\\cosh u"
+      },
+      {
+       "label": "$\\sqrt{x^2-a^2}$",
+       "tex": "x=a\\cosh u\\Rightarrow\\sqrt{x^{2}-a^{2}}=a\\sinh u"
+      },
+      {
+       "label": "Integral",
+       "tex": "\\int\\frac{dx}{\\sqrt{x^{2}+a^{2}}}=\\operatorname{arsinh}\\frac xa+C"
+      }
+     ],
+     "subtopic": "trig-sub",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "inv-hyper",
+   "title": "Inverse hyperbolic functions",
+   "cards": [
+    {
+     "id": "trigonometry.ih-log",
+     "title": "Logarithmic forms",
+     "info": "Defined from the exponential function.",
+     "formulas": [
+      {
+       "label": "arsinh",
+       "tex": "\\operatorname{arsinh}x=\\ln\\left(x+\\sqrt{x^{2}+1}\\right)"
+      },
+      {
+       "label": "arcosh",
+       "tex": "\\operatorname{arcosh}x=\\ln\\left(x+\\sqrt{x^{2}-1}\\right),\\;x\\ge1"
+      },
+      {
+       "label": "artanh",
+       "tex": "\\operatorname{artanh}x=\\tfrac12\\ln\\frac{1+x}{1-x},\\;|x|<1"
+      },
+      {
+       "label": "arcoth",
+       "tex": "\\operatorname{arcoth}x=\\tfrac12\\ln\\frac{x+1}{x-1},\\;|x|>1"
+      }
+     ],
+     "subtopic": "inv-hyper",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.ih-dom",
+     "title": "Domains and ranges",
+     "info": "One-to-one pieces.",
+     "formulas": [
+      {
+       "label": "arsinh",
+       "tex": "\\text{domain }\\mathbb R,\\;\\text{range }\\mathbb R"
+      },
+      {
+       "label": "arcosh",
+       "tex": "\\text{domain }[1,\\infty),\\;\\text{range }[0,\\infty)"
+      },
+      {
+       "label": "artanh",
+       "tex": "\\text{domain }(-1,1),\\;\\text{range }\\mathbb R"
+      }
+     ],
+     "subtopic": "inv-hyper",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.ih-calc",
+     "title": "Derivatives and integrals",
+     "info": "Calculus.",
+     "formulas": [
+      {
+       "label": "arsinh",
+       "tex": "\\frac{d}{dx}\\operatorname{arsinh}x=\\frac1{\\sqrt{x^{2}+1}}"
+      },
+      {
+       "label": "arcosh",
+       "tex": "\\frac{d}{dx}\\operatorname{arcosh}x=\\frac1{\\sqrt{x^{2}-1}}"
+      },
+      {
+       "label": "artanh",
+       "tex": "\\frac{d}{dx}\\operatorname{artanh}x=\\frac1{1-x^{2}}"
+      },
+      {
+       "label": "Integral",
+       "tex": "\\int\\frac{dx}{a^{2}-x^{2}}=\\frac1a\\operatorname{artanh}\\frac xa+C\\;(|x|<a)"
+      }
+     ],
+     "subtopic": "inv-hyper",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.ih-sech",
+     "title": "Reciprocal forms",
+     "info": "Others.",
+     "formulas": [
+      {
+       "label": "arsech",
+       "tex": "\\operatorname{arsech}x=\\ln\\frac{1+\\sqrt{1-x^{2}}}{x},\\;0<x\\le1"
+      },
+      {
+       "label": "arcsch",
+       "tex": "\\operatorname{arcsch}x=\\ln\\left(\\frac1x+\\frac{\\sqrt{1+x^{2}}}{|x|}\\right),\\;x\\ne0"
+      },
+      {
+       "label": "Relation",
+       "tex": "\\operatorname{arsech}x=\\operatorname{arcosh}\\tfrac1x"
+      }
+     ],
+     "subtopic": "inv-hyper",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "bearings",
+   "title": "Bearings and navigation",
+   "cards": [
+    {
+     "id": "trigonometry.bn-def",
+     "title": "Bearings",
+     "info": "Measured clockwise from north, written with three digits.",
+     "formulas": [
+      {
+       "label": "Cardinal",
+       "tex": "N=000^\\circ,\\;E=090^\\circ,\\;S=180^\\circ,\\;W=270^\\circ"
+      },
+      {
+       "label": "Back bearing",
+       "tex": "\\text{back}=\\text{bearing}\\pm180^\\circ"
+      },
+      {
+       "label": "Intermediate",
+       "tex": "NE=045^\\circ,\\;SE=135^\\circ,\\;SW=225^\\circ,\\;NW=315^\\circ"
+      }
+     ],
+     "example": {
+      "q": "Back bearing of 065°",
+      "a": "065° + 180° = 245°."
+     },
+     "subtopic": "bearings",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.bn-comp",
+     "title": "Components of a journey",
+     "info": "Distance $d$ on bearing $\\theta$.",
+     "formulas": [
+      {
+       "label": "Northing",
+       "tex": "\\Delta N=d\\cos\\theta"
+      },
+      {
+       "label": "Easting",
+       "tex": "\\Delta E=d\\sin\\theta"
+      },
+      {
+       "label": "Distance back",
+       "tex": "d=\\sqrt{\\Delta N^{2}+\\Delta E^{2}}"
+      },
+      {
+       "label": "Bearing from components",
+       "tex": "\\theta=\\operatorname{atan2}(\\Delta E,\\Delta N)\\;(\\bmod360^\\circ)"
+      }
+     ],
+     "example": {
+      "q": "20 km on 060°",
+      "a": "East 17.3 km, north 10 km."
+     },
+     "subtopic": "bearings",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.bn-tri",
+     "title": "Triangles on a map",
+     "info": "Use the cosine and sine laws.",
+     "formulas": [
+      {
+       "label": "Distance between two points",
+       "tex": "c^{2}=a^{2}+b^{2}-2ab\\cos C"
+      },
+      {
+       "label": "Angle at the turn",
+       "tex": "\\text{interior angle}=180^\\circ-\\text{change of bearing}"
+      },
+      {
+       "label": "Alternate angles",
+       "tex": "\\text{north lines are parallel, so alternate angles are equal}"
+      }
+     ],
+     "subtopic": "bearings",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.bn-units",
+     "title": "Navigation units",
+     "info": "Marine and air.",
+     "formulas": [
+      {
+       "label": "Nautical mile",
+       "tex": "1\\text{ nmi}=1852\\text{ m}"
+      },
+      {
+       "label": "Knot",
+       "tex": "1\\text{ kn}=1\\text{ nmi/h}=1.852\\text{ km/h}"
+      },
+      {
+       "label": "Latitude",
+       "tex": "1^\\circ\\text{ of latitude}=60\\text{ nmi}"
+      },
+      {
+       "label": "Distance",
+       "tex": "d=\\text{speed}\\times\\text{time}"
+      }
+     ],
+     "subtopic": "bearings",
+     "formula_count": 4
+    },
+    {
+     "id": "trigonometry.bn-wind",
+     "title": "Wind and current",
+     "info": "Vector triangle for aircraft or ships.",
+     "formulas": [
+      {
+       "label": "Ground velocity",
+       "tex": "\\vec v_g=\\vec v_a+\\vec v_w"
+      },
+      {
+       "label": "Magnitude",
+       "tex": "v_g^{2}=v_a^{2}+v_w^{2}+2v_av_w\\cos\\gamma"
+      },
+      {
+       "label": "Drift angle",
+       "tex": "\\sin\\delta=\\frac{v_w\\sin\\gamma}{v_g}"
+      }
+     ],
+     "subtopic": "bearings",
+     "formula_count": 3
+    },
+    {
+     "id": "trigonometry.bn-great",
+     "title": "Great-circle distance",
+     "info": "Latitudes $\\varphi_1,\\varphi_2$ and longitude difference $\\Delta\\lambda$; Earth radius $R\\approx6371$ km.",
+     "formulas": [
+      {
+       "label": "Spherical law of cosines",
+       "tex": "d=R\\arccos\\!\\big(\\sin\\varphi_1\\sin\\varphi_2+\\cos\\varphi_1\\cos\\varphi_2\\cos\\Delta\\lambda\\big)"
+      },
+      {
+       "label": "Haversine",
+       "tex": "d=2R\\arcsin\\sqrt{\\sin^{2}\\tfrac{\\Delta\\varphi}2+\\cos\\varphi_1\\cos\\varphi_2\\sin^{2}\\tfrac{\\Delta\\lambda}2}"
+      }
+     ],
+     "subtopic": "bearings",
+     "formula_count": 2
+    }
+   ]
+  }
+ ]
+}

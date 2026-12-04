@@ -1,0 +1,2885 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "statistics",
+  "title": "Statistics"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 22,
+  "cards": 88,
+  "formulas": 440
+ },
+ "subtopics": [
+  {
+   "id": "descriptive-statistics",
+   "title": "Descriptive statistics",
+   "cards": [
+    {
+     "id": "statistics.descriptive-statistics-1",
+     "title": "Grouped frequency summaries",
+     "info": "For class i, $f_{i}$ is its frequency, $m_{i}$ its midpoint, and N is the total frequency.",
+     "formulas": [
+      {
+       "label": "Total frequency",
+       "tex": "N=\\sum_{i=1}^{k}f_i"
+      },
+      {
+       "label": "Relative frequency",
+       "tex": "h_i=\\frac{f_i}{N}"
+      },
+      {
+       "label": "Cumulative frequency",
+       "tex": "F_j=\\sum_{i=1}^{j}f_i"
+      },
+      {
+       "label": "Cumulative relative frequency",
+       "tex": "H_j=\\sum_{i=1}^{j}h_i"
+      },
+      {
+       "label": "Grouped-data mean",
+       "tex": "\\bar x_g=\\frac{\\sum_{i=1}^{k}f_im_i}{N}"
+      }
+     ],
+     "subtopic": "descriptive-statistics",
+     "formula_count": 5,
+     "example": {
+      "q": "A grouped table has frequencies 2, 3, 5 and midpoints 10, 20, 30. Find its estimated mean.",
+      "a": "$\\bar x_g=(2\\cdot10+3\\cdot20+5\\cdot30)/10=23$."
+     }
+    },
+    {
+     "id": "statistics.descriptive-statistics-2",
+     "title": "Measures of spread and shape",
+     "info": "Here $x_{i}$ are observations, c is the chosen centre, and n is the sample size.",
+     "formulas": [
+      {
+       "label": "Range",
+       "tex": "R=x_{\\max}-x_{\\min}"
+      },
+      {
+       "label": "Midrange",
+       "tex": "M_r=\\frac{x_{\\max}+x_{\\min}}{2}"
+      },
+      {
+       "label": "Mean absolute deviation",
+       "tex": "MAD=\\frac1n\\sum_{i=1}^{n}|x_i-c|"
+      },
+      {
+       "label": "Third central moment",
+       "tex": "\\mu_3=\\frac1n\\sum_{i=1}^{n}(x_i-\\bar x)^3"
+      },
+      {
+       "label": "Moment skewness",
+       "tex": "\\gamma_1=\\frac{\\mu_3}{\\mu_2^{3/2}}"
+      }
+     ],
+     "subtopic": "descriptive-statistics",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.descriptive-statistics-3",
+     "title": "Standardized summaries and shape",
+     "info": "$Q_{1}$ and $Q_{3}$ denote quartiles, s is sample standard deviation, and the coefficient of variation is most interpretable for a positive mean.",
+     "formulas": [
+      {
+       "label": "Coefficient of variation",
+       "tex": "CV=\\frac{s}{\\bar x}\\times100\\%"
+      },
+      {
+       "label": "Quartile coefficient of dispersion",
+       "tex": "QD_c=\\frac{Q_3-Q_1}{Q_3+Q_1}"
+      },
+      {
+       "label": "Bowley skewness",
+       "tex": "S_B=\\frac{Q_3+Q_1-2Q_2}{Q_3-Q_1}"
+      },
+      {
+       "label": "Excess kurtosis",
+       "tex": "\\gamma_2=\\frac{\\mu_4}{\\mu_2^2}-3"
+      },
+      {
+       "label": "Five-number summary",
+       "tex": "(x_{\\min},Q_1,Q_2,Q_3,x_{\\max})"
+      }
+     ],
+     "subtopic": "descriptive-statistics",
+     "formula_count": 5,
+     "example": {
+      "q": "If $s=4$ and $\\bar x=20$, calculate the coefficient of variation.",
+      "a": "$CV=(4/20)\\times100\\%=20\\%$."
+     }
+    },
+    {
+     "id": "statistics.descriptive-statistics-4",
+     "title": "Weighted and grouped displays",
+     "info": "$w_{i}$ are nonnegative weights; class width is $c_{i}$ and density is used for unequal bins.",
+     "formulas": [
+      {
+       "label": "Weighted mean",
+       "tex": "\\bar x_w=\\frac{\\sum_{i=1}^{n}w_ix_i}{\\sum_{i=1}^{n}w_i}"
+      },
+      {
+       "label": "Weighted proportion",
+       "tex": "\\hat p_w=\\frac{\\sum_iw_iI_i}{\\sum_iw_i}"
+      },
+      {
+       "label": "Class width",
+       "tex": "c_i=b_i-a_i"
+      },
+      {
+       "label": "Histogram density",
+       "tex": "d_i=\\frac{f_i}{c_i}"
+      },
+      {
+       "label": "Area of a histogram bar",
+       "tex": "A_i=d_ic_i=f_i"
+      }
+     ],
+     "subtopic": "descriptive-statistics",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "probability",
+   "title": "Probability",
+   "cards": [
+    {
+     "id": "statistics.probability-1",
+     "title": "Axioms and event bounds",
+     "info": "Ω is the sample space, ∅ is the impossible event, and A is an event.",
+     "formulas": [
+      {
+       "label": "Nonnegativity",
+       "tex": "P(A)\\ge0"
+      },
+      {
+       "label": "Normalization",
+       "tex": "P(\\Omega)=1"
+      },
+      {
+       "label": "Impossible event",
+       "tex": "P(\\varnothing)=0"
+      },
+      {
+       "label": "Monotonicity",
+       "tex": "A\\subseteq B\\Rightarrow P(A)\\le P(B)"
+      },
+      {
+       "label": "Countable additivity",
+       "tex": "P\\left(\\bigcup_iA_i\\right)=\\sum_iP(A_i)\\quad\\text{for disjoint }A_i"
+      }
+     ],
+     "subtopic": "probability",
+     "formula_count": 5,
+     "example": {
+      "q": "A fair die has six outcomes. What is the probability of rolling a 5?",
+      "a": "$P(\\{5\\})=1/6$."
+     }
+    },
+    {
+     "id": "statistics.probability-2",
+     "title": "Operations on events",
+     "info": "$A$ and $B$ are events in $\\Omega$; $A\\setminus B$ means outcomes in $A$ but not $B$.",
+     "formulas": [
+      {
+       "label": "Complement",
+       "tex": "P(A^c)=1-P(A)"
+      },
+      {
+       "label": "Difference",
+       "tex": "P(A\\setminus B)=P(A)-P(A\\cap B)"
+      },
+      {
+       "label": "Union of two events",
+       "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+      },
+      {
+       "label": "Disjoint union",
+       "tex": "A\\cap B=\\varnothing\\Rightarrow P(A\\cup B)=P(A)+P(B)"
+      },
+      {
+       "label": "Three-event inclusion-exclusion",
+       "tex": "P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(A\\cap B)-P(A\\cap C)-P(B\\cap C)+P(A\\cap B\\cap C)"
+      }
+     ],
+     "subtopic": "probability",
+     "formula_count": 5,
+     "example": {
+      "q": "If disjoint events have $P(A)=0.5$ and $P(B)=0.4$, find $P(A\\cup B)$.",
+      "a": "$P(A\\cup B)=0.5+0.4=0.9$."
+     }
+    },
+    {
+     "id": "statistics.probability-3",
+     "title": "Conditional probability and chains",
+     "info": "P(B)>0 is required for conditioning on B; the chain rule applies to nested intersections.",
+     "formulas": [
+      {
+       "label": "Conditional probability",
+       "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+      },
+      {
+       "label": "Multiplication rule",
+       "tex": "P(A\\cap B)=P(A\\mid B)P(B)"
+      },
+      {
+       "label": "Three-event chain rule",
+       "tex": "P(A\\cap B\\cap C)=P(A)P(B\\mid A)P(C\\mid A\\cap B)"
+      },
+      {
+       "label": "Independence condition",
+       "tex": "P(A\\cap B)=P(A)P(B)"
+      },
+      {
+       "label": "Conditional independence",
+       "tex": "P(A\\cap B\\mid C)=P(A\\mid C)P(B\\mid C)"
+      }
+     ],
+     "subtopic": "probability",
+     "formula_count": 5,
+     "example": {
+      "q": "If $P(A\\cap B)=0.18$ and $P(B)=0.3$, find $P(A\\mid B)$.",
+      "a": "$P(A\\mid B)=0.18/0.3=0.6$."
+     }
+    },
+    {
+     "id": "statistics.probability-4",
+     "title": "Bounds and partitions",
+     "info": "The events $B_{i}$ form a partition when they are mutually exclusive and their union is Ω.",
+     "formulas": [
+      {
+       "label": "Union bound",
+       "tex": "P\\left(\\bigcup_{i=1}^{n}A_i\\right)\\le\\sum_{i=1}^{n}P(A_i)"
+      },
+      {
+       "label": "Fréchet lower bound",
+       "tex": "P(A\\cap B)\\ge\\max(0,P(A)+P(B)-1)"
+      },
+      {
+       "label": "Fréchet upper bound",
+       "tex": "P(A\\cap B)\\le\\min(P(A),P(B))"
+      },
+      {
+       "label": "Partition sum",
+       "tex": "\\sum_{i=1}^{k}P(B_i)=1"
+      },
+      {
+       "label": "Total probability",
+       "tex": "P(A)=\\sum_{i=1}^{k}P(A\\mid B_i)P(B_i)"
+      }
+     ],
+     "subtopic": "probability",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "combinatorics",
+   "title": "Combinatorics",
+   "cards": [
+    {
+     "id": "statistics.combinatorics-1",
+     "title": "Factorials and ordered selections",
+     "info": "n is a nonnegative integer; r objects are selected from n distinct objects.",
+     "formulas": [
+      {
+       "label": "Factorial",
+       "tex": "n!=n(n-1)\\cdots2\\cdot1"
+      },
+      {
+       "label": "Zero factorial",
+       "tex": "0!=1"
+      },
+      {
+       "label": "Arrangements of r objects",
+       "tex": "P(n,r)=\\frac{n!}{(n-r)!}"
+      },
+      {
+       "label": "Circular permutations",
+       "tex": "N_{\\text{circle}}=(n-1)!"
+      },
+      {
+       "label": "Permutations with repeated types",
+       "tex": "N=\\frac{n!}{n_1!n_2!\\cdots n_k!}"
+      }
+     ],
+     "subtopic": "combinatorics",
+     "formula_count": 5,
+     "example": {
+      "q": "How many ways can 3 distinct books be arranged from 5?",
+      "a": "$P(5,3)=5\\cdot4\\cdot3=60$."
+     }
+    },
+    {
+     "id": "statistics.combinatorics-2",
+     "title": "Unordered selections",
+     "info": "A combination ignores order; 0≤r≤n.",
+     "formulas": [
+      {
+       "label": "Combination count",
+       "tex": "\\binom nr=\\frac{n!}{r!(n-r)!}"
+      },
+      {
+       "label": "Symmetry",
+       "tex": "\\binom nr=\\binom n{n-r}"
+      },
+      {
+       "label": "Pascal recurrence",
+       "tex": "\\binom nr=\\binom{n-1}{r-1}+\\binom{n-1}{r}"
+      },
+      {
+       "label": "Sum of a binomial row",
+       "tex": "\\sum_{r=0}^{n}\\binom nr=2^n"
+      },
+      {
+       "label": "Vandermonde identity",
+       "tex": "\\sum_{k}\\binom rk\\binom s{n-k}=\\binom{r+s}{n}"
+      }
+     ],
+     "subtopic": "combinatorics",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.combinatorics-3",
+     "title": "Selections with repetition",
+     "info": "Types are distinguishable; repetition is allowed in multiset selections.",
+     "formulas": [
+      {
+       "label": "Multiset coefficient",
+       "tex": "\\left(\\!\\!\\binom nr\\!\\!\\right)=\\binom{n+r-1}{r}"
+      },
+      {
+       "label": "Nonnegative integer solutions",
+       "tex": "x_1+\\cdots+x_n=r\\Rightarrow\\binom{n+r-1}{r}"
+      },
+      {
+       "label": "Positive integer solutions",
+       "tex": "x_1+\\cdots+x_n=r,\\ x_i\\ge1\\Rightarrow\\binom{r-1}{n-1}"
+      },
+      {
+       "label": "Distributions into labelled boxes",
+       "tex": "N=\\binom{r+n-1}{n-1}"
+      },
+      {
+       "label": "Binomial theorem",
+       "tex": "(x+y)^n=\\sum_{r=0}^{n}\\binom nr x^{n-r}y^r"
+      }
+     ],
+     "subtopic": "combinatorics",
+     "formula_count": 5,
+     "example": {
+      "q": "How many nonnegative solutions satisfy $x_1+x_2+x_3=4$?",
+      "a": "$\\binom{4+3-1}{3-1}=\\binom62=15$."
+     }
+    },
+    {
+     "id": "statistics.combinatorics-4",
+     "title": "Special counting identities",
+     "info": "These identities count arrangements, subsets, and mappings of finite labelled sets.",
+     "formulas": [
+      {
+       "label": "Derangements",
+       "tex": "!n=n!\\sum_{k=0}^{n}\\frac{(-1)^k}{k!}"
+      },
+      {
+       "label": "Subsets of an n-set",
+       "tex": "N_{\\text{subsets}}=2^n"
+      },
+      {
+       "label": "Mappings from m to n elements",
+       "tex": "N_{\\text{maps}}=n^m"
+      },
+      {
+       "label": "Injective mappings",
+       "tex": "N_{\\text{injective}}=\\frac{n!}{(n-m)!}\\quad(n\\ge m)"
+      },
+      {
+       "label": "Surjections by inclusion-exclusion",
+       "tex": "N_{\\text{onto}}=\\sum_{k=0}^{n}(-1)^k\\binom nk(n-k)^m"
+      }
+     ],
+     "subtopic": "combinatorics",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "distributions",
+   "title": "Distributions",
+   "cards": [
+    {
+     "id": "statistics.distributions-1",
+     "title": "Probability mass and density functions",
+     "info": "X is a random variable; $p_{X}$ is a PMF and $f_{X}$ is a PDF.",
+     "formulas": [
+      {
+       "label": "PMF normalization",
+       "tex": "\\sum_xp_X(x)=1"
+      },
+      {
+       "label": "PMF event probability",
+       "tex": "P(X\\in A)=\\sum_{x\\in A}p_X(x)"
+      },
+      {
+       "label": "PDF normalization",
+       "tex": "\\int_{-\\infty}^{\\infty}f_X(x)\\,dx=1"
+      },
+      {
+       "label": "PDF interval probability",
+       "tex": "P(a<X\\le b)=\\int_a^bf_X(x)\\,dx"
+      },
+      {
+       "label": "CDF definition",
+       "tex": "F_X(x)=P(X\\le x)"
+      }
+     ],
+     "subtopic": "distributions",
+     "formula_count": 5,
+     "example": {
+      "q": "A discrete variable has probabilities 0.2, 0.5 and 0.3. Their total is 1.",
+      "a": "$0.2+0.5+0.3=1$."
+     }
+    },
+    {
+     "id": "statistics.distributions-2",
+     "title": "Cumulative distributions and quantiles",
+     "info": "$F_{X}$ is the cumulative distribution function; $q_{p}$ is a p-quantile.",
+     "formulas": [
+      {
+       "label": "CDF monotonicity",
+       "tex": "x_1\\le x_2\\Rightarrow F_X(x_1)\\le F_X(x_2)"
+      },
+      {
+       "label": "CDF right continuity",
+       "tex": "\\lim_{h\\downarrow0}F_X(x+h)=F_X(x)"
+      },
+      {
+       "label": "CDF left limit",
+       "tex": "F_X(x^-)=P(X<x)"
+      },
+      {
+       "label": "Quantile definition",
+       "tex": "q_p=\\inf\\{x:F_X(x)\\ge p\\}"
+      },
+      {
+       "label": "Survival function",
+       "tex": "S_X(x)=1-F_X(x)"
+      }
+     ],
+     "subtopic": "distributions",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.distributions-3",
+     "title": "Moments and transformations",
+     "info": "E denotes expectation; g(X) is a measurable transformation of X.",
+     "formulas": [
+      {
+       "label": "Expectation of a discrete transform",
+       "tex": "E[g(X)]=\\sum_xg(x)p_X(x)"
+      },
+      {
+       "label": "Expectation of a continuous transform",
+       "tex": "E[g(X)]=\\int_{-\\infty}^{\\infty}g(x)f_X(x)\\,dx"
+      },
+      {
+       "label": "Linearity of expectation",
+       "tex": "E[aX+bY+c]=aE[X]+bE[Y]+c"
+      },
+      {
+       "label": "Variance shift-scale rule",
+       "tex": "\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)"
+      },
+      {
+       "label": "Covariance under scaling",
+       "tex": "\\operatorname{Cov}(aX,bY)=ab\\operatorname{Cov}(X,Y)"
+      }
+     ],
+     "subtopic": "distributions",
+     "formula_count": 5,
+     "example": {
+      "q": "If $E[X]=4$, then $E[3X+2]=14$.",
+      "a": "$3(4)+2=14$."
+     }
+    },
+    {
+     "id": "statistics.distributions-4",
+     "title": "Generating functions and sums",
+     "info": "$M_{X}$ is an MGF when it exists near zero; independent variables are denoted X and Y.",
+     "formulas": [
+      {
+       "label": "Moment generating function",
+       "tex": "M_X(t)=E[e^{tX}]"
+      },
+      {
+       "label": "Moments from MGF",
+       "tex": "E[X^r]=M_X^{(r)}(0)"
+      },
+      {
+       "label": "Independent-sum MGF",
+       "tex": "M_{X+Y}(t)=M_X(t)M_Y(t)"
+      },
+      {
+       "label": "Independent-sum expectation",
+       "tex": "E[X+Y]=E[X]+E[Y]"
+      },
+      {
+       "label": "Independent-sum variance",
+       "tex": "\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)"
+      }
+     ],
+     "subtopic": "distributions",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "regression",
+   "title": "Regression",
+   "cards": [
+    {
+     "id": "statistics.regression-1",
+     "title": "Regression model structure",
+     "info": "Y is the response, X contains predictors, and ε is a random error term.",
+     "formulas": [
+      {
+       "label": "General regression model",
+       "tex": "Y_i=m(\\mathbf x_i;\\boldsymbol\\beta)+\\varepsilon_i"
+      },
+      {
+       "label": "Zero conditional error mean",
+       "tex": "E[\\varepsilon_i\\mid\\mathbf x_i]=0"
+      },
+      {
+       "label": "Conditional response mean",
+       "tex": "E[Y_i\\mid\\mathbf x_i]=m(\\mathbf x_i;\\boldsymbol\\beta)"
+      },
+      {
+       "label": "Conditional variance",
+       "tex": "\\operatorname{Var}(Y_i\\mid\\mathbf x_i)=\\sigma_i^2"
+      },
+      {
+       "label": "Additive error decomposition",
+       "tex": "Y_i=\\widehat Y_i+e_i"
+      }
+     ],
+     "subtopic": "regression",
+     "formula_count": 5,
+     "example": {
+      "q": "If a fitted value is 12 and its residual is 2, the observed response is 14.",
+      "a": "$Y=\\widehat Y+e=12+2=14$."
+     }
+    },
+    {
+     "id": "statistics.regression-2",
+     "title": "Residual analysis",
+     "info": "$y_i$ is observed, $\\hat y_i$ is fitted, and $e_i$ is the residual.",
+     "formulas": [
+      {
+       "label": "Residual",
+       "tex": "e_i=y_i-\\widehat y_i"
+      },
+      {
+       "label": "Residual sum of squares",
+       "tex": "SSE=\\sum_{i=1}^{n}e_i^2"
+      },
+      {
+       "label": "Mean squared error",
+       "tex": "MSE=\\frac{SSE}{n-p}"
+      },
+      {
+       "label": "Residual standard error",
+       "tex": "RSE=\\sqrt{MSE}"
+      },
+      {
+       "label": "Mean absolute error",
+       "tex": "MAE=\\frac1n\\sum_{i=1}^{n}|e_i|"
+      }
+     ],
+     "subtopic": "regression",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.regression-3",
+     "title": "Model fit and comparison",
+     "info": "SST is total sum of squares, p counts fitted parameters, and n is sample size.",
+     "formulas": [
+      {
+       "label": "Total sum of squares",
+       "tex": "SST=\\sum_{i=1}^{n}(y_i-\\bar y)^2"
+      },
+      {
+       "label": "Coefficient of determination",
+       "tex": "R^2=1-\\frac{SSE}{SST}"
+      },
+      {
+       "label": "Adjusted coefficient of determination",
+       "tex": "R_{adj}^2=1-(1-R^2)\\frac{n-1}{n-p}"
+      },
+      {
+       "label": "Akaike information criterion",
+       "tex": "AIC=2p-2\\ln(\\widehat L)"
+      },
+      {
+       "label": "Bayesian information criterion",
+       "tex": "BIC=p\\ln n-2\\ln(\\widehat L)"
+      }
+     ],
+     "subtopic": "regression",
+     "formula_count": 5,
+     "example": {
+      "q": "If $SSE=20$ and $SST=100$, the coefficient of determination is $0.8$.",
+      "a": "$R^2=1-20/100=0.8$."
+     }
+    },
+    {
+     "id": "statistics.regression-4",
+     "title": "Regression assumptions and influence",
+     "info": "$h_{ii}$ is leverage, Cook's D is influence, and X is the design matrix.",
+     "formulas": [
+      {
+       "label": "Hat matrix",
+       "tex": "H=X(X^TX)^{-1}X^T"
+      },
+      {
+       "label": "Fitted response vector",
+       "tex": "\\widehat{\\mathbf y}=H\\mathbf y"
+      },
+      {
+       "label": "Leverage sum",
+       "tex": "\\sum_{i=1}^{n}h_{ii}=p"
+      },
+      {
+       "label": "Cook's distance",
+       "tex": "D_i=\\frac{e_i^2}{pMSE}\\frac{h_{ii}}{(1-h_{ii})^2}"
+      },
+      {
+       "label": "Variance inflation factor",
+       "tex": "VIF_j=\\frac{1}{1-R_j^2}"
+      }
+     ],
+     "subtopic": "regression",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "hypothesis-testing",
+   "title": "Hypothesis testing",
+   "cards": [
+    {
+     "id": "statistics.hypothesis-testing-1",
+     "title": "Hypotheses and decision errors",
+     "info": "$H_{0}$ is the null, $H_{1}$ the alternative, and α is the test size.",
+     "formulas": [
+      {
+       "label": "Type I error probability",
+       "tex": "P(\\text{reject }H_0\\mid H_0\\text{ true})=\\alpha"
+      },
+      {
+       "label": "Type II error probability",
+       "tex": "P(\\text{retain }H_0\\mid H_1\\text{ true})=\\beta"
+      },
+      {
+       "label": "Power",
+       "tex": "\\text{Power}=1-\\beta"
+      },
+      {
+       "label": "Significance complement",
+       "tex": "P(\\text{no Type I error})=1-\\alpha"
+      },
+      {
+       "label": "Critical-region size",
+       "tex": "P_{H_0}(T\\in\\mathcal C)=\\alpha"
+      }
+     ],
+     "subtopic": "hypothesis-testing",
+     "formula_count": 5,
+     "example": {
+      "q": "A test has $\\beta=0.2$. Its power is $0.8$.",
+      "a": "$1-0.2=0.8$."
+     }
+    },
+    {
+     "id": "statistics.hypothesis-testing-2",
+     "title": "Test statistics and p-values",
+     "info": "T is a test statistic and $t_{obs}$ is its observed value under $H_{0}$.",
+     "formulas": [
+      {
+       "label": "Generic standardized statistic",
+       "tex": "T=\\frac{\\widehat\\theta-\\theta_0}{SE(\\widehat\\theta)}"
+      },
+      {
+       "label": "Upper-tail p-value",
+       "tex": "p=P_{H_0}(T\\ge t_{obs})"
+      },
+      {
+       "label": "Lower-tail p-value",
+       "tex": "p=P_{H_0}(T\\le t_{obs})"
+      },
+      {
+       "label": "Two-sided p-value",
+       "tex": "p=2P_{H_0}(T\\ge|t_{obs}|)"
+      },
+      {
+       "label": "Critical-value decision",
+       "tex": "|t_{obs}|>c_{\\alpha/2}\\Rightarrow\\text{reject }H_0"
+      }
+     ],
+     "subtopic": "hypothesis-testing",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.hypothesis-testing-3",
+     "title": "Likelihood ratio and score tests",
+     "info": "L is the likelihood, ℓ its log, and θ is a parameter vector.",
+     "formulas": [
+      {
+       "label": "Likelihood ratio statistic",
+       "tex": "\\Lambda=\\frac{\\sup_{\\theta\\in\\Theta_0}L(\\theta)}{\\sup_{\\theta\\in\\Theta}L(\\theta)}"
+      },
+      {
+       "label": "Deviance form",
+       "tex": "G^2=-2\\ln\\Lambda"
+      },
+      {
+       "label": "Wald statistic",
+       "tex": "W=(\\widehat\\theta-\\theta_0)^T\\widehat V^{-1}(\\widehat\\theta-\\theta_0)"
+      },
+      {
+       "label": "Score statistic",
+       "tex": "S=U(\\theta_0)^TI(\\theta_0)^{-1}U(\\theta_0)"
+      },
+      {
+       "label": "Log-likelihood",
+       "tex": "\\ell(\\theta)=\\sum_{i=1}^{n}\\ln f(X_i;\\theta)"
+      }
+     ],
+     "subtopic": "hypothesis-testing",
+     "formula_count": 5,
+     "example": {
+      "q": "For likelihood ratio $\\Lambda=0.5$, the deviance is $-2\\ln(0.5)\\approx1.386$.",
+      "a": "$G^2\\approx1.386$."
+     }
+    },
+    {
+     "id": "statistics.hypothesis-testing-4",
+     "title": "Test planning and sequential ideas",
+     "info": "α is the target false-positive rate; δ is a meaningful effect and σ is a planning SD.",
+     "formulas": [
+      {
+       "label": "Minimum detectable standardized effect",
+       "tex": "d=\\frac{\\delta}{\\sigma}"
+      },
+      {
+       "label": "Normal-approximation sample size",
+       "tex": "n\\approx\\left(\\frac{z_{1-\\alpha/2}+z_{1-\\beta}}{d}\\right)^2"
+      },
+      {
+       "label": "Familywise Bonferroni level",
+       "tex": "\\alpha_{\\text{per test}}=\\frac{\\alpha}{m}"
+      },
+      {
+       "label": "Šidák per-test level",
+       "tex": "\\alpha_s=1-(1-\\alpha)^{1/m}"
+      },
+      {
+       "label": "Likelihood ratio sequence",
+       "tex": "E_n=\\prod_{i=1}^{n}\\frac{f_1(X_i)}{f_0(X_i)}"
+      }
+     ],
+     "subtopic": "hypothesis-testing",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "confidence-intervals",
+   "title": "Confidence intervals",
+   "cards": [
+    {
+     "id": "statistics.confidence-intervals-1",
+     "title": "General interval construction",
+     "info": "θ is the target parameter; θ-hat is an estimator and SE is its standard error.",
+     "formulas": [
+      {
+       "label": "Confidence interval template",
+       "tex": "\\widehat\\theta\\pm c_{1-\\alpha/2}SE(\\widehat\\theta)"
+      },
+      {
+       "label": "Confidence level",
+       "tex": "P_\\theta(L(X)\\le\\theta\\le U(X))=1-\\alpha"
+      },
+      {
+       "label": "Margin of error",
+       "tex": "ME=c_{1-\\alpha/2}SE(\\widehat\\theta)"
+      },
+      {
+       "label": "Interval width",
+       "tex": "W=U(X)-L(X)"
+      },
+      {
+       "label": "One-sided lower bound",
+       "tex": "L=\\widehat\\theta-c_{1-\\alpha}SE(\\widehat\\theta)"
+      }
+     ],
+     "subtopic": "confidence-intervals",
+     "formula_count": 5,
+     "example": {
+      "q": "An estimate 50 with margin of error 3 gives interval [47, 53].",
+      "a": "$50\\pm3=[47,53]$."
+     }
+    },
+    {
+     "id": "statistics.confidence-intervals-2",
+     "title": "Intervals for a mean and paired differences",
+     "info": "$\\sigma$ is known for the $z$ interval; paired differences use $s_D$, while the independent-means $z$ interval assumes known $\\sigma_1$ and $\\sigma_2$.",
+     "formulas": [
+      {
+       "label": "Mean with known population SD",
+       "tex": "\\bar X\\pm z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt n}"
+      },
+      {
+       "label": "Mean with unknown SD",
+       "tex": "\\bar X\\pm t_{n-1,1-\\alpha/2}\\frac{s}{\\sqrt n}"
+      },
+      {
+       "label": "Paired mean difference",
+       "tex": "\\bar D\\pm t_{n-1,1-\\alpha/2}\\frac{s_D}{\\sqrt n}"
+      },
+      {
+       "label": "Difference of independent means",
+       "tex": "(\\bar X_1-\\bar X_2)\\pm z^*\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}"
+      },
+      {
+       "label": "Welch-Satterthwaite degrees of freedom",
+       "tex": "\\nu\\approx\\frac{(s_1^2/n_1+s_2^2/n_2)^2}{\\frac{(s_1^2/n_1)^2}{n_1-1}+\\frac{(s_2^2/n_2)^2}{n_2-1}}"
+      }
+     ],
+     "subtopic": "confidence-intervals",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.confidence-intervals-3",
+     "title": "Intervals for proportions and rates",
+     "info": "x is the number of successes, n the trial count, and p-hat=x/n.",
+     "formulas": [
+      {
+       "label": "Wald proportion interval",
+       "tex": "\\hat p\\pm z^*\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+      },
+      {
+       "label": "Wilson centre",
+       "tex": "\\frac{\\hat p+z^{*2}/(2n)}{1+z^{*2}/n}"
+      },
+      {
+       "label": "Wilson half-width",
+       "tex": "\\frac{z^*}{1+z^{*2}/n}\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}+\\frac{z^{*2}}{4n^2}}"
+      },
+      {
+       "label": "Poisson rate interval approximation",
+       "tex": "\\hat\\lambda\\pm z^*\\sqrt{\\frac{\\hat\\lambda}{T}}"
+      },
+      {
+       "label": "Log-scale ratio interval",
+       "tex": "\\exp\\left(\\ln\\widehat R\\pm z^*SE(\\ln\\widehat R)\\right)"
+      }
+     ],
+     "subtopic": "confidence-intervals",
+     "formula_count": 5,
+     "example": {
+      "q": "In 40 trials, 20 successes give $\\hat p=0.5$. The Wald standard error is about 0.0791.",
+      "a": "$\\sqrt{0.5(0.5)/40}\\approx0.0791$."
+     }
+    },
+    {
+     "id": "statistics.confidence-intervals-4",
+     "title": "Sample-size planning",
+     "info": "E is the target margin of error, z* the normal critical value, σ the known planning SD, N the population size, and p* a planning proportion.",
+     "formulas": [
+      {
+       "label": "Mean sample size",
+       "tex": "n=\\left(\\frac{z^*\\sigma}{E}\\right)^2"
+      },
+      {
+       "label": "Proportion sample size",
+       "tex": "n=\\frac{z^{*2}p^*(1-p^*)}{E^2}"
+      },
+      {
+       "label": "Conservative proportion size",
+       "tex": "n=\\frac{z^{*2}}{4E^2}"
+      },
+      {
+       "label": "Finite population correction",
+       "tex": "n_{FPC}=\\frac{n_0}{1+(n_0-1)/N}"
+      },
+      {
+       "label": "Rounding rule",
+       "tex": "n_{\\text{required}}=\\lceil n_{\\text{computed}}\\rceil"
+      }
+     ],
+     "subtopic": "confidence-intervals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "correlation",
+   "title": "Correlation",
+   "cards": [
+    {
+     "id": "statistics.correlation-1",
+     "title": "Pearson correlation",
+     "info": "$x_{i}$ and $y_{i}$ are paired observations; $s_{x}$ and $s_{y}$ are their sample SDs.",
+     "formulas": [
+      {
+       "label": "Pearson coefficient",
+       "tex": "r=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum_i(x_i-\\bar x)^2\\sum_i(y_i-\\bar y)^2}}"
+      },
+      {
+       "label": "Covariance identity",
+       "tex": "s_{xy}=\\frac{1}{n-1}\\sum_i(x_i-\\bar x)(y_i-\\bar y)"
+      },
+      {
+       "label": "Correlation from covariance",
+       "tex": "r=\\frac{s_{xy}}{s_xs_y}"
+      },
+      {
+       "label": "Correlation bounds",
+       "tex": "-1\\le r\\le1"
+      },
+      {
+       "label": "Perfect positive association",
+       "tex": "r=1\\Rightarrow y_i=a+bx_i,\\quad b>0"
+      }
+     ],
+     "subtopic": "correlation",
+     "formula_count": 5,
+     "example": {
+      "q": "If covariance is 6, $s_x=2$ and $s_y=3$, then $r=1$.",
+      "a": "$r=6/(2\\cdot3)=1$."
+     }
+    },
+    {
+     "id": "statistics.correlation-2",
+     "title": "Rank-based association",
+     "info": "$R_{i}$ and $S_{i}$ are ranks, $d_{i}$=$R_{i}$-$S_{i}$ without ties, and $N_{c}$ and $N_{d}$ count concordant and discordant pairs.",
+     "formulas": [
+      {
+       "label": "Spearman rank coefficient",
+       "tex": "r_s=1-\\frac{6\\sum_i d_i^2}{n(n^2-1)}"
+      },
+      {
+       "label": "Kendall coefficient",
+       "tex": "\\tau=\\frac{N_c-N_d}{\\binom n2}"
+      },
+      {
+       "label": "Concordance proportion",
+       "tex": "P_c=\\frac{N_c}{N_c+N_d}"
+      },
+      {
+       "label": "Discordance proportion",
+       "tex": "P_d=\\frac{N_d}{N_c+N_d}"
+      },
+      {
+       "label": "Kendall relation",
+       "tex": "\\tau=P_c-P_d"
+      }
+     ],
+     "subtopic": "correlation",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.correlation-3",
+     "title": "Partial and multiple correlation",
+     "info": "$r_{xy\\cdot z}$ controls for $z$; $R$ is the multiple correlation between response and fitted values.",
+     "formulas": [
+      {
+       "label": "Partial correlation",
+       "tex": "r_{xy\\cdot z}=\\frac{r_{xy}-r_{xz}r_{yz}}{\\sqrt{(1-r_{xz}^2)(1-r_{yz}^2)}}"
+      },
+      {
+       "label": "Multiple correlation coefficient",
+       "tex": "R=\\sqrt{R^2}"
+      },
+      {
+       "label": "Correlation matrix entry",
+       "tex": "R_{ij}=\\operatorname{Corr}(X_i,X_j)"
+      },
+      {
+       "label": "Determinant for three-variable matrix",
+       "tex": "\\det(R)=1+2r_{12}r_{13}r_{23}-r_{12}^2-r_{13}^2-r_{23}^2"
+      },
+      {
+       "label": "Fisher transform",
+       "tex": "z_r=\\frac12\\ln\\left(\\frac{1+r}{1-r}\\right)"
+      }
+     ],
+     "subtopic": "correlation",
+     "formula_count": 5,
+     "example": {
+      "q": "With $r=0$, the Fisher transform is 0.",
+      "a": "$z_r=\\frac12\\ln(1)=0$."
+     }
+    },
+    {
+     "id": "statistics.correlation-4",
+     "title": "Correlation inference",
+     "info": "For bivariate-normal data, r is the sample Pearson coefficient; n is the paired sample size and ν=n−2.",
+     "formulas": [
+      {
+       "label": "Test statistic for zero correlation",
+       "tex": "t=r\\sqrt{\\frac{n-2}{1-r^2}}"
+      },
+      {
+       "label": "Degrees of freedom",
+       "tex": "df=n-2"
+      },
+      {
+       "label": "Approximate Fisher standard error",
+       "tex": "SE(z_r)=\\frac1{\\sqrt{n-3}}"
+      },
+      {
+       "label": "Fisher interval on transformed scale",
+       "tex": "z_r\\pm z_{1-\\alpha/2}\\frac1{\\sqrt{n-3}}"
+      },
+      {
+       "label": "Back-transform",
+       "tex": "r=\\frac{e^{2z_r}-1}{e^{2z_r}+1}"
+      }
+     ],
+     "subtopic": "correlation",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "normal-distribution",
+   "title": "Normal distribution",
+   "cards": [
+    {
+     "id": "statistics.normal-distribution-1",
+     "title": "Normal density and standard form",
+     "info": "X is normal with mean μ and variance σ², where σ>0.",
+     "formulas": [
+      {
+       "label": "Normal probability density",
+       "tex": "f_X(x)=\\frac1{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}"
+      },
+      {
+       "label": "Standard normal density",
+       "tex": "\\phi(z)=\\frac1{\\sqrt{2\\pi}}e^{-z^2/2}"
+      },
+      {
+       "label": "Standardization",
+       "tex": "Z=\\frac{X-\\mu}{\\sigma}"
+      },
+      {
+       "label": "Normal CDF",
+       "tex": "\\Phi(z)=\\int_{-\\infty}^{z}\\phi(t)\\,dt"
+      },
+      {
+       "label": "Normal quantile",
+       "tex": "x_p=\\mu+\\sigma\\Phi^{-1}(p)"
+      }
+     ],
+     "subtopic": "normal-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "For $X\\sim N(10,4)$, where variance is 4, $x=12$ gives $z=1$.",
+      "a": "$z=(12-10)/2=1$."
+     }
+    },
+    {
+     "id": "statistics.normal-distribution-2",
+     "title": "Symmetry and empirical rule",
+     "info": "Φ is the standard normal CDF; symmetric intervals are centred at μ.",
+     "formulas": [
+      {
+       "label": "Symmetry",
+       "tex": "\\Phi(-z)=1-\\Phi(z)"
+      },
+      {
+       "label": "Central probability",
+       "tex": "P(|Z|\\le z)=2\\Phi(z)-1"
+      },
+      {
+       "label": "Within one SD",
+       "tex": "P(\\mu-\\sigma<X<\\mu+\\sigma)\\approx0.6827"
+      },
+      {
+       "label": "Within two SD",
+       "tex": "P(\\mu-2\\sigma<X<\\mu+2\\sigma)\\approx0.9545"
+      },
+      {
+       "label": "Within three SD",
+       "tex": "P(\\mu-3\\sigma<X<\\mu+3\\sigma)\\approx0.9973"
+      }
+     ],
+     "subtopic": "normal-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.normal-distribution-3",
+     "title": "Linear combinations and approximation",
+     "info": "The sums are independent normal variables; the sample-proportion approximation requires both np and n(1−p) to be sufficiently large.",
+     "formulas": [
+      {
+       "label": "Sum of independent normals",
+       "tex": "X+Y\\sim N(\\mu_X+\\mu_Y,\\sigma_X^2+\\sigma_Y^2)"
+      },
+      {
+       "label": "Scaled normal variable",
+       "tex": "aX+b\\sim N(a\\mu+b,a^2\\sigma^2)"
+      },
+      {
+       "label": "Mean of normal sample",
+       "tex": "\\bar X\\sim N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)"
+      },
+      {
+       "label": "Normal approximation to sample proportion",
+       "tex": "\\hat p\\approx N\\left(p,\\frac{p(1-p)}{n}\\right)"
+      },
+      {
+       "label": "Continuity correction",
+       "tex": "P(X\\le k)\\approx P(Y<k+0.5)"
+      }
+     ],
+     "subtopic": "normal-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "Independent normals with means 2 and 3 and variances 1 and 4 have a sum with mean 5 and variance 5.",
+      "a": "$\\mu=2+3=5$, $\\sigma^2=1+4=5$."
+     }
+    },
+    {
+     "id": "statistics.normal-distribution-4",
+     "title": "Normal tail and reliability quantities",
+     "info": "$Q(z)$ is the upper-tail probability and $\\Phi^{-1}$ is the standard-normal quantile.",
+     "formulas": [
+      {
+       "label": "Upper tail",
+       "tex": "Q(z)=1-\\Phi(z)"
+      },
+      {
+       "label": "Two-sided tail",
+       "tex": "P(|Z|>z)=2[1-\\Phi(z)]"
+      },
+      {
+       "label": "Central confidence cutoff",
+       "tex": "z^*=\\Phi^{-1}(1-\\alpha/2)"
+      },
+      {
+       "label": "Reliability index",
+       "tex": "\\beta=\\frac{\\mu-c}{\\sigma}"
+      },
+      {
+       "label": "Exceedance probability",
+       "tex": "P(X>c)=1-\\Phi\\left(\\frac{c-\\mu}{\\sigma}\\right)"
+      }
+     ],
+     "subtopic": "normal-distribution",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "binomial-distribution",
+   "title": "Binomial distribution",
+   "cards": [
+    {
+     "id": "statistics.binomial-distribution-1",
+     "title": "Binomial probability model",
+     "info": "X counts successes in n independent Bernoulli trials with common success probability p.",
+     "formulas": [
+      {
+       "label": "Binomial PMF",
+       "tex": "P(X=k)=\\binom nkp^k(1-p)^{n-k}"
+      },
+      {
+       "label": "Support",
+       "tex": "k\\in\\{0,1,\\ldots,n\\}"
+      },
+      {
+       "label": "Mean",
+       "tex": "E[X]=np"
+      },
+      {
+       "label": "Variance",
+       "tex": "\\operatorname{Var}(X)=np(1-p)"
+      },
+      {
+       "label": "Standard deviation",
+       "tex": "\\sigma_X=\\sqrt{np(1-p)}"
+      }
+     ],
+     "subtopic": "binomial-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "For $n=4$, $p=0.5$, the probability of exactly 2 successes is 0.375.",
+      "a": "$\\binom42(0.5)^4=6/16=0.375$."
+     }
+    },
+    {
+     "id": "statistics.binomial-distribution-2",
+     "title": "Cumulative probabilities and mode",
+     "info": "F(k) is the cumulative binomial probability and q=1−p; if (n+1)p is an integer, two adjacent values are modes.",
+     "formulas": [
+      {
+       "label": "Cumulative probability",
+       "tex": "P(X\\le k)=\\sum_{j=0}^{k}\\binom njp^jq^{n-j}"
+      },
+      {
+       "label": "Upper tail",
+       "tex": "P(X\\ge k)=1-P(X\\le k-1)"
+      },
+      {
+       "label": "No-success probability",
+       "tex": "P(X=0)=q^n"
+      },
+      {
+       "label": "All-success probability",
+       "tex": "P(X=n)=p^n"
+      },
+      {
+       "label": "Mode",
+       "tex": "m=\\lfloor(n+1)p\\rfloor"
+      }
+     ],
+     "subtopic": "binomial-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.binomial-distribution-3",
+     "title": "Shape and generating functions",
+     "info": "The quantities below describe skew, excess kurtosis and the probability generating function.",
+     "formulas": [
+      {
+       "label": "Skewness",
+       "tex": "\\gamma_1=\\frac{1-2p}{\\sqrt{np(1-p)}}"
+      },
+      {
+       "label": "Excess kurtosis",
+       "tex": "\\gamma_2=\\frac{1-6p(1-p)}{np(1-p)}"
+      },
+      {
+       "label": "Probability generating function",
+       "tex": "G_X(s)=(q+ps)^n"
+      },
+      {
+       "label": "Moment generating function",
+       "tex": "M_X(t)=(q+pe^t)^n"
+      },
+      {
+       "label": "Factorial moment",
+       "tex": "E[X(X-1)]=n(n-1)p^2"
+      }
+     ],
+     "subtopic": "binomial-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "For $n=10$ and $p=0.5$, the binomial skewness is 0.",
+      "a": "$\\gamma_1=(1-1)/\\sqrt{2.5}=0$."
+     }
+    },
+    {
+     "id": "statistics.binomial-distribution-4",
+     "title": "Recurrences and approximations",
+     "info": "The recurrence relates adjacent PMF values; Poisson approximation is used for large n and small p.",
+     "formulas": [
+      {
+       "label": "Adjacent probability ratio",
+       "tex": "\\frac{P(X=k+1)}{P(X=k)}=\\frac{n-k}{k+1}\\frac{p}{1-p}"
+      },
+      {
+       "label": "Poisson approximation",
+       "tex": "P(X=k)\\approx e^{-\\lambda}\\frac{\\lambda^k}{k!},\\quad\\lambda=np"
+      },
+      {
+       "label": "Normal approximation",
+       "tex": "X\\approx N(np,np(1-p))"
+      },
+      {
+       "label": "Continuity-corrected lower tail",
+       "tex": "P(X\\le k)\\approx\\Phi\\left(\\frac{k+0.5-np}{\\sqrt{np(1-p)}}\\right)"
+      },
+      {
+       "label": "Variance-to-mean ratio",
+       "tex": "\\frac{\\operatorname{Var}(X)}{E[X]}=1-p"
+      }
+     ],
+     "subtopic": "binomial-distribution",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "chi-square-test",
+   "title": "Chi-square test",
+   "cards": [
+    {
+     "id": "statistics.chi-square-test-1",
+     "title": "Goodness-of-fit statistic",
+     "info": "$O_{i}$ and $E_{i}$ are observed and expected category counts; m parameters are estimated from the data when calculating degrees of freedom.",
+     "formulas": [
+      {
+       "label": "Pearson chi-square",
+       "tex": "\\chi^2=\\sum_{i=1}^{k}\\frac{(O_i-E_i)^2}{E_i}"
+      },
+      {
+       "label": "Expected count",
+       "tex": "E_i=np_i"
+      },
+      {
+       "label": "Degrees of freedom",
+       "tex": "df=k-1-m"
+      },
+      {
+       "label": "Standardized Pearson residual",
+       "tex": "r_i=\\frac{O_i-E_i}{\\sqrt{E_i}}"
+      },
+      {
+       "label": "Likelihood-ratio statistic",
+       "tex": "G^2=2\\sum_{i=1}^{k}O_i\\ln\\left(\\frac{O_i}{E_i}\\right)"
+      }
+     ],
+     "subtopic": "chi-square-test",
+     "formula_count": 5,
+     "example": {
+      "q": "Observed count 12 and expected count 10 contribute $0.4$ to Pearson's statistic.",
+      "a": "$(12-10)^2/10=0.4$."
+     }
+    },
+    {
+     "id": "statistics.chi-square-test-2",
+     "title": "Contingency-table independence",
+     "info": "$O_{ij}$ is the observed cell count; $R_{i}$ and $C_{j}$ are marginal totals and N is grand total.",
+     "formulas": [
+      {
+       "label": "Expected cell count",
+       "tex": "E_{ij}=\\frac{R_iC_j}{N}"
+      },
+      {
+       "label": "Independence statistic",
+       "tex": "\\chi^2=\\sum_{i=1}^{r}\\sum_{j=1}^{c}\\frac{(O_{ij}-E_{ij})^2}{E_{ij}}"
+      },
+      {
+       "label": "Degrees of freedom",
+       "tex": "df=(r-1)(c-1)"
+      },
+      {
+       "label": "Pearson cell residual",
+       "tex": "r_{ij}=\\frac{O_{ij}-E_{ij}}{\\sqrt{E_{ij}}}"
+      },
+      {
+       "label": "Adjusted residual",
+       "tex": "r_{ij}^{adj}=\\frac{O_{ij}-E_{ij}}{\\sqrt{E_{ij}(1-R_i/N)(1-C_j/N)}}"
+      }
+     ],
+     "subtopic": "chi-square-test",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.chi-square-test-3",
+     "title": "Effect size and assumptions",
+     "info": "V is Cramér's effect size; Yates correction is for a 2 by 2 table, and an expected count of at least 5 is a common large-sample guideline.",
+     "formulas": [
+      {
+       "label": "Cramér's V",
+       "tex": "V=\\sqrt{\\frac{\\chi^2}{N\\min(r-1,c-1)}}"
+      },
+      {
+       "label": "Phi coefficient",
+       "tex": "\\phi=\\sqrt{\\frac{\\chi^2}{N}}"
+      },
+      {
+       "label": "Contingency coefficient",
+       "tex": "C=\\sqrt{\\frac{\\chi^2}{\\chi^2+N}}"
+      },
+      {
+       "label": "Yates correction",
+       "tex": "\\chi^2_Y=\\sum_{i,j}\\frac{(|O_{ij}-E_{ij}|-0.5)^2}{E_{ij}}"
+      },
+      {
+       "label": "Common expected-count guideline",
+       "tex": "\\min_{i,j}E_{ij}\\ge5"
+      }
+     ],
+     "subtopic": "chi-square-test",
+     "formula_count": 5,
+     "example": {
+      "q": "If $\\chi^2=8$ and $N=200$ in a 2 by 2 table, $V=0.2$.",
+      "a": "$V=\\sqrt{8/200}=0.2$."
+     }
+    },
+    {
+     "id": "statistics.chi-square-test-4",
+     "title": "Categorical goodness-of-fit details",
+     "info": "$p_i$ are hypothesized category probabilities and the test compares observed counts with $np_i$.",
+     "formulas": [
+      {
+       "label": "Multinomial deviance contribution",
+       "tex": "D_i=2O_i\\ln(O_i/E_i)"
+      },
+      {
+       "label": "Pearson residual sum",
+       "tex": "\\chi^2=\\sum_i r_i^2"
+      },
+      {
+       "label": "Tail probability",
+       "tex": "p=P(\\chi^2_{df}\\ge\\chi^2_{obs})"
+      },
+      {
+       "label": "Estimated-probability constraint",
+       "tex": "\\sum_{i=1}^{k}\\widehat p_i=1"
+      },
+      {
+       "label": "Homogeneity expected count",
+       "tex": "E_{ij}=n_jp_i"
+      }
+     ],
+     "subtopic": "chi-square-test",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "anova",
+   "title": "ANOVA",
+   "cards": [
+    {
+     "id": "statistics.anova-1",
+     "title": "One-way ANOVA sums of squares",
+     "info": "There are $k$ independent normal groups with common variance, $n_i$ observations per group, $N$ total observations, and group mean $\\bar y_{i\\cdot}$.",
+     "formulas": [
+      {
+       "label": "Grand mean",
+       "tex": "\\bar y_{..}=\\frac1N\\sum_{i=1}^{k}\\sum_{j=1}^{n_i}y_{ij}"
+      },
+      {
+       "label": "Between-group sum of squares",
+       "tex": "SSB=\\sum_{i=1}^{k}n_i(\\bar y_{i.}-\\bar y_{..})^2"
+      },
+      {
+       "label": "Within-group sum of squares",
+       "tex": "SSW=\\sum_{i=1}^{k}\\sum_{j=1}^{n_i}(y_{ij}-\\bar y_{i.})^2"
+      },
+      {
+       "label": "Total decomposition",
+       "tex": "SST=SSB+SSW"
+      },
+      {
+       "label": "Between-group degrees of freedom",
+       "tex": "df_B=k-1"
+      }
+     ],
+     "subtopic": "anova",
+     "formula_count": 5,
+     "example": {
+      "q": "Three groups have means 2, 4, 6 and 2 observations each. The grand mean is 4.",
+      "a": "$\\bar y_{..}=(2+4+6)/3=4$."
+     }
+    },
+    {
+     "id": "statistics.anova-2",
+     "title": "ANOVA mean squares and F test",
+     "info": "MSB and MSW are mean squares; the null hypothesis is equality of all group means.",
+     "formulas": [
+      {
+       "label": "Within-group degrees of freedom",
+       "tex": "df_W=N-k"
+      },
+      {
+       "label": "Between-group mean square",
+       "tex": "MSB=\\frac{SSB}{k-1}"
+      },
+      {
+       "label": "Within-group mean square",
+       "tex": "MSW=\\frac{SSW}{N-k}"
+      },
+      {
+       "label": "ANOVA F statistic",
+       "tex": "F=\\frac{MSB}{MSW}"
+      },
+      {
+       "label": "Residual variance estimate",
+       "tex": "\\widehat{\\sigma}^2=MSW"
+      }
+     ],
+     "subtopic": "anova",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.anova-3",
+     "title": "Effect size and post-hoc comparison",
+     "info": "η² measures explained variation; $s_{p}$² is the pooled within-group variance.",
+     "formulas": [
+      {
+       "label": "Eta squared",
+       "tex": "\\eta^2=\\frac{SSB}{SST}"
+      },
+      {
+       "label": "Omega squared",
+       "tex": "\\omega^2=\\frac{SSB-(k-1)MSW}{SST+MSW}"
+      },
+      {
+       "label": "Cohen f",
+       "tex": "f=\\sqrt{\\frac{\\eta^2}{1-\\eta^2}}"
+      },
+      {
+       "label": "Standard error of group mean",
+       "tex": "SE(\\bar Y_i)=\\sqrt{\\frac{MSW}{n_i}}"
+      },
+      {
+       "label": "Tukey HSD threshold",
+       "tex": "HSD=q_{\\alpha;k,N-k}\\sqrt{\\frac{MSW}{n}}"
+      }
+     ],
+     "subtopic": "anova",
+     "formula_count": 5,
+     "example": {
+      "q": "If $SSB=30$ and $SST=100$, eta squared is 0.3.",
+      "a": "$\\eta^2=30/100=0.3$."
+     }
+    },
+    {
+     "id": "statistics.anova-4",
+     "title": "Factorial and blocked ANOVA",
+     "info": "A and B are factors; block effects are removed from residual variation in a randomized block design.",
+     "formulas": [
+      {
+       "label": "Two-factor decomposition",
+       "tex": "SST=SSA+SSB+SS_{AB}+SSE"
+      },
+      {
+       "label": "Factor A degrees of freedom",
+       "tex": "df_A=a-1"
+      },
+      {
+       "label": "Factor B degrees of freedom",
+       "tex": "df_B=b-1"
+      },
+      {
+       "label": "Interaction degrees of freedom",
+       "tex": "df_{AB}=(a-1)(b-1)"
+      },
+      {
+       "label": "Randomized-block residual degrees",
+       "tex": "df_E=(t-1)(b-1)"
+      }
+     ],
+     "subtopic": "anova",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "bayes-theorem",
+   "title": "Bayes theorem",
+   "cards": [
+    {
+     "id": "statistics.bayes-theorem-1",
+     "title": "Bayes formula and evidence",
+     "info": "A is the event of interest and B is observed evidence with P(B)>0.",
+     "formulas": [
+      {
+       "label": "Bayes theorem",
+       "tex": "P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}"
+      },
+      {
+       "label": "Evidence decomposition",
+       "tex": "P(B)=P(B\\mid A)P(A)+P(B\\mid A^c)P(A^c)"
+      },
+      {
+       "label": "Posterior odds",
+       "tex": "\\frac{P(A\\mid B)}{P(A^c\\mid B)}=\\frac{P(B\\mid A)}{P(B\\mid A^c)}\\frac{P(A)}{P(A^c)}"
+      },
+      {
+       "label": "Likelihood ratio",
+       "tex": "LR=\\frac{P(B\\mid A)}{P(B\\mid A^c)}"
+      },
+      {
+       "label": "Posterior normalization",
+       "tex": "P(A\\mid B)+P(A^c\\mid B)=1"
+      }
+     ],
+     "subtopic": "bayes-theorem",
+     "formula_count": 5,
+     "example": {
+      "q": "A condition has prior 0.1, sensitivity 0.9 and false-positive rate 0.2. Then $P(B)=0.27$.",
+      "a": "$0.9(0.1)+0.2(0.9)=0.27$."
+     }
+    },
+    {
+     "id": "statistics.bayes-theorem-2",
+     "title": "Multiple hypotheses",
+     "info": "$H_1,\\dots,H_k$ are mutually exclusive hypotheses that exhaust the possibilities.",
+     "formulas": [
+      {
+       "label": "Posterior for hypothesis i",
+       "tex": "P(H_i\\mid E)=\\frac{P(E\\mid H_i)P(H_i)}{\\sum_{j=1}^{k}P(E\\mid H_j)P(H_j)}"
+      },
+      {
+       "label": "Posterior sum",
+       "tex": "\\sum_{i=1}^{k}P(H_i\\mid E)=1"
+      },
+      {
+       "label": "Prior odds for two hypotheses",
+       "tex": "O(H_1:H_2)=\\frac{P(H_1)}{P(H_2)}"
+      },
+      {
+       "label": "Posterior odds for two hypotheses",
+       "tex": "O(H_1:H_2\\mid E)=O(H_1:H_2)\\frac{P(E\\mid H_1)}{P(E\\mid H_2)}"
+      },
+      {
+       "label": "Sequential evidence update",
+       "tex": "P(H\\mid E_1,E_2)\\propto P(E_2\\mid H,E_1)P(H\\mid E_1)"
+      }
+     ],
+     "subtopic": "bayes-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.bayes-theorem-3",
+     "title": "Diagnostic testing",
+     "info": "Se is sensitivity, Sp specificity, and prevalence is π.",
+     "formulas": [
+      {
+       "label": "Sensitivity",
+       "tex": "Se=P(T^+\\mid D)"
+      },
+      {
+       "label": "Specificity",
+       "tex": "Sp=P(T^-\\mid D^c)"
+      },
+      {
+       "label": "Positive predictive value",
+       "tex": "PPV=\\frac{Se\\,\\pi}{Se\\,\\pi+(1-Sp)(1-\\pi)}"
+      },
+      {
+       "label": "Negative predictive value",
+       "tex": "NPV=\\frac{Sp(1-\\pi)}{(1-Se)\\pi+Sp(1-\\pi)}"
+      },
+      {
+       "label": "Positive likelihood ratio",
+       "tex": "LR^+=\\frac{Se}{1-Sp}"
+      }
+     ],
+     "subtopic": "bayes-theorem",
+     "formula_count": 5,
+     "example": {
+      "q": "For prevalence 0.1, sensitivity 0.9 and specificity 0.9, PPV is 0.5.",
+      "a": "$0.09/(0.09+0.09)=0.5$."
+     }
+    },
+    {
+     "id": "statistics.bayes-theorem-4",
+     "title": "Odds, evidence and false discoveries",
+     "info": "The false-discovery probability conditions on a positive result; prior odds are often small for rare events.",
+     "formulas": [
+      {
+       "label": "Negative likelihood ratio",
+       "tex": "LR^-=\\frac{1-Se}{Sp}"
+      },
+      {
+       "label": "Diagnostic accuracy",
+       "tex": "A=P(T^+\\mid D)P(D)+P(T^-\\mid D^c)P(D^c)"
+      },
+      {
+       "label": "False discovery rate",
+       "tex": "FDR=P(D^c\\mid T^+)"
+      },
+      {
+       "label": "Bayes factor",
+       "tex": "BF_{10}=\\frac{P(E\\mid H_1)}{P(E\\mid H_0)}"
+      },
+      {
+       "label": "Posterior probability from odds",
+       "tex": "P(H\\mid E)=\\frac{O(H\\mid E)}{1+O(H\\mid E)}"
+      }
+     ],
+     "subtopic": "bayes-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "mean-median-and-mode",
+   "title": "Mean, median and mode",
+   "cards": [
+    {
+     "id": "statistics.mean-median-and-mode-1",
+     "title": "Arithmetic and weighted means",
+     "info": "$x_{i}$ are values and $w_{i}$ are nonnegative weights with positive total weight.",
+     "formulas": [
+      {
+       "label": "Arithmetic mean",
+       "tex": "\\bar x=\\frac{x_1+\\cdots+x_n}{n}"
+      },
+      {
+       "label": "Weighted arithmetic mean",
+       "tex": "\\bar x_w=\\frac{\\sum_iw_ix_i}{\\sum_iw_i}"
+      },
+      {
+       "label": "Combined-group mean",
+       "tex": "\\bar x_c=\\frac{n_1\\bar x_1+n_2\\bar x_2}{n_1+n_2}"
+      },
+      {
+       "label": "Updated mean after adding x",
+       "tex": "\\bar x_{n+1}=\\frac{n\\bar x_n+x}{n+1}"
+      },
+      {
+       "label": "Mean after a constant shift",
+       "tex": "\\overline{x+c}=\\bar x+c"
+      }
+     ],
+     "subtopic": "mean-median-and-mode",
+     "formula_count": 5,
+     "example": {
+      "q": "The mean of 3, 5 and 10 is 6.",
+      "a": "$(3+5+10)/3=6$."
+     }
+    },
+    {
+     "id": "statistics.mean-median-and-mode-2",
+     "title": "Median and quantiles by order",
+     "info": "$x_{(i)}$ denotes the $i$-th ordered observation, with $x_{(1)}\\le\\cdots\\le x_{(n)}$.",
+     "formulas": [
+      {
+       "label": "Odd-sample median",
+       "tex": "\\widetilde x=x_{((n+1)/2)}\\quad(n\\text{ odd})"
+      },
+      {
+       "label": "Even-sample median",
+       "tex": "\\widetilde x=\\frac{x_{(n/2)}+x_{(n/2+1)}}2\\quad(n\\text{ even})"
+      },
+      {
+       "label": "Empirical quantile position",
+       "tex": "h=(n+1)p"
+      },
+      {
+       "label": "Median absolute deviation",
+       "tex": "MAD_{med}=\\operatorname{median}_i|x_i-\\widetilde x|"
+      },
+      {
+       "label": "Median minimization property",
+       "tex": "\\widetilde x\\in\\arg\\min_m\\sum_i|x_i-m|"
+      }
+     ],
+     "subtopic": "mean-median-and-mode",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.mean-median-and-mode-3",
+     "title": "Geometric, harmonic and quadratic means",
+     "info": "All $x_{i}$ are positive for the geometric and harmonic means; RMS is the root mean square.",
+     "formulas": [
+      {
+       "label": "Geometric mean",
+       "tex": "G=\\left(\\prod_{i=1}^{n}x_i\\right)^{1/n}"
+      },
+      {
+       "label": "Harmonic mean",
+       "tex": "H=\\frac{n}{\\sum_{i=1}^{n}1/x_i}"
+      },
+      {
+       "label": "Root mean square",
+       "tex": "RMS=\\sqrt{\\frac1n\\sum_{i=1}^{n}x_i^2}"
+      },
+      {
+       "label": "Geometric mean of growth factors",
+       "tex": "G_r=\\left(\\prod_{i=1}^{n}(1+r_i)\\right)^{1/n}-1"
+      },
+      {
+       "label": "Mean inequality",
+       "tex": "H\\le G\\le\\bar x\\le RMS"
+      }
+     ],
+     "subtopic": "mean-median-and-mode",
+     "formula_count": 5,
+     "example": {
+      "q": "The geometric mean of 4 and 9 is 6.",
+      "a": "$G=\\sqrt{4\\cdot9}=6$."
+     }
+    },
+    {
+     "id": "statistics.mean-median-and-mode-4",
+     "title": "Mode and grouped-data centre",
+     "info": "$f_{m}$ is the modal-class frequency, $f_{1}$ and $f_{2}$ are adjacent class frequencies, and $f_{med}$ is the median-class frequency.",
+     "formulas": [
+      {
+       "label": "Mode for a discrete sample",
+       "tex": "\\operatorname{Mode}(x)=\\arg\\max_v\\#\\{i:x_i=v\\}"
+      },
+      {
+       "label": "Grouped mode estimate",
+       "tex": "\\operatorname{Mode}\\approx L+\\frac{f_m-f_1}{2f_m-f_1-f_2}h"
+      },
+      {
+       "label": "Grouped median estimate",
+       "tex": "\\widetilde x\\approx L+\\frac{N/2-F}{f_{med}}h"
+      },
+      {
+       "label": "Empirical relation for moderate skew",
+       "tex": "\\operatorname{Mode}\\approx3\\operatorname{Median}-2\\bar x"
+      },
+      {
+       "label": "Affine transformation of the mode",
+       "tex": "\\operatorname{Mode}(aX+b)=a\\operatorname{Mode}(X)+b\\quad(a>0)"
+      }
+     ],
+     "subtopic": "mean-median-and-mode",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "variance-and-standard-deviation",
+   "title": "Variance and standard deviation",
+   "cards": [
+    {
+     "id": "statistics.variance-and-standard-deviation-1",
+     "title": "Population and sample dispersion",
+     "info": "μ is population mean, x-bar sample mean, and N or n is the relevant count.",
+     "formulas": [
+      {
+       "label": "Population variance",
+       "tex": "\\sigma^2=\\frac1N\\sum_{i=1}^{N}(x_i-\\mu)^2"
+      },
+      {
+       "label": "Sample variance",
+       "tex": "s^2=\\frac1{n-1}\\sum_{i=1}^{n}(x_i-\\bar x)^2"
+      },
+      {
+       "label": "Population standard deviation",
+       "tex": "\\sigma=\\sqrt{\\frac1N\\sum_{i=1}^{N}(x_i-\\mu)^2}"
+      },
+      {
+       "label": "Sample standard deviation",
+       "tex": "s=\\sqrt{s^2}"
+      },
+      {
+       "label": "Bessel correction",
+       "tex": "E[s^2]=\\sigma^2"
+      }
+     ],
+     "subtopic": "variance-and-standard-deviation",
+     "formula_count": 5,
+     "example": {
+      "q": "For population values 2 and 4, the variance is 1.",
+      "a": "$[(2-3)^2+(4-3)^2]/2=1$."
+     }
+    },
+    {
+     "id": "statistics.variance-and-standard-deviation-2",
+     "title": "Computational variance identities",
+     "info": "The sums are over all observations; the computational form can be convenient for hand calculation.",
+     "formulas": [
+      {
+       "label": "Computational population variance",
+       "tex": "\\sigma^2=\\frac1N\\sum_i x_i^2-\\mu^2"
+      },
+      {
+       "label": "Computational sample variance",
+       "tex": "s^2=\\frac{\\sum_i x_i^2-n\\bar x^2}{n-1}"
+      },
+      {
+       "label": "Standard deviation scaling",
+       "tex": "SD(aX)=|a|SD(X)"
+      },
+      {
+       "label": "Variance of shifted data",
+       "tex": "\\operatorname{Var}(X+c)=\\operatorname{Var}(X)"
+      },
+      {
+       "label": "Squared-deviation decomposition",
+       "tex": "\\sum_i(x_i-a)^2=\\sum_i(x_i-\\bar x)^2+n(\\bar x-a)^2"
+      }
+     ],
+     "subtopic": "variance-and-standard-deviation",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.variance-and-standard-deviation-3",
+     "title": "Variance of sums and covariance",
+     "info": "Cov(X,Y) measures joint variation; independence implies zero covariance when moments exist.",
+     "formulas": [
+      {
+       "label": "Variance of a sum",
+       "tex": "\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)+2\\operatorname{Cov}(X,Y)"
+      },
+      {
+       "label": "Variance of a difference",
+       "tex": "\\operatorname{Var}(X-Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)-2\\operatorname{Cov}(X,Y)"
+      },
+      {
+       "label": "Variance of a linear combination",
+       "tex": "\\operatorname{Var}(aX+bY)=a^2\\operatorname{Var}(X)+b^2\\operatorname{Var}(Y)+2ab\\operatorname{Cov}(X,Y)"
+      },
+      {
+       "label": "Covariance definition",
+       "tex": "\\operatorname{Cov}(X,Y)=E[(X-E[X])(Y-E[Y])]"
+      },
+      {
+       "label": "Independent variables",
+       "tex": "X\\perp Y\\Rightarrow\\operatorname{Cov}(X,Y)=0"
+      }
+     ],
+     "subtopic": "variance-and-standard-deviation",
+     "formula_count": 5,
+     "example": {
+      "q": "If independent X and Y have variances 4 and 9, the difference has variance 13.",
+      "a": "$4+9=13$."
+     }
+    },
+    {
+     "id": "statistics.variance-and-standard-deviation-4",
+     "title": "Pooled and explained variation",
+     "info": "$s_{1}$² and $s_{2}$² are unbiased sample variances from independent samples.",
+     "formulas": [
+      {
+       "label": "Law of total variance",
+       "tex": "\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid G)]+\\operatorname{Var}(E[X\\mid G])"
+      },
+      {
+       "label": "Pairwise-difference form of sample variance",
+       "tex": "s^2=\\frac{1}{n(n-1)}\\sum_{i<j}(x_i-x_j)^2"
+      },
+      {
+       "label": "Between-group sum of squares",
+       "tex": "SS_B=\\sum_jn_j(\\bar x_j-\\bar x)^2"
+      },
+      {
+       "label": "Within-group sum of squares",
+       "tex": "SS_W=\\sum_j\\sum_i(x_{ij}-\\bar x_j)^2"
+      },
+      {
+       "label": "Variance decomposition",
+       "tex": "SS_T=SS_B+SS_W"
+      }
+     ],
+     "subtopic": "variance-and-standard-deviation",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "quartiles-and-iqr",
+   "title": "Quartiles and IQR",
+   "cards": [
+    {
+     "id": "statistics.quartiles-and-iqr-1",
+     "title": "Quartile positions",
+     "info": "The ordered observations are $x_{(1)},\\dots,x_{(n)}$; $p$ is a cumulative proportion.",
+     "formulas": [
+      {
+       "label": "First-quartile position",
+       "tex": "h_{Q_1}=\\frac{n+1}{4}"
+      },
+      {
+       "label": "Median position",
+       "tex": "h_{Q_2}=\\frac{n+1}{2}"
+      },
+      {
+       "label": "Third-quartile position",
+       "tex": "h_{Q_3}=\\frac{3(n+1)}{4}"
+      },
+      {
+       "label": "Interquartile range",
+       "tex": "IQR=Q_3-Q_1"
+      },
+      {
+       "label": "Quartile deviation",
+       "tex": "QD=\\frac{Q_3-Q_1}{2}"
+      }
+     ],
+     "subtopic": "quartiles-and-iqr",
+     "formula_count": 5,
+     "example": {
+      "q": "For $Q_1=4$ and $Q_3=10$, the IQR is 6.",
+      "a": "$10-4=6$."
+     }
+    },
+    {
+     "id": "statistics.quartiles-and-iqr-2",
+     "title": "Interpolation and percentiles",
+     "info": "When h is not an integer, interpolate between adjacent order statistics.",
+     "formulas": [
+      {
+       "label": "Linear interpolation",
+       "tex": "Q_p=x_{(j)}+(h-j)(x_{(j+1)}-x_{(j)})"
+      },
+      {
+       "label": "Percentile fraction",
+       "tex": "p=\\frac{r}{100}"
+      },
+      {
+       "label": "Decile fraction",
+       "tex": "D_k=Q_{k/10}"
+      },
+      {
+       "label": "Percentile rank",
+       "tex": "PR(x)=100\\frac{L+0.5E}{n}"
+      },
+      {
+       "label": "Empirical cumulative percentage",
+       "tex": "ECDF(x)=100\\frac{\\#\\{x_i\\le x\\}}{n}"
+      }
+     ],
+     "subtopic": "quartiles-and-iqr",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.quartiles-and-iqr-3",
+     "title": "Boxplot fences and outliers",
+     "info": "Q1 and Q3 define the central half; observations outside the fences are flagged for review.",
+     "formulas": [
+      {
+       "label": "Lower inner fence",
+       "tex": "LIF=Q_1-1.5IQR"
+      },
+      {
+       "label": "Upper inner fence",
+       "tex": "UIF=Q_3+1.5IQR"
+      },
+      {
+       "label": "Lower outer fence",
+       "tex": "LOF=Q_1-3IQR"
+      },
+      {
+       "label": "Upper outer fence",
+       "tex": "UOF=Q_3+3IQR"
+      },
+      {
+       "label": "Boxplot whisker endpoint",
+       "tex": "w_- =\\min\\{x_i:x_i\\ge LIF\\}"
+      }
+     ],
+     "subtopic": "quartiles-and-iqr",
+     "formula_count": 5,
+     "example": {
+      "q": "For $Q_1=10$ and $IQR=4$, the lower inner fence is 4.",
+      "a": "$10-1.5(4)=4$."
+     }
+    },
+    {
+     "id": "statistics.quartiles-and-iqr-4",
+     "title": "Robust spread comparisons",
+     "info": "These summaries reduce sensitivity to extreme observations compared with the full range.",
+     "formulas": [
+      {
+       "label": "IQR relative spread",
+       "tex": "IQR_{rel}=\\frac{Q_3-Q_1}{Q_2}"
+      },
+      {
+       "label": "Interdecile range",
+       "tex": "IDR=P_{90}-P_{10}"
+      },
+      {
+       "label": "Midhinge",
+       "tex": "MH=\\frac{Q_1+Q_3}{2}"
+      },
+      {
+       "label": "Trimean",
+       "tex": "TM=\\frac{Q_1+2Q_2+Q_3}{4}"
+      },
+      {
+       "label": "Quartile skewness",
+       "tex": "S_Q=\\frac{Q_3+Q_1-2Q_2}{IQR}"
+      }
+     ],
+     "subtopic": "quartiles-and-iqr",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "z-score",
+   "title": "Z-score",
+   "cards": [
+    {
+     "id": "statistics.z-score-1",
+     "title": "Standard score calculation",
+     "info": "x is an observation, μ the reference mean and σ the positive reference SD.",
+     "formulas": [
+      {
+       "label": "Population z-score",
+       "tex": "z=\\frac{x-\\mu}{\\sigma}"
+      },
+      {
+       "label": "Sample-reference z-score",
+       "tex": "z_s=\\frac{x-\\bar x}{s}"
+      },
+      {
+       "label": "Recover raw value",
+       "tex": "x=\\mu+z\\sigma"
+      },
+      {
+       "label": "Standardized shift",
+       "tex": "x-\\mu=z\\sigma"
+      },
+      {
+       "label": "Standardized scale",
+       "tex": "\\operatorname{SD}(Z)=1"
+      }
+     ],
+     "subtopic": "z-score",
+     "formula_count": 5,
+     "example": {
+      "q": "For $x=80$, $\\mu=70$ and $\\sigma=5$, the z-score is 2.",
+      "a": "$(80-70)/5=2$."
+     }
+    },
+    {
+     "id": "statistics.z-score-2",
+     "title": "Comparing scores on different scales",
+     "info": "Reference group A and B have their own means and standard deviations.",
+     "formulas": [
+      {
+       "label": "Score from group A",
+       "tex": "z_A=\\frac{x_A-\\mu_A}{\\sigma_A}"
+      },
+      {
+       "label": "Score from group B",
+       "tex": "z_B=\\frac{x_B-\\mu_B}{\\sigma_B}"
+      },
+      {
+       "label": "Relative standing comparison",
+       "tex": "z_A>z_B\\Rightarrow x_A\\text{ is higher relative to its group}"
+      },
+      {
+       "label": "Standardized difference",
+       "tex": "\\Delta z=\\frac{x_1-x_2}{\\sigma}"
+      },
+      {
+       "label": "Standardized mean difference",
+       "tex": "d=\\frac{\\bar x_1-\\bar x_2}{s_p}"
+      }
+     ],
+     "subtopic": "z-score",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.z-score-3",
+     "title": "Probability interpretation of standard scores",
+     "info": "Φ denotes the standard normal CDF; use these relationships when the reference distribution is normal.",
+     "formulas": [
+      {
+       "label": "Below a score",
+       "tex": "P(X\\le x)=\\Phi(z)"
+      },
+      {
+       "label": "Above a score",
+       "tex": "P(X>x)=1-\\Phi(z)"
+      },
+      {
+       "label": "Between two scores",
+       "tex": "P(a<X<b)=\\Phi(z_b)-\\Phi(z_a)"
+      },
+      {
+       "label": "Two-sided extremeness",
+       "tex": "P(|Z|\\ge|z|)=2[1-\\Phi(|z|)]"
+      },
+      {
+       "label": "Inverse percentile",
+       "tex": "z_p=\\Phi^{-1}(p)"
+      }
+     ],
+     "subtopic": "z-score",
+     "formula_count": 5,
+     "example": {
+      "q": "For a normal reference, a score at $z=0$ is at the 50th percentile.",
+      "a": "$\\Phi(0)=0.5$."
+     }
+    },
+    {
+     "id": "statistics.z-score-4",
+     "title": "Multivariate standardization and anomaly flags",
+     "info": "The vector x has mean vector μ and covariance matrix Σ, assumed invertible for Mahalanobis distance.",
+     "formulas": [
+      {
+       "label": "Component standardization",
+       "tex": "z_j=\\frac{x_j-\\mu_j}{\\sigma_j}"
+      },
+      {
+       "label": "Mahalanobis distance squared",
+       "tex": "D_M^2=(\\mathbf x-\\boldsymbol\\mu)^T\\Sigma^{-1}(\\mathbf x-\\boldsymbol\\mu)"
+      },
+      {
+       "label": "Standardized residual",
+       "tex": "r_i=\\frac{e_i}{s\\sqrt{1-h_{ii}}}"
+      },
+      {
+       "label": "Studentized residual",
+       "tex": "t_i=\\frac{e_i}{s_{(i)}\\sqrt{1-h_{ii}}}"
+      },
+      {
+       "label": "Robust z-score",
+       "tex": "z_{rob}=0.6745\\frac{x-\\widetilde x}{MAD_{med}}"
+      }
+     ],
+     "subtopic": "z-score",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "poisson-distribution",
+   "title": "Poisson distribution",
+   "cards": [
+    {
+     "id": "statistics.poisson-distribution-1",
+     "title": "Poisson probability model",
+     "info": "X counts events in a fixed interval with rate λ>0.",
+     "formulas": [
+      {
+       "label": "Poisson PMF",
+       "tex": "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}"
+      },
+      {
+       "label": "Support",
+       "tex": "k=0,1,2,\\ldots"
+      },
+      {
+       "label": "Mean",
+       "tex": "E[X]=\\lambda"
+      },
+      {
+       "label": "Variance",
+       "tex": "\\operatorname{Var}(X)=\\lambda"
+      },
+      {
+       "label": "Zero-event probability",
+       "tex": "P(X=0)=e^{-\\lambda}"
+      }
+     ],
+     "subtopic": "poisson-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "For $\\lambda=2$, the probability of zero events is about 0.1353.",
+      "a": "$e^{-2}\\approx0.1353$."
+     }
+    },
+    {
+     "id": "statistics.poisson-distribution-2",
+     "title": "Poisson intervals and tails",
+     "info": "N(t) counts events by time t in a homogeneous Poisson process of rate λ.",
+     "formulas": [
+      {
+       "label": "Count by time t",
+       "tex": "N(t)\\sim\\operatorname{Poisson}(\\lambda t)"
+      },
+      {
+       "label": "Increment distribution",
+       "tex": "N(t+s)-N(s)\\sim\\operatorname{Poisson}(\\lambda t)"
+      },
+      {
+       "label": "At least one event",
+       "tex": "P(N(t)\\ge1)=1-e^{-\\lambda t}"
+      },
+      {
+       "label": "No event in interval",
+       "tex": "P(N(t)=0)=e^{-\\lambda t}"
+      },
+      {
+       "label": "Waiting-time survival",
+       "tex": "P(T>t)=e^{-\\lambda t}"
+      }
+     ],
+     "subtopic": "poisson-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.poisson-distribution-3",
+     "title": "Moments and generating functions",
+     "info": "The PGF and MGF summarize the Poisson distribution's moments.",
+     "formulas": [
+      {
+       "label": "Probability generating function",
+       "tex": "G_X(s)=e^{\\lambda(s-1)}"
+      },
+      {
+       "label": "Moment generating function",
+       "tex": "M_X(t)=e^{\\lambda(e^t-1)}"
+      },
+      {
+       "label": "Factorial moment",
+       "tex": "E[X(X-1)]=\\lambda^2"
+      },
+      {
+       "label": "Third central moment",
+       "tex": "E[(X-\\lambda)^3]=\\lambda"
+      },
+      {
+       "label": "Skewness",
+       "tex": "\\gamma_1=\\frac1{\\sqrt\\lambda}"
+      }
+     ],
+     "subtopic": "poisson-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "For $\\lambda=4$, the standard deviation and skewness are 2 and 0.5.",
+      "a": "$\\sqrt4=2$, $1/\\sqrt4=0.5$."
+     }
+    },
+    {
+     "id": "statistics.poisson-distribution-4",
+     "title": "Poisson process properties",
+     "info": "The process has stationary independent increments and exponential interarrival times.",
+     "formulas": [
+      {
+       "label": "Interarrival density",
+       "tex": "f_T(t)=\\lambda e^{-\\lambda t},\\quad t\\ge0"
+      },
+      {
+       "label": "Interarrival mean",
+       "tex": "E[T]=\\frac1\\lambda"
+      },
+      {
+       "label": "Interarrival variance",
+       "tex": "\\operatorname{Var}(T)=\\frac1{\\lambda^2}"
+      },
+      {
+       "label": "Sum of independent Poisson counts",
+       "tex": "X+Y\\sim\\operatorname{Poisson}(\\lambda_X+\\lambda_Y)"
+      },
+      {
+       "label": "Thinning property",
+       "tex": "N_p(t)\\sim\\operatorname{Poisson}(p\\lambda t)"
+      }
+     ],
+     "subtopic": "poisson-distribution",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "student-t-distribution",
+   "title": "Student t distribution",
+   "cards": [
+    {
+     "id": "statistics.student-t-distribution-1",
+     "title": "Density and degrees of freedom",
+     "info": "T has ν positive degrees of freedom; Γ is the gamma function, and the normal limit applies as ν grows without bound.",
+     "formulas": [
+      {
+       "label": "Student t density",
+       "tex": "f(t)=\\frac{\\Gamma((\\nu+1)/2)}{\\sqrt{\\nu\\pi}\\,\\Gamma(\\nu/2)}(1+t^2/\\nu)^{-(\\nu+1)/2}"
+      },
+      {
+       "label": "Mean",
+       "tex": "E[T]=0\\quad(\\nu>1)"
+      },
+      {
+       "label": "Variance",
+       "tex": "\\operatorname{Var}(T)=\\frac{\\nu}{\\nu-2}\\quad(\\nu>2)"
+      },
+      {
+       "label": "Symmetry",
+       "tex": "f(t)=f(-t)"
+      },
+      {
+       "label": "Normal limit",
+       "tex": "t_\\nu\\Rightarrow N(0,1)"
+      }
+     ],
+     "subtopic": "student-t-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "With $\\nu=4$, the t variance is $4/(4-2)=2$.",
+      "a": "$\\operatorname{Var}(T)=4/2=2$."
+     }
+    },
+    {
+     "id": "statistics.student-t-distribution-2",
+     "title": "One-sample t inference",
+     "info": "The sample is independent and normally distributed for the exact small-sample result; S is the sample standard deviation.",
+     "formulas": [
+      {
+       "label": "One-sample t statistic",
+       "tex": "t=\\frac{\\bar X-\\mu_0}{s/\\sqrt n}"
+      },
+      {
+       "label": "Degrees of freedom",
+       "tex": "\\nu=n-1"
+      },
+      {
+       "label": "Confidence interval for mean",
+       "tex": "\\bar X\\pm t_{\\nu,1-\\alpha/2}\\frac{s}{\\sqrt n}"
+      },
+      {
+       "label": "Studentized mean pivot",
+       "tex": "T=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1}"
+      },
+      {
+       "label": "Paired t statistic",
+       "tex": "t=\\frac{\\bar D-\\mu_{D,0}}{s_D/\\sqrt n}"
+      }
+     ],
+     "subtopic": "student-t-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.student-t-distribution-3",
+     "title": "Two-sample t procedures",
+     "info": "Samples are independent; the pooled procedure additionally assumes equal population variances.",
+     "formulas": [
+      {
+       "label": "Pooled variance",
+       "tex": "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+      },
+      {
+       "label": "Pooled t statistic",
+       "tex": "t=\\frac{\\bar X_1-\\bar X_2}{s_p\\sqrt{1/n_1+1/n_2}}"
+      },
+      {
+       "label": "Pooled degrees of freedom",
+       "tex": "\\nu=n_1+n_2-2"
+      },
+      {
+       "label": "Welch t statistic",
+       "tex": "t_W=\\frac{\\bar X_1-\\bar X_2}{\\sqrt{s_1^2/n_1+s_2^2/n_2}}"
+      },
+      {
+       "label": "Independent-sample effect size",
+       "tex": "d=\\frac{\\bar X_1-\\bar X_2}{s_p}"
+      }
+     ],
+     "subtopic": "student-t-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "If two equal-size groups have means 8 and 5 and pooled SD 3, Cohen's d is 1.",
+      "a": "$(8-5)/3=1$."
+     }
+    },
+    {
+     "id": "statistics.student-t-distribution-4",
+     "title": "t-tail probabilities and prediction",
+     "info": "$F_{t_\\nu}$ is the Student $t$ CDF, $t_{\\nu,p}$ is its $p$-quantile, and the prediction interval assumes a normal population.",
+     "formulas": [
+      {
+       "label": "Upper-tail probability",
+       "tex": "P(T>t)=1-F_{t_\\nu}(t)"
+      },
+      {
+       "label": "Two-sided tail probability",
+       "tex": "P(|T|>t)=2[1-F_{t_\\nu}(|t|)]"
+      },
+      {
+       "label": "Quantile symmetry",
+       "tex": "t_{\\nu,1-p}=-t_{\\nu,p}"
+      },
+      {
+       "label": "Prediction interval for normal response",
+       "tex": "\\bar X\\pm t_{n-1,1-\\alpha/2}s\\sqrt{1+\\frac1n}"
+      },
+      {
+       "label": "Quantile defining equation",
+       "tex": "F_{t_\\nu}(t_{\\nu,p})=p"
+      }
+     ],
+     "subtopic": "student-t-distribution",
+     "formula_count": 5,
+     "example": {
+      "q": "For a symmetric t distribution, how are the 0.025 and 0.975 quantiles related?",
+      "a": "$t_{\\nu,0.975}=-t_{\\nu,0.025}$."
+     }
+    }
+   ]
+  },
+  {
+   "id": "linear-regression",
+   "title": "Linear regression",
+   "cards": [
+    {
+     "id": "statistics.linear-regression-1",
+     "title": "Least-squares line coefficients",
+     "info": "For paired data $(x_i,y_i)$, the fitted simple line is $\\hat y_i=b_0+b_1x_i$.",
+     "formulas": [
+      {
+       "label": "Slope estimate",
+       "tex": "b_1=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{\\sum_i(x_i-\\bar x)^2}"
+      },
+      {
+       "label": "Intercept estimate",
+       "tex": "b_0=\\bar y-b_1\\bar x"
+      },
+      {
+       "label": "Fitted response",
+       "tex": "\\widehat y_i=b_0+b_1x_i"
+      },
+      {
+       "label": "Residual",
+       "tex": "e_i=y_i-b_0-b_1x_i"
+      },
+      {
+       "label": "Normal-equation slope identity",
+       "tex": "\\sum_i(x_i-\\bar x)e_i=0"
+      }
+     ],
+     "subtopic": "linear-regression",
+     "formula_count": 5,
+     "example": {
+      "q": "For points (1,2), (2,4), (3,6), the fitted line is $\\hat y=2x$.",
+      "a": "$b_1=2$, $b_0=0$."
+     }
+    },
+    {
+     "id": "statistics.linear-regression-2",
+     "title": "Least-squares optimality and fit",
+     "info": "SSE is minimized over intercept and slope; SST measures total response variation.",
+     "formulas": [
+      {
+       "label": "Least-squares objective",
+       "tex": "(\\widehat b_0,\\widehat b_1)=\\arg\\min_{b_0,b_1}\\sum_i(y_i-b_0-b_1x_i)^2"
+      },
+      {
+       "label": "Residual sum of squares",
+       "tex": "SSE=\\sum_i(y_i-\\widehat y_i)^2"
+      },
+      {
+       "label": "Regression sum of squares",
+       "tex": "SSR=\\sum_i(\\widehat y_i-\\bar y)^2"
+      },
+      {
+       "label": "Coefficient of determination",
+       "tex": "R^2=\\frac{SSR}{SST}"
+      },
+      {
+       "label": "Simple-regression identity",
+       "tex": "R^2=r_{xy}^2"
+      }
+     ],
+     "subtopic": "linear-regression",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.linear-regression-3",
+     "title": "Uncertainty in slope and prediction",
+     "info": "$s$ is the residual standard error; $S_{xx}=\\sum_i(x_i-\\bar x)^2$.",
+     "formulas": [
+      {
+       "label": "Slope standard error",
+       "tex": "SE(b_1)=\\frac{s}{\\sqrt{S_{xx}}}"
+      },
+      {
+       "label": "Intercept standard error",
+       "tex": "SE(b_0)=s\\sqrt{\\frac1n+\\frac{\\bar x^2}{S_{xx}}}"
+      },
+      {
+       "label": "Mean-response standard error",
+       "tex": "SE(\\widehat y(x_0))=s\\sqrt{\\frac1n+\\frac{(x_0-\\bar x)^2}{S_{xx}}}"
+      },
+      {
+       "label": "Prediction standard error",
+       "tex": "SE_{pred}=s\\sqrt{1+\\frac1n+\\frac{(x_0-\\bar x)^2}{S_{xx}}}"
+      },
+      {
+       "label": "Slope confidence interval",
+       "tex": "b_1\\pm t_{n-2,1-\\alpha/2}SE(b_1)"
+      }
+     ],
+     "subtopic": "linear-regression",
+     "formula_count": 5,
+     "example": {
+      "q": "If $s=2$ and $S_{xx}=16$, the slope standard error is 0.5.",
+      "a": "$2/\\sqrt{16}=0.5$."
+     }
+    },
+    {
+     "id": "statistics.linear-regression-4",
+     "title": "Matrix regression form",
+     "info": "X is the full-rank design matrix, β the coefficient vector and y the response vector.",
+     "formulas": [
+      {
+       "label": "OLS coefficient vector",
+       "tex": "\\widehat{\\boldsymbol\\beta}=(X^TX)^{-1}X^T\\mathbf y"
+      },
+      {
+       "label": "Coefficient covariance",
+       "tex": "\\operatorname{Var}(\\widehat{\\boldsymbol\\beta})=\\sigma^2(X^TX)^{-1}"
+      },
+      {
+       "label": "Residual-maker matrix",
+       "tex": "M=I-X(X^TX)^{-1}X^T"
+      },
+      {
+       "label": "Residual vector",
+       "tex": "\\mathbf e=M\\mathbf y"
+      },
+      {
+       "label": "OLS orthogonality",
+       "tex": "X^T\\mathbf e=\\mathbf0"
+      }
+     ],
+     "subtopic": "linear-regression",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "sampling-and-error",
+   "title": "Sampling and error",
+   "cards": [
+    {
+     "id": "statistics.sampling-and-error-1",
+     "title": "Sampling distributions and estimators",
+     "info": "θ is a population parameter and θ-hat is a statistic computed from a sample.",
+     "formulas": [
+      {
+       "label": "Estimator expectation",
+       "tex": "E[\\widehat\\theta]"
+      },
+      {
+       "label": "Bias",
+       "tex": "\\operatorname{Bias}(\\widehat\\theta)=E[\\widehat\\theta]-\\theta"
+      },
+      {
+       "label": "Unbiasedness",
+       "tex": "E[\\widehat\\theta]=\\theta"
+      },
+      {
+       "label": "Mean squared error",
+       "tex": "MSE(\\widehat\\theta)=E[(\\widehat\\theta-\\theta)^2]"
+      },
+      {
+       "label": "Bias-variance decomposition",
+       "tex": "MSE(\\widehat\\theta)=\\operatorname{Var}(\\widehat\\theta)+\\operatorname{Bias}(\\widehat\\theta)^2"
+      }
+     ],
+     "subtopic": "sampling-and-error",
+     "formula_count": 5,
+     "example": {
+      "q": "An estimator has variance 4 and bias 1; its MSE is 5.",
+      "a": "$MSE=4+1^2=5$."
+     }
+    },
+    {
+     "id": "statistics.sampling-and-error-2",
+     "title": "Sampling designs and weights",
+     "info": "$\\pi_i$ is the inclusion probability for unit $i$; $w_i$ is its inverse-probability weight.",
+     "formulas": [
+      {
+       "label": "Design weight",
+       "tex": "w_i=\\frac1{\\pi_i}"
+      },
+      {
+       "label": "Horvitz-Thompson total",
+       "tex": "\\widehat T_{HT}=\\sum_{i\\in s}\\frac{y_i}{\\pi_i}"
+      },
+      {
+       "label": "Hájek mean estimator",
+       "tex": "\\widehat\\mu_H=\\frac{\\sum_{i\\in s}y_i/\\pi_i}{\\sum_{i\\in s}1/\\pi_i}"
+      },
+      {
+       "label": "Simple random sample inclusion",
+       "tex": "\\pi_i=\\frac nN"
+      },
+      {
+       "label": "Finite population correction",
+       "tex": "FPC=\\sqrt{\\frac{N-n}{N-1}}"
+      }
+     ],
+     "subtopic": "sampling-and-error",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.sampling-and-error-3",
+     "title": "Sampling error and measurement error",
+     "info": "$Y_{true}$ is the target value, $\\varepsilon_m$ is independent measurement error, and $E_s$ and $E_{ns}$ denote sampling and nonsampling error components.",
+     "formulas": [
+      {
+       "label": "Observed value model",
+       "tex": "Y_{obs}=Y_{true}+\\varepsilon_m"
+      },
+      {
+       "label": "Observed variance under independent measurement error",
+       "tex": "\\operatorname{Var}(Y_{obs})=\\operatorname{Var}(Y_{true})+\\operatorname{Var}(\\varepsilon_m)"
+      },
+      {
+       "label": "Additive total survey error",
+       "tex": "TSE=E_s+E_{ns}"
+      },
+      {
+       "label": "Relative error",
+       "tex": "RE=\\frac{\\widehat\\theta-\\theta}{\\theta}"
+      },
+      {
+       "label": "Absolute error",
+       "tex": "AE=|\\widehat\\theta-\\theta|"
+      }
+     ],
+     "subtopic": "sampling-and-error",
+     "formula_count": 5,
+     "example": {
+      "q": "An estimate 48 for a true value 50 has absolute error 2.",
+      "a": "$|48-50|=2$."
+     }
+    },
+    {
+     "id": "statistics.sampling-and-error-4",
+     "title": "Sampling variability and design effects",
+     "info": "ρ is intracluster correlation and m is average cluster size.",
+     "formulas": [
+      {
+       "label": "Design effect",
+       "tex": "DEFF=\\frac{\\operatorname{Var}_{design}(\\widehat\\theta)}{\\operatorname{Var}_{SRS}(\\widehat\\theta)}"
+      },
+      {
+       "label": "Cluster design effect approximation",
+       "tex": "DEFF\\approx1+(m-1)\\rho"
+      },
+      {
+       "label": "Effective sample size",
+       "tex": "n_{eff}=\\frac{n}{DEFF}"
+      },
+      {
+       "label": "Systematic sampling interval",
+       "tex": "k=\\frac Nn"
+      },
+      {
+       "label": "Stratified estimator",
+       "tex": "\\widehat\\mu_{st}=\\sum_{h=1}^{H}W_h\\bar y_h"
+      }
+     ],
+     "subtopic": "sampling-and-error",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "standard-error",
+   "title": "Standard error",
+   "cards": [
+    {
+     "id": "statistics.standard-error-1",
+     "title": "Standard error of a sample mean",
+     "info": "$X_{i}$ are independent observations with common variance σ²; n is sample size.",
+     "formulas": [
+      {
+       "label": "Mean standard error",
+       "tex": "SE(\\bar X)=\\frac{\\sigma}{\\sqrt n}"
+      },
+      {
+       "label": "Estimated mean standard error",
+       "tex": "\\widehat{SE}(\\bar X)=\\frac{s}{\\sqrt n}"
+      },
+      {
+       "label": "Variance of sample mean",
+       "tex": "\\operatorname{Var}(\\bar X)=\\frac{\\sigma^2}{n}"
+      },
+      {
+       "label": "Standard error reduction",
+       "tex": "\\frac{SE_{new}}{SE_{old}}=\\sqrt{\\frac{n_{old}}{n_{new}}}"
+      },
+      {
+       "label": "Sample size from target SE",
+       "tex": "n=\\left(\\frac{\\sigma}{SE_{target}}\\right)^2"
+      }
+     ],
+     "subtopic": "standard-error",
+     "formula_count": 5,
+     "example": {
+      "q": "If $s=6$ and $n=9$, the estimated standard error is 2.",
+      "a": "$6/\\sqrt9=2$."
+     }
+    },
+    {
+     "id": "statistics.standard-error-2",
+     "title": "Standard errors for proportions and differences",
+     "info": "p-hat is a sample proportion; independent samples are assumed for difference formulas.",
+     "formulas": [
+      {
+       "label": "Proportion standard error",
+       "tex": "SE(\\hat p)=\\sqrt{\\frac{p(1-p)}n}"
+      },
+      {
+       "label": "Estimated proportion standard error",
+       "tex": "\\widehat{SE}(\\hat p)=\\sqrt{\\frac{\\hat p(1-\\hat p)}n}"
+      },
+      {
+       "label": "Difference of means standard error",
+       "tex": "SE(\\bar X_1-\\bar X_2)=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}"
+      },
+      {
+       "label": "Difference of proportions standard error",
+       "tex": "SE(\\hat p_1-\\hat p_2)=\\sqrt{\\frac{p_1(1-p_1)}{n_1}+\\frac{p_2(1-p_2)}{n_2}}"
+      },
+      {
+       "label": "Paired mean standard error",
+       "tex": "SE(\\bar D)=\\frac{\\sigma_D}{\\sqrt n}"
+      }
+     ],
+     "subtopic": "standard-error",
+     "formula_count": 5
+    },
+    {
+     "id": "statistics.standard-error-3",
+     "title": "Standard errors of variance and regression",
+     "info": "The formulas use normal sampling for variance and standard linear-model assumptions for regression.",
+     "formulas": [
+      {
+       "label": "Sample variance standard error",
+       "tex": "SE(s^2)=\\sigma^2\\sqrt{\\frac{2}{n-1}}"
+      },
+      {
+       "label": "Sample SD approximate standard error",
+       "tex": "SE(s)\\approx\\frac{\\sigma}{\\sqrt{2(n-1)}}"
+      },
+      {
+       "label": "Regression slope standard error",
+       "tex": "SE(\\widehat\\beta_1)=\\frac{\\sigma}{\\sqrt{\\sum_i(x_i-\\bar x)^2}}"
+      },
+      {
+       "label": "Regression intercept standard error",
+       "tex": "SE(\\widehat\\beta_0)=\\sigma\\sqrt{\\frac1n+\\frac{\\bar x^2}{\\sum_i(x_i-\\bar x)^2}}"
+      },
+      {
+       "label": "Estimated residual scale",
+       "tex": "\\widehat\\sigma=\\sqrt{\\frac{SSE}{n-p}}"
+      }
+     ],
+     "subtopic": "standard-error",
+     "formula_count": 5,
+     "example": {
+      "q": "For normal data with $\\sigma^2=9$ and $n=10$, $SE(s^2)=9\\sqrt{2/9}\\approx4.243$.",
+      "a": "$9\\sqrt{2/9}=3\\sqrt2\\approx4.243$."
+     }
+    },
+    {
+     "id": "statistics.standard-error-4",
+     "title": "Error propagation and resampling",
+     "info": "The delta method approximates variability after a smooth transformation g; bootstrap SE uses B replicates.",
+     "formulas": [
+      {
+       "label": "Delta-method variance",
+       "tex": "\\operatorname{Var}(g(\\widehat\\theta))\\approx[g'(\\theta)]^2\\operatorname{Var}(\\widehat\\theta)"
+      },
+      {
+       "label": "Delta-method standard error",
+       "tex": "SE(g(\\widehat\\theta))\\approx|g'(\\widehat\\theta)|SE(\\widehat\\theta)"
+      },
+      {
+       "label": "Independent error propagation",
+       "tex": "\\operatorname{Var}(aX+bY)=a^2\\sigma_X^2+b^2\\sigma_Y^2"
+      },
+      {
+       "label": "Bootstrap standard error",
+       "tex": "SE_{boot}=\\sqrt{\\frac1{B-1}\\sum_{b=1}^{B}(\\widehat\\theta_b^* -\\bar\\theta^*)^2}"
+      },
+      {
+       "label": "Monte Carlo standard error",
+       "tex": "MCSE=\\frac{s_{sim}}{\\sqrt M}"
+      }
+     ],
+     "subtopic": "standard-error",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

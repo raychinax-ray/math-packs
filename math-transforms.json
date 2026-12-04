@@ -1,0 +1,1360 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "transforms",
+  "title": "Transforms"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 12,
+  "cards": 43,
+  "formulas": 221
+ },
+ "subtopics": [
+  {
+   "id": "laplace",
+   "title": "Laplace transform",
+   "cards": [
+    {
+     "id": "transforms.lt-def",
+     "title": "Definition",
+     "info": "$f(t)=0$ for $t<0$; $s=\\sigma+i\\omega$ complex; $F=\\mathcal L\\{f\\}$.",
+     "formulas": [
+      {
+       "label": "Transform",
+       "tex": "F(s)=\\mathcal L\\{f(t)\\}=\\int_0^\\infty f(t)\\,e^{-st}\\,dt"
+      },
+      {
+       "label": "Region of convergence",
+       "tex": "\\operatorname{Re}(s)>\\sigma_0\\quad\\text{where } |f(t)|\\le Me^{\\sigma_0 t}"
+      },
+      {
+       "label": "Inverse (Bromwich)",
+       "tex": "f(t)=\\dfrac1{2\\pi i}\\int_{c-i\\infty}^{c+i\\infty}F(s)\\,e^{st}\\,ds"
+      },
+      {
+       "label": "Linearity",
+       "tex": "\\mathcal L\\{af+bg\\}=aF(s)+bG(s)"
+      },
+      {
+       "label": "Link to Fourier",
+       "tex": "F(i\\omega)=\\int_0^\\infty f(t)e^{-i\\omega t}dt\\ \\ (\\text{if } \\sigma_0<0)"
+      }
+     ],
+     "subtopic": "laplace",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.lt-der",
+     "title": "Derivatives and integrals",
+     "info": "Initial values $f(0),f'(0),\\dots$ at $t=0^-$.",
+     "formulas": [
+      {
+       "label": "First derivative",
+       "tex": "\\mathcal L\\{f'\\}=sF(s)-f(0)"
+      },
+      {
+       "label": "Second derivative",
+       "tex": "\\mathcal L\\{f''\\}=s^2F(s)-sf(0)-f'(0)"
+      },
+      {
+       "label": "$n$th derivative",
+       "tex": "\\mathcal L\\{f^{(n)}\\}=s^nF(s)-\\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)"
+      },
+      {
+       "label": "Integral",
+       "tex": "\\mathcal L\\Big\\{\\int_0^tf(\\tau)d\\tau\\Big\\}=\\dfrac{F(s)}{s}"
+      },
+      {
+       "label": "Multiplication by $t$",
+       "tex": "\\mathcal L\\{t^nf(t)\\}=(-1)^n\\dfrac{d^n F}{ds^n}"
+      },
+      {
+       "label": "Division by $t$",
+       "tex": "\\mathcal L\\Big\\{\\dfrac{f(t)}t\\Big\\}=\\int_s^\\infty F(u)\\,du"
+      }
+     ],
+     "subtopic": "laplace",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.lt-shift",
+     "title": "Shifts and scaling",
+     "info": "$u(t)$ is the unit step; $a>0$ for delays.",
+     "formulas": [
+      {
+       "label": "First shift (frequency)",
+       "tex": "\\mathcal L\\{e^{at}f(t)\\}=F(s-a)"
+      },
+      {
+       "label": "Second shift (time delay)",
+       "tex": "\\mathcal L\\{u(t-a)f(t-a)\\}=e^{-as}F(s)"
+      },
+      {
+       "label": "Time scaling",
+       "tex": "\\mathcal L\\{f(at)\\}=\\dfrac1aF\\!\\left(\\dfrac sa\\right)"
+      },
+      {
+       "label": "Delayed function form",
+       "tex": "\\mathcal L\\{u(t-a)g(t)\\}=e^{-as}\\mathcal L\\{g(t+a)\\}"
+      },
+      {
+       "label": "Periodic function, period $T$",
+       "tex": "F(s)=\\dfrac{1}{1-e^{-sT}}\\int_0^Tf(t)e^{-st}dt"
+      }
+     ],
+     "subtopic": "laplace",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.lt-thm",
+     "title": "Limit theorems",
+     "info": "Valid when the limits exist.",
+     "formulas": [
+      {
+       "label": "Initial value",
+       "tex": "f(0^+)=\\lim_{s\\to\\infty}sF(s)"
+      },
+      {
+       "label": "Final value",
+       "tex": "\\lim_{t\\to\\infty}f(t)=\\lim_{s\\to0}sF(s)"
+      },
+      {
+       "label": "Final value condition",
+       "tex": "\\text{all poles of } sF(s)\\text{ in the open left half-plane}"
+      },
+      {
+       "label": "Convolution",
+       "tex": "\\mathcal L\\{f*g\\}=F(s)G(s)"
+      }
+     ],
+     "subtopic": "laplace",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "fourier",
+   "title": "Fourier transform",
+   "cards": [
+    {
+     "id": "transforms.ft-def",
+     "title": "Definition",
+     "info": "Angular frequency $\\omega$ convention; $f$ absolutely integrable.",
+     "formulas": [
+      {
+       "label": "Transform",
+       "tex": "F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)\\,e^{-i\\omega t}\\,dt"
+      },
+      {
+       "label": "Inverse",
+       "tex": "f(t)=\\dfrac1{2\\pi}\\int_{-\\infty}^{\\infty}F(\\omega)\\,e^{i\\omega t}\\,d\\omega"
+      },
+      {
+       "label": "Ordinary frequency $\\nu$",
+       "tex": "F(\\nu)=\\int f(t)e^{-2\\pi i\\nu t}dt,\\quad f(t)=\\int F(\\nu)e^{2\\pi i\\nu t}d\\nu"
+      },
+      {
+       "label": "Parseval (Plancherel)",
+       "tex": "\\int_{-\\infty}^{\\infty}|f(t)|^2dt=\\dfrac1{2\\pi}\\int_{-\\infty}^{\\infty}|F(\\omega)|^2d\\omega"
+      },
+      {
+       "label": "Value at zero",
+       "tex": "F(0)=\\int f(t)\\,dt,\\qquad f(0)=\\dfrac1{2\\pi}\\int F(\\omega)\\,d\\omega"
+      }
+     ],
+     "subtopic": "fourier",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.ft-prop",
+     "title": "Basic properties",
+     "info": "$f\\leftrightarrow F$ and $g\\leftrightarrow G$.",
+     "formulas": [
+      {
+       "label": "Linearity",
+       "tex": "af+bg\\leftrightarrow aF+bG"
+      },
+      {
+       "label": "Time shift",
+       "tex": "f(t-t_0)\\leftrightarrow e^{-i\\omega t_0}F(\\omega)"
+      },
+      {
+       "label": "Frequency shift",
+       "tex": "e^{i\\omega_0t}f(t)\\leftrightarrow F(\\omega-\\omega_0)"
+      },
+      {
+       "label": "Scaling",
+       "tex": "f(at)\\leftrightarrow\\dfrac1{|a|}F\\!\\left(\\dfrac\\omega a\\right)"
+      },
+      {
+       "label": "Differentiation",
+       "tex": "f'(t)\\leftrightarrow i\\omega F(\\omega)"
+      },
+      {
+       "label": "Multiplication by $t$",
+       "tex": "t\\,f(t)\\leftrightarrow i\\,F'(\\omega)"
+      },
+      {
+       "label": "Duality",
+       "tex": "F(t)\\leftrightarrow2\\pi f(-\\omega)"
+      }
+     ],
+     "subtopic": "fourier",
+     "formula_count": 7
+    },
+    {
+     "id": "transforms.ft-sym",
+     "title": "Symmetry and modulation",
+     "info": "Real-valued $f$ unless stated.",
+     "formulas": [
+      {
+       "label": "Conjugate symmetry",
+       "tex": "F(-\\omega)=\\overline{F(\\omega)}"
+      },
+      {
+       "label": "Even real $f$",
+       "tex": "F(\\omega)=2\\int_0^\\infty f(t)\\cos\\omega t\\,dt\\ \\ (\\text{real, even})"
+      },
+      {
+       "label": "Odd real $f$",
+       "tex": "F(\\omega)=-2i\\int_0^\\infty f(t)\\sin\\omega t\\,dt\\ \\ (\\text{imaginary, odd})"
+      },
+      {
+       "label": "Modulation",
+       "tex": "f(t)\\cos\\omega_0t\\leftrightarrow\\tfrac12\\big[F(\\omega-\\omega_0)+F(\\omega+\\omega_0)\\big]"
+      },
+      {
+       "label": "Convolution theorem",
+       "tex": "f*g\\leftrightarrow F\\,G"
+      },
+      {
+       "label": "Product theorem",
+       "tex": "f\\,g\\leftrightarrow\\dfrac1{2\\pi}F*G"
+      }
+     ],
+     "subtopic": "fourier",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "ztrans",
+   "title": "Z-transform",
+   "cards": [
+    {
+     "id": "transforms.zt-def",
+     "title": "Definition",
+     "info": "Sequence $x[n]$; $z$ complex; ROC is the region of convergence.",
+     "formulas": [
+      {
+       "label": "Unilateral",
+       "tex": "X(z)=\\sum_{n=0}^{\\infty}x[n]\\,z^{-n}"
+      },
+      {
+       "label": "Bilateral",
+       "tex": "X(z)=\\sum_{n=-\\infty}^{\\infty}x[n]\\,z^{-n}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "x[n]=\\dfrac1{2\\pi i}\\oint_C X(z)\\,z^{n-1}\\,dz"
+      },
+      {
+       "label": "Link to DTFT",
+       "tex": "X(e^{i\\omega})=\\sum_n x[n]e^{-i\\omega n}\\ \\ (z=e^{i\\omega})"
+      },
+      {
+       "label": "Link to Laplace",
+       "tex": "z=e^{sT}\\quad(T\\text{ sampling period})"
+      }
+     ],
+     "subtopic": "ztrans",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.zt-pairs",
+     "title": "Common pairs",
+     "info": "Causal sequences ($n\\ge0$); $u[n]$ is the unit step.",
+     "formulas": [
+      {
+       "label": "Impulse",
+       "tex": "\\delta[n]\\leftrightarrow1"
+      },
+      {
+       "label": "Delayed impulse",
+       "tex": "\\delta[n-k]\\leftrightarrow z^{-k}"
+      },
+      {
+       "label": "Step",
+       "tex": "u[n]\\leftrightarrow\\dfrac{z}{z-1},\\ |z|>1"
+      },
+      {
+       "label": "Exponential",
+       "tex": "a^nu[n]\\leftrightarrow\\dfrac{z}{z-a},\\ |z|>|a|"
+      },
+      {
+       "label": "Ramp",
+       "tex": "n\\,u[n]\\leftrightarrow\\dfrac{z}{(z-1)^2}"
+      },
+      {
+       "label": "Geometric ramp",
+       "tex": "n\\,a^nu[n]\\leftrightarrow\\dfrac{az}{(z-a)^2}"
+      },
+      {
+       "label": "Quadratic",
+       "tex": "n^2u[n]\\leftrightarrow\\dfrac{z(z+1)}{(z-1)^3}"
+      }
+     ],
+     "subtopic": "ztrans",
+     "formula_count": 7
+    },
+    {
+     "id": "transforms.zt-trig",
+     "title": "Sinusoids",
+     "info": "Frequency $\\omega_0$ in rad/sample; $r>0$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin(\\omega_0n)\\,u[n]\\leftrightarrow\\dfrac{z\\sin\\omega_0}{z^2-2z\\cos\\omega_0+1}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos(\\omega_0n)\\,u[n]\\leftrightarrow\\dfrac{z(z-\\cos\\omega_0)}{z^2-2z\\cos\\omega_0+1}"
+      },
+      {
+       "label": "Damped sine",
+       "tex": "r^n\\sin(\\omega_0n)\\,u[n]\\leftrightarrow\\dfrac{rz\\sin\\omega_0}{z^2-2rz\\cos\\omega_0+r^2}"
+      },
+      {
+       "label": "Damped cosine",
+       "tex": "r^n\\cos(\\omega_0n)\\,u[n]\\leftrightarrow\\dfrac{z(z-r\\cos\\omega_0)}{z^2-2rz\\cos\\omega_0+r^2}"
+      }
+     ],
+     "subtopic": "ztrans",
+     "formula_count": 4
+    },
+    {
+     "id": "transforms.zt-inv",
+     "title": "Inverse methods",
+     "info": "Choose by the form of $X(z)$.",
+     "formulas": [
+      {
+       "label": "Power series",
+       "tex": "X(z)=\\sum x[n]z^{-n}\\Rightarrow x[n]=\\text{coefficient of }z^{-n}"
+      },
+      {
+       "label": "Partial fractions",
+       "tex": "\\dfrac{X(z)}{z}=\\sum_k\\dfrac{A_k}{z-p_k},\\quad A_k=\\Big[(z-p_k)\\tfrac{X(z)}z\\Big]_{z=p_k}"
+      },
+      {
+       "label": "Result for simple poles",
+       "tex": "x[n]=\\sum_kA_kp_k^{\\,n}u[n]"
+      },
+      {
+       "label": "Residues",
+       "tex": "x[n]=\\sum\\operatorname{Res}\\big[X(z)z^{n-1}\\big]"
+      },
+      {
+       "label": "Difference equation",
+       "tex": "\\text{long division of }B(z^{-1})\\text{ by }A(z^{-1})"
+      }
+     ],
+     "subtopic": "ztrans",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Inverse transforms",
+   "cards": [
+    {
+     "id": "transforms.inv-pf",
+     "title": "Partial fractions (Laplace)",
+     "info": "$F(s)=N(s)/D(s)$ with $\\deg N<\\deg D$.",
+     "formulas": [
+      {
+       "label": "Simple real poles",
+       "tex": "F(s)=\\sum_k\\dfrac{A_k}{s-p_k}\\Rightarrow f(t)=\\sum_kA_ke^{p_kt}"
+      },
+      {
+       "label": "Cover-up rule",
+       "tex": "A_k=\\big[(s-p_k)F(s)\\big]_{s=p_k}"
+      },
+      {
+       "label": "Repeated pole, $m=2$",
+       "tex": "F=\\dfrac{A}{s-p}+\\dfrac{B}{(s-p)^2}\\Rightarrow f=(A+Bt)e^{pt}"
+      },
+      {
+       "label": "Coefficient for repeated pole",
+       "tex": "B=\\big[(s-p)^2F\\big]_{s=p},\\ A=\\dfrac d{ds}\\big[(s-p)^2F\\big]_{s=p}"
+      },
+      {
+       "label": "Improper $F$",
+       "tex": "\\deg N\\ge\\deg D\\Rightarrow\\text{divide first; polynomial terms give }\\delta,\\delta',\\dots"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.inv-res",
+     "title": "Residue formula",
+     "info": "Closed contour left of all poles; $f(t)=0$ for $t<0$.",
+     "formulas": [
+      {
+       "label": "Residue sum",
+       "tex": "f(t)=\\sum_k\\operatorname{Res}_{s=p_k}\\big[F(s)e^{st}\\big]"
+      },
+      {
+       "label": "Simple pole",
+       "tex": "\\operatorname{Res}=\\lim_{s\\to p}(s-p)F(s)e^{st}"
+      },
+      {
+       "label": "Pole of order $m$",
+       "tex": "\\operatorname{Res}=\\dfrac1{(m-1)!}\\lim_{s\\to p}\\dfrac{d^{m-1}}{ds^{m-1}}\\big[(s-p)^mF(s)e^{st}\\big]"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 3
+    },
+    {
+     "id": "transforms.inv-cs",
+     "title": "Complex and quadratic factors",
+     "info": "$s^2+bs+c$ with $\\omega^2=c-b^2/4>0$.",
+     "formulas": [
+      {
+       "label": "Complete the square",
+       "tex": "s^2+bs+c=\\left(s+\\tfrac b2\\right)^2+\\omega^2"
+      },
+      {
+       "label": "Cosine part",
+       "tex": "\\mathcal L^{-1}\\Big\\{\\dfrac{s+a}{(s+a)^2+\\omega^2}\\Big\\}=e^{-at}\\cos\\omega t"
+      },
+      {
+       "label": "Sine part",
+       "tex": "\\mathcal L^{-1}\\Big\\{\\dfrac{\\omega}{(s+a)^2+\\omega^2}\\Big\\}=e^{-at}\\sin\\omega t"
+      },
+      {
+       "label": "General numerator",
+       "tex": "\\dfrac{As+B}{(s+a)^2+\\omega^2}\\to e^{-at}\\Big(A\\cos\\omega t+\\dfrac{B-aA}{\\omega}\\sin\\omega t\\Big)"
+      },
+      {
+       "label": "Delay",
+       "tex": "\\mathcal L^{-1}\\{e^{-as}F(s)\\}=u(t-a)f(t-a)"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "props",
+   "title": "Properties and tables",
+   "cards": [
+    {
+     "id": "transforms.pt-rel",
+     "title": "Relating the transforms",
+     "info": "Same signal, different domains.",
+     "formulas": [
+      {
+       "label": "Laplace to Fourier",
+       "tex": "F(\\omega)=F_L(s)\\big|_{s=i\\omega}\\ \\ (\\text{causal },\\ i\\omega\\text{ in ROC})"
+      },
+      {
+       "label": "Z to DTFT",
+       "tex": "X(e^{i\\omega})=X(z)\\big|_{z=e^{i\\omega}}"
+      },
+      {
+       "label": "Laplace to Z (sampling)",
+       "tex": "z=e^{sT}"
+      },
+      {
+       "label": "Impulse invariance",
+       "tex": "H(z)=\\sum_k\\dfrac{TA_k}{1-e^{p_kT}z^{-1}}\\ \\text{ for }H(s)=\\sum_k\\dfrac{A_k}{s-p_k}"
+      },
+      {
+       "label": "Bilinear map",
+       "tex": "s=\\dfrac2T\\cdot\\dfrac{z-1}{z+1}"
+      }
+     ],
+     "subtopic": "props",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.pt-ops",
+     "title": "Operations summary",
+     "info": "Time-domain operation $\\to$ Laplace-domain operation.",
+     "formulas": [
+      {
+       "label": "Differentiate",
+       "tex": "f'\\to sF-f(0)"
+      },
+      {
+       "label": "Integrate",
+       "tex": "\\int_0^tf\\to F/s"
+      },
+      {
+       "label": "Delay",
+       "tex": "f(t-a)u(t-a)\\to e^{-as}F"
+      },
+      {
+       "label": "Damp",
+       "tex": "e^{-at}f\\to F(s+a)"
+      },
+      {
+       "label": "Convolve",
+       "tex": "f*g\\to FG"
+      },
+      {
+       "label": "Scale",
+       "tex": "f(at)\\to\\tfrac1aF(s/a)"
+      }
+     ],
+     "subtopic": "props",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.pt-diff",
+     "title": "Solving a linear ODE",
+     "info": "$a y''+by'+cy=g(t)$.",
+     "formulas": [
+      {
+       "label": "Transformed equation",
+       "tex": "a\\big[s^2Y-sy(0)-y'(0)\\big]+b\\big[sY-y(0)\\big]+cY=G(s)"
+      },
+      {
+       "label": "Solve for $Y$",
+       "tex": "Y(s)=\\dfrac{G(s)+(as+b)y(0)+a\\,y'(0)}{as^2+bs+c}"
+      },
+      {
+       "label": "Back to time",
+       "tex": "y(t)=\\mathcal L^{-1}\\{Y(s)\\}"
+      },
+      {
+       "label": "Zero-input and zero-state",
+       "tex": "Y=Y_{\\text{free}}+H(s)G(s)"
+      }
+     ],
+     "subtopic": "props",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "convolution",
+   "title": "Convolution",
+   "cards": [
+    {
+     "id": "transforms.cv-def",
+     "title": "Definition",
+     "info": "Continuous and discrete forms.",
+     "formulas": [
+      {
+       "label": "Causal signals",
+       "tex": "(f*g)(t)=\\int_0^tf(\\tau)\\,g(t-\\tau)\\,d\\tau"
+      },
+      {
+       "label": "General signals",
+       "tex": "(f*g)(t)=\\int_{-\\infty}^{\\infty}f(\\tau)\\,g(t-\\tau)\\,d\\tau"
+      },
+      {
+       "label": "Discrete",
+       "tex": "(x*h)[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]"
+      },
+      {
+       "label": "Finite lengths $N,M$",
+       "tex": "\\text{length}(x*h)=N+M-1"
+      },
+      {
+       "label": "Area",
+       "tex": "\\int(f*g)\\,dt=\\int f\\,dt\\cdot\\int g\\,dt"
+      }
+     ],
+     "subtopic": "convolution",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.cv-prop",
+     "title": "Algebraic properties",
+     "info": "Hold for suitable integrable signals.",
+     "formulas": [
+      {
+       "label": "Commutative",
+       "tex": "f*g=g*f"
+      },
+      {
+       "label": "Associative",
+       "tex": "(f*g)*h=f*(g*h)"
+      },
+      {
+       "label": "Distributive",
+       "tex": "f*(g+h)=f*g+f*h"
+      },
+      {
+       "label": "Identity",
+       "tex": "f*\\delta=f,\\qquad f*\\delta(t-a)=f(t-a)"
+      },
+      {
+       "label": "Integration",
+       "tex": "f*u=\\int_0^tf(\\tau)\\,d\\tau"
+      },
+      {
+       "label": "Derivative",
+       "tex": "(f*g)'=f'*g=f*g'"
+      }
+     ],
+     "subtopic": "convolution",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.cv-thm",
+     "title": "Convolution theorems",
+     "info": "Transforms turn convolution into products.",
+     "formulas": [
+      {
+       "label": "Laplace",
+       "tex": "\\mathcal L\\{f*g\\}=F(s)G(s)"
+      },
+      {
+       "label": "Fourier",
+       "tex": "\\mathcal F\\{f*g\\}=F(\\omega)G(\\omega)"
+      },
+      {
+       "label": "Z-transform",
+       "tex": "\\mathcal Z\\{x*h\\}=X(z)H(z)"
+      },
+      {
+       "label": "DFT (circular)",
+       "tex": "x\\circledast h\\leftrightarrow X[k]H[k]"
+      },
+      {
+       "label": "Output of an LTI system",
+       "tex": "y=x*h,\\quad Y(s)=H(s)X(s)"
+      }
+     ],
+     "subtopic": "convolution",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "lcommon",
+   "title": "Laplace of common functions",
+   "cards": [
+    {
+     "id": "transforms.lc-basic",
+     "title": "Basic functions",
+     "info": "$a$ real, $n$ a non-negative integer.",
+     "formulas": [
+      {
+       "label": "Unit impulse",
+       "tex": "\\mathcal L\\{\\delta(t)\\}=1,\\quad \\mathcal L\\{\\delta(t-a)\\}=e^{-as}"
+      },
+      {
+       "label": "Unit step",
+       "tex": "\\mathcal L\\{u(t-a)\\}=\\dfrac{e^{-as}}s"
+      },
+      {
+       "label": "Constant",
+       "tex": "\\mathcal L\\{1\\}=\\dfrac1s"
+      },
+      {
+       "label": "Power",
+       "tex": "\\mathcal L\\{t^n\\}=\\dfrac{n!}{s^{n+1}}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "\\mathcal L\\{e^{at}\\}=\\dfrac1{s-a}"
+      },
+      {
+       "label": "Power times exponential",
+       "tex": "\\mathcal L\\{t^ne^{at}\\}=\\dfrac{n!}{(s-a)^{n+1}}"
+      }
+     ],
+     "subtopic": "lcommon",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.lc-trig",
+     "title": "Trigonometric and hyperbolic",
+     "info": "$\\omega$ real.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\mathcal L\\{\\sin\\omega t\\}=\\dfrac{\\omega}{s^2+\\omega^2}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\mathcal L\\{\\cos\\omega t\\}=\\dfrac{s}{s^2+\\omega^2}"
+      },
+      {
+       "label": "Hyperbolic sine",
+       "tex": "\\mathcal L\\{\\sinh\\omega t\\}=\\dfrac{\\omega}{s^2-\\omega^2}"
+      },
+      {
+       "label": "Hyperbolic cosine",
+       "tex": "\\mathcal L\\{\\cosh\\omega t\\}=\\dfrac{s}{s^2-\\omega^2}"
+      },
+      {
+       "label": "$t\\sin\\omega t$",
+       "tex": "\\dfrac{2\\omega s}{(s^2+\\omega^2)^2}"
+      },
+      {
+       "label": "$t\\cos\\omega t$",
+       "tex": "\\dfrac{s^2-\\omega^2}{(s^2+\\omega^2)^2}"
+      }
+     ],
+     "subtopic": "lcommon",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.lc-damp",
+     "title": "Damped oscillations",
+     "info": "$a$ is the decay rate.",
+     "formulas": [
+      {
+       "label": "Damped sine",
+       "tex": "\\mathcal L\\{e^{-at}\\sin\\omega t\\}=\\dfrac{\\omega}{(s+a)^2+\\omega^2}"
+      },
+      {
+       "label": "Damped cosine",
+       "tex": "\\mathcal L\\{e^{-at}\\cos\\omega t\\}=\\dfrac{s+a}{(s+a)^2+\\omega^2}"
+      },
+      {
+       "label": "Damped hyperbolic sine",
+       "tex": "\\mathcal L\\{e^{-at}\\sinh\\omega t\\}=\\dfrac{\\omega}{(s+a)^2-\\omega^2}"
+      }
+     ],
+     "subtopic": "lcommon",
+     "formula_count": 3
+    },
+    {
+     "id": "transforms.lc-spec",
+     "title": "Special functions",
+     "info": "$\\Gamma$ is the gamma function.",
+     "formulas": [
+      {
+       "label": "Non-integer power",
+       "tex": "\\mathcal L\\{t^{\\nu}\\}=\\dfrac{\\Gamma(\\nu+1)}{s^{\\nu+1}},\\ \\nu>-1"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\mathcal L\\{\\sqrt t\\}=\\dfrac{\\sqrt\\pi}{2s^{3/2}}"
+      },
+      {
+       "label": "Inverse square root",
+       "tex": "\\mathcal L\\Big\\{\\dfrac1{\\sqrt{\\pi t}}\\Big\\}=\\dfrac1{\\sqrt s}"
+      },
+      {
+       "label": "Sinc-like",
+       "tex": "\\mathcal L\\Big\\{\\dfrac{\\sin t}t\\Big\\}=\\arctan\\dfrac1s"
+      },
+      {
+       "label": "Ramp",
+       "tex": "\\mathcal L\\{t\\,u(t)\\}=\\dfrac1{s^2}"
+      }
+     ],
+     "subtopic": "lcommon",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "fseries",
+   "title": "Fourier series",
+   "cards": [
+    {
+     "id": "transforms.fs-real",
+     "title": "Real form",
+     "info": "Period $2L$; $f$ piecewise smooth.",
+     "formulas": [
+      {
+       "label": "Series",
+       "tex": "f(x)=\\dfrac{a_0}2+\\sum_{n=1}^{\\infty}\\Big[a_n\\cos\\dfrac{n\\pi x}L+b_n\\sin\\dfrac{n\\pi x}L\\Big]"
+      },
+      {
+       "label": "Cosine coefficients",
+       "tex": "a_n=\\dfrac1L\\int_{-L}^{L}f(x)\\cos\\dfrac{n\\pi x}L\\,dx"
+      },
+      {
+       "label": "Sine coefficients",
+       "tex": "b_n=\\dfrac1L\\int_{-L}^{L}f(x)\\sin\\dfrac{n\\pi x}L\\,dx"
+      },
+      {
+       "label": "Mean value",
+       "tex": "\\dfrac{a_0}2=\\dfrac1{2L}\\int_{-L}^{L}f(x)\\,dx"
+      },
+      {
+       "label": "Convergence at a jump",
+       "tex": "\\dfrac{f(x^+)+f(x^-)}2"
+      }
+     ],
+     "subtopic": "fseries",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.fs-cplx",
+     "title": "Complex form and Parseval",
+     "info": "$c_n$ are complex coefficients.",
+     "formulas": [
+      {
+       "label": "Complex series",
+       "tex": "f(x)=\\sum_{n=-\\infty}^{\\infty}c_ne^{in\\pi x/L}"
+      },
+      {
+       "label": "Coefficients",
+       "tex": "c_n=\\dfrac1{2L}\\int_{-L}^{L}f(x)e^{-in\\pi x/L}dx"
+      },
+      {
+       "label": "Relation",
+       "tex": "c_n=\\dfrac{a_n-ib_n}2,\\quad c_{-n}=\\overline{c_n}"
+      },
+      {
+       "label": "Parseval",
+       "tex": "\\dfrac1{2L}\\int_{-L}^{L}f^2dx=\\dfrac{a_0^2}4+\\dfrac12\\sum_{n\\ge1}(a_n^2+b_n^2)=\\sum|c_n|^2"
+      }
+     ],
+     "subtopic": "fseries",
+     "formula_count": 4
+    },
+    {
+     "id": "transforms.fs-sym",
+     "title": "Symmetry and half-range",
+     "info": "Interval $[0,L]$ extended evenly or oddly.",
+     "formulas": [
+      {
+       "label": "Even $f$",
+       "tex": "b_n=0,\\quad a_n=\\dfrac2L\\int_0^Lf(x)\\cos\\dfrac{n\\pi x}L\\,dx"
+      },
+      {
+       "label": "Odd $f$",
+       "tex": "a_n=0,\\quad b_n=\\dfrac2L\\int_0^Lf(x)\\sin\\dfrac{n\\pi x}L\\,dx"
+      },
+      {
+       "label": "Half-wave symmetry",
+       "tex": "f(x+L)=-f(x)\\Rightarrow\\text{only odd harmonics}"
+      },
+      {
+       "label": "Differentiation",
+       "tex": "f'\\sim\\sum\\dfrac{n\\pi}L\\Big[b_n\\cos\\dfrac{n\\pi x}L-a_n\\sin\\dfrac{n\\pi x}L\\Big]"
+      }
+     ],
+     "subtopic": "fseries",
+     "formula_count": 4
+    },
+    {
+     "id": "transforms.fs-ex",
+     "title": "Standard expansions on $(-\\pi,\\pi)$",
+     "info": "Period $2\\pi$.",
+     "formulas": [
+      {
+       "label": "Square wave ($\\pm1$)",
+       "tex": "\\dfrac4\\pi\\sum_{k=0}^{\\infty}\\dfrac{\\sin(2k+1)x}{2k+1}"
+      },
+      {
+       "label": "Sawtooth $f=x$",
+       "tex": "2\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}\\sin nx}{n}"
+      },
+      {
+       "label": "Triangle $f=|x|$",
+       "tex": "\\dfrac\\pi2-\\dfrac4\\pi\\sum_{k=0}^{\\infty}\\dfrac{\\cos(2k+1)x}{(2k+1)^2}"
+      },
+      {
+       "label": "Parabola $f=x^2$",
+       "tex": "\\dfrac{\\pi^2}3+4\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n\\cos nx}{n^2}"
+      },
+      {
+       "label": "Rectified sine $f=|\\sin x|$",
+       "tex": "\\dfrac2\\pi-\\dfrac4\\pi\\sum_{n=1}^{\\infty}\\dfrac{\\cos2nx}{4n^2-1}"
+      }
+     ],
+     "subtopic": "fseries",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.fs-gibbs",
+     "title": "Gibbs phenomenon and sums",
+     "info": "Consequences of the standard series.",
+     "formulas": [
+      {
+       "label": "Gibbs overshoot",
+       "tex": "\\approx0.0895\\times\\text{jump height}\\ (\\approx9\\%)"
+      },
+      {
+       "label": "Basel sum from $x^2$",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac1{n^2}=\\dfrac{\\pi^2}6"
+      },
+      {
+       "label": "Alternating sum",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n^2}=\\dfrac{\\pi^2}{12}"
+      },
+      {
+       "label": "Leibniz series",
+       "tex": "\\dfrac\\pi4=1-\\dfrac13+\\dfrac15-\\dfrac17+\\cdots"
+      }
+     ],
+     "subtopic": "fseries",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "fpairs",
+   "title": "Fourier pairs",
+   "cards": [
+    {
+     "id": "transforms.fp-basic",
+     "title": "Basic pairs",
+     "info": "$F(\\omega)=\\int f(t)e^{-i\\omega t}dt$; $a>0$.",
+     "formulas": [
+      {
+       "label": "Impulse",
+       "tex": "\\delta(t)\\leftrightarrow1"
+      },
+      {
+       "label": "Constant",
+       "tex": "1\\leftrightarrow2\\pi\\,\\delta(\\omega)"
+      },
+      {
+       "label": "Rectangle",
+       "tex": "\\operatorname{rect}\\!\\Big(\\dfrac tT\\Big)\\leftrightarrow T\\,\\dfrac{\\sin(\\omega T/2)}{\\omega T/2}"
+      },
+      {
+       "label": "Band-limited sinc",
+       "tex": "\\dfrac{\\sin Wt}{\\pi t}\\leftrightarrow\\operatorname{rect}\\!\\Big(\\dfrac{\\omega}{2W}\\Big)"
+      },
+      {
+       "label": "Triangle",
+       "tex": "\\operatorname{tri}\\!\\Big(\\dfrac tT\\Big)\\leftrightarrow T\\,\\dfrac{\\sin^2(\\omega T/2)}{(\\omega T/2)^2}"
+      }
+     ],
+     "subtopic": "fpairs",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.fp-exp",
+     "title": "Exponentials and Gaussians",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Two-sided decay",
+       "tex": "e^{-a|t|}\\leftrightarrow\\dfrac{2a}{a^2+\\omega^2}"
+      },
+      {
+       "label": "One-sided decay",
+       "tex": "e^{-at}u(t)\\leftrightarrow\\dfrac1{a+i\\omega}"
+      },
+      {
+       "label": "Ramp-decay",
+       "tex": "t\\,e^{-at}u(t)\\leftrightarrow\\dfrac1{(a+i\\omega)^2}"
+      },
+      {
+       "label": "Gaussian",
+       "tex": "e^{-at^2}\\leftrightarrow\\sqrt{\\dfrac\\pi a}\\,e^{-\\omega^2/(4a)}"
+      },
+      {
+       "label": "Lorentzian",
+       "tex": "\\dfrac1{a^2+t^2}\\leftrightarrow\\dfrac\\pi a\\,e^{-a|\\omega|}"
+      }
+     ],
+     "subtopic": "fpairs",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.fp-osc",
+     "title": "Oscillations and steps",
+     "info": "$\\omega_0$ real.",
+     "formulas": [
+      {
+       "label": "Complex exponential",
+       "tex": "e^{i\\omega_0t}\\leftrightarrow2\\pi\\,\\delta(\\omega-\\omega_0)"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\omega_0t\\leftrightarrow\\pi\\big[\\delta(\\omega-\\omega_0)+\\delta(\\omega+\\omega_0)\\big]"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\sin\\omega_0t\\leftrightarrow\\dfrac\\pi i\\big[\\delta(\\omega-\\omega_0)-\\delta(\\omega+\\omega_0)\\big]"
+      },
+      {
+       "label": "Signum",
+       "tex": "\\operatorname{sgn}(t)\\leftrightarrow\\dfrac2{i\\omega}"
+      },
+      {
+       "label": "Unit step",
+       "tex": "u(t)\\leftrightarrow\\pi\\delta(\\omega)+\\dfrac1{i\\omega}"
+      },
+      {
+       "label": "Impulse train",
+       "tex": "\\sum_n\\delta(t-nT)\\leftrightarrow\\dfrac{2\\pi}T\\sum_k\\delta\\!\\Big(\\omega-\\dfrac{2\\pi k}T\\Big)"
+      }
+     ],
+     "subtopic": "fpairs",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "zprops",
+   "title": "Z-transform properties",
+   "cards": [
+    {
+     "id": "transforms.zp-lin",
+     "title": "Linearity and shifts",
+     "info": "$X(z)=\\mathcal Z\\{x[n]\\}$, unilateral.",
+     "formulas": [
+      {
+       "label": "Linearity",
+       "tex": "ax[n]+by[n]\\leftrightarrow aX(z)+bY(z)"
+      },
+      {
+       "label": "Delay",
+       "tex": "x[n-k]\\leftrightarrow z^{-k}X(z)\\ \\ (\\text{causal }x)"
+      },
+      {
+       "label": "Advance by 1",
+       "tex": "x[n+1]\\leftrightarrow zX(z)-zx[0]"
+      },
+      {
+       "label": "Advance by 2",
+       "tex": "x[n+2]\\leftrightarrow z^2X(z)-z^2x[0]-zx[1]"
+      },
+      {
+       "label": "First difference",
+       "tex": "x[n]-x[n-1]\\leftrightarrow(1-z^{-1})X(z)"
+      }
+     ],
+     "subtopic": "zprops",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.zp-scale",
+     "title": "Scaling and multiplication",
+     "info": "Operations on the index.",
+     "formulas": [
+      {
+       "label": "Exponential scaling",
+       "tex": "a^nx[n]\\leftrightarrow X(z/a)"
+      },
+      {
+       "label": "Multiplication by $n$",
+       "tex": "n\\,x[n]\\leftrightarrow-z\\dfrac{dX}{dz}"
+      },
+      {
+       "label": "Time reversal (bilateral)",
+       "tex": "x[-n]\\leftrightarrow X(1/z)"
+      },
+      {
+       "label": "Accumulation",
+       "tex": "\\sum_{k=0}^{n}x[k]\\leftrightarrow\\dfrac{z}{z-1}X(z)"
+      },
+      {
+       "label": "Alternating sign",
+       "tex": "(-1)^nx[n]\\leftrightarrow X(-z)"
+      }
+     ],
+     "subtopic": "zprops",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.zp-conv",
+     "title": "Convolution and limits",
+     "info": "Valid when limits exist.",
+     "formulas": [
+      {
+       "label": "Convolution",
+       "tex": "x*h\\leftrightarrow X(z)H(z)"
+      },
+      {
+       "label": "Initial value",
+       "tex": "x[0]=\\lim_{z\\to\\infty}X(z)"
+      },
+      {
+       "label": "Final value",
+       "tex": "\\lim_{n\\to\\infty}x[n]=\\lim_{z\\to1}(z-1)X(z)"
+      },
+      {
+       "label": "Final value condition",
+       "tex": "\\text{poles of }(z-1)X(z)\\text{ inside the unit circle}"
+      },
+      {
+       "label": "Parseval",
+       "tex": "\\sum_n|x[n]|^2=\\dfrac1{2\\pi}\\int_{-\\pi}^{\\pi}|X(e^{i\\omega})|^2d\\omega"
+      }
+     ],
+     "subtopic": "zprops",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "transfer",
+   "title": "Transfer functions",
+   "cards": [
+    {
+     "id": "transforms.tf-def",
+     "title": "Definition",
+     "info": "Zero initial conditions; $X$ input, $Y$ output.",
+     "formulas": [
+      {
+       "label": "Continuous",
+       "tex": "H(s)=\\dfrac{Y(s)}{X(s)}=\\dfrac{b_ms^m+\\cdots+b_0}{a_ns^n+\\cdots+a_0}"
+      },
+      {
+       "label": "Discrete",
+       "tex": "H(z)=\\dfrac{Y(z)}{X(z)}"
+      },
+      {
+       "label": "Impulse response",
+       "tex": "h(t)=\\mathcal L^{-1}\\{H(s)\\}"
+      },
+      {
+       "label": "Frequency response",
+       "tex": "H(i\\omega)=|H|e^{i\\varphi},\\quad\\varphi=\\arg H(i\\omega)"
+      },
+      {
+       "label": "Gain in decibels",
+       "tex": "G_{\\text{dB}}=20\\log_{10}|H(i\\omega)|"
+      }
+     ],
+     "subtopic": "transfer",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.tf-stab",
+     "title": "Poles, zeros and stability",
+     "info": "Poles $p_k$ are roots of the denominator.",
+     "formulas": [
+      {
+       "label": "Continuous stability",
+       "tex": "\\operatorname{Re}(p_k)<0\\ \\text{for all }k"
+      },
+      {
+       "label": "Discrete stability",
+       "tex": "|p_k|<1\\ \\text{for all }k"
+      },
+      {
+       "label": "BIBO condition",
+       "tex": "\\int_0^\\infty|h(t)|\\,dt<\\infty"
+      },
+      {
+       "label": "Steady-state gain",
+       "tex": "H(0)\\ \\ (\\text{step input, stable system})"
+      }
+     ],
+     "subtopic": "transfer",
+     "formula_count": 4
+    },
+    {
+     "id": "transforms.tf-first",
+     "title": "First-order system",
+     "info": "$H(s)=K/(\\tau s+1)$.",
+     "formulas": [
+      {
+       "label": "Time constant",
+       "tex": "\\tau,\\quad\\text{pole at }s=-1/\\tau"
+      },
+      {
+       "label": "Step response",
+       "tex": "y(t)=K\\big(1-e^{-t/\\tau}\\big)"
+      },
+      {
+       "label": "Cutoff frequency",
+       "tex": "\\omega_c=\\dfrac1\\tau\\ \\ (-3\\text{ dB})"
+      },
+      {
+       "label": "Rise time (10–90%)",
+       "tex": "t_r\\approx2.2\\,\\tau"
+      },
+      {
+       "label": "Settling time (2%)",
+       "tex": "t_s\\approx4\\tau"
+      }
+     ],
+     "subtopic": "transfer",
+     "formula_count": 5
+    },
+    {
+     "id": "transforms.tf-second",
+     "title": "Second-order system",
+     "info": "$H(s)=\\dfrac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}$, $0<\\zeta<1$.",
+     "formulas": [
+      {
+       "label": "Poles",
+       "tex": "s=-\\zeta\\omega_n\\pm i\\omega_d,\\quad\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}"
+      },
+      {
+       "label": "Percent overshoot",
+       "tex": "\\%OS=100\\,e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}"
+      },
+      {
+       "label": "Peak time",
+       "tex": "t_p=\\dfrac\\pi{\\omega_d}"
+      },
+      {
+       "label": "Settling time (2%)",
+       "tex": "t_s\\approx\\dfrac4{\\zeta\\omega_n}"
+      },
+      {
+       "label": "Resonant frequency",
+       "tex": "\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}\\ \\ (\\zeta<1/\\sqrt2)"
+      },
+      {
+       "label": "Resonant peak",
+       "tex": "M_r=\\dfrac1{2\\zeta\\sqrt{1-\\zeta^2}}"
+      }
+     ],
+     "subtopic": "transfer",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.tf-block",
+     "title": "Block combinations",
+     "info": "Blocks $G$, $H$, $H_1$, $H_2$.",
+     "formulas": [
+      {
+       "label": "Cascade",
+       "tex": "H=H_1H_2"
+      },
+      {
+       "label": "Parallel",
+       "tex": "H=H_1+H_2"
+      },
+      {
+       "label": "Negative feedback",
+       "tex": "T(s)=\\dfrac{G}{1+GH}"
+      },
+      {
+       "label": "Positive feedback",
+       "tex": "T(s)=\\dfrac{G}{1-GH}"
+      },
+      {
+       "label": "Bilinear transform",
+       "tex": "s=\\dfrac2T\\cdot\\dfrac{z-1}{z+1}"
+      }
+     ],
+     "subtopic": "transfer",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "dft",
+   "title": "Discrete Fourier transform",
+   "cards": [
+    {
+     "id": "transforms.dft-def",
+     "title": "Definition",
+     "info": "$N$ samples; $W_N=e^{-2\\pi i/N}$.",
+     "formulas": [
+      {
+       "label": "Forward",
+       "tex": "X[k]=\\sum_{n=0}^{N-1}x[n]\\,e^{-2\\pi ikn/N}=\\sum_{n=0}^{N-1}x[n]W_N^{kn}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "x[n]=\\dfrac1N\\sum_{k=0}^{N-1}X[k]\\,e^{2\\pi ikn/N}"
+      },
+      {
+       "label": "Twiddle identities",
+       "tex": "W_N^N=1,\\quad W_N^{N/2}=-1"
+      },
+      {
+       "label": "Bin frequency",
+       "tex": "f_k=\\dfrac{k\\,f_s}N"
+      },
+      {
+       "label": "Resolution",
+       "tex": "\\Delta f=\\dfrac{f_s}N"
+      },
+      {
+       "label": "DC term",
+       "tex": "X[0]=\\sum_nx[n]"
+      }
+     ],
+     "subtopic": "dft",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.dft-prop",
+     "title": "Properties",
+     "info": "Indices taken modulo $N$.",
+     "formulas": [
+      {
+       "label": "Linearity",
+       "tex": "ax+by\\leftrightarrow aX+bY"
+      },
+      {
+       "label": "Circular shift",
+       "tex": "x[(n-m)\\bmod N]\\leftrightarrow W_N^{km}X[k]"
+      },
+      {
+       "label": "Modulation",
+       "tex": "x[n]e^{2\\pi ik_0n/N}\\leftrightarrow X[(k-k_0)\\bmod N]"
+      },
+      {
+       "label": "Circular convolution",
+       "tex": "x\\circledast h\\leftrightarrow X[k]H[k]"
+      },
+      {
+       "label": "Real input symmetry",
+       "tex": "X[N-k]=\\overline{X[k]}"
+      },
+      {
+       "label": "Parseval",
+       "tex": "\\sum_n|x[n]|^2=\\dfrac1N\\sum_k|X[k]|^2"
+      }
+     ],
+     "subtopic": "dft",
+     "formula_count": 6
+    },
+    {
+     "id": "transforms.dft-fft",
+     "title": "FFT and sampling",
+     "info": "Radix-2, $N=2^m$.",
+     "formulas": [
+      {
+       "label": "Direct cost",
+       "tex": "O(N^2)"
+      },
+      {
+       "label": "FFT cost",
+       "tex": "O(N\\log_2N)"
+      },
+      {
+       "label": "Butterfly (first half)",
+       "tex": "X[k]=E[k]+W_N^kO[k]"
+      },
+      {
+       "label": "Butterfly (second half)",
+       "tex": "X[k+N/2]=E[k]-W_N^kO[k]"
+      },
+      {
+       "label": "Number of butterflies",
+       "tex": "\\dfrac N2\\log_2N"
+      },
+      {
+       "label": "Nyquist condition",
+       "tex": "f_s\\ge2f_{\\max}"
+      },
+      {
+       "label": "Alias frequency",
+       "tex": "f_{\\text{alias}}=|f-mf_s|,\\ m\\in\\mathbb Z\\text{ nearest}"
+      },
+      {
+       "label": "Hann window",
+       "tex": "w[n]=\\tfrac12\\Big(1-\\cos\\dfrac{2\\pi n}{N-1}\\Big)"
+      }
+     ],
+     "subtopic": "dft",
+     "formula_count": 8
+    }
+   ]
+  }
+ ]
+}

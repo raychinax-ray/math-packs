@@ -1,0 +1,2177 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "equations",
+  "title": "Equations"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 17,
+  "cards": 85,
+  "formulas": 301
+ },
+ "subtopics": [
+  {
+   "id": "linear",
+   "title": "Linear equations",
+   "cards": [
+    {
+     "id": "equations.ln-solve",
+     "title": "Solving $ax+b=c$",
+     "info": "$a\\ne0$.",
+     "formulas": [
+      {
+       "label": "Solution",
+       "tex": "ax+b=c\\Rightarrow x=\\frac{c-b}{a}"
+      },
+      {
+       "label": "Both sides",
+       "tex": "ax+b=cx+d\\Rightarrow x=\\frac{d-b}{a-c}\\;(a\\ne c)"
+      },
+      {
+       "label": "Brackets",
+       "tex": "a(x+b)=c\\Rightarrow x=\\frac ca-b"
+      },
+      {
+       "label": "Check",
+       "tex": "\\text{substitute back into the original equation}"
+      }
+     ],
+     "example": {
+      "q": "3x + 7 = 25",
+      "a": "x = 18/3 = 6."
+     },
+     "subtopic": "linear",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.ln-special",
+     "title": "No solution or infinitely many",
+     "info": "When the $x$ terms cancel.",
+     "formulas": [
+      {
+       "label": "No solution",
+       "tex": "0\\cdot x=k,\\;k\\ne0"
+      },
+      {
+       "label": "Infinitely many",
+       "tex": "0\\cdot x=0"
+      },
+      {
+       "label": "Unique solution",
+       "tex": "a\\ne0"
+      }
+     ],
+     "example": {
+      "q": "2(x + 3) = 2x + 5",
+      "a": "6 = 5 is false: no solution."
+     },
+     "subtopic": "linear",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.ln-fraction",
+     "title": "Fractional equations",
+     "info": "Clear denominators first.",
+     "formulas": [
+      {
+       "label": "Multiply by the LCD",
+       "tex": "\\frac xa+\\frac xb=c\\Rightarrow x(a+b)=abc\\Rightarrow x=\\frac{abc}{a+b}"
+      },
+      {
+       "label": "Cross-multiply",
+       "tex": "\\frac{ax+b}{c}=\\frac{dx+e}{f}\\Rightarrow f(ax+b)=c(dx+e)"
+      }
+     ],
+     "example": {
+      "q": "x/3 + x/6 = 5",
+      "a": "2x + x = 30, so x = 10."
+     },
+     "subtopic": "linear",
+     "formula_count": 2
+    },
+    {
+     "id": "equations.ln-literal",
+     "title": "Rearranging formulas",
+     "info": "Solve for one variable.",
+     "formulas": [
+      {
+       "label": "Motion",
+       "tex": "v=u+at\\Rightarrow t=\\frac{v-u}{a}"
+      },
+      {
+       "label": "Circle",
+       "tex": "C=2\\pi r\\Rightarrow r=\\frac{C}{2\\pi}"
+      },
+      {
+       "label": "Temperature",
+       "tex": "F=\\tfrac95C+32\\Rightarrow C=\\tfrac59(F-32)"
+      },
+      {
+       "label": "Interest",
+       "tex": "A=P(1+rt)\\Rightarrow t=\\frac{A-P}{Pr}"
+      },
+      {
+       "label": "Trapezoid",
+       "tex": "A=\\tfrac12(a+b)h\\Rightarrow b=\\frac{2A}{h}-a"
+      }
+     ],
+     "subtopic": "linear",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.ln-decimal",
+     "title": "Equations with decimals and percents",
+     "info": "Convert to whole numbers.",
+     "formulas": [
+      {
+       "label": "Scale",
+       "tex": "0.25x+1.5=4\\Rightarrow25x+150=400"
+      },
+      {
+       "label": "Percent",
+       "tex": "x+p\\%\\text{ of }x=y\\Rightarrow x=\\frac{y}{1+p/100}"
+      },
+      {
+       "label": "Proportion",
+       "tex": "\\frac ab=\\frac cx\\Rightarrow x=\\frac{bc}{a}"
+      }
+     ],
+     "subtopic": "linear",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "quadratic",
+   "title": "Quadratic equations",
+   "cards": [
+    {
+     "id": "equations.qd-methods",
+     "title": "Methods",
+     "info": "$ax^2+bx+c=0$, $a\\ne0$.",
+     "formulas": [
+      {
+       "label": "Factoring",
+       "tex": "(x-r_1)(x-r_2)=0\\Rightarrow x=r_1,\\,r_2"
+      },
+      {
+       "label": "Square root",
+       "tex": "x^{2}=k\\Rightarrow x=\\pm\\sqrt k"
+      },
+      {
+       "label": "Completing the square",
+       "tex": "\\left(x+\\tfrac b{2a}\\right)^{2}=\\frac{b^{2}-4ac}{4a^{2}}"
+      },
+      {
+       "label": "Quadratic formula",
+       "tex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}"
+      }
+     ],
+     "example": {
+      "q": "x² − 5x + 6 = 0",
+      "a": "(x − 2)(x − 3) = 0, so x = 2 or 3."
+     },
+     "subtopic": "quadratic",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.qd-incomplete",
+     "title": "Incomplete quadratics",
+     "info": "Missing the linear or constant term.",
+     "formulas": [
+      {
+       "label": "No $x$ term",
+       "tex": "ax^{2}+c=0\\Rightarrow x=\\pm\\sqrt{-\\tfrac ca}"
+      },
+      {
+       "label": "No constant",
+       "tex": "ax^{2}+bx=0\\Rightarrow x=0\\text{ or }x=-\\tfrac ba"
+      },
+      {
+       "label": "Perfect square",
+       "tex": "(x+p)^{2}=0\\Rightarrow x=-p"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.qd-reduce",
+     "title": "Equations reducible to quadratics",
+     "info": "Use a substitution.",
+     "formulas": [
+      {
+       "label": "Biquadratic",
+       "tex": "ax^{4}+bx^{2}+c=0\\to u=x^{2}"
+      },
+      {
+       "label": "In $\\sqrt x$",
+       "tex": "ax+b\\sqrt x+c=0\\to u=\\sqrt x\\ge0"
+      },
+      {
+       "label": "In $e^x$",
+       "tex": "ae^{2x}+be^{x}+c=0\\to u=e^{x}>0"
+      },
+      {
+       "label": "In $x+1/x$",
+       "tex": "x^{2}+\\tfrac1{x^{2}}=u^{2}-2,\\;u=x+\\tfrac1x"
+      },
+      {
+       "label": "Same expression",
+       "tex": "(x^{2}+x)^{2}-4(x^{2}+x)-12=0\\to u=x^{2}+x"
+      }
+     ],
+     "example": {
+      "q": "x⁴ − 5x² + 4 = 0",
+      "a": "u = 1 or 4, so x = ±1, ±2."
+     },
+     "subtopic": "quadratic",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.qd-roots",
+     "title": "Roots and coefficients",
+     "info": "Quick relations.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "x_1+x_2=-\\frac ba"
+      },
+      {
+       "label": "Product",
+       "tex": "x_1x_2=\\frac ca"
+      },
+      {
+       "label": "Equation from roots",
+       "tex": "x^{2}-(x_1+x_2)x+x_1x_2=0"
+      },
+      {
+       "label": "Difference",
+       "tex": "|x_1-x_2|=\\frac{\\sqrt{b^{2}-4ac}}{|a|}"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.qd-word",
+     "title": "Quadratic word problems",
+     "info": "Typical models.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "x(x+k)=A"
+      },
+      {
+       "label": "Consecutive numbers",
+       "tex": "n(n+1)=P"
+      },
+      {
+       "label": "Projectile",
+       "tex": "h_0+v_0t-\\tfrac12gt^{2}=0"
+      },
+      {
+       "label": "Pythagoras",
+       "tex": "x^{2}+(x+k)^{2}=c^{2}"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "cubic-quartic",
+   "title": "Cubic and quartic equations",
+   "cards": [
+    {
+     "id": "equations.cq-depress",
+     "title": "Depressed cubic",
+     "info": "$ax^3+bx^2+cx+d=0$; substitute $x=t-\\frac{b}{3a}$.",
+     "formulas": [
+      {
+       "label": "Depressed form",
+       "tex": "t^{3}+pt+q=0"
+      },
+      {
+       "label": "$p$",
+       "tex": "p=\\frac{3ac-b^{2}}{3a^{2}}"
+      },
+      {
+       "label": "$q$",
+       "tex": "q=\\frac{2b^{3}-9abc+27a^{2}d}{27a^{3}}"
+      },
+      {
+       "label": "Shift",
+       "tex": "x=t-\\frac{b}{3a}"
+      }
+     ],
+     "subtopic": "cubic-quartic",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.cq-cardano",
+     "title": "Cardano's formula",
+     "info": "Solves $t^3+pt+q=0$.",
+     "formulas": [
+      {
+       "label": "Discriminant",
+       "tex": "\\Delta=-(4p^{3}+27q^{2})"
+      },
+      {
+       "label": "Root",
+       "tex": "t=\\sqrt[3]{-\\tfrac q2+\\sqrt{\\tfrac{q^{2}}4+\\tfrac{p^{3}}{27}}}+\\sqrt[3]{-\\tfrac q2-\\sqrt{\\tfrac{q^{2}}4+\\tfrac{p^{3}}{27}}}"
+      },
+      {
+       "label": "$\\Delta>0$",
+       "tex": "\\text{three distinct real roots}"
+      },
+      {
+       "label": "$\\Delta=0$",
+       "tex": "\\text{a repeated real root}"
+      },
+      {
+       "label": "$\\Delta<0$",
+       "tex": "\\text{one real and two complex roots}"
+      }
+     ],
+     "subtopic": "cubic-quartic",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.cq-trig",
+     "title": "Trigonometric solution",
+     "info": "For three real roots ($p<0$, $\\Delta>0$).",
+     "formulas": [
+      {
+       "label": "Roots",
+       "tex": "t_k=2\\sqrt{-\\tfrac p3}\\cos\\left[\\tfrac13\\arccos\\left(\\tfrac{3q}{2p}\\sqrt{-\\tfrac3p}\\right)-\\tfrac{2\\pi k}3\\right],\\;k=0,1,2"
+      }
+     ],
+     "subtopic": "cubic-quartic",
+     "formula_count": 1
+    },
+    {
+     "id": "equations.cq-vieta",
+     "title": "Cubic relations",
+     "info": "Roots $x_1,x_2,x_3$.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "x_1+x_2+x_3=-\\tfrac ba"
+      },
+      {
+       "label": "Pairs",
+       "tex": "x_1x_2+x_2x_3+x_3x_1=\\tfrac ca"
+      },
+      {
+       "label": "Product",
+       "tex": "x_1x_2x_3=-\\tfrac da"
+      },
+      {
+       "label": "Rational roots",
+       "tex": "\\tfrac pq:\\ p\\mid d,\\ q\\mid a"
+      }
+     ],
+     "example": {
+      "q": "x³ − 6x² + 11x − 6 = 0",
+      "a": "Roots 1, 2, 3."
+     },
+     "subtopic": "cubic-quartic",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.cq-quartic",
+     "title": "Quartic equations",
+     "info": "$x^4+ax^3+bx^2+cx+d=0$.",
+     "formulas": [
+      {
+       "label": "Biquadratic",
+       "tex": "ax^{4}+bx^{2}+c=0\\to u=x^{2}"
+      },
+      {
+       "label": "Depressed quartic",
+       "tex": "y^{4}+py^{2}+qy+r=0"
+      },
+      {
+       "label": "Ferrari",
+       "tex": "\\left(y^{2}+\\tfrac p2+z\\right)^{2}=2zy^{2}-qy+z^{2}+pz+\\tfrac{p^{2}}4-r"
+      },
+      {
+       "label": "Resolvent cubic",
+       "tex": "8z^{3}+8pz^{2}+(2p^{2}-8r)z-q^{2}=0"
+      }
+     ],
+     "subtopic": "cubic-quartic",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.cq-recip",
+     "title": "Reciprocal equations",
+     "info": "Coefficients read the same forwards and backwards.",
+     "formulas": [
+      {
+       "label": "Palindromic quartic",
+       "tex": "ax^{4}+bx^{3}+cx^{2}+bx+a=0"
+      },
+      {
+       "label": "Divide by $x^2$",
+       "tex": "a\\left(x^{2}+\\tfrac1{x^{2}}\\right)+b\\left(x+\\tfrac1x\\right)+c=0"
+      },
+      {
+       "label": "Substitute",
+       "tex": "u=x+\\tfrac1x:\\ x^{2}+\\tfrac1{x^{2}}=u^{2}-2"
+      },
+      {
+       "label": "Odd degree",
+       "tex": "x=-1\\text{ is a root of a palindromic equation of odd degree}"
+      }
+     ],
+     "subtopic": "cubic-quartic",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "systems",
+   "title": "Systems of equations",
+   "cards": [
+    {
+     "id": "equations.sy-two",
+     "title": "Two linear equations",
+     "info": "$a_1x+b_1y=c_1,\\ a_2x+b_2y=c_2$.",
+     "formulas": [
+      {
+       "label": "Determinant",
+       "tex": "D=a_1b_2-a_2b_1"
+      },
+      {
+       "label": "Cramer's rule",
+       "tex": "x=\\frac{c_1b_2-c_2b_1}{D},\\quad y=\\frac{a_1c_2-a_2c_1}{D}"
+      },
+      {
+       "label": "Unique",
+       "tex": "D\\ne0"
+      },
+      {
+       "label": "Inconsistent",
+       "tex": "D=0,\\ \\text{and the equations conflict}"
+      },
+      {
+       "label": "Dependent",
+       "tex": "D=0,\\ \\text{and the equations are multiples}"
+      }
+     ],
+     "example": {
+      "q": "2x + y = 7 and x − y = 2",
+      "a": "x = 3, y = 1."
+     },
+     "subtopic": "systems",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.sy-methods",
+     "title": "Substitution and elimination",
+     "info": "Reduce to one variable.",
+     "formulas": [
+      {
+       "label": "Substitution",
+       "tex": "y=f(x)\\to\\text{replace in the other equation}"
+      },
+      {
+       "label": "Elimination",
+       "tex": "\\text{multiply to match coefficients, then add or subtract}"
+      },
+      {
+       "label": "Graphical",
+       "tex": "\\text{the solution is the intersection point}"
+      }
+     ],
+     "subtopic": "systems",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.sy-three",
+     "title": "Three linear equations",
+     "info": "Matrix form $A\\mathbf x=\\mathbf b$.",
+     "formulas": [
+      {
+       "label": "Cramer",
+       "tex": "x_i=\\frac{\\det A_i}{\\det A}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "\\mathbf x=A^{-1}\\mathbf b"
+      },
+      {
+       "label": "Gaussian elimination",
+       "tex": "[A\\,|\\,\\mathbf b]\\to\\text{row-echelon form}"
+      },
+      {
+       "label": "Determinant of 3×3",
+       "tex": "\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)"
+      }
+     ],
+     "subtopic": "systems",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.sy-sym",
+     "title": "Symmetric systems",
+     "info": "Use sum and product.",
+     "formulas": [
+      {
+       "label": "Sum and product",
+       "tex": "x+y=s,\\ xy=p\\Rightarrow t^{2}-st+p=0"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "x^{2}+y^{2}=s^{2}-2p"
+      },
+      {
+       "label": "Difference",
+       "tex": "|x-y|=\\sqrt{s^{2}-4p}"
+      }
+     ],
+     "example": {
+      "q": "x + y = 7, xy = 12",
+      "a": "t² − 7t + 12 = 0, so (3, 4) or (4, 3)."
+     },
+     "subtopic": "systems",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.sy-nonlin",
+     "title": "Linear–quadratic systems",
+     "info": "A line and a curve.",
+     "formulas": [
+      {
+       "label": "Line and circle",
+       "tex": "y=mx+c,\\ x^{2}+y^{2}=r^{2}\\Rightarrow(1+m^{2})x^{2}+2mcx+c^{2}-r^{2}=0"
+      },
+      {
+       "label": "Number of intersections",
+       "tex": "D>0:\\ 2,\\ D=0:\\ 1\\ (\\text{tangent}),\\ D<0:\\ 0"
+      },
+      {
+       "label": "Homogeneous",
+       "tex": "ax^{2}+bxy+cy^{2}=0\\to y=kx"
+      }
+     ],
+     "subtopic": "systems",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.sy-consist",
+     "title": "Consistency",
+     "info": "Rank test (Rouché–Capelli).",
+     "formulas": [
+      {
+       "label": "Unique solution",
+       "tex": "\\operatorname{rank}A=\\operatorname{rank}[A|\\mathbf b]=n"
+      },
+      {
+       "label": "Infinitely many",
+       "tex": "\\operatorname{rank}A=\\operatorname{rank}[A|\\mathbf b]<n"
+      },
+      {
+       "label": "None",
+       "tex": "\\operatorname{rank}A<\\operatorname{rank}[A|\\mathbf b]"
+      }
+     ],
+     "subtopic": "systems",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "exp-log",
+   "title": "Exponential and logarithmic",
+   "cards": [
+    {
+     "id": "equations.el-exp",
+     "title": "Exponential equations",
+     "info": "$a>0,\\ a\\ne1$.",
+     "formulas": [
+      {
+       "label": "Same base",
+       "tex": "a^{f(x)}=a^{g(x)}\\iff f(x)=g(x)"
+      },
+      {
+       "label": "Different bases",
+       "tex": "a^{x}=b\\Rightarrow x=\\frac{\\ln b}{\\ln a}"
+      },
+      {
+       "label": "Mixed",
+       "tex": "a^{x}=b^{x+c}\\Rightarrow x=\\frac{c\\ln b}{\\ln a-\\ln b}"
+      },
+      {
+       "label": "No solution",
+       "tex": "a^{x}=k\\le0"
+      }
+     ],
+     "example": {
+      "q": "5ˣ = 200",
+      "a": "x = ln 200 / ln 5 ≈ 3.29."
+     },
+     "subtopic": "exp-log",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.el-quad",
+     "title": "Quadratic in an exponential",
+     "info": "Put $u=a^x>0$.",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "pa^{2x}+qa^{x}+r=0\\to pu^{2}+qu+r=0"
+      },
+      {
+       "label": "Reject",
+       "tex": "u\\le0\\text{ gives no solution}"
+      },
+      {
+       "label": "Hyperbolic form",
+       "tex": "e^{x}+e^{-x}=k\\Rightarrow x=\\pm\\ln\\frac{k+\\sqrt{k^{2}-4}}{2}"
+      }
+     ],
+     "example": {
+      "q": "4ˣ − 3·2ˣ + 2 = 0",
+      "a": "u = 2ˣ: u² − 3u + 2 = 0, u = 1 or 2, so x = 0 or 1."
+     },
+     "subtopic": "exp-log",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.el-log",
+     "title": "Logarithmic equations",
+     "info": "Domain: every argument positive.",
+     "formulas": [
+      {
+       "label": "Single log",
+       "tex": "\\log_ax=c\\Rightarrow x=a^{c}"
+      },
+      {
+       "label": "Equal logs",
+       "tex": "\\log_af=\\log_ag\\Rightarrow f=g\\;(f,g>0)"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\log_ax+\\log_ay=c\\Rightarrow xy=a^{c}"
+      },
+      {
+       "label": "Difference",
+       "tex": "\\log_ax-\\log_ay=c\\Rightarrow\\tfrac xy=a^{c}"
+      }
+     ],
+     "subtopic": "exp-log",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.el-growth",
+     "title": "Growth and decay",
+     "info": "Solving for time or rate.",
+     "formulas": [
+      {
+       "label": "Time",
+       "tex": "N=N_0b^{t}\\Rightarrow t=\\frac{\\ln(N/N_0)}{\\ln b}"
+      },
+      {
+       "label": "Continuous",
+       "tex": "N=N_0e^{kt}\\Rightarrow t=\\tfrac1k\\ln\\tfrac N{N_0}"
+      },
+      {
+       "label": "Half-life",
+       "tex": "t=T\\log_2\\frac{N_0}{N}"
+      },
+      {
+       "label": "Compound interest",
+       "tex": "A=P(1+i)^{t}\\Rightarrow t=\\frac{\\ln(A/P)}{\\ln(1+i)}"
+      }
+     ],
+     "subtopic": "exp-log",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.el-ineq",
+     "title": "Inequalities",
+     "info": "Direction depends on the base.",
+     "formulas": [
+      {
+       "label": "Base > 1",
+       "tex": "a^{f}>a^{g}\\iff f>g"
+      },
+      {
+       "label": "Base between 0 and 1",
+       "tex": "a^{f}>a^{g}\\iff f<g"
+      },
+      {
+       "label": "Logs, base > 1",
+       "tex": "\\log_af>\\log_ag\\iff f>g>0"
+      }
+     ],
+     "subtopic": "exp-log",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "abs",
+   "title": "Absolute value",
+   "cards": [
+    {
+     "id": "equations.ab-basic",
+     "title": "Basic forms",
+     "info": "$a\\ge0$.",
+     "formulas": [
+      {
+       "label": "Simple",
+       "tex": "|x|=a\\iff x=\\pm a"
+      },
+      {
+       "label": "Shifted",
+       "tex": "|x-c|=a\\iff x=c\\pm a"
+      },
+      {
+       "label": "Negative right side",
+       "tex": "|f|=-k\\;(k>0)\\ \\text{has no solution}"
+      },
+      {
+       "label": "Zero",
+       "tex": "|f|=0\\iff f=0"
+      }
+     ],
+     "example": {
+      "q": "|2x − 3| = 7",
+      "a": "2x − 3 = ±7, so x = 5 or −2."
+     },
+     "subtopic": "abs",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.ab-fun",
+     "title": "Absolute value equals an expression",
+     "info": "Solve both cases, then check.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "|f|=g\\iff g\\ge0\\ \\text{and}\\ f=\\pm g"
+      },
+      {
+       "label": "Two absolute values",
+       "tex": "|f|=|g|\\iff f=g\\ \\text{or}\\ f=-g"
+      },
+      {
+       "label": "Squaring",
+       "tex": "|f|=|g|\\iff f^{2}=g^{2}"
+      }
+     ],
+     "subtopic": "abs",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.ab-sum",
+     "title": "Sums of absolute values",
+     "info": "Distances on a number line.",
+     "formulas": [
+      {
+       "label": "Two points",
+       "tex": "|x-a|+|x-b|=c"
+      },
+      {
+       "label": "Minimum",
+       "tex": "|x-a|+|x-b|\\ge|a-b|"
+      },
+      {
+       "label": "Cases",
+       "tex": "c>|a-b|:\\ 2\\text{ solutions};\\ c=|a-b|:\\ \\text{the whole segment};\\ c<|a-b|:\\ \\text{none}"
+      },
+      {
+       "label": "Solutions",
+       "tex": "x=\\frac{a+b\\pm c}{2}"
+      }
+     ],
+     "example": {
+      "q": "|x − 1| + |x − 5| = 6",
+      "a": "x = (6 ± 6)/2 = 0 or 6."
+     },
+     "subtopic": "abs",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.ab-cases",
+     "title": "Case analysis",
+     "info": "Split at the points where each expression changes sign.",
+     "formulas": [
+      {
+       "label": "Piecewise",
+       "tex": "|f|=\\begin{cases}f,&f\\ge0\\\\-f,&f<0\\end{cases}"
+      },
+      {
+       "label": "Steps",
+       "tex": "\\text{find breakpoints}\\to\\text{solve each interval}\\to\\text{keep valid roots}"
+      }
+     ],
+     "subtopic": "abs",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "rational-eq",
+   "title": "Rational equations",
+   "cards": [
+    {
+     "id": "equations.re-solve",
+     "title": "Solving",
+     "info": "Multiply by the LCD, then check.",
+     "formulas": [
+      {
+       "label": "Step 1",
+       "tex": "\\text{state the excluded values (denominators}\\ne0)"
+      },
+      {
+       "label": "Step 2",
+       "tex": "\\text{multiply through by the LCD}"
+      },
+      {
+       "label": "Step 3",
+       "tex": "\\text{solve the resulting equation}"
+      },
+      {
+       "label": "Step 4",
+       "tex": "\\text{reject any excluded value}"
+      }
+     ],
+     "example": {
+      "q": "2/(x − 1) = 3/(x + 2)",
+      "a": "2(x + 2) = 3(x − 1), so x = 7."
+     },
+     "subtopic": "rational-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.re-cross",
+     "title": "Cross-multiplication",
+     "info": "One fraction on each side.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "\\frac AB=\\frac CD\\iff AD=BC\\;(B,D\\ne0)"
+      },
+      {
+       "label": "Harmonic form",
+       "tex": "\\frac1x+\\frac1y=\\frac1z\\Rightarrow z=\\frac{xy}{x+y}"
+      }
+     ],
+     "subtopic": "rational-eq",
+     "formula_count": 2
+    },
+    {
+     "id": "equations.re-quad",
+     "title": "Reducing to a quadratic",
+     "info": "Common results.",
+     "formulas": [
+      {
+       "label": "Typical",
+       "tex": "\\frac{x+1}{x-1}+\\frac{x-1}{x+1}=k\\Rightarrow(x+1)^{2}+(x-1)^{2}=k(x^{2}-1)"
+      },
+      {
+       "label": "Sum of reciprocal",
+       "tex": "x+\\frac1x=k\\Rightarrow x^{2}-kx+1=0"
+      },
+      {
+       "label": "Real roots exist",
+       "tex": "|k|\\ge2"
+      }
+     ],
+     "subtopic": "rational-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.re-apps",
+     "title": "Applications",
+     "info": "Rates and work.",
+     "formulas": [
+      {
+       "label": "Combined work",
+       "tex": "\\frac1{T_1}+\\frac1{T_2}=\\frac1T"
+      },
+      {
+       "label": "Speed with currents",
+       "tex": "\\frac{d}{v+s}+\\frac{d}{v-s}=t"
+      },
+      {
+       "label": "Parallel resistors",
+       "tex": "\\frac1R=\\frac1{R_1}+\\frac1{R_2}"
+      }
+     ],
+     "example": {
+      "q": "A takes 6 h, B takes 3 h",
+      "a": "1/6 + 1/3 = 1/2, so 2 h together."
+     },
+     "subtopic": "rational-eq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "radical",
+   "title": "Radical equations",
+   "cards": [
+    {
+     "id": "equations.rd-one",
+     "title": "One radical",
+     "info": "Isolate it, then raise to a power.",
+     "formulas": [
+      {
+       "label": "Square root",
+       "tex": "\\sqrt f=g\\Rightarrow f=g^{2},\\ g\\ge0"
+      },
+      {
+       "label": "Cube root",
+       "tex": "\\sqrt[3]f=g\\Rightarrow f=g^{3}"
+      },
+      {
+       "label": "General",
+       "tex": "\\sqrt[n]f=g\\Rightarrow f=g^{n}"
+      },
+      {
+       "label": "Check",
+       "tex": "\\text{even roots: verify }g\\ge0\\text{ and }f\\ge0"
+      }
+     ],
+     "example": {
+      "q": "√(x + 6) = x",
+      "a": "x + 6 = x², so x = 3 (x = −2 rejected)."
+     },
+     "subtopic": "radical",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.rd-two",
+     "title": "Two radicals",
+     "info": "Isolate one, square, then repeat.",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "\\sqrt f+\\sqrt g=h"
+      },
+      {
+       "label": "After squaring",
+       "tex": "f+g+2\\sqrt{fg}=h^{2}"
+      },
+      {
+       "label": "Conjugate trick",
+       "tex": "\\sqrt A-\\sqrt B=\\frac{A-B}{\\sqrt A+\\sqrt B}"
+      }
+     ],
+     "example": {
+      "q": "√(x + 5) − √(x − 3) = 2",
+      "a": "Square and simplify: x = 4."
+     },
+     "subtopic": "radical",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.rd-sub",
+     "title": "Substitutions",
+     "info": "Reduce the degree.",
+     "formulas": [
+      {
+       "label": "Power",
+       "tex": "x^{2/3}+x^{1/3}-2=0\\to u=x^{1/3}"
+      },
+      {
+       "label": "Nested",
+       "tex": "x-\\sqrt x-6=0\\to u=\\sqrt x"
+      },
+      {
+       "label": "Symmetric",
+       "tex": "\\sqrt{x}+\\tfrac1{\\sqrt x}=k\\to u=\\sqrt x"
+      }
+     ],
+     "subtopic": "radical",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.rd-dom",
+     "title": "Domain and extraneous roots",
+     "info": "Squaring can create false solutions.",
+     "formulas": [
+      {
+       "label": "Domain",
+       "tex": "\\text{each radicand}\\ge0\\ (\\text{even roots})"
+      },
+      {
+       "label": "Right side",
+       "tex": "\\sqrt f=g\\Rightarrow g\\ge0"
+      },
+      {
+       "label": "Always check",
+       "tex": "\\text{substitute every candidate back}"
+      }
+     ],
+     "subtopic": "radical",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "matrix-m",
+   "title": "Matrix methods",
+   "cards": [
+    {
+     "id": "equations.mm-form",
+     "title": "Matrix form",
+     "info": "A system $A\\mathbf x=\\mathbf b$.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "A\\mathbf x=\\mathbf b"
+      },
+      {
+       "label": "Solution",
+       "tex": "\\mathbf x=A^{-1}\\mathbf b\\;(\\det A\\ne0)"
+      },
+      {
+       "label": "Augmented",
+       "tex": "[A\\,|\\,\\mathbf b]"
+      }
+     ],
+     "subtopic": "matrix-m",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.mm-inv",
+     "title": "Inverse and determinant",
+     "info": "$2\\times2$ matrix $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$.",
+     "formulas": [
+      {
+       "label": "Determinant",
+       "tex": "\\det A=ad-bc"
+      },
+      {
+       "label": "Inverse",
+       "tex": "A^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}"
+      },
+      {
+       "label": "General inverse",
+       "tex": "A^{-1}=\\frac{\\operatorname{adj}A}{\\det A}"
+      },
+      {
+       "label": "Product",
+       "tex": "\\det(AB)=\\det A\\det B"
+      }
+     ],
+     "example": {
+      "q": "[[2, 1], [5, 3]]",
+      "a": "det = 1, inverse [[3, −1], [−5, 2]]."
+     },
+     "subtopic": "matrix-m",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.mm-cramer",
+     "title": "Cramer's rule",
+     "info": "$A_i$ is $A$ with column $i$ replaced by $\\mathbf b$.",
+     "formulas": [
+      {
+       "label": "Formula",
+       "tex": "x_i=\\frac{\\det A_i}{\\det A}"
+      },
+      {
+       "label": "3×3 determinant",
+       "tex": "\\det A=a_{11}(a_{22}a_{33}-a_{23}a_{32})-a_{12}(a_{21}a_{33}-a_{23}a_{31})+a_{13}(a_{21}a_{32}-a_{22}a_{31})"
+      }
+     ],
+     "subtopic": "matrix-m",
+     "formula_count": 2
+    },
+    {
+     "id": "equations.mm-gauss",
+     "title": "Row operations",
+     "info": "Gauss–Jordan elimination.",
+     "formulas": [
+      {
+       "label": "Allowed",
+       "tex": "R_i\\leftrightarrow R_j,\\;R_i\\to kR_i,\\;R_i\\to R_i+kR_j"
+      },
+      {
+       "label": "Goal",
+       "tex": "[A|\\mathbf b]\\to[I|\\mathbf x]"
+      },
+      {
+       "label": "Inverse",
+       "tex": "[A|I]\\to[I|A^{-1}]"
+      },
+      {
+       "label": "Cost",
+       "tex": "\\approx\\tfrac23n^{3}\\text{ operations}"
+      }
+     ],
+     "subtopic": "matrix-m",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.mm-rank",
+     "title": "Rank and solutions",
+     "info": "Rouché–Capelli.",
+     "formulas": [
+      {
+       "label": "Unique",
+       "tex": "\\operatorname{rank}A=\\operatorname{rank}[A|\\mathbf b]=n"
+      },
+      {
+       "label": "Infinite",
+       "tex": "\\operatorname{rank}A=\\operatorname{rank}[A|\\mathbf b]<n"
+      },
+      {
+       "label": "None",
+       "tex": "\\operatorname{rank}A<\\operatorname{rank}[A|\\mathbf b]"
+      },
+      {
+       "label": "Homogeneous",
+       "tex": "A\\mathbf x=\\mathbf 0\\text{ has a nonzero solution}\\iff\\det A=0"
+      }
+     ],
+     "subtopic": "matrix-m",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.mm-eigen",
+     "title": "Eigenvalue equations",
+     "info": "$A\\mathbf v=\\lambda\\mathbf v$.",
+     "formulas": [
+      {
+       "label": "Characteristic equation",
+       "tex": "\\det(A-\\lambda I)=0"
+      },
+      {
+       "label": "2×2",
+       "tex": "\\lambda^{2}-(\\operatorname{tr}A)\\lambda+\\det A=0"
+      },
+      {
+       "label": "Sum and product",
+       "tex": "\\lambda_1+\\lambda_2=\\operatorname{tr}A,\\;\\lambda_1\\lambda_2=\\det A"
+      }
+     ],
+     "subtopic": "matrix-m",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "numerical",
+   "title": "Numerical methods",
+   "cards": [
+    {
+     "id": "equations.nm-bisect",
+     "title": "Bisection",
+     "info": "$f$ continuous on $[a,b]$ with $f(a)f(b)<0$.",
+     "formulas": [
+      {
+       "label": "Midpoint",
+       "tex": "c=\\frac{a+b}{2}"
+      },
+      {
+       "label": "Update",
+       "tex": "f(a)f(c)<0\\Rightarrow b=c,\\ \\text{else }a=c"
+      },
+      {
+       "label": "Error after $n$ steps",
+       "tex": "|c_n-\\xi|\\le\\frac{b-a}{2^{n+1}}"
+      },
+      {
+       "label": "Steps needed",
+       "tex": "n\\ge\\log_2\\frac{b-a}{\\varepsilon}"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"100\" x2=\"300\" y2=\"100\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><path d=\"M40 160 Q160 -20 280 60\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><line x1=\"40\" y1=\"92\" x2=\"40\" y2=\"108\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><line x1=\"280\" y1=\"92\" x2=\"280\" y2=\"108\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><line x1=\"160\" y1=\"92\" x2=\"160\" y2=\"108\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><text x=\"40\" y=\"128\" fill=\"#ef7b7b\" text-anchor=\"middle\">a</text><text x=\"280\" y=\"128\" fill=\"#ef7b7b\" text-anchor=\"middle\">b</text><text x=\"160\" y=\"128\" fill=\"#e6e6e6\" text-anchor=\"middle\">c</text><text x=\"160\" y=\"176\" fill=\"#e6e6e6\" text-anchor=\"middle\">c = (a + b)/2</text></svg>",
+     "subtopic": "numerical",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.nm-newton",
+     "title": "Newton–Raphson",
+     "info": "Needs $f'(x)\\ne0$.",
+     "formulas": [
+      {
+       "label": "Iteration",
+       "tex": "x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}"
+      },
+      {
+       "label": "Square roots",
+       "tex": "x_{n+1}=\\tfrac12\\left(x_n+\\frac{a}{x_n}\\right)"
+      },
+      {
+       "label": "Convergence",
+       "tex": "|e_{n+1}|\\approx\\frac{|f''(\\xi)|}{2|f'(\\xi)|}e_n^{2}\\;(\\text{quadratic})"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "x_{n+1}=x_n(2-ax_n)"
+      }
+     ],
+     "example": {
+      "q": "√2 from x₀ = 1.5",
+      "a": "1.4167, then 1.41422, then 1.4142136."
+     },
+     "subtopic": "numerical",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.nm-secant",
+     "title": "Secant and false position",
+     "info": "No derivative needed.",
+     "formulas": [
+      {
+       "label": "Secant",
+       "tex": "x_{n+1}=x_n-f(x_n)\\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}"
+      },
+      {
+       "label": "False position",
+       "tex": "c=\\frac{af(b)-bf(a)}{f(b)-f(a)}"
+      },
+      {
+       "label": "Order of secant",
+       "tex": "p=\\frac{1+\\sqrt5}{2}\\approx1.618"
+      }
+     ],
+     "subtopic": "numerical",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.nm-fixed",
+     "title": "Fixed-point iteration",
+     "info": "Rewrite $f(x)=0$ as $x=g(x)$.",
+     "formulas": [
+      {
+       "label": "Iteration",
+       "tex": "x_{n+1}=g(x_n)"
+      },
+      {
+       "label": "Convergence",
+       "tex": "|g'(x)|<1\\text{ near the root}"
+      },
+      {
+       "label": "Error",
+       "tex": "|e_{n+1}|\\approx|g'(\\xi)|\\,|e_n|"
+      }
+     ],
+     "subtopic": "numerical",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.nm-high",
+     "title": "Higher-order and polynomial methods",
+     "info": "More methods.",
+     "formulas": [
+      {
+       "label": "Halley",
+       "tex": "x_{n+1}=x_n-\\frac{2f f'}{2f'^{2}-ff''}"
+      },
+      {
+       "label": "Horner",
+       "tex": "P(x)=(\\cdots(a_nx+a_{n-1})x+\\cdots)x+a_0"
+      },
+      {
+       "label": "Newton for polynomials",
+       "tex": "x_{n+1}=x_n-\\frac{P(x_n)}{P'(x_n)}"
+      }
+     ],
+     "subtopic": "numerical",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.nm-lin",
+     "title": "Iterative linear solvers",
+     "info": "For large systems.",
+     "formulas": [
+      {
+       "label": "Jacobi",
+       "tex": "x_i^{(k+1)}=\\frac1{a_{ii}}\\Big(b_i-\\sum_{j\\ne i}a_{ij}x_j^{(k)}\\Big)"
+      },
+      {
+       "label": "Gauss–Seidel",
+       "tex": "x_i^{(k+1)}=\\frac1{a_{ii}}\\Big(b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}\\Big)"
+      },
+      {
+       "label": "Convergence",
+       "tex": "\\text{diagonally dominant matrices converge}"
+      }
+     ],
+     "subtopic": "numerical",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.nm-stop",
+     "title": "Stopping rules and errors",
+     "info": "When to stop.",
+     "formulas": [
+      {
+       "label": "Absolute",
+       "tex": "|x_{n+1}-x_n|<\\varepsilon"
+      },
+      {
+       "label": "Relative",
+       "tex": "\\frac{|x_{n+1}-x_n|}{|x_{n+1}|}<\\varepsilon"
+      },
+      {
+       "label": "Residual",
+       "tex": "|f(x_n)|<\\varepsilon"
+      }
+     ],
+     "subtopic": "numerical",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "lin-ineq",
+   "title": "Linear inequalities",
+   "cards": [
+    {
+     "id": "equations.li-rules",
+     "title": "Rules",
+     "info": "Solve like equations, with one exception.",
+     "formulas": [
+      {
+       "label": "Add or subtract",
+       "tex": "a<b\\Rightarrow a\\pm c<b\\pm c"
+      },
+      {
+       "label": "Multiply by positive",
+       "tex": "a<b,\\ c>0\\Rightarrow ac<bc"
+      },
+      {
+       "label": "Multiply by negative",
+       "tex": "a<b,\\ c<0\\Rightarrow ac>bc\\ \\text{(reverse)}"
+      },
+      {
+       "label": "Solution",
+       "tex": "ax+b<c\\Rightarrow x<\\frac{c-b}{a}\\;(a>0)"
+      }
+     ],
+     "subtopic": "lin-ineq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.li-compound",
+     "title": "Compound and absolute value",
+     "info": "Intersections and unions.",
+     "formulas": [
+      {
+       "label": "And",
+       "tex": "a<x<b"
+      },
+      {
+       "label": "Or",
+       "tex": "x<a\\ \\text{or}\\ x>b"
+      },
+      {
+       "label": "Absolute",
+       "tex": "|x-c|<r\\iff c-r<x<c+r"
+      },
+      {
+       "label": "Absolute, greater",
+       "tex": "|x-c|>r\\iff x<c-r\\ \\text{or}\\ x>c+r"
+      }
+     ],
+     "subtopic": "lin-ineq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.li-two",
+     "title": "Two variables",
+     "info": "Half-planes.",
+     "formulas": [
+      {
+       "label": "Boundary",
+       "tex": "Ax+By=C"
+      },
+      {
+       "label": "Test point",
+       "tex": "\\text{test }(0,0)\\text{ if not on the line}"
+      },
+      {
+       "label": "Strict or not",
+       "tex": "\\le,\\ge\\text{ solid};\\ <,>\\text{ dashed}"
+      }
+     ],
+     "subtopic": "lin-ineq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.li-lp",
+     "title": "Systems and linear programming",
+     "info": "Feasible region.",
+     "formulas": [
+      {
+       "label": "Feasible region",
+       "tex": "\\text{intersection of half-planes}"
+      },
+      {
+       "label": "Optimum",
+       "tex": "\\text{maximum or minimum of }ax+by\\text{ occurs at a vertex}"
+      },
+      {
+       "label": "Vertex",
+       "tex": "\\text{solve two boundary equations together}"
+      }
+     ],
+     "subtopic": "lin-ineq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "quad-disc",
+   "title": "Quadratic formula and discriminant",
+   "cards": [
+    {
+     "id": "equations.qf-form",
+     "title": "The formula",
+     "info": "$ax^2+bx+c=0$.",
+     "formulas": [
+      {
+       "label": "Roots",
+       "tex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}"
+      },
+      {
+       "label": "Even $b$",
+       "tex": "b=2k:\\ x=\\frac{-k\\pm\\sqrt{k^{2}-ac}}{a}"
+      },
+      {
+       "label": "Discriminant",
+       "tex": "D=b^{2}-4ac"
+      }
+     ],
+     "example": {
+      "q": "2x² + 3x − 2 = 0",
+      "a": "D = 25, x = (−3 ± 5)/4 = 1/2 or −2."
+     },
+     "subtopic": "quad-disc",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.qf-nature",
+     "title": "Nature of roots",
+     "info": "Real coefficients.",
+     "formulas": [
+      {
+       "label": "$D>0$",
+       "tex": "\\text{two distinct real roots}"
+      },
+      {
+       "label": "$D=0$",
+       "tex": "\\text{one repeated real root }-\\tfrac b{2a}"
+      },
+      {
+       "label": "$D<0$",
+       "tex": "\\text{two complex conjugate roots}"
+      },
+      {
+       "label": "Rational coefficients",
+       "tex": "D\\text{ a perfect square}\\Rightarrow\\text{rational roots}"
+      }
+     ],
+     "subtopic": "quad-disc",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.qf-cond",
+     "title": "Conditions on $D$",
+     "info": "Typical exam uses.",
+     "formulas": [
+      {
+       "label": "Equal roots",
+       "tex": "b^{2}=4ac"
+      },
+      {
+       "label": "Real roots",
+       "tex": "D\\ge0"
+      },
+      {
+       "label": "Line tangent to a parabola",
+       "tex": "y=mx+c\\text{ with }y=ax^{2}+bx+c_1:\\ D=0"
+      },
+      {
+       "label": "Always positive",
+       "tex": "a>0,\\ D<0"
+      }
+     ],
+     "subtopic": "quad-disc",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.qf-roots",
+     "title": "Roots from $D$",
+     "info": "Relations.",
+     "formulas": [
+      {
+       "label": "Difference",
+       "tex": "|x_1-x_2|=\\frac{\\sqrt D}{|a|}"
+      },
+      {
+       "label": "Sum",
+       "tex": "x_1+x_2=-\\tfrac ba"
+      },
+      {
+       "label": "Product",
+       "tex": "x_1x_2=\\tfrac ca"
+      },
+      {
+       "label": "$D$ in roots",
+       "tex": "D=a^{2}(x_1-x_2)^{2}"
+      }
+     ],
+     "subtopic": "quad-disc",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.qf-complex",
+     "title": "Complex roots",
+     "info": "When $D<0$.",
+     "formulas": [
+      {
+       "label": "Roots",
+       "tex": "x=-\\frac b{2a}\\pm i\\frac{\\sqrt{-D}}{2a}"
+      },
+      {
+       "label": "Modulus of each",
+       "tex": "|x|=\\sqrt{\\tfrac ca}"
+      },
+      {
+       "label": "Conjugates",
+       "tex": "x_2=\\overline{x_1}"
+      }
+     ],
+     "subtopic": "quad-disc",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "vieta-eq",
+   "title": "Vieta formulas",
+   "cards": [
+    {
+     "id": "equations.vt-gen",
+     "title": "General statement",
+     "info": "Roots $x_1,\\ldots,x_n$ of $a_nx^n+\\cdots+a_0=0$.",
+     "formulas": [
+      {
+       "label": "Elementary symmetric",
+       "tex": "e_k=(-1)^{k}\\frac{a_{n-k}}{a_n}"
+      },
+      {
+       "label": "Sum",
+       "tex": "e_1=\\sum x_i=-\\frac{a_{n-1}}{a_n}"
+      },
+      {
+       "label": "Product",
+       "tex": "e_n=\\prod x_i=(-1)^{n}\\frac{a_0}{a_n}"
+      }
+     ],
+     "subtopic": "vieta-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.vt-quad",
+     "title": "Quadratic and cubic",
+     "info": "Low degrees.",
+     "formulas": [
+      {
+       "label": "Quadratic",
+       "tex": "x_1+x_2=-\\tfrac ba,\\;x_1x_2=\\tfrac ca"
+      },
+      {
+       "label": "Cubic sum",
+       "tex": "x_1+x_2+x_3=-\\tfrac ba"
+      },
+      {
+       "label": "Cubic pairs",
+       "tex": "\\sum x_ix_j=\\tfrac ca"
+      },
+      {
+       "label": "Cubic product",
+       "tex": "x_1x_2x_3=-\\tfrac da"
+      },
+      {
+       "label": "Quartic",
+       "tex": "\\sum x_i=-\\tfrac ba,\\;\\sum x_ix_j=\\tfrac ca,\\;\\sum x_ix_jx_k=-\\tfrac da,\\;\\prod x_i=\\tfrac ea"
+      }
+     ],
+     "subtopic": "vieta-eq",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.vt-sym",
+     "title": "Symmetric expressions (quadratic)",
+     "info": "$s=x_1+x_2$, $p=x_1x_2$.",
+     "formulas": [
+      {
+       "label": "Squares",
+       "tex": "x_1^{2}+x_2^{2}=s^{2}-2p"
+      },
+      {
+       "label": "Cubes",
+       "tex": "x_1^{3}+x_2^{3}=s^{3}-3sp"
+      },
+      {
+       "label": "Fourth powers",
+       "tex": "x_1^{4}+x_2^{4}=(s^{2}-2p)^{2}-2p^{2}"
+      },
+      {
+       "label": "Reciprocals",
+       "tex": "\\frac1{x_1}+\\frac1{x_2}=\\frac sp"
+      },
+      {
+       "label": "Difference squared",
+       "tex": "(x_1-x_2)^{2}=s^{2}-4p"
+      }
+     ],
+     "example": {
+      "q": "x² − 5x + 6 = 0",
+      "a": "x₁² + x₂² = 25 − 12 = 13."
+     },
+     "subtopic": "vieta-eq",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.vt-new",
+     "title": "Equation with new roots",
+     "info": "Roots $\\alpha,\\beta$ of $ax^2+bx+c=0$.",
+     "formulas": [
+      {
+       "label": "Roots $\\alpha+k,\\beta+k$",
+       "tex": "a(x-k)^{2}+b(x-k)+c=0"
+      },
+      {
+       "label": "Roots $k\\alpha,k\\beta$",
+       "tex": "ax^{2}+bkx+ck^{2}=0"
+      },
+      {
+       "label": "Roots $1/\\alpha,1/\\beta$",
+       "tex": "cx^{2}+bx+a=0"
+      },
+      {
+       "label": "Roots $\\alpha^{2},\\beta^{2}$",
+       "tex": "a^{2}x^{2}-(b^{2}-2ac)x+c^{2}=0"
+      },
+      {
+       "label": "Roots $-\\alpha,-\\beta$",
+       "tex": "ax^{2}-bx+c=0"
+      }
+     ],
+     "subtopic": "vieta-eq",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.vt-newton",
+     "title": "Newton's identities",
+     "info": "Power sums $p_k=\\sum x_i^k$ for a monic polynomial.",
+     "formulas": [
+      {
+       "label": "First",
+       "tex": "p_1=e_1"
+      },
+      {
+       "label": "Second",
+       "tex": "p_2=e_1p_1-2e_2"
+      },
+      {
+       "label": "Third",
+       "tex": "p_3=e_1p_2-e_2p_1+3e_3"
+      },
+      {
+       "label": "Recurrence",
+       "tex": "p_k=e_1p_{k-1}-e_2p_{k-2}+\\cdots+(-1)^{k-1}ke_k"
+      }
+     ],
+     "subtopic": "vieta-eq",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "parametric",
+   "title": "Parametric solutions",
+   "cards": [
+    {
+     "id": "equations.pm-basic",
+     "title": "Parametric equations",
+     "info": "A curve given by a parameter $t$.",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "x=f(t),\\quad y=g(t)"
+      },
+      {
+       "label": "Eliminate $t$",
+       "tex": "t=f^{-1}(x)\\Rightarrow y=g(f^{-1}(x))"
+      },
+      {
+       "label": "Slope",
+       "tex": "\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}"
+      },
+      {
+       "label": "Arc length",
+       "tex": "s=\\int\\sqrt{\\left(\\tfrac{dx}{dt}\\right)^{2}+\\left(\\tfrac{dy}{dt}\\right)^{2}}\\,dt"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.pm-curves",
+     "title": "Standard curves",
+     "info": "Common parametrizations.",
+     "formulas": [
+      {
+       "label": "Line",
+       "tex": "x=x_0+at,\\;y=y_0+bt"
+      },
+      {
+       "label": "Circle",
+       "tex": "x=r\\cos t,\\;y=r\\sin t"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "x=a\\cos t,\\;y=b\\sin t"
+      },
+      {
+       "label": "Parabola",
+       "tex": "x=2at,\\;y=at^{2}"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "x=a\\sec t,\\;y=b\\tan t"
+      },
+      {
+       "label": "Cycloid",
+       "tex": "x=r(t-\\sin t),\\;y=r(1-\\cos t)"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 6
+    },
+    {
+     "id": "equations.pm-proj",
+     "title": "Projectile motion",
+     "info": "Launch speed $v_0$, angle $\\alpha$.",
+     "formulas": [
+      {
+       "label": "Position",
+       "tex": "x=v_0\\cos\\alpha\\,t,\\quad y=v_0\\sin\\alpha\\,t-\\tfrac12gt^{2}"
+      },
+      {
+       "label": "Range",
+       "tex": "R=\\frac{v_0^{2}\\sin2\\alpha}{g}"
+      },
+      {
+       "label": "Maximum height",
+       "tex": "H=\\frac{v_0^{2}\\sin^{2}\\alpha}{2g}"
+      },
+      {
+       "label": "Time of flight",
+       "tex": "T=\\frac{2v_0\\sin\\alpha}{g}"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.pm-dioph",
+     "title": "Integer solutions (Diophantine families)",
+     "info": "$ax+by=c$ with a particular solution $(x_0,y_0)$ and $g=\\gcd(a,b)\\mid c$.",
+     "formulas": [
+      {
+       "label": "General solution",
+       "tex": "x=x_0+\\frac bg\\,t,\\quad y=y_0-\\frac ag\\,t,\\ t\\in\\mathbb Z"
+      },
+      {
+       "label": "Solvable",
+       "tex": "\\gcd(a,b)\\mid c"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 2
+    },
+    {
+     "id": "equations.pm-rational",
+     "title": "Rational parametrizations",
+     "info": "Rational points on conics.",
+     "formulas": [
+      {
+       "label": "Unit circle",
+       "tex": "x=\\frac{1-t^{2}}{1+t^{2}},\\quad y=\\frac{2t}{1+t^{2}}"
+      },
+      {
+       "label": "Pythagorean triples",
+       "tex": "(m^{2}-n^{2},\\,2mn,\\,m^{2}+n^{2})"
+      },
+      {
+       "label": "Line through a point",
+       "tex": "y-y_0=t(x-x_0)"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "log-eq",
+   "title": "Logarithmic equations",
+   "cards": [
+    {
+     "id": "equations.lq-basic",
+     "title": "Basic forms",
+     "info": "All arguments must be positive.",
+     "formulas": [
+      {
+       "label": "Exponential form",
+       "tex": "\\log_ax=c\\iff x=a^{c}"
+      },
+      {
+       "label": "Same base",
+       "tex": "\\log_af=\\log_ag\\iff f=g"
+      },
+      {
+       "label": "Unknown base",
+       "tex": "\\log_xa=c\\Rightarrow x=a^{1/c}"
+      },
+      {
+       "label": "Natural",
+       "tex": "\\ln x=c\\Rightarrow x=e^{c}"
+      }
+     ],
+     "subtopic": "log-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.lq-comb",
+     "title": "Combining logs",
+     "info": "Use the laws first.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\log_ax+\\log_ay=\\log_a(xy)"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\log_ax-\\log_ay=\\log_a\\tfrac xy"
+      },
+      {
+       "label": "Power",
+       "tex": "k\\log_ax=\\log_ax^{k}"
+      },
+      {
+       "label": "Change base",
+       "tex": "\\log_ax=\\frac{\\log_bx}{\\log_ba}"
+      }
+     ],
+     "example": {
+      "q": "log₂ x + log₂ (x − 2) = 3",
+      "a": "x(x − 2) = 8, x = 4 (x = −2 rejected)."
+     },
+     "subtopic": "log-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.lq-sub",
+     "title": "Substitution",
+     "info": "Quadratic in the log.",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "(\\log x)^{2}+p\\log x+q=0\\to u=\\log x"
+      },
+      {
+       "label": "Mixed bases",
+       "tex": "\\log_ax=\\frac1{\\log_xa}"
+      },
+      {
+       "label": "Both sides",
+       "tex": "\\log_ax=\\log_bx\\Rightarrow x=1"
+      }
+     ],
+     "subtopic": "log-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.lq-domain",
+     "title": "Domain check",
+     "info": "Always substitute back.",
+     "formulas": [
+      {
+       "label": "Domain",
+       "tex": "\\text{every logarithm argument}>0"
+      },
+      {
+       "label": "Base",
+       "tex": "a>0,\\;a\\ne1"
+      },
+      {
+       "label": "Reject",
+       "tex": "\\text{discard roots that make an argument}\\le0"
+      }
+     ],
+     "subtopic": "log-eq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "trig-eq",
+   "title": "Trigonometric equations",
+   "cards": [
+    {
+     "id": "equations.tq-basic",
+     "title": "Fundamental solutions",
+     "info": "$k$ is any integer.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin x=a\\Rightarrow x=\\arcsin a+2\\pi k\\ \\text{or}\\ x=\\pi-\\arcsin a+2\\pi k"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos x=a\\Rightarrow x=\\pm\\arccos a+2\\pi k"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan x=a\\Rightarrow x=\\arctan a+\\pi k"
+      },
+      {
+       "label": "Range",
+       "tex": "|a|\\le1\\ \\text{for sine and cosine}"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.tq-equal",
+     "title": "Equal functions",
+     "info": "Both sides trigonometric.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin x=\\sin y\\iff x=y+2\\pi k\\ \\text{or}\\ x=\\pi-y+2\\pi k"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos x=\\cos y\\iff x=\\pm y+2\\pi k"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan x=\\tan y\\iff x=y+\\pi k"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.tq-method",
+     "title": "Methods",
+     "info": "Common techniques.",
+     "formulas": [
+      {
+       "label": "Quadratic",
+       "tex": "2\\sin^{2}x-\\sin x-1=0\\to u=\\sin x"
+      },
+      {
+       "label": "Factor",
+       "tex": "\\sin x\\cos x=\\cos x\\Rightarrow\\cos x(\\sin x-1)=0"
+      },
+      {
+       "label": "Double angle",
+       "tex": "\\sin2x=\\sin x\\Rightarrow\\sin x(2\\cos x-1)=0"
+      },
+      {
+       "label": "Sum to product",
+       "tex": "\\cos3x+\\cos x=0\\Rightarrow2\\cos2x\\cos x=0"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.tq-harm",
+     "title": "Equations $a\\sin x+b\\cos x=c$",
+     "info": "Single-wave form.",
+     "formulas": [
+      {
+       "label": "Rewrite",
+       "tex": "R\\sin(x+\\varphi)=c,\\;R=\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Solvable iff",
+       "tex": "|c|\\le\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Half-angle",
+       "tex": "t=\\tan\\tfrac x2"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.tq-interval",
+     "title": "Solutions in an interval",
+     "info": "Use integer values of $k$.",
+     "formulas": [
+      {
+       "label": "$\\sin x=a$ in $[0,2\\pi)$",
+       "tex": "x=\\arcsin a,\\;\\pi-\\arcsin a\\ (\\bmod2\\pi)"
+      },
+      {
+       "label": "$\\tan x=a$ in $[0,2\\pi)$",
+       "tex": "x=\\arctan a,\\;\\arctan a+\\pi"
+      },
+      {
+       "label": "$\\sin nx=a$",
+       "tex": "2n\\text{ solutions in }[0,2\\pi)"
+      }
+     ],
+     "subtopic": "trig-eq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "param-eq",
+   "title": "Equations with parameters",
+   "cards": [
+    {
+     "id": "equations.pe-linear",
+     "title": "Linear equation with a parameter",
+     "info": "$ax=b$ where $a,b$ depend on the parameter.",
+     "formulas": [
+      {
+       "label": "Unique",
+       "tex": "a\\ne0\\Rightarrow x=\\frac ba"
+      },
+      {
+       "label": "None",
+       "tex": "a=0,\\ b\\ne0"
+      },
+      {
+       "label": "Infinitely many",
+       "tex": "a=0,\\ b=0"
+      }
+     ],
+     "example": {
+      "q": "m x = 4",
+      "a": "m ≠ 0: x = 4/m. m = 0: no solution."
+     },
+     "subtopic": "param-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.pe-quad",
+     "title": "Quadratic with a parameter",
+     "info": "$x^2+px+q=0$ with roots $x_1,x_2$.",
+     "formulas": [
+      {
+       "label": "Real roots",
+       "tex": "D\\ge0"
+      },
+      {
+       "label": "Both positive",
+       "tex": "D\\ge0,\\ x_1+x_2>0,\\ x_1x_2>0"
+      },
+      {
+       "label": "Both negative",
+       "tex": "D\\ge0,\\ x_1+x_2<0,\\ x_1x_2>0"
+      },
+      {
+       "label": "Opposite signs",
+       "tex": "x_1x_2<0\\ (\\text{then }D>0\\text{ automatically})"
+      },
+      {
+       "label": "Roots both greater than $k$",
+       "tex": "D\\ge0,\\ \\tfrac{x_1+x_2}{2}>k,\\ af(k)>0"
+      }
+     ],
+     "subtopic": "param-eq",
+     "formula_count": 5
+    },
+    {
+     "id": "equations.pe-count",
+     "title": "Number of solutions",
+     "info": "Use the graph.",
+     "formulas": [
+      {
+       "label": "$|x|=m$",
+       "tex": "m<0:\\text{none};\\ m=0:\\text{one};\\ m>0:\\text{two}"
+      },
+      {
+       "label": "$a^x=m$",
+       "tex": "m>0:\\text{one};\\ m\\le0:\\text{none}"
+      },
+      {
+       "label": "$\\sin x=m$",
+       "tex": "|m|\\le1\\ \\text{needed}"
+      },
+      {
+       "label": "$x^2=m$",
+       "tex": "m<0:\\text{none};\\ m=0:\\text{one};\\ m>0:\\text{two}"
+      }
+     ],
+     "subtopic": "param-eq",
+     "formula_count": 4
+    },
+    {
+     "id": "equations.pe-system",
+     "title": "Systems with a parameter",
+     "info": "Check the determinant.",
+     "formulas": [
+      {
+       "label": "Unique",
+       "tex": "D(m)\\ne0"
+      },
+      {
+       "label": "Special values",
+       "tex": "D(m)=0\\Rightarrow\\text{test for none or infinitely many}"
+      },
+      {
+       "label": "Same slope",
+       "tex": "\\tfrac{a_1}{a_2}=\\tfrac{b_1}{b_2}\\ne\\tfrac{c_1}{c_2}\\text{ gives no solution}"
+      }
+     ],
+     "subtopic": "param-eq",
+     "formula_count": 3
+    },
+    {
+     "id": "equations.pe-tangent",
+     "title": "Tangency and common roots",
+     "info": "Conditions.",
+     "formulas": [
+      {
+       "label": "Tangent line",
+       "tex": "D=0"
+      },
+      {
+       "label": "Common root",
+       "tex": "\\text{subtract the equations to find it, then substitute}"
+      },
+      {
+       "label": "Equal roots",
+       "tex": "b^{2}=4ac"
+      }
+     ],
+     "subtopic": "param-eq",
+     "formula_count": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1532 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "functions-graphs",
+  "title": "Functions and graphs"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 14,
+  "cards": 55,
+  "formulas": 220
+ },
+ "subtopics": [
+  {
+   "id": "function-basics",
+   "title": "What a function is",
+   "cards": [
+    {
+     "id": "functions-graphs.fb-definition",
+     "title": "Definition of a function",
+     "info": "A function assigns exactly one output to each input in its domain.",
+     "formulas": [
+      {
+       "label": "Function notation",
+       "tex": "y=f(x)"
+      },
+      {
+       "label": "Input and output",
+       "tex": "x\\mapsto f(x)"
+      },
+      {
+       "label": "One output rule",
+       "tex": "\\text{each }x\\text{ has exactly one }f(x)"
+      },
+      {
+       "label": "Vertical line test",
+       "tex": "\\text{a vertical line meets the graph at most once}"
+      }
+     ],
+     "subtopic": "function-basics",
+     "formula_count": 4,
+     "example": {
+      "q": "Is $y^2=x$ a function of $x$?",
+      "a": "No: $x=4$ gives $y=2$ and $y=-2$."
+     }
+    },
+    {
+     "id": "functions-graphs.fb-value",
+     "title": "Evaluating a function",
+     "info": "Replace every $x$ by the input value.",
+     "formulas": [
+      {
+       "label": "Evaluate at a number",
+       "tex": "f(a)\\text{ means replace }x\\text{ by }a"
+      },
+      {
+       "label": "Example form",
+       "tex": "f(x)=2x+3\\Rightarrow f(4)=11"
+      },
+      {
+       "label": "Evaluate at an expression",
+       "tex": "f(x+h)=2(x+h)+3"
+      },
+      {
+       "label": "Difference quotient",
+       "tex": "\\frac{f(x+h)-f(x)}{h}"
+      }
+     ],
+     "subtopic": "function-basics",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.fb-graph",
+     "title": "Reading a graph",
+     "info": "The point $(a,b)$ is on the graph exactly when $f(a)=b$.",
+     "formulas": [
+      {
+       "label": "Point on graph",
+       "tex": "(a,b)\\text{ on graph}\\iff f(a)=b"
+      },
+      {
+       "label": "Zero of a function",
+       "tex": "f(a)=0\\iff (a,0)\\text{ on graph}"
+      },
+      {
+       "label": "Positive values",
+       "tex": "f(x)>0\\iff\\text{ graph above the }x\\text{-axis}"
+      },
+      {
+       "label": "Negative values",
+       "tex": "f(x)<0\\iff\\text{ graph below the }x\\text{-axis}"
+      }
+     ],
+     "subtopic": "function-basics",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.fb-increasing",
+     "title": "Increasing, decreasing, constant",
+     "info": "Compare outputs as $x$ increases.",
+     "formulas": [
+      {
+       "label": "Increasing",
+       "tex": "x_1<x_2\\Rightarrow f(x_1)<f(x_2)"
+      },
+      {
+       "label": "Decreasing",
+       "tex": "x_1<x_2\\Rightarrow f(x_1)>f(x_2)"
+      },
+      {
+       "label": "Constant",
+       "tex": "f(x)=c\\text{ for all }x"
+      },
+      {
+       "label": "Local maximum",
+       "tex": "f(a)\\ge f(x)\\text{ near }a"
+      }
+     ],
+     "subtopic": "function-basics",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "domain-range",
+   "title": "Domain and range",
+   "cards": [
+    {
+     "id": "functions-graphs.dr-definition",
+     "title": "Domain and range",
+     "info": "The domain is the allowed inputs; the range is the possible outputs.",
+     "formulas": [
+      {
+       "label": "Domain",
+       "tex": "\\{x:f(x)\\text{ is defined}\\}"
+      },
+      {
+       "label": "Range",
+       "tex": "\\{f(x):x\\in\\text{domain}\\}"
+      },
+      {
+       "label": "Natural domain",
+       "tex": "\\text{largest set where the formula works}"
+      },
+      {
+       "label": "Restricted domain",
+       "tex": "\\text{domain given in the problem}"
+      }
+     ],
+     "subtopic": "domain-range",
+     "formula_count": 4,
+     "example": {
+      "q": "Domain of $f(x)=\\sqrt{x}$?",
+      "a": "$x\\ge0$."
+     }
+    },
+    {
+     "id": "functions-graphs.dr-restrictions",
+     "title": "Common restrictions",
+     "info": "Zero denominators, even roots of negatives, and logs of non-positive numbers are not allowed.",
+     "formulas": [
+      {
+       "label": "Fraction",
+       "tex": "\\text{denominator}\\ne0"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\text{radicand}\\ge0"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\text{argument}>0"
+      },
+      {
+       "label": "Tangent",
+       "tex": "x\\ne\\frac{\\pi}{2}+k\\pi"
+      }
+     ],
+     "subtopic": "domain-range",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.dr-examples",
+     "title": "Domain examples",
+     "info": "Work through each restriction in turn.",
+     "formulas": [
+      {
+       "label": "Polynomial domain",
+       "tex": "\\mathbb{R}"
+      },
+      {
+       "label": "Square-root domain",
+       "tex": "f(x)=\\sqrt{x-2}\\Rightarrow x\\ge2"
+      },
+      {
+       "label": "Fraction domain",
+       "tex": "f(x)=\\frac1{x-3}\\Rightarrow x\\ne3"
+      },
+      {
+       "label": "Log domain",
+       "tex": "f(x)=\\ln(x+1)\\Rightarrow x>-1"
+      }
+     ],
+     "subtopic": "domain-range",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.dr-range",
+     "title": "Range examples",
+     "info": "Range is often found from the graph or from inequalities.",
+     "formulas": [
+      {
+       "label": "Square range",
+       "tex": "f(x)=x^2\\Rightarrow\\text{range }[0,\\infty)"
+      },
+      {
+       "label": "Sine range",
+       "tex": "f(x)=\\sin x\\Rightarrow\\text{range }[-1,1]"
+      },
+      {
+       "label": "Exponential range",
+       "tex": "f(x)=e^x\\Rightarrow\\text{range }(0,\\infty)"
+      },
+      {
+       "label": "Log range",
+       "tex": "f(x)=\\ln x\\Rightarrow\\text{range }\\mathbb{R}"
+      }
+     ],
+     "subtopic": "domain-range",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "title": "Linear functions",
+   "cards": [
+    {
+     "id": "functions-graphs.ln-forms",
+     "title": "Forms of a line",
+     "info": "All forms describe the same line; choose the one that fits the given information.",
+     "formulas": [
+      {
+       "label": "Slope-intercept",
+       "tex": "y=mx+b"
+      },
+      {
+       "label": "Point-slope",
+       "tex": "y-y_0=m(x-x_0)"
+      },
+      {
+       "label": "Two-point",
+       "tex": "m=\\frac{y_2-y_1}{x_2-x_1}"
+      },
+      {
+       "label": "Intercept form",
+       "tex": "\\frac{x}{a}+\\frac{y}{b}=1"
+      }
+     ],
+     "subtopic": "linear",
+     "formula_count": 4,
+     "example": {
+      "q": "Line through $(0,2)$ with slope $3$?",
+      "a": "$y=3x+2$."
+     }
+    },
+    {
+     "id": "functions-graphs.ln-slope",
+     "title": "Slope and intercepts",
+     "info": "Slope is rise over run.",
+     "formulas": [
+      {
+       "label": "Slope",
+       "tex": "m=\\frac{\\Delta y}{\\Delta x}"
+      },
+      {
+       "label": "Horizontal line",
+       "tex": "y=b,\\ m=0"
+      },
+      {
+       "label": "Vertical line",
+       "tex": "x=a,\\text{ slope undefined}"
+      },
+      {
+       "label": "Zero of a line",
+       "tex": "mx+b=0\\Rightarrow x=-\\frac{b}{m}"
+      }
+     ],
+     "subtopic": "linear",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.ln-parallel",
+     "title": "Parallel and perpendicular lines",
+     "info": "Parallel lines share a slope; perpendicular slopes multiply to $-1$.",
+     "formulas": [
+      {
+       "label": "Parallel",
+       "tex": "m_1=m_2"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "m_1m_2=-1"
+      },
+      {
+       "label": "Perpendicular slope",
+       "tex": "m_2=-\\frac1{m_1}"
+      },
+      {
+       "label": "Distance from a point",
+       "tex": "d=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}"
+      }
+     ],
+     "subtopic": "linear",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.ln-applications",
+     "title": "Linear models",
+     "info": "A linear model has a constant rate of change.",
+     "formulas": [
+      {
+       "label": "Linear growth",
+       "tex": "y=y_0+rt"
+      },
+      {
+       "label": "Cost model",
+       "tex": "C(q)=F+vq"
+      },
+      {
+       "label": "Break-even",
+       "tex": "R(q)=C(q)"
+      },
+      {
+       "label": "Average rate",
+       "tex": "\\frac{f(b)-f(a)}{b-a}"
+      }
+     ],
+     "subtopic": "linear",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "quadratic",
+   "title": "Quadratic functions",
+   "cards": [
+    {
+     "id": "functions-graphs.qd-forms",
+     "title": "Forms of a quadratic",
+     "info": "Vertex form shows the vertex directly; factored form shows the roots.",
+     "formulas": [
+      {
+       "label": "Standard form",
+       "tex": "y=ax^2+bx+c"
+      },
+      {
+       "label": "Vertex form",
+       "tex": "y=a(x-h)^2+k"
+      },
+      {
+       "label": "Factored form",
+       "tex": "y=a(x-r_1)(x-r_2)"
+      },
+      {
+       "label": "Vertex x-coordinate",
+       "tex": "h=-\\frac{b}{2a}"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 4,
+     "example": {
+      "q": "Vertex of $y=x^2-4x+3$?",
+      "a": "$h=2$, $k=-1$, so $(2,-1)$."
+     }
+    },
+    {
+     "id": "functions-graphs.qd-roots",
+     "title": "Roots of a quadratic",
+     "info": "The discriminant tells how many real roots there are.",
+     "formulas": [
+      {
+       "label": "Quadratic formula",
+       "tex": "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"
+      },
+      {
+       "label": "Discriminant",
+       "tex": "D=b^2-4ac"
+      },
+      {
+       "label": "Two real roots",
+       "tex": "D>0"
+      },
+      {
+       "label": "One repeated root",
+       "tex": "D=0"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.qd-graph",
+     "title": "Graph of a quadratic",
+     "info": "The sign of $a$ tells whether the parabola opens up or down.",
+     "formulas": [
+      {
+       "label": "Opens up",
+       "tex": "a>0"
+      },
+      {
+       "label": "Opens down",
+       "tex": "a<0"
+      },
+      {
+       "label": "Axis of symmetry",
+       "tex": "x=-\\frac{b}{2a}"
+      },
+      {
+       "label": "Minimum when a is positive",
+       "tex": "y_{min}=c-\\frac{b^2}{4a}"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.qd-sums",
+     "title": "Sums and products of roots",
+     "info": "Vieta's formulas link coefficients and roots without solving.",
+     "formulas": [
+      {
+       "label": "Sum of roots",
+       "tex": "r_1+r_2=-\\frac{b}{a}"
+      },
+      {
+       "label": "Product of roots",
+       "tex": "r_1r_2=\\frac{c}{a}"
+      },
+      {
+       "label": "Completing the square",
+       "tex": "x^2+bx=\\left(x+\\frac{b}{2}\\right)^2-\\frac{b^2}{4}"
+      },
+      {
+       "label": "Double root",
+       "tex": "D=0\\Rightarrow r=-\\frac{b}{2a}"
+      }
+     ],
+     "subtopic": "quadratic",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "polynomial",
+   "title": "Polynomial functions",
+   "cards": [
+    {
+     "id": "functions-graphs.po-degree",
+     "title": "Degree and leading term",
+     "info": "For large $|x|$, the leading term dominates.",
+     "formulas": [
+      {
+       "label": "Polynomial",
+       "tex": "P(x)=a_nx^n+\\cdots+a_1x+a_0"
+      },
+      {
+       "label": "Degree",
+       "tex": "n,\\text{ with }a_n\\ne0"
+      },
+      {
+       "label": "Leading term",
+       "tex": "a_nx^n"
+      },
+      {
+       "label": "End behaviour, even degree",
+       "tex": "a_n>0\\Rightarrow\\text{both ends up}"
+      }
+     ],
+     "subtopic": "polynomial",
+     "formula_count": 4,
+     "example": {
+      "q": "End behaviour of $-x^3$?",
+      "a": "Up on the left, down on the right."
+     }
+    },
+    {
+     "id": "functions-graphs.po-factor",
+     "title": "Factoring and roots",
+     "info": "A degree $n$ polynomial has at most $n$ real roots.",
+     "formulas": [
+      {
+       "label": "Factor theorem",
+       "tex": "P(a)=0\\iff (x-a)\\text{ is a factor}"
+      },
+      {
+       "label": "Remainder theorem",
+       "tex": "P(x)\\div(x-a)\\text{ has remainder }P(a)"
+      },
+      {
+       "label": "Rational root candidates",
+       "tex": "\\frac{p}{q}:\\ p\\mid a_0,\\ q\\mid a_n"
+      },
+      {
+       "label": "Multiplicity",
+       "tex": "\\text{even multiplicity}\\Rightarrow\\text{ touches, does not cross}"
+      }
+     ],
+     "subtopic": "polynomial",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.po-division",
+     "title": "Polynomial division",
+     "info": "Long division and synthetic division give quotient and remainder.",
+     "formulas": [
+      {
+       "label": "Division form",
+       "tex": "P(x)=(x-a)Q(x)+R"
+      },
+      {
+       "label": "Remainder",
+       "tex": "R=P(a)"
+      },
+      {
+       "label": "Synthetic division",
+       "tex": "\\text{coefficients only, for divisor }x-a"
+      },
+      {
+       "label": "Degree of quotient",
+       "tex": "\\deg Q=\\deg P-1"
+      }
+     ],
+     "subtopic": "polynomial",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.po-cubic",
+     "title": "Cubic example",
+     "info": "Cubics have at least one real root.",
+     "formulas": [
+      {
+       "label": "Cubic",
+       "tex": "y=ax^3+bx^2+cx+d"
+      },
+      {
+       "label": "Depressed cubic",
+       "tex": "t^3+pt+q=0"
+      },
+      {
+       "label": "Sum of cubic roots",
+       "tex": "r_1+r_2+r_3=-\\frac{b}{a}"
+      },
+      {
+       "label": "Product of cubic roots",
+       "tex": "r_1r_2r_3=-\\frac{d}{a}"
+      }
+     ],
+     "subtopic": "polynomial",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "rational-asymptotes",
+   "title": "Rational functions and asymptotes",
+   "cards": [
+    {
+     "id": "functions-graphs.ra-definition",
+     "title": "Rational functions",
+     "info": "A rational function is one polynomial divided by another.",
+     "formulas": [
+      {
+       "label": "Rational function",
+       "tex": "f(x)=\\frac{P(x)}{Q(x)}"
+      },
+      {
+       "label": "Domain",
+       "tex": "Q(x)\\ne0"
+      },
+      {
+       "label": "Hole",
+       "tex": "\\text{common factor cancels, but }x\\text{ stays excluded}"
+      },
+      {
+       "label": "Zero",
+       "tex": "P(x)=0\\text{ and }Q(x)\\ne0"
+      }
+     ],
+     "subtopic": "rational-asymptotes",
+     "formula_count": 4,
+     "example": {
+      "q": "Domain of $1/(x-2)$?",
+      "a": "$x\\ne2$."
+     }
+    },
+    {
+     "id": "functions-graphs.ra-vertical",
+     "title": "Vertical asymptotes",
+     "info": "A vertical asymptote occurs where the denominator tends to zero and the numerator does not.",
+     "formulas": [
+      {
+       "label": "Vertical asymptote",
+       "tex": "x=a\\text{ where }Q(a)=0,\\ P(a)\\ne0"
+      },
+      {
+       "label": "Behaviour near it",
+       "tex": "f(x)\\to\\pm\\infty"
+      },
+      {
+       "label": "Sign chart",
+       "tex": "\\text{check signs on each side}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "f(x)=\\frac1{x-a}\\Rightarrow\\text{asymptote }x=a"
+      }
+     ],
+     "subtopic": "rational-asymptotes",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.ra-horizontal",
+     "title": "Horizontal and oblique asymptotes",
+     "info": "Compare degrees of numerator and denominator.",
+     "formulas": [
+      {
+       "label": "Numerator degree less",
+       "tex": "y=0"
+      },
+      {
+       "label": "Degrees equal",
+       "tex": "y=\\frac{\\text{leading of }P}{\\text{leading of }Q}"
+      },
+      {
+       "label": "Numerator one more",
+       "tex": "\\text{oblique asymptote }y=mx+b"
+      },
+      {
+       "label": "Oblique by division",
+       "tex": "\\frac{P}{Q}=mx+b+\\frac{R}{Q}"
+      }
+     ],
+     "subtopic": "rational-asymptotes",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.ra-graph",
+     "title": "Sketching a rational graph",
+     "info": "Mark intercepts, holes, and asymptotes first, then sign intervals.",
+     "formulas": [
+      {
+       "label": "Intercepts",
+       "tex": "\\text{set }x=0\\text{ and }y=0"
+      },
+      {
+       "label": "Sign intervals",
+       "tex": "\\text{between roots and asymptotes}"
+      },
+      {
+       "label": "End behaviour",
+       "tex": "\\text{follows the horizontal or oblique asymptote}"
+      },
+      {
+       "label": "Crossing a horizontal asymptote",
+       "tex": "\\text{possible for finite }x"
+      }
+     ],
+     "subtopic": "rational-asymptotes",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "exponential",
+   "title": "Exponential functions",
+   "cards": [
+    {
+     "id": "functions-graphs.ex-definition",
+     "title": "Exponential functions",
+     "info": "The variable is in the exponent.",
+     "formulas": [
+      {
+       "label": "Exponential",
+       "tex": "f(x)=a^x,\\ a>0,\\ a\\ne1"
+      },
+      {
+       "label": "Natural exponential",
+       "tex": "f(x)=e^x"
+      },
+      {
+       "label": "Growth when base large",
+       "tex": "a>1\\Rightarrow\\text{increasing}"
+      },
+      {
+       "label": "Decay when base small",
+       "tex": "0<a<1\\Rightarrow\\text{decreasing}"
+      }
+     ],
+     "subtopic": "exponential",
+     "formula_count": 4,
+     "example": {
+      "q": "Is $2^x$ increasing?",
+      "a": "Yes, because $2>1$."
+     }
+    },
+    {
+     "id": "functions-graphs.ex-rules",
+     "title": "Exponent rules",
+     "info": "These rules are used to simplify before graphing or solving.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "a^m\\cdot a^n=a^{m+n}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{a^m}{a^n}=a^{m-n}"
+      },
+      {
+       "label": "Power of a power",
+       "tex": "(a^m)^n=a^{mn}"
+      },
+      {
+       "label": "Zero exponent",
+       "tex": "a^0=1"
+      }
+     ],
+     "subtopic": "exponential",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.ex-graph",
+     "title": "Graph and asymptote",
+     "info": "An exponential graph never touches the $x$-axis.",
+     "formulas": [
+      {
+       "label": "Horizontal asymptote",
+       "tex": "y=0\\text{ for }a^x"
+      },
+      {
+       "label": "Y-intercept",
+       "tex": "(0,1)"
+      },
+      {
+       "label": "Domain",
+       "tex": "\\mathbb{R}"
+      },
+      {
+       "label": "Range",
+       "tex": "(0,\\infty)"
+      }
+     ],
+     "subtopic": "exponential",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.ex-models",
+     "title": "Exponential models",
+     "info": "Continuous growth uses $e$.",
+     "formulas": [
+      {
+       "label": "Compound interest",
+       "tex": "A=P\\left(1+\\frac{r}{m}\\right)^{mt}"
+      },
+      {
+       "label": "Continuous growth",
+       "tex": "A=Pe^{rt}"
+      },
+      {
+       "label": "Doubling time",
+       "tex": "t=\\frac{\\ln2}{r}"
+      },
+      {
+       "label": "Half-life",
+       "tex": "t_{1/2}=\\frac{\\ln2}{k}"
+      }
+     ],
+     "subtopic": "exponential",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "logarithmic",
+   "title": "Logarithmic functions",
+   "cards": [
+    {
+     "id": "functions-graphs.lo-definition",
+     "title": "Logarithms",
+     "info": "A logarithm is the inverse of an exponential.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\log_a x=y\\iff a^y=x"
+      },
+      {
+       "label": "Natural log",
+       "tex": "\\ln x=\\log_e x"
+      },
+      {
+       "label": "Common log",
+       "tex": "\\log x=\\log_{10}x"
+      },
+      {
+       "label": "Inverse pair",
+       "tex": "a^{\\log_a x}=x"
+      }
+     ],
+     "subtopic": "logarithmic",
+     "formula_count": 4,
+     "example": {
+      "q": "$\\log_2 8$?",
+      "a": "$3$, because $2^3=8$."
+     }
+    },
+    {
+     "id": "functions-graphs.lo-rules",
+     "title": "Log rules",
+     "info": "Logs turn multiplication into addition.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\log_a(xy)=\\log_a x+\\log_a y"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\log_a\\frac{x}{y}=\\log_a x-\\log_a y"
+      },
+      {
+       "label": "Power",
+       "tex": "\\log_a(x^p)=p\\log_a x"
+      },
+      {
+       "label": "Change of base",
+       "tex": "\\log_a x=\\frac{\\ln x}{\\ln a}"
+      }
+     ],
+     "subtopic": "logarithmic",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.lo-graph",
+     "title": "Graph of a logarithm",
+     "info": "A log graph has a vertical asymptote at the edge of its domain.",
+     "formulas": [
+      {
+       "label": "Domain",
+       "tex": "(0,\\infty)"
+      },
+      {
+       "label": "Range",
+       "tex": "\\mathbb{R}"
+      },
+      {
+       "label": "Vertical asymptote",
+       "tex": "x=0"
+      },
+      {
+       "label": "X-intercept",
+       "tex": "(1,0)"
+      }
+     ],
+     "subtopic": "logarithmic",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.lo-equations",
+     "title": "Log equations",
+     "info": "Check every candidate in the original equation, because logs reject non-positive arguments.",
+     "formulas": [
+      {
+       "label": "One log",
+       "tex": "\\log_a x=b\\Rightarrow x=a^b"
+      },
+      {
+       "label": "Equal logs",
+       "tex": "\\log_a x=\\log_a y\\Rightarrow x=y"
+      },
+      {
+       "label": "Extraneous check",
+       "tex": "\\text{require }x>0\\text{ in each log}"
+      },
+      {
+       "label": "Exponential form",
+       "tex": "\\ln x=3\\Rightarrow x=e^3"
+      }
+     ],
+     "subtopic": "logarithmic",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "trigonometric",
+   "title": "Trigonometric graphs",
+   "cards": [
+    {
+     "id": "functions-graphs.tr-sine-cosine",
+     "title": "Sine and cosine graphs",
+     "info": "Sine and cosine are waves with period $2\\pi$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "y=\\sin x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "y=\\cos x"
+      },
+      {
+       "label": "Period",
+       "tex": "2\\pi"
+      },
+      {
+       "label": "Amplitude of sine",
+       "tex": "1"
+      }
+     ],
+     "subtopic": "trigonometric",
+     "formula_count": 4,
+     "example": {
+      "q": "Period of $\\sin(2x)$?",
+      "a": "$\\pi$, because $2\\pi\\div2=\\pi$."
+     }
+    },
+    {
+     "id": "functions-graphs.tr-amplitude",
+     "title": "Amplitude, period, shift",
+     "info": "$A$, $B$, $C$, $D$ each change one feature of the wave.",
+     "formulas": [
+      {
+       "label": "General sine",
+       "tex": "y=A\\sin(Bx+C)+D"
+      },
+      {
+       "label": "Amplitude",
+       "tex": "|A|"
+      },
+      {
+       "label": "Period",
+       "tex": "\\frac{2\\pi}{|B|}"
+      },
+      {
+       "label": "Midline",
+       "tex": "y=D"
+      }
+     ],
+     "subtopic": "trigonometric",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.tr-tangent",
+     "title": "Tangent and reciprocal graphs",
+     "info": "Tangent has asymptotes, not a bounded wave.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "y=\\tan x"
+      },
+      {
+       "label": "Tangent period",
+       "tex": "\\pi"
+      },
+      {
+       "label": "Tangent asymptotes",
+       "tex": "x=\\frac{\\pi}{2}+k\\pi"
+      },
+      {
+       "label": "Secant",
+       "tex": "y=\\sec x=\\frac1{\\cos x}"
+      }
+     ],
+     "subtopic": "trigonometric",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.tr-inverse",
+     "title": "Inverse trigonometric graphs",
+     "info": "Inverse trig graphs are restricted to make the original one-to-one.",
+     "formulas": [
+      {
+       "label": "Arcsine domain",
+       "tex": "[-1,1]"
+      },
+      {
+       "label": "Arcsine range",
+       "tex": "[-\\frac{\\pi}{2},\\frac{\\pi}{2}]"
+      },
+      {
+       "label": "Arccosine range",
+       "tex": "[0,\\pi]"
+      },
+      {
+       "label": "Arctangent range",
+       "tex": "(-\\frac{\\pi}{2},\\frac{\\pi}{2})"
+      }
+     ],
+     "subtopic": "trigonometric",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "transformations",
+   "title": "Graph transformations",
+   "cards": [
+    {
+     "id": "functions-graphs.tf-shifts",
+     "title": "Shifts",
+     "info": "Adding inside the function moves the graph sideways; adding outside moves it up or down.",
+     "formulas": [
+      {
+       "label": "Shift up",
+       "tex": "y=f(x)+k"
+      },
+      {
+       "label": "Shift down",
+       "tex": "y=f(x)-k"
+      },
+      {
+       "label": "Shift right",
+       "tex": "y=f(x-h)"
+      },
+      {
+       "label": "Shift left",
+       "tex": "y=f(x+h)"
+      }
+     ],
+     "subtopic": "transformations",
+     "formula_count": 4,
+     "example": {
+      "q": "$y=(x-2)^2$ compared with $y=x^2$?",
+      "a": "Shifted right by 2."
+     }
+    },
+    {
+     "id": "functions-graphs.tf-reflections",
+     "title": "Reflections",
+     "info": "A minus sign in front reflects; a minus sign inside reflects the other way.",
+     "formulas": [
+      {
+       "label": "Reflect in x-axis",
+       "tex": "y=-f(x)"
+      },
+      {
+       "label": "Reflect in y-axis",
+       "tex": "y=f(-x)"
+      },
+      {
+       "label": "Reflect in origin",
+       "tex": "y=-f(-x)"
+      },
+      {
+       "label": "Reflect in line y=x",
+       "tex": "\\text{swaps }x\\text{ and }y"
+      }
+     ],
+     "subtopic": "transformations",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.tf-stretch",
+     "title": "Stretches and compressions",
+     "info": "Multiplying outside stretches vertically; multiplying inside compresses horizontally.",
+     "formulas": [
+      {
+       "label": "Vertical stretch",
+       "tex": "y=af(x),\\ |a|>1"
+      },
+      {
+       "label": "Vertical compression",
+       "tex": "y=af(x),\\ |a|<1"
+      },
+      {
+       "label": "Horizontal stretch",
+       "tex": "y=f(x\\div b),\\ |b|>1"
+      },
+      {
+       "label": "Horizontal compression",
+       "tex": "y=f(2x)"
+      }
+     ],
+     "subtopic": "transformations",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.tf-absolute",
+     "title": "Absolute-value transformations",
+     "info": "Absolute value folds the negative part up or mirrors the right half.",
+     "formulas": [
+      {
+       "label": "Absolute output",
+       "tex": "y=|f(x)|"
+      },
+      {
+       "label": "Absolute input",
+       "tex": "y=f(|x|)"
+      },
+      {
+       "label": "Fold rule",
+       "tex": "\\text{negative }y\\text{ values become positive}"
+      },
+      {
+       "label": "Even result",
+       "tex": "f(|x|)\\text{ is even}"
+      }
+     ],
+     "subtopic": "transformations",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Inverse functions",
+   "cards": [
+    {
+     "id": "functions-graphs.in-definition",
+     "title": "Inverse functions",
+     "info": "An inverse undoes the original function.",
+     "formulas": [
+      {
+       "label": "Inverse notation",
+       "tex": "f^{-1}"
+      },
+      {
+       "label": "Undoing",
+       "tex": "f^{-1}(f(x))=x"
+      },
+      {
+       "label": "Other direction",
+       "tex": "f(f^{-1}(x))=x"
+      },
+      {
+       "label": "Not a reciprocal",
+       "tex": "f^{-1}(x)\\ne\\frac1{f(x)}"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4,
+     "example": {
+      "q": "Inverse of $f(x)=2x+3$?",
+      "a": "$f^{-1}(x)=(x-3)\\div2$."
+     }
+    },
+    {
+     "id": "functions-graphs.in-existence",
+     "title": "When an inverse exists",
+     "info": "A function has an inverse on an interval where it is one-to-one.",
+     "formulas": [
+      {
+       "label": "One-to-one",
+       "tex": "f(a)=f(b)\\Rightarrow a=b"
+      },
+      {
+       "label": "Horizontal line test",
+       "tex": "\\text{each horizontal line meets the graph at most once}"
+      },
+      {
+       "label": "Strictly increasing",
+       "tex": "f\\text{ strictly increasing}\\Rightarrow\\text{one-to-one}"
+      },
+      {
+       "label": "Strictly decreasing",
+       "tex": "f\\text{ strictly decreasing}\\Rightarrow\\text{one-to-one}"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.in-graph",
+     "title": "Graph of an inverse",
+     "info": "The inverse graph is the original reflected in $y=x$.",
+     "formulas": [
+      {
+       "label": "Reflection",
+       "tex": "\\text{reflect in }y=x"
+      },
+      {
+       "label": "Swap coordinates",
+       "tex": "(a,b)\\mapsto(b,a)"
+      },
+      {
+       "label": "Domain swap",
+       "tex": "\\text{domain}(f^{-1})=\\text{range}(f)"
+      },
+      {
+       "label": "Range swap",
+       "tex": "\\text{range}(f^{-1})=\\text{domain}(f)"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.in-find",
+     "title": "Finding an inverse",
+     "info": "Swap $x$ and $y$, then solve for $y$.",
+     "formulas": [
+      {
+       "label": "Step 1",
+       "tex": "y=f(x)"
+      },
+      {
+       "label": "Step 2",
+       "tex": "x=f(y)"
+      },
+      {
+       "label": "Step 3",
+       "tex": "\\text{solve for }y"
+      },
+      {
+       "label": "Step 4",
+       "tex": "y=f^{-1}(x)"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "composition",
+   "title": "Composition of functions",
+   "cards": [
+    {
+     "id": "functions-graphs.co-definition",
+     "title": "Composition",
+     "info": "Composition feeds the output of one function into another.",
+     "formulas": [
+      {
+       "label": "Composition",
+       "tex": "(f\\circ g)(x)=f(g(x))"
+      },
+      {
+       "label": "Order matters",
+       "tex": "f\\circ g\\ne g\\circ f\\text{ in general}"
+      },
+      {
+       "label": "Evaluate inside first",
+       "tex": "\\text{find }g(x),\\text{ then }f\\text{ of it}"
+      },
+      {
+       "label": "Decomposition",
+       "tex": "\\text{write }h\\text{ as }f\\circ g"
+      }
+     ],
+     "subtopic": "composition",
+     "formula_count": 4,
+     "example": {
+      "q": "If $f(x)=x^2$ and $g(x)=x+1$, what is $(f\\circ g)(2)$?",
+      "a": "$g(2)=3$, $f(3)=9$."
+     }
+    },
+    {
+     "id": "functions-graphs.co-domain",
+     "title": "Domain of a composition",
+     "info": "$x$ must work for $g$, and $g(x)$ must work for $f$.",
+     "formulas": [
+      {
+       "label": "Domain rule",
+       "tex": "\\{x:g(x)\\in\\text{domain}(f)\\}"
+      },
+      {
+       "label": "Square-root example",
+       "tex": "f(g(x))=\\sqrt{g(x)}\\Rightarrow g(x)\\ge0"
+      },
+      {
+       "label": "Fraction example",
+       "tex": "f(g(x))=\\frac1{g(x)}\\Rightarrow g(x)\\ne0"
+      },
+      {
+       "label": "Log example",
+       "tex": "f(g(x))=\\ln(g(x))\\Rightarrow g(x)>0"
+      }
+     ],
+     "subtopic": "composition",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.co-iteration",
+     "title": "Iteration",
+     "info": "Repeating a function creates a sequence.",
+     "formulas": [
+      {
+       "label": "Second iterate",
+       "tex": "f^2(x)=f(f(x))"
+      },
+      {
+       "label": "Third iterate",
+       "tex": "f^3(x)=f(f(f(x)))"
+      },
+      {
+       "label": "Fixed point",
+       "tex": "f(a)=a"
+      },
+      {
+       "label": "Inverse as iterate",
+       "tex": "f^{-1}\\circ f=\\text{identity}"
+      }
+     ],
+     "subtopic": "composition",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "piecewise-absolute",
+   "title": "Piecewise and absolute-value functions",
+   "cards": [
+    {
+     "id": "functions-graphs.pw-definition",
+     "title": "Piecewise functions",
+     "info": "Different formulas apply on different intervals.",
+     "formulas": [
+      {
+       "label": "Piecewise form",
+       "tex": "f(x)=\\text{formula 1 for }x<a,\\ \\text{formula 2 for }x\\ge a"
+      },
+      {
+       "label": "Check the boundary",
+       "tex": "\\text{which piece includes }x=a"
+      },
+      {
+       "label": "Graph piece by piece",
+       "tex": "\\text{draw each piece only on its interval}"
+      },
+      {
+       "label": "Continuity at a join",
+       "tex": "\\text{left value}=\\text{right value}"
+      }
+     ],
+     "subtopic": "piecewise-absolute",
+     "formula_count": 4,
+     "example": {
+      "q": "Is $|x|$ piecewise?",
+      "a": "Yes: $-x$ for $x<0$, $x$ for $x\\ge0$."
+     }
+    },
+    {
+     "id": "functions-graphs.pw-absolute",
+     "title": "Absolute value",
+     "info": "Absolute value measures distance from zero.",
+     "formulas": [
+      {
+       "label": "Absolute value",
+       "tex": "|x|=\\text{distance from }0"
+      },
+      {
+       "label": "Piecewise absolute",
+       "tex": "|x|=-x\\text{ if }x<0,\\ x\\text{ if }x\\ge0"
+      },
+      {
+       "label": "Absolute of a function",
+       "tex": "|f(x)|\\ge0"
+      },
+      {
+       "label": "Absolute inequality",
+       "tex": "|x|<a\\iff -a<x<a"
+      }
+     ],
+     "subtopic": "piecewise-absolute",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.pw-step",
+     "title": "Step and special functions",
+     "info": "Step functions stay constant between jumps.",
+     "formulas": [
+      {
+       "label": "Floor",
+       "tex": "\\lfloor x\\rfloor=\\text{greatest integer}\\le x"
+      },
+      {
+       "label": "Ceiling",
+       "tex": "\\lceil x\\rceil=\\text{least integer}\\ge x"
+      },
+      {
+       "label": "Sign function",
+       "tex": "\\operatorname{sgn}(x)=-1,0,1\\text{ for }x<0,=0,>0"
+      },
+      {
+       "label": "Heaviside",
+       "tex": "H(x)=0\\text{ for }x<0,\\ 1\\text{ for }x\\ge0"
+      }
+     ],
+     "subtopic": "piecewise-absolute",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.pw-graph",
+     "title": "Graphing absolute value",
+     "info": "Folding and shifting explain most absolute-value graphs.",
+     "formulas": [
+      {
+       "label": "Basic graph",
+       "tex": "y=|x|"
+      },
+      {
+       "label": "Shifted",
+       "tex": "y=|x-h|+k"
+      },
+      {
+       "label": "Vertex",
+       "tex": "(h,k)"
+      },
+      {
+       "label": "Fold",
+       "tex": "y=|f(x)|\\text{ folds negative parts up}"
+      }
+     ],
+     "subtopic": "piecewise-absolute",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "symmetry-periodicity",
+   "title": "Symmetry, periodicity, and asymptotes",
+   "cards": [
+    {
+     "id": "functions-graphs.sy-symmetry",
+     "title": "Even and odd functions",
+     "info": "Symmetry can be checked algebraically.",
+     "formulas": [
+      {
+       "label": "Even",
+       "tex": "f(-x)=f(x)"
+      },
+      {
+       "label": "Odd",
+       "tex": "f(-x)=-f(x)"
+      },
+      {
+       "label": "Even graph",
+       "tex": "\\text{symmetric in the }y\\text{-axis}"
+      },
+      {
+       "label": "Odd graph",
+       "tex": "\\text{symmetric in the origin}"
+      }
+     ],
+     "subtopic": "symmetry-periodicity",
+     "formula_count": 4,
+     "example": {
+      "q": "Is $x^2$ even or odd?",
+      "a": "Even, because $(-x)^2=x^2$."
+     }
+    },
+    {
+     "id": "functions-graphs.sy-period",
+     "title": "Periodic functions",
+     "info": "A periodic function repeats every period.",
+     "formulas": [
+      {
+       "label": "Periodic",
+       "tex": "f(x+T)=f(x)\\text{ for all }x"
+      },
+      {
+       "label": "Sine period",
+       "tex": "2\\pi"
+      },
+      {
+       "label": "Tangent period",
+       "tex": "\\pi"
+      },
+      {
+       "label": "Period of sine with B",
+       "tex": "\\frac{2\\pi}{|B|}"
+      }
+     ],
+     "subtopic": "symmetry-periodicity",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.sy-asymptotes",
+     "title": "Asymptotes from graphs",
+     "info": "Asymptotes describe where a graph heads, not where it must stay.",
+     "formulas": [
+      {
+       "label": "Vertical asymptote",
+       "tex": "x=a\\text{ where }f\\to\\pm\\infty"
+      },
+      {
+       "label": "Horizontal asymptote",
+       "tex": "y=L=\\lim_{x\\to\\infty}f(x)"
+      },
+      {
+       "label": "Oblique asymptote",
+       "tex": "y=mx+b"
+      },
+      {
+       "label": "End behaviour",
+       "tex": "\\text{what }f\\text{ does as }x\\to\\pm\\infty"
+      }
+     ],
+     "subtopic": "symmetry-periodicity",
+     "formula_count": 4
+    },
+    {
+     "id": "functions-graphs.sy-intercepts",
+     "title": "Intercepts and zeros",
+     "info": "Intercepts are the easiest points to plot first.",
+     "formulas": [
+      {
+       "label": "Y-intercept",
+       "tex": "(0,f(0))"
+      },
+      {
+       "label": "X-intercept",
+       "tex": "(a,0)\\text{ where }f(a)=0"
+      },
+      {
+       "label": "Zero",
+       "tex": "f(a)=0"
+      },
+      {
+       "label": "Multiplicity",
+       "tex": "\\text{even}\\Rightarrow\\text{touches};\\ \\text{odd}\\Rightarrow\\text{crosses}"
+      }
+     ],
+     "subtopic": "symmetry-periodicity",
+     "formula_count": 4
+    }
+   ]
+  }
+ ]
+}

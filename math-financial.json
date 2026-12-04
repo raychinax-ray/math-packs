@@ -1,0 +1,1603 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "financial",
+  "title": "Financial mathematics"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 13,
+  "cards": 52,
+  "formulas": 260
+ },
+ "subtopics": [
+  {
+   "id": "simple-compound-interest",
+   "title": "Simple and compound interest",
+   "cards": [
+    {
+     "id": "financial.simple-compound-interest-simple-interest-amount",
+     "title": "Simple interest amount",
+     "info": "$P$ is principal, $r$ is annual rate as a decimal, $t$ is time in years.",
+     "formulas": [
+      {
+       "label": "Simple interest",
+       "tex": "I=Prt"
+      },
+      {
+       "label": "Simple amount",
+       "tex": "A=P(1+rt)"
+      },
+      {
+       "label": "Principal from simple amount",
+       "tex": "P=\\frac{A}{1+rt}"
+      },
+      {
+       "label": "Rate from simple amount",
+       "tex": "r=\\frac{A-P}{Pt}"
+      },
+      {
+       "label": "Time from simple amount",
+       "tex": "t=\\frac{A-P}{Pr}"
+      }
+     ],
+     "subtopic": "simple-compound-interest",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.simple-compound-interest-compound-annual",
+     "title": "Compound interest with annual compounding",
+     "info": "$i$ is rate per period, $n$ is number of periods.",
+     "formulas": [
+      {
+       "label": "Compound amount",
+       "tex": "A=P(1+i)^n"
+      },
+      {
+       "label": "Compound interest earned",
+       "tex": "I=P((1+i)^n-1)"
+      },
+      {
+       "label": "Principal from compound amount",
+       "tex": "P=A(1+i)^{-n}"
+      },
+      {
+       "label": "Periods from compound amount",
+       "tex": "n=\\frac{\\ln(A\\div P)}{\\ln(1+i)}"
+      },
+      {
+       "label": "Rate per period from amount",
+       "tex": "i=(A\\div P)^{1\\div n}-1"
+      }
+     ],
+     "subtopic": "simple-compound-interest",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.simple-compound-interest-nominal-compounding",
+     "title": "Nominal rate compounded m times per year",
+     "info": "$r$ is nominal annual rate, $m$ is compounding frequency per year, $t$ is years.",
+     "formulas": [
+      {
+       "label": "Amount with nominal compounding",
+       "tex": "A=P(1+r\\div m)^{mt}"
+      },
+      {
+       "label": "Periodic rate",
+       "tex": "i=r\\div m"
+      },
+      {
+       "label": "Total periods",
+       "tex": "n=mt"
+      },
+      {
+       "label": "Interest with nominal compounding",
+       "tex": "I=P((1+r\\div m)^{mt}-1)"
+      },
+      {
+       "label": "Nominal rate from amount",
+       "tex": "r=m((A\\div P)^{1\\div(mt)}-1)"
+      }
+     ],
+     "subtopic": "simple-compound-interest",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.simple-compound-interest-simple-vs-compound",
+     "title": "Comparing simple and compound growth",
+     "info": "Same $P$, $r$, $t$; compound exceeds simple after the first period when $r>0$.",
+     "formulas": [
+      {
+       "label": "Difference compound minus simple",
+       "tex": "A_{comp}-A_{simple}=P((1+r)^t-1-rt)"
+      },
+      {
+       "label": "Equal at one year",
+       "tex": "t=1\\Rightarrow A_{simple}=A_{compound}=P(1+r)"
+      },
+      {
+       "label": "Doubling time simple",
+       "tex": "t=1\\div r\\text{ for }A=2P\\text{ simple}"
+      },
+      {
+       "label": "Doubling time compound",
+       "tex": "t=\\ln2\\div\\ln(1+r)\\text{ compound}"
+      },
+      {
+       "label": "Rule of 72 approximation",
+       "tex": "t\\approx72\\div(100r)\\text{ compound doubling}"
+      }
+     ],
+     "subtopic": "simple-compound-interest",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "annuities",
+   "title": "Annuities",
+   "cards": [
+    {
+     "id": "financial.annuities-annuity-immediate-present",
+     "title": "Annuity-immediate present value",
+     "info": "$PMT$ is paid at the end of each period, $i$ per period, $n$ payments, ordinary annuity.",
+     "formulas": [
+      {
+       "label": "Present value annuity-immediate",
+       "tex": "PV=PMT\\frac{1-(1+i)^{-n}}{i}"
+      },
+      {
+       "label": "Annuity present-value factor",
+       "tex": "a_{\\overline{n}|}=\\frac{1-(1+i)^{-n}}{i}"
+      },
+      {
+       "label": "Payment from present value",
+       "tex": "PMT=PV\\frac{i}{1-(1+i)^{-n}}"
+      },
+      {
+       "label": "Periods from present value",
+       "tex": "n=-\\ln(1-PV\\cdot i\\div PMT)\\div\\ln(1+i)"
+      },
+      {
+       "label": "Limit at zero rate",
+       "tex": "i=0\\Rightarrow PV=n\\cdot PMT"
+      }
+     ],
+     "subtopic": "annuities",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.annuities-annuity-immediate-future",
+     "title": "Annuity-immediate future value",
+     "info": "Value at time $n$, just after the last payment.",
+     "formulas": [
+      {
+       "label": "Future value annuity-immediate",
+       "tex": "FV=PMT\\frac{(1+i)^n-1}{i}"
+      },
+      {
+       "label": "Annuity accumulation factor",
+       "tex": "s_{\\overline{n}|}=\\frac{(1+i)^n-1}{i}"
+      },
+      {
+       "label": "Payment from future value",
+       "tex": "PMT=FV\\frac{i}{(1+i)^n-1}"
+      },
+      {
+       "label": "Periods from future value",
+       "tex": "n=\\ln(1+FV\\cdot i\\div PMT)\\div\\ln(1+i)"
+      },
+      {
+       "label": "Future from present value",
+       "tex": "FV_{annuity}=PV(1+i)^n"
+      }
+     ],
+     "subtopic": "annuities",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.annuities-annuity-due",
+     "title": "Annuity due",
+     "info": "Payments at the beginning of each period; one extra compounding compared with ordinary annuity.",
+     "formulas": [
+      {
+       "label": "Present value annuity due",
+       "tex": "PV_{due}=PMT\\frac{1-(1+i)^{-n}}{i}(1+i)"
+      },
+      {
+       "label": "Future value annuity due",
+       "tex": "FV_{due}=PMT\\frac{(1+i)^n-1}{i}(1+i)"
+      },
+      {
+       "label": "Present value due relation",
+       "tex": "PV_{due}=PV_{immediate}(1+i)"
+      },
+      {
+       "label": "Future value due relation",
+       "tex": "FV_{due}=FV_{immediate}(1+i)"
+      },
+      {
+       "label": "Payment due from present value",
+       "tex": "PMT=\\frac{PV_{due}}{(1+i)\\frac{1-(1+i)^{-n}}{i}}"
+      }
+     ],
+     "subtopic": "annuities",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.annuities-deferred-growing-annuities",
+     "title": "Deferred and growing annuities",
+     "info": "Deferred annuity starts after $k$ periods; growing payment grows at $g$ per period, $g\\ne i$.",
+     "formulas": [
+      {
+       "label": "Deferred present value",
+       "tex": "PV_{deferred}=PV_{annuity}(1+i)^{-k}"
+      },
+      {
+       "label": "Deferred future value",
+       "tex": "FV_{deferred}=FV_{annuity}"
+      },
+      {
+       "label": "Growing annuity present value",
+       "tex": "PV=PMT\\frac{1-((1+g)\\div(1+i))^n}{i-g}"
+      },
+      {
+       "label": "Growing annuity future value",
+       "tex": "FV=PMT\\frac{(1+i)^n-(1+g)^n}{i-g}"
+      },
+      {
+       "label": "Growing annuity long horizon",
+       "tex": "n\\to\\infty,\\ g<i\\Rightarrow PV\\to PMT\\div(i-g)"
+      }
+     ],
+     "subtopic": "annuities",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "loans-amortization",
+   "title": "Loans and amortization",
+   "cards": [
+    {
+     "id": "financial.loans-amortization-level-loan-payment",
+     "title": "Level loan payment",
+     "info": "Loan $PV$ repaid by $n$ equal end-of-period payments at $i$ per period.",
+     "formulas": [
+      {
+       "label": "Level payment",
+       "tex": "PMT_{loan}=PV\\frac{i}{1-(1+i)^{-n}}"
+      },
+      {
+       "label": "Loan amount from payment",
+       "tex": "PV_{loan}=PMT\\frac{1-(1+i)^{-n}}{i}"
+      },
+      {
+       "label": "Periods from loan payment",
+       "tex": "n_{loan}=-\\ln(1-PV\\cdot i\\div PMT)\\div\\ln(1+i)"
+      },
+      {
+       "label": "Total paid on loan",
+       "tex": "Total=n\\cdot PMT"
+      },
+      {
+       "label": "Total interest on loan",
+       "tex": "Interest=n\\cdot PMT-PV"
+      }
+     ],
+     "subtopic": "loans-amortization",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.loans-amortization-interest-principal-split",
+     "title": "Interest and principal in a payment",
+     "info": "At payment $k$, balance $B_{k-1}$ before the payment determines interest.",
+     "formulas": [
+      {
+       "label": "Interest in payment k",
+       "tex": "I_k=B_{k-1}i"
+      },
+      {
+       "label": "Principal in payment k",
+       "tex": "P_k=PMT-I_k"
+      },
+      {
+       "label": "Balance after payment k",
+       "tex": "B_k=B_{k-1}(1+i)-PMT"
+      },
+      {
+       "label": "Balance formula",
+       "tex": "B_k=PV(1+i)^k-PMT\\frac{(1+i)^k-1}{i}"
+      },
+      {
+       "label": "Principal growth",
+       "tex": "P_{k+1}=P_k(1+i)"
+      }
+     ],
+     "subtopic": "loans-amortization",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.loans-amortization-outstanding-balance-payoff",
+     "title": "Outstanding balance and payoff",
+     "info": "Balance equals present value of remaining payments.",
+     "formulas": [
+      {
+       "label": "Balance as present value remaining",
+       "tex": "B_k=PMT\\frac{1-(1+i)^{-(n-k)}}{i}"
+      },
+      {
+       "label": "Payoff after k payments",
+       "tex": "Payoff=B_k"
+      },
+      {
+       "label": "Remaining interest",
+       "tex": "Remaining=(n-k)PMT-B_k"
+      },
+      {
+       "label": "Extra payment effect",
+       "tex": "Extra\\text{ reduces }B_k\\text{ and shortens }n"
+      },
+      {
+       "label": "Final balance check",
+       "tex": "B_n=0"
+      }
+     ],
+     "subtopic": "loans-amortization",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.loans-amortization-balloon-interest-only",
+     "title": "Balloon and interest-only loans",
+     "info": "Balloon loan pays only interest then a large final principal; interest-only pays no principal until the end.",
+     "formulas": [
+      {
+       "label": "Interest-only payment",
+       "tex": "PMT_{interest-only}=PV\\cdot i"
+      },
+      {
+       "label": "Balloon final principal",
+       "tex": "Final=PV\\text{ at }n"
+      },
+      {
+       "label": "Balloon payment at maturity",
+       "tex": "PMT_n=PV(1+i)"
+      },
+      {
+       "label": "Partial amortization balance",
+       "tex": "B_k=PV(1+i)^k-PMT\\frac{(1+i)^k-1}{i with small }PMT"
+      },
+      {
+       "label": "Net proceeds with fees",
+       "tex": "PV_{net}^{loan}=PV-Fees"
+      }
+     ],
+     "subtopic": "loans-amortization",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "depreciation",
+   "title": "Depreciation",
+   "cards": [
+    {
+     "id": "financial.depreciation-straight-line",
+     "title": "Straight-line depreciation",
+     "info": "$C$ is cost, $S$ is salvage value, $N$ is useful life in years.",
+     "formulas": [
+      {
+       "label": "Annual straight-line depreciation",
+       "tex": "D=(C-S)\\div N"
+      },
+      {
+       "label": "Book value after t years",
+       "tex": "B_t=C-Dt"
+      },
+      {
+       "label": "Accumulated depreciation",
+       "tex": "Acc_t=Dt"
+      },
+      {
+       "label": "Straight-line rate",
+       "tex": "Rate=1\\div N\\text{ of depreciable base}"
+      },
+      {
+       "label": "Final book value",
+       "tex": "B_N=S"
+      }
+     ],
+     "subtopic": "depreciation",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.depreciation-declining-balance",
+     "title": "Declining-balance depreciation",
+     "info": "Rate $d$ is applied to beginning book value each year.",
+     "formulas": [
+      {
+       "label": "Depreciation in year t",
+       "tex": "D_t=B_{t-1}d"
+      },
+      {
+       "label": "Book value declining balance",
+       "tex": "B_t=C(1-d)^t"
+      },
+      {
+       "label": "Double-declining rate",
+       "tex": "d=2\\div N"
+      },
+      {
+       "label": "Book value after one year",
+       "tex": "B_1=C(1-d)"
+      },
+      {
+       "label": "Switch to straight-line",
+       "tex": "Switch\\text{ when straight-line gives larger }D"
+      }
+     ],
+     "subtopic": "depreciation",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.depreciation-sum-years-digits",
+     "title": "Sum-of-years-digits depreciation",
+     "info": "Denominator $SYD=N(N+1)\\div2$; larger charge early in life.",
+     "formulas": [
+      {
+       "label": "Sum of years digits",
+       "tex": "SYD=N(N+1)\\div2"
+      },
+      {
+       "label": "Depreciation in year t",
+       "tex": "D_t=(C-S)(N-t+1)\\div SYD"
+      },
+      {
+       "label": "First year depreciation",
+       "tex": "D_1=(C-S)N\\div SYD"
+      },
+      {
+       "label": "Last year depreciation",
+       "tex": "D_N=(C-S)\\div SYD"
+      },
+      {
+       "label": "Book value sum of years",
+       "tex": "B_t=C-\\sum_{k=1}^t D_k"
+      }
+     ],
+     "subtopic": "depreciation",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.depreciation-units-production",
+     "title": "Units-of-production and depletion",
+     "info": "Depreciation is proportional to use; $U$ total units, $u_t$ units in year $t$.",
+     "formulas": [
+      {
+       "label": "Rate per unit",
+       "tex": "Rate=(C-S)\\div U"
+      },
+      {
+       "label": "Depreciation in year t",
+       "tex": "D_t=Rate\\cdot u_t"
+      },
+      {
+       "label": "Book value units method",
+       "tex": "B_t=C-Rate\\cdot\\sum u_k"
+      },
+      {
+       "label": "Depletion charge",
+       "tex": "Depletion=(Cost-Residual)\\cdot\\frac{\\text{units extracted}}{\\text{total reserves}}"
+      },
+      {
+       "label": "Book value at full use",
+       "tex": "B=S\\text{ when total units}=U"
+      }
+     ],
+     "subtopic": "depreciation",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "present-future-value",
+   "title": "Present and future value",
+   "cards": [
+    {
+     "id": "financial.present-future-value-single-sum",
+     "title": "Single-sum present and future value",
+     "info": "One cash flow, discrete compounding, $i$ per period.",
+     "formulas": [
+      {
+       "label": "Future value single sum",
+       "tex": "FV=PV(1+i)^n"
+      },
+      {
+       "label": "Present value single sum",
+       "tex": "PV=FV(1+i)^{-n}"
+      },
+      {
+       "label": "Discount factor",
+       "tex": "v=1\\div(1+i)"
+      },
+      {
+       "label": "Present value with discount factor",
+       "tex": "PV=FV\\cdot v^n"
+      },
+      {
+       "label": "Periods single sum",
+       "tex": "n=\\ln(FV\\div PV)\\div\\ln(1+i)"
+      }
+     ],
+     "subtopic": "present-future-value",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.present-future-value-multiple-flows",
+     "title": "Present value of multiple cash flows",
+     "info": "Discount each flow at its own time, then add.",
+     "formulas": [
+      {
+       "label": "Present value multiple flows",
+       "tex": "PV=\\sum_{t=1}^n C_t(1+i)^{-t}"
+      },
+      {
+       "label": "Future value multiple flows",
+       "tex": "FV=\\sum_{t=1}^n C_t(1+i)^{n-t}"
+      },
+      {
+       "label": "Net of flows",
+       "tex": "Net=PV_{inflows}-\\text{initial cost}"
+      },
+      {
+       "label": "Equal flows reduce to annuity",
+       "tex": "PV=PMT\\cdot a_{\\overline{n}|}"
+      },
+      {
+       "label": "Unequal flows",
+       "tex": "Unequal\\text{ flows need term-by-term discounting}"
+      }
+     ],
+     "subtopic": "present-future-value",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.present-future-value-discounting-factors",
+     "title": "Discounting and compounding factors",
+     "info": "Factors convert between present and future.",
+     "formulas": [
+      {
+       "label": "Accumulation factor",
+       "tex": "(1+i)^n"
+      },
+      {
+       "label": "Discount factor value",
+       "tex": "(1+i)^{-n}"
+      },
+      {
+       "label": "Annuity present-value factor value",
+       "tex": "\\frac{1-(1+i)^{-n}}{i}"
+      },
+      {
+       "label": "Annuity future-value factor value",
+       "tex": "\\frac{(1+i)^n-1}{i}"
+      },
+      {
+       "label": "Factor relation",
+       "tex": "\\text{FV factor}=\\text{PV factor}\\cdot(1+i)^n"
+      }
+     ],
+     "subtopic": "present-future-value",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.present-future-value-varying-rates",
+     "title": "Time value with varying rates",
+     "info": "Rate $i_t$ may differ by period.",
+     "formulas": [
+      {
+       "label": "Future value varying rates",
+       "tex": "FV=PV\\cdot\\prod_{t=1}^n(1+i_t)"
+      },
+      {
+       "label": "Present value varying rates",
+       "tex": "PV=FV\\div\\prod_{t=1}^n(1+i_t)"
+      },
+      {
+       "label": "Average rate",
+       "tex": "(FV\\div PV)^{1\\div n}-1"
+      },
+      {
+       "label": "Implied second-period forward rate",
+       "tex": "(1+i_2)^2\\div(1+i_1)-1"
+      },
+      {
+       "label": "Nominal real inflation link",
+       "tex": "1+nominal=(1+real)(1+inflation)"
+      }
+     ],
+     "subtopic": "present-future-value",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "effective-interest-rate",
+   "title": "Effective interest rate",
+   "cards": [
+    {
+     "id": "financial.effective-interest-rate-effective-annual",
+     "title": "Effective annual rate",
+     "info": "$r$ nominal annual rate, $m$ compounding periods per year.",
+     "formulas": [
+      {
+       "label": "Effective annual rate",
+       "tex": "EAR=(1+r\\div m)^m-1"
+      },
+      {
+       "label": "Effective annual monthly",
+       "tex": "EAR=(1+r\\div12)^{12}-1"
+      },
+      {
+       "label": "Effective annual quarterly",
+       "tex": "EAR=(1+r\\div4)^4-1"
+      },
+      {
+       "label": "Nominal from effective annual",
+       "tex": "r=m((1+EAR)^{1\\div m}-1)"
+      },
+      {
+       "label": "Effective exceeds nominal",
+       "tex": "EAR>nominal\\text{ when }m>1\\text{ and }r>0"
+      }
+     ],
+     "subtopic": "effective-interest-rate",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.effective-interest-rate-effective-periodic",
+     "title": "Effective periodic rate",
+     "info": "Convert between different compounding frequencies.",
+     "formulas": [
+      {
+       "label": "Periodic rate",
+       "tex": "i_{periodic}=r\\div m"
+      },
+      {
+       "label": "Effective for k periods",
+       "tex": "(1+i)^k-1"
+      },
+      {
+       "label": "Monthly from annual effective",
+       "tex": "i_{monthly}=(1+EAR)^{1\\div12}-1"
+      },
+      {
+       "label": "Annual from monthly rate",
+       "tex": "EAR=(1+i_{monthly})^{12}-1"
+      },
+      {
+       "label": "Daily effective annual",
+       "tex": "EAR=(1+r\\div365)^{365}-1"
+      }
+     ],
+     "subtopic": "effective-interest-rate",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.effective-interest-rate-apr-apy",
+     "title": "APR versus APY",
+     "info": "APR is nominal, APY is effective annual yield.",
+     "formulas": [
+      {
+       "label": "APY from APR",
+       "tex": "APY=(1+APR\\div m)^m-1"
+      },
+      {
+       "label": "APR from APY",
+       "tex": "APR=m((1+APY)^{1\\div m}-1)"
+      },
+      {
+       "label": "Continuous APY",
+       "tex": "APY=e^r-1"
+      },
+      {
+       "label": "Continuous APR from APY",
+       "tex": "r=\\ln(1+APY)"
+      },
+      {
+       "label": "Compare by APY",
+       "tex": "\\text{Compare APY, not APR, across frequencies}"
+      }
+     ],
+     "subtopic": "effective-interest-rate",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.effective-interest-rate-fees-effective",
+     "title": "Effective rate with fees",
+     "info": "Fees reduce net proceeds, raising effective cost.",
+     "formulas": [
+      {
+       "label": "Net proceeds",
+       "tex": "PV_{net}=PV-Fees"
+      },
+      {
+       "label": "Effective rate solves",
+       "tex": "PV_{net}=PMT\\cdot a_{\\overline{n}| at }i_{eff}"
+      },
+      {
+       "label": "All-in cost",
+       "tex": "i_{eff}>i_{stated if }Fees>0"
+      },
+      {
+       "label": "One point",
+       "tex": "1\\ point=1\\%\\text{ of loan amount}"
+      },
+      {
+       "label": "Fee amortized in payment",
+       "tex": "PMT_{gross includes fee amortized}"
+      }
+     ],
+     "subtopic": "effective-interest-rate",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "continuous-compounding",
+   "title": "Continuous compounding",
+   "cards": [
+    {
+     "id": "financial.continuous-compounding-continuous-basics",
+     "title": "Continuous compounding basics",
+     "info": "Limit as $m\\to\\infty$ of $(1+r\\div m)^{mt}$.",
+     "formulas": [
+      {
+       "label": "Continuous future value",
+       "tex": "FV=PV\\cdot e^{rt}"
+      },
+      {
+       "label": "Continuous present value",
+       "tex": "PV=FV\\cdot e^{-rt}"
+      },
+      {
+       "label": "Limit defining e",
+       "tex": "\\lim_{m\\to\\infty}(1+r\\div m)^m=e^r"
+      },
+      {
+       "label": "Continuous versus discrete nominal",
+       "tex": "FV=PV\\cdot e^{rt versus discrete}"
+      },
+      {
+       "label": "Doubling time continuous",
+       "tex": "t=\\ln2\\div r"
+      }
+     ],
+     "subtopic": "continuous-compounding",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.continuous-compounding-continuous-annuity",
+     "title": "Continuous annuity",
+     "info": "Payment flow at rate $p$ per year, continuously.",
+     "formulas": [
+      {
+       "label": "Continuous annuity present value",
+       "tex": "PV=(p\\div r)(1-e^{-rT})"
+      },
+      {
+       "label": "Continuous annuity future value",
+       "tex": "FV=(p\\div r)(e^{rT}-1)"
+      },
+      {
+       "label": "Continuous perpetuity value",
+       "tex": "PV=p\\div r"
+      },
+      {
+       "label": "Force of interest from effective",
+       "tex": "\\delta=\\ln(1+i)"
+      },
+      {
+       "label": "Effective from force",
+       "tex": "e^{\\delta}=1+i"
+      }
+     ],
+     "subtopic": "continuous-compounding",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.continuous-compounding-force-interest",
+     "title": "Force of interest",
+     "info": "$\\delta$ is instantaneous rate.",
+     "formulas": [
+      {
+       "label": "Force of interest",
+       "tex": "\\delta=\\frac{d}{dt}\\ln A(t)"
+      },
+      {
+       "label": "Accumulation with varying force",
+       "tex": "A(t)=\\exp(\\int_0^t\\delta(s)ds)"
+      },
+      {
+       "label": "Constant force accumulation",
+       "tex": "A(t)=e^{\\delta t}"
+      },
+      {
+       "label": "Effective rate from force",
+       "tex": "i=e^{\\delta}-1"
+      },
+      {
+       "label": "Force from effective rate",
+       "tex": "\\delta=\\ln(1+i_{\\text{effective}})"
+      }
+     ],
+     "subtopic": "continuous-compounding",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.continuous-compounding-continuous-vs-discrete",
+     "title": "Continuous versus discrete",
+     "info": "Same $r$ gives higher future value continuously than annually.",
+     "formulas": [
+      {
+       "label": "Discrete future value",
+       "tex": "FV_{discrete}=PV(1+i)^n"
+      },
+      {
+       "label": "Continuous future value repeat",
+       "tex": "FV_{continuous}=PV\\cdot e^{rt}"
+      },
+      {
+       "label": "Discrete present value",
+       "tex": "PV_{discrete}=FV(1+i)^{-n}"
+      },
+      {
+       "label": "Continuous present value repeat",
+       "tex": "PV_{continuous}=FV\\cdot e^{-rt}"
+      },
+      {
+       "label": "Equivalent rates",
+       "tex": "e^r=1+i_{\\text{annual effective}}"
+      }
+     ],
+     "subtopic": "continuous-compounding",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "net-present-value",
+   "title": "Net present value",
+   "cards": [
+    {
+     "id": "financial.net-present-value-npv-definition",
+     "title": "Net present value definition",
+     "info": "$C_0$ initial outflow, $C_t$ inflows, $r$ discount rate.",
+     "formulas": [
+      {
+       "label": "Net present value",
+       "tex": "NPV=-C_0+\\sum_{t=1}^n C_t(1+r)^{-t}"
+      },
+      {
+       "label": "Net present value with v",
+       "tex": "NPV=-C_0+\\sum C_t v^t"
+      },
+      {
+       "label": "Accept rule NPV",
+       "tex": "NPV>0\\Rightarrow accept"
+      },
+      {
+       "label": "Reject rule NPV",
+       "tex": "NPV<0\\Rightarrow reject"
+      },
+      {
+       "label": "Indifferent NPV",
+       "tex": "NPV=0\\Rightarrow indifferent"
+      }
+     ],
+     "subtopic": "net-present-value",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.net-present-value-npv-annuity",
+     "title": "NPV with annuities",
+     "info": "Level inflows collapse to an annuity factor.",
+     "formulas": [
+      {
+       "label": "NPV annuity project",
+       "tex": "NPV=-C_0+PMT\\frac{1-(1+r)^{-n}}{r}"
+      },
+      {
+       "label": "NPV perpetuity project",
+       "tex": "NPV=-C_0+PMT\\div r"
+      },
+      {
+       "label": "NPV growing annuity project",
+       "tex": "NPV=-C_0+PMT\\frac{1-((1+g)\\div(1+r))^n}{r-g}"
+      },
+      {
+       "label": "Break-even payment NPV",
+       "tex": "PMT=C_0\\frac{r}{1-(1+r)^{-n}}"
+      },
+      {
+       "label": "Discounted payback time",
+       "tex": "Smallest\\ T\\text{ with }\\sum_{t=1}^T C_t(1+r)^{-t}\\ge C_0"
+      }
+     ],
+     "subtopic": "net-present-value",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.net-present-value-npv-comparison",
+     "title": "Comparing projects by NPV",
+     "info": "Use same $r$ and horizon; for mutually exclusive projects choose highest NPV.",
+     "formulas": [
+      {
+       "label": "Higher NPV wins",
+       "tex": "Choose\\ \\max NPV"
+      },
+      {
+       "label": "Different lives",
+       "tex": "\\text{Use equivalent annual annuity}"
+      },
+      {
+       "label": "Equivalent annual annuity",
+       "tex": "EAA=NPV\\frac{r}{1-(1+r)^{-n}}"
+      },
+      {
+       "label": "Replacement chain",
+       "tex": "\\text{Repeat shorter project to common horizon}"
+      },
+      {
+       "label": "NPV and scale",
+       "tex": "NPV\\text{ is absolute, not percentage}"
+      }
+     ],
+     "subtopic": "net-present-value",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.net-present-value-npv-sensitivity",
+     "title": "NPV sensitivity",
+     "info": "NPV falls as $r$ rises for a normal project.",
+     "formulas": [
+      {
+       "label": "NPV derivative sign",
+       "tex": "\\frac{dNPV}{dr}<0\\text{ for normal project}"
+      },
+      {
+       "label": "NPV at zero rate",
+       "tex": "NPV=-C_0+\\sum C_t\\text{ at }r=0"
+      },
+      {
+       "label": "NPV at large rate",
+       "tex": "NPV\\to -C_0\\text{ as }r\\to\\infty"
+      },
+      {
+       "label": "Crossover rate",
+       "tex": "r\\text{ where }NPV_A=NPV_B"
+      },
+      {
+       "label": "NPV sensitivity to cash flow",
+       "tex": "\\text{Change in NPV per change in }C_t=(1+r)^{-t}"
+      }
+     ],
+     "subtopic": "net-present-value",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "internal-rate-of-return",
+   "title": "Internal rate of return",
+   "cards": [
+    {
+     "id": "financial.internal-rate-of-return-irr-definition",
+     "title": "Internal rate of return definition",
+     "info": "IRR is $r^*$ with NPV equal to zero for a normal project.",
+     "formulas": [
+      {
+       "label": "IRR equation",
+       "tex": "-C_0+\\sum_{t=1}^n C_t(1+r^*)^{-t}=0"
+      },
+      {
+       "label": "Accept rule IRR",
+       "tex": "r^*>r_{hurdle}\\Rightarrow accept"
+      },
+      {
+       "label": "Reject rule IRR",
+       "tex": "r^*<r_{hurdle}\\Rightarrow reject"
+      },
+      {
+       "label": "One-period IRR",
+       "tex": "r^*=C_1\\div C_0-1"
+      },
+      {
+       "label": "Two-period IRR form",
+       "tex": "\\text{Solve quadratic in}\\ v=1\\div(1+r^*)"
+      }
+     ],
+     "subtopic": "internal-rate-of-return",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.internal-rate-of-return-irr-annuity",
+     "title": "IRR for annuity projects",
+     "info": "Level inflows give a closed form for the annuity factor.",
+     "formulas": [
+      {
+       "label": "Annuity IRR equation",
+       "tex": "C_0=PMT\\frac{1-(1+r^*)^{-n}}{r^*}"
+      },
+      {
+       "label": "Perpetuity IRR",
+       "tex": "r^*=PMT\\div C_0"
+      },
+      {
+       "label": "Growing perpetuity IRR",
+       "tex": "r^*=g+PMT\\div C_0"
+      },
+      {
+       "label": "Trial method IRR",
+       "tex": "Try\\ r,\\ \\text{compute NPV, interpolate}"
+      },
+      {
+       "label": "Linear interpolation IRR",
+       "tex": "r^*\\approx r_1+(r_2-r_1)\\frac{NPV_1}{NPV_1-NPV_2}"
+      }
+     ],
+     "subtopic": "internal-rate-of-return",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.internal-rate-of-return-irr-problems",
+     "title": "Multiple IRRs and no IRR",
+     "info": "Sign changes in cash flows can give multiple IRRs.",
+     "formulas": [
+      {
+       "label": "Descartes bound",
+       "tex": "\\text{Number of positive IRRs}\\le \\text{sign changes}"
+      },
+      {
+       "label": "Non-normal flows",
+       "tex": "\\text{Can have}\\ 0,\\ 1,\\ \\text{or many IRRs}"
+      },
+      {
+       "label": "No IRR case",
+       "tex": "\\text{NPV never zero}"
+      },
+      {
+       "label": "Conflict with NPV",
+       "tex": "\\text{Different ranking for mutually exclusive, different scale}"
+      },
+      {
+       "label": "Use NPV when conflict",
+       "tex": "NPV\\text{ is more reliable}"
+      }
+     ],
+     "subtopic": "internal-rate-of-return",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.internal-rate-of-return-mirr",
+     "title": "Modified IRR",
+     "info": "MIRR reinvests inflows at reinvestment rate and discounts outflows at finance rate.",
+     "formulas": [
+      {
+       "label": "Modified IRR",
+       "tex": "MIRR=(FV_{inflows}\\div PV_{outflows})^{1\\div n}-1"
+      },
+      {
+       "label": "Future value of inflows",
+       "tex": "FV=\\sum C_t^+(1+r_{reinvest})^{n-t}"
+      },
+      {
+       "label": "Present value of outflows",
+       "tex": "PV=\\sum C_t^-(1+r_{finance})^{-t}"
+      },
+      {
+       "label": "Single MIRR",
+       "tex": "\\text{Unique by construction}"
+      },
+      {
+       "label": "Accept rule MIRR",
+       "tex": "MIRR>r_{hurdle}\\Rightarrow accept"
+      }
+     ],
+     "subtopic": "internal-rate-of-return",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "perpetuities",
+   "title": "Perpetuities",
+   "cards": [
+    {
+     "id": "financial.perpetuities-level-perpetuity",
+     "title": "Level perpetuity",
+     "info": "Payments forever at the end of each period, $i>0$.",
+     "formulas": [
+      {
+       "label": "Present value perpetuity",
+       "tex": "PV=PMT\\div i"
+      },
+      {
+       "label": "Payment from perpetuity value",
+       "tex": "PMT=PV\\cdot i"
+      },
+      {
+       "label": "Rate from perpetuity value",
+       "tex": "i=PMT\\div PV"
+      },
+      {
+       "label": "Limit of annuity",
+       "tex": "\\lim_{n\\to\\infty}PMT\\frac{1-(1+i)^{-n}}{i}=PMT\\div i"
+      },
+      {
+       "label": "Future value perpetuity",
+       "tex": "\\text{No finite FV}"
+      }
+     ],
+     "subtopic": "perpetuities",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.perpetuities-perpetuity-due",
+     "title": "Perpetuity due",
+     "info": "First payment at time $0$.",
+     "formulas": [
+      {
+       "label": "Present value perpetuity due",
+       "tex": "PV_{due}=PMT+PMT\\div i"
+      },
+      {
+       "label": "Alternative perpetuity due",
+       "tex": "PV_{due}=PMT\\frac{1+i}{i}"
+      },
+      {
+       "label": "Relation perpetuity due",
+       "tex": "PV_{due}^{perp}=PV_{perp}(1+i)"
+      },
+      {
+       "label": "Payment perpetuity due",
+       "tex": "PMT=PV_{due}\\frac{i}{1+i}"
+      },
+      {
+       "label": "Deferred perpetuity",
+       "tex": "PV_{deferred}=PMT\\div i\\cdot(1+i)^{-k}"
+      }
+     ],
+     "subtopic": "perpetuities",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.perpetuities-growing-perpetuity",
+     "title": "Growing perpetuity",
+     "info": "Payment grows at $g$ per period, $i>g$.",
+     "formulas": [
+      {
+       "label": "Growing perpetuity present value",
+       "tex": "PV=PMT\\div(i-g)"
+      },
+      {
+       "label": "First payment growing perpetuity",
+       "tex": "PMT\\text{ is payment at time }1"
+      },
+      {
+       "label": "Growing perpetuity from first payment",
+       "tex": "PV=PMT_1\\div(i-g)"
+      },
+      {
+       "label": "Growth from payment zero",
+       "tex": "PV=PMT_0(1+g)\\div(i-g)"
+      },
+      {
+       "label": "Gordon growth model",
+       "tex": "P_0=D_1\\div(r-g)"
+      }
+     ],
+     "subtopic": "perpetuities",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.perpetuities-perpetuity-applications",
+     "title": "Perpetuity applications",
+     "info": "Used for consols, preferred stock, and terminal value.",
+     "formulas": [
+      {
+       "label": "Consol price",
+       "tex": "P=C\\div i"
+      },
+      {
+       "label": "Preferred stock price",
+       "tex": "P=D\\div r"
+      },
+      {
+       "label": "Terminal value Gordon",
+       "tex": "TV_n=CF_{n+1}\\div(r-g)"
+      },
+      {
+       "label": "Deferred Gordon value",
+       "tex": "PV=TV_n(1+r)^{-n}"
+      },
+      {
+       "label": "Real perpetuity rate",
+       "tex": "\\text{Use real rate for real payments}"
+      }
+     ],
+     "subtopic": "perpetuities",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "bond-pricing",
+   "title": "Bond pricing",
+   "cards": [
+    {
+     "id": "financial.bond-pricing-bond-price",
+     "title": "Bond price",
+     "info": "$C$ coupon per period, $F$ face value, $y$ yield per period, $n$ periods to maturity.",
+     "formulas": [
+      {
+       "label": "Bond price formula",
+       "tex": "P=C\\frac{1-(1+y)^{-n}}{y}+F(1+y)^{-n}"
+      },
+      {
+       "label": "Coupon per period",
+       "tex": "C=F\\cdot c\\div m"
+      },
+      {
+       "label": "Par bond",
+       "tex": "P=F\\text{ when }y=c\\div m"
+      },
+      {
+       "label": "Premium bond",
+       "tex": "P>F\\text{ when }y<c\\div m"
+      },
+      {
+       "label": "Discount bond",
+       "tex": "P<F\\text{ when }y>c\\div m"
+      }
+     ],
+     "subtopic": "bond-pricing",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.bond-pricing-ytm",
+     "title": "Yield to maturity",
+     "info": "YTM is $y$ solving the price equation.",
+     "formulas": [
+      {
+       "label": "Yield to maturity equation",
+       "tex": "P=C\\frac{1-(1+y_{YTM})^{-n}}{y_{YTM}}+F(1+y_{YTM})^{-n}"
+      },
+      {
+       "label": "Approximate YTM",
+       "tex": "YTM\\approx\\frac{C+(F-P)\\div n}{(F+P)\\div2}"
+      },
+      {
+       "label": "Current yield",
+       "tex": "Current=C_{annual}\\div P"
+      },
+      {
+       "label": "YTM decomposition",
+       "tex": "YTM=Current+\\text{capital gain yield approximately}"
+      },
+      {
+       "label": "Zero-coupon YTM",
+       "tex": "y_{zero}=(F\\div P)^{1\\div n}-1"
+      }
+     ],
+     "subtopic": "bond-pricing",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.bond-pricing-zero-coupon",
+     "title": "Zero-coupon bonds",
+     "info": "No coupons, only face value at maturity.",
+     "formulas": [
+      {
+       "label": "Zero-coupon price",
+       "tex": "P=F(1+y)^{-n}"
+      },
+      {
+       "label": "Zero-coupon yield",
+       "tex": "y=(F\\div P)^{1\\div n}-1"
+      },
+      {
+       "label": "Zero duration equals maturity",
+       "tex": "D=n"
+      },
+      {
+       "label": "Zero price rises",
+       "tex": "\\text{Price rises as}\\ n\\ falls"
+      },
+      {
+       "label": "Treasury bill price",
+       "tex": "P=F\\div(1+y\\cdot t)"
+      }
+     ],
+     "subtopic": "bond-pricing",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.bond-pricing-duration-convexity",
+     "title": "Duration and convexity",
+     "info": "Duration measures price sensitivity; convexity is second-order correction.",
+     "formulas": [
+      {
+       "label": "Macaulay duration",
+       "tex": "D=\\sum t\\cdot w_t\\text{ where }w_t=PV(CF_t)\\div P"
+      },
+      {
+       "label": "Modified duration",
+       "tex": "D_{mod}=D\\div(1+y)"
+      },
+      {
+       "label": "Approximate price change duration",
+       "tex": "\\Delta P\\approx-D_{mod}\\cdot P\\cdot\\Delta y"
+      },
+      {
+       "label": "Convexity measure",
+       "tex": "Convexity=\\sum t(t+1)PV(CF_t)\\div P\\div(1+y)^2"
+      },
+      {
+       "label": "Price change with convexity",
+       "tex": "\\Delta P\\approx-D_{mod}P\\Delta y+\\frac12Convexity\\cdot P\\cdot(\\Delta y)^2"
+      }
+     ],
+     "subtopic": "bond-pricing",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inflation-adjustment",
+   "title": "Inflation adjustment",
+   "cards": [
+    {
+     "id": "financial.inflation-adjustment-fisher",
+     "title": "Fisher equation",
+     "info": "Nominal, real, and inflation rates.",
+     "formulas": [
+      {
+       "label": "Fisher exact",
+       "tex": "1+i_{nominal}=(1+i_{real})(1+\\pi)"
+      },
+      {
+       "label": "Real rate Fisher",
+       "tex": "i_{real}=(1+i_{nominal})\\div(1+\\pi)-1"
+      },
+      {
+       "label": "Approximate Fisher",
+       "tex": "i_{nominal}\\approx i_{real}+\\pi"
+      },
+      {
+       "label": "Nominal from real",
+       "tex": "i_{nominal}=(1+i_{real})(1+\\pi)-1"
+      },
+      {
+       "label": "Real growth factor",
+       "tex": "\\text{Real factor}=\\text{Nominal factor}\\div \\text{Price factor}"
+      }
+     ],
+     "subtopic": "inflation-adjustment",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.inflation-adjustment-real-values",
+     "title": "Real present and future values",
+     "info": "Deflate nominal values by the price index.",
+     "formulas": [
+      {
+       "label": "Real future value",
+       "tex": "FV_{real}=FV_{nominal}\\div(1+\\pi)^t"
+      },
+      {
+       "label": "Real present value",
+       "tex": "PV_{real}=PV_{nominal}\\div(1+\\pi)^t"
+      },
+      {
+       "label": "CPI adjustment",
+       "tex": "Real_t=Nominal_t\\cdot(CPI_{base}\\div CPI_t)"
+      },
+      {
+       "label": "Inflation factor",
+       "tex": "(1+\\pi)^t"
+      },
+      {
+       "label": "Real annuity discounting",
+       "tex": "\\text{Discount real flows at real rate}"
+      }
+     ],
+     "subtopic": "inflation-adjustment",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.inflation-adjustment-indexed-payments",
+     "title": "Indexed payments and CPI",
+     "info": "Indexed payment rises with CPI.",
+     "formulas": [
+      {
+       "label": "Indexed payment",
+       "tex": "PMT_t=PMT_0\\cdot(CPI_t\\div CPI_0)"
+      },
+      {
+       "label": "Real payment constant",
+       "tex": "PMT_t^{real}=PMT_0"
+      },
+      {
+       "label": "Nominal growing annuity with inflation",
+       "tex": "PV=PMT\\frac{1-((1+\\pi)\\div(1+i))^n}{i-\\pi}"
+      },
+      {
+       "label": "Purchasing power",
+       "tex": "Power=Nominal\\div(1+\\pi)^t"
+      },
+      {
+       "label": "Inflation premium",
+       "tex": "Nominal-Real\\approx\\pi"
+      }
+     ],
+     "subtopic": "inflation-adjustment",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.inflation-adjustment-inflation-returns",
+     "title": "Inflation and returns",
+     "info": "Compare returns after inflation.",
+     "formulas": [
+      {
+       "label": "Real return",
+       "tex": "r_{real}=(1+r_{nominal})\\div(1+\\pi)-1"
+      },
+      {
+       "label": "Real interest on loan",
+       "tex": "\\text{Same formula with loan rate}"
+      },
+      {
+       "label": "Inflation erodes cash",
+       "tex": "\\text{Value after}\\ t=1\\div(1+\\pi)^t\\text{ of today}"
+      },
+      {
+       "label": "Nominal salary growth needed",
+       "tex": "g_{nominal}=(1+g_{real})(1+\\pi)-1"
+      },
+      {
+       "label": "GDP deflator",
+       "tex": "Deflator=\\frac{Nominal}{Real}\\times100"
+      }
+     ],
+     "subtopic": "inflation-adjustment",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "break-even",
+   "title": "Break-even",
+   "cards": [
+    {
+     "id": "financial.break-even-breakeven-units",
+     "title": "Break-even in units",
+     "info": "$P$ price per unit, $V$ variable cost per unit, $F$ fixed cost.",
+     "formulas": [
+      {
+       "label": "Break-even units",
+       "tex": "Q^*=F\\div(P-V)"
+      },
+      {
+       "label": "Contribution margin",
+       "tex": "CM=P-V"
+      },
+      {
+       "label": "Break-even sales",
+       "tex": "Sales^*=Q^*\\cdot P"
+      },
+      {
+       "label": "Break-even sales via ratio",
+       "tex": "Sales^*=F\\div(CM\\div P)"
+      },
+      {
+       "label": "Profit at quantity Q",
+       "tex": "Profit=(P-V)Q-F"
+      }
+     ],
+     "subtopic": "break-even",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.break-even-breakeven-target",
+     "title": "Target profit",
+     "info": "Solve profit equal to target.",
+     "formulas": [
+      {
+       "label": "Units for target profit",
+       "tex": "Q=(F+Target)\\div(P-V)"
+      },
+      {
+       "label": "Sales for target profit",
+       "tex": "Sales=(F+Target)\\div(1-V\\div P)"
+      },
+      {
+       "label": "Margin of safety units",
+       "tex": "MOS=(Q_{actual}-Q^*)\\div Q_{actual}"
+      },
+      {
+       "label": "Margin of safety sales",
+       "tex": "MOS_{sales}=(Sales-Sales^*)\\div Sales"
+      },
+      {
+       "label": "Operating leverage at Q",
+       "tex": "DOL=(P-V)Q\\div((P-V)Q-F)"
+      }
+     ],
+     "subtopic": "break-even",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.break-even-breakeven-cash",
+     "title": "Cash and accounting break-even",
+     "info": "Accounting includes depreciation; cash break-even excludes it.",
+     "formulas": [
+      {
+       "label": "Accounting break-even",
+       "tex": "Q=(F+Depreciation)\\div(P-V)"
+      },
+      {
+       "label": "Cash break-even",
+       "tex": "Q=(F-Depreciation)\\div(P-V)\\text{ when }F\\text{ includes depreciation}"
+      },
+      {
+       "label": "Financial break-even condition",
+       "tex": "NPV=0\\text{ quantity}"
+      },
+      {
+       "label": "Operating cash flow break-even",
+       "tex": "OCF^*=Initial\\div\\frac{1-(1+r)^{-n}}{r}"
+      },
+      {
+       "label": "Quantity from operating cash flow",
+       "tex": "Q=(F+OCF)\\div(P-V)"
+      }
+     ],
+     "subtopic": "break-even",
+     "formula_count": 5
+    },
+    {
+     "id": "financial.break-even-breakeven-npv",
+     "title": "NPV break-even",
+     "info": "Quantity where NPV equals zero, not just accounting profit equals zero.",
+     "formulas": [
+      {
+       "label": "NPV break-even condition",
+       "tex": "NPV=0"
+      },
+      {
+       "label": "Annual cash flow needed NPV",
+       "tex": "OCF^*_{NPV}=Initial\\div\\frac{1-(1+r)^{-n}}{r}"
+      },
+      {
+       "label": "Quantity for NPV break-even",
+       "tex": "Q^*=(Fixed+OCF^*)\\div(P-V)"
+      },
+      {
+       "label": "NPV versus accounting break-even",
+       "tex": "\\text{NPV break}-even>\\text{accounting break}-even\\text{ when }r>0"
+      },
+      {
+       "label": "Break-even sensitivity",
+       "tex": "Break-\\text{even rises if}\\ P\\ \\text{falls or}\\ V\\ rises"
+      }
+     ],
+     "subtopic": "break-even",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1391 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "logic",
+  "title": "Mathematical logic and proofs"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 11,
+  "cards": 52,
+  "formulas": 202
+ },
+ "subtopics": [
+  {
+   "id": "truth-tables",
+   "title": "Truth tables",
+   "cards": [
+    {
+     "id": "logic.tt-conn",
+     "title": "Connectives",
+     "info": "$T$ is true and $F$ is false; $p,q$ are propositions.",
+     "formulas": [
+      {
+       "label": "Negation",
+       "tex": "\\neg T=F,\\quad\\neg F=T"
+      },
+      {
+       "label": "Conjunction (and)",
+       "tex": "p\\land q=T\\iff p=T\\text{ and }q=T"
+      },
+      {
+       "label": "Disjunction (or)",
+       "tex": "p\\lor q=F\\iff p=F\\text{ and }q=F"
+      },
+      {
+       "label": "Exclusive or",
+       "tex": "p\\oplus q=T\\iff p\\ne q"
+      },
+      {
+       "label": "Implication",
+       "tex": "p\\to q=F\\iff p=T\\text{ and }q=F"
+      },
+      {
+       "label": "Biconditional",
+       "tex": "p\\leftrightarrow q=T\\iff p=q"
+      },
+      {
+       "label": "NAND and NOR",
+       "tex": "p\\uparrow q=\\neg(p\\land q),\\quad p\\downarrow q=\\neg(p\\lor q)"
+      }
+     ],
+     "subtopic": "truth-tables",
+     "formula_count": 7
+    },
+    {
+     "id": "logic.tt-rows",
+     "title": "Building a table",
+     "info": "A formula with $n$ variables.",
+     "formulas": [
+      {
+       "label": "Number of rows",
+       "tex": "2^{n}"
+      },
+      {
+       "label": "Column order",
+       "tex": "\\text{list variables, then sub-formulas, then the whole formula}"
+      },
+      {
+       "label": "Precedence",
+       "tex": "\\neg\\ >\\ \\land\\ >\\ \\lor\\ >\\ \\to\\ >\\ \\leftrightarrow"
+      },
+      {
+       "label": "Boolean functions of $n$ variables",
+       "tex": "2^{2^{n}}"
+      }
+     ],
+     "example": {
+      "q": "How many rows for p, q, r?",
+      "a": "2³ = 8 rows."
+     },
+     "subtopic": "truth-tables",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.tt-class",
+     "title": "Tautology, contradiction, contingency",
+     "info": "Classify a formula by its final column.",
+     "formulas": [
+      {
+       "label": "Tautology",
+       "tex": "\\text{true in every row, e.g. }p\\lor\\neg p"
+      },
+      {
+       "label": "Contradiction",
+       "tex": "\\text{false in every row, e.g. }p\\land\\neg p"
+      },
+      {
+       "label": "Contingency",
+       "tex": "\\text{true in some rows and false in others}"
+      },
+      {
+       "label": "Satisfiable",
+       "tex": "\\text{true in at least one row}"
+      }
+     ],
+     "subtopic": "truth-tables",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.tt-test",
+     "title": "Testing arguments and equivalence",
+     "info": "Use the table to compare formulas.",
+     "formulas": [
+      {
+       "label": "Equivalent",
+       "tex": "\\varphi\\equiv\\psi\\iff\\varphi\\leftrightarrow\\psi\\text{ is a tautology}"
+      },
+      {
+       "label": "Valid argument",
+       "tex": "p_1,\\ldots,p_n\\models q\\iff(p_1\\land\\cdots\\land p_n)\\to q\\text{ is a tautology}"
+      },
+      {
+       "label": "Counterexample row",
+       "tex": "\\text{premises all true and conclusion false}"
+      }
+     ],
+     "example": {
+      "q": "Is p → q equivalent to ¬p ∨ q?",
+      "a": "Both columns read T, F, T, T for (p,q) = TT, TF, FT, FF, so yes."
+     },
+     "subtopic": "truth-tables",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.tt-count",
+     "title": "Counting rows and shortcuts",
+     "info": "Useful counts.",
+     "formulas": [
+      {
+       "label": "Rows where $p\\land q$ is true",
+       "tex": "\\tfrac14\\text{ of the rows}"
+      },
+      {
+       "label": "Rows where $p\\lor q$ is true",
+       "tex": "\\tfrac34\\text{ of the rows}"
+      },
+      {
+       "label": "Rows where $p\\to q$ is false",
+       "tex": "\\tfrac14\\text{ of the rows}"
+      },
+      {
+       "label": "Short method",
+       "tex": "\\text{assume the formula is false and look for a consistent assignment}"
+      }
+     ],
+     "subtopic": "truth-tables",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "quantifiers",
+   "title": "Quantifiers",
+   "cards": [
+    {
+     "id": "logic.qu-def",
+     "title": "Universal and existential",
+     "info": "$P(x)$ is a predicate over a domain $D$.",
+     "formulas": [
+      {
+       "label": "Universal",
+       "tex": "\\forall x\\,P(x)\\ \\text{means}\\ P(x)\\text{ for every }x\\in D"
+      },
+      {
+       "label": "Existential",
+       "tex": "\\exists x\\,P(x)\\ \\text{means}\\ P(x)\\text{ for at least one }x\\in D"
+      },
+      {
+       "label": "Unique existence",
+       "tex": "\\exists!x\\,P(x)\\equiv\\exists x\\big(P(x)\\land\\forall y(P(y)\\to y=x)\\big)"
+      },
+      {
+       "label": "Restricted",
+       "tex": "\\forall x\\in A\\,P(x)\\equiv\\forall x\\,(x\\in A\\to P(x)),\\quad\\exists x\\in A\\,P(x)\\equiv\\exists x\\,(x\\in A\\land P(x))"
+      }
+     ],
+     "subtopic": "quantifiers",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.qu-neg",
+     "title": "Negating quantifiers",
+     "info": "Switch the quantifier and negate the predicate.",
+     "formulas": [
+      {
+       "label": "Negated universal",
+       "tex": "\\neg\\forall x\\,P(x)\\equiv\\exists x\\,\\neg P(x)"
+      },
+      {
+       "label": "Negated existential",
+       "tex": "\\neg\\exists x\\,P(x)\\equiv\\forall x\\,\\neg P(x)"
+      },
+      {
+       "label": "Negated implication",
+       "tex": "\\neg\\forall x\\,(P\\to Q)\\equiv\\exists x\\,(P\\land\\neg Q)"
+      },
+      {
+       "label": "Two quantifiers",
+       "tex": "\\neg\\forall x\\exists y\\,P\\equiv\\exists x\\forall y\\,\\neg P"
+      }
+     ],
+     "example": {
+      "q": "Negate: every student passed",
+      "a": "Some student did not pass."
+     },
+     "subtopic": "quantifiers",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.qu-order",
+     "title": "Order of quantifiers",
+     "info": "The order matters unless the quantifiers are the same kind.",
+     "formulas": [
+      {
+       "label": "Same kind",
+       "tex": "\\forall x\\forall y\\,P\\equiv\\forall y\\forall x\\,P,\\quad\\exists x\\exists y\\,P\\equiv\\exists y\\exists x\\,P"
+      },
+      {
+       "label": "Mixed kind",
+       "tex": "\\exists y\\forall x\\,P(x,y)\\Rightarrow\\forall x\\exists y\\,P(x,y)"
+      },
+      {
+       "label": "Converse fails",
+       "tex": "\\forall x\\exists y\\,P\\not\\Rightarrow\\exists y\\forall x\\,P"
+      }
+     ],
+     "example": {
+      "q": "P(x,y): x < y on the integers",
+      "a": "∀x∃y (x < y) is true; ∃y∀x (x < y) is false."
+     },
+     "subtopic": "quantifiers",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.qu-dist",
+     "title": "Distributing quantifiers",
+     "info": "Which connectives pass through.",
+     "formulas": [
+      {
+       "label": "$\\forall$ over and",
+       "tex": "\\forall x\\,(P\\land Q)\\equiv\\forall x\\,P\\land\\forall x\\,Q"
+      },
+      {
+       "label": "$\\exists$ over or",
+       "tex": "\\exists x\\,(P\\lor Q)\\equiv\\exists x\\,P\\lor\\exists x\\,Q"
+      },
+      {
+       "label": "$\\forall$ over or (one way)",
+       "tex": "\\forall x\\,P\\lor\\forall x\\,Q\\Rightarrow\\forall x\\,(P\\lor Q)"
+      },
+      {
+       "label": "$\\exists$ over and (one way)",
+       "tex": "\\exists x\\,(P\\land Q)\\Rightarrow\\exists x\\,P\\land\\exists x\\,Q"
+      }
+     ],
+     "subtopic": "quantifiers",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.qu-trans",
+     "title": "Translating statements",
+     "info": "Typical patterns.",
+     "formulas": [
+      {
+       "label": "All $A$ are $B$",
+       "tex": "\\forall x\\,(A(x)\\to B(x))"
+      },
+      {
+       "label": "Some $A$ is $B$",
+       "tex": "\\exists x\\,(A(x)\\land B(x))"
+      },
+      {
+       "label": "No $A$ is $B$",
+       "tex": "\\forall x\\,(A(x)\\to\\neg B(x))"
+      },
+      {
+       "label": "Not all $A$ are $B$",
+       "tex": "\\exists x\\,(A(x)\\land\\neg B(x))"
+      },
+      {
+       "label": "Limit definition",
+       "tex": "\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\ (|x-a|<\\delta\\to|f(x)-L|<\\varepsilon)"
+      }
+     ],
+     "subtopic": "quantifiers",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "proof-tech",
+   "title": "Proof techniques",
+   "cards": [
+    {
+     "id": "logic.pt-direct",
+     "title": "Direct proof",
+     "info": "Prove $p\\to q$ by assuming $p$.",
+     "formulas": [
+      {
+       "label": "Scheme",
+       "tex": "p\\to r_1\\to r_2\\to\\cdots\\to q"
+      },
+      {
+       "label": "Chain",
+       "tex": "(p\\to r)\\land(r\\to q)\\Rightarrow(p\\to q)"
+      }
+     ],
+     "example": {
+      "q": "If n is odd then n² is odd",
+      "a": "n = 2k + 1, so n² = 2(2k² + 2k) + 1."
+     },
+     "subtopic": "proof-tech",
+     "formula_count": 2
+    },
+    {
+     "id": "logic.pt-indirect",
+     "title": "Contrapositive and contradiction",
+     "info": "Indirect methods.",
+     "formulas": [
+      {
+       "label": "Contrapositive",
+       "tex": "(p\\to q)\\equiv(\\neg q\\to\\neg p)"
+      },
+      {
+       "label": "Contradiction",
+       "tex": "\\big(\\neg p\\to(r\\land\\neg r)\\big)\\Rightarrow p"
+      },
+      {
+       "label": "For an implication",
+       "tex": "p\\land\\neg q\\to(r\\land\\neg r)\\Rightarrow(p\\to q)"
+      }
+     ],
+     "subtopic": "proof-tech",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.pt-cases",
+     "title": "Cases and exhaustion",
+     "info": "Split the domain.",
+     "formulas": [
+      {
+       "label": "Proof by cases",
+       "tex": "(p_1\\lor p_2\\lor\\cdots\\lor p_n)\\land\\bigwedge(p_i\\to q)\\Rightarrow q"
+      },
+      {
+       "label": "Biconditional",
+       "tex": "p\\leftrightarrow q\\equiv(p\\to q)\\land(q\\to p)"
+      },
+      {
+       "label": "Without loss of generality",
+       "tex": "\\text{reduce symmetric cases to one representative}"
+      }
+     ],
+     "example": {
+      "q": "Show n² + n is even",
+      "a": "Case n even and n odd: both give an even number."
+     },
+     "subtopic": "proof-tech",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.pt-exist",
+     "title": "Existence and counterexamples",
+     "info": "Proving or disproving quantified statements.",
+     "formulas": [
+      {
+       "label": "Constructive",
+       "tex": "\\text{exhibit an }x\\text{ with }P(x)"
+      },
+      {
+       "label": "Nonconstructive",
+       "tex": "\\text{show that the absence of such an }x\\text{ is impossible}"
+      },
+      {
+       "label": "Disprove $\\forall$",
+       "tex": "\\text{give one counterexample }x_0\\text{ with }\\neg P(x_0)"
+      },
+      {
+       "label": "Uniqueness",
+       "tex": "P(a)\\land P(b)\\Rightarrow a=b"
+      }
+     ],
+     "subtopic": "proof-tech",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.pt-count",
+     "title": "Counting arguments",
+     "info": "Pigeonhole and double counting.",
+     "formulas": [
+      {
+       "label": "Pigeonhole",
+       "tex": "n+1\\text{ objects in }n\\text{ boxes}\\Rightarrow\\text{some box holds }\\ge2"
+      },
+      {
+       "label": "General pigeonhole",
+       "tex": "N\\text{ objects in }k\\text{ boxes}\\Rightarrow\\text{some box has}\\ge\\left\\lceil\\tfrac Nk\\right\\rceil"
+      },
+      {
+       "label": "Double counting",
+       "tex": "\\sum_{i}a_i=\\sum_{j}b_j\\text{ (two ways of counting the same set)}"
+      }
+     ],
+     "subtopic": "proof-tech",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "induction",
+   "title": "Induction",
+   "cards": [
+    {
+     "id": "logic.in-princ",
+     "title": "Principle of mathematical induction",
+     "info": "$P(n)$ is a statement about the integer $n\\ge n_0$.",
+     "formulas": [
+      {
+       "label": "Principle",
+       "tex": "\\big[P(n_0)\\land\\forall k\\ge n_0\\,(P(k)\\to P(k+1))\\big]\\Rightarrow\\forall n\\ge n_0\\,P(n)"
+      },
+      {
+       "label": "Base case",
+       "tex": "P(n_0)"
+      },
+      {
+       "label": "Inductive step",
+       "tex": "\\text{assume }P(k)\\text{ (hypothesis), prove }P(k+1)"
+      },
+      {
+       "label": "Well-ordering link",
+       "tex": "\\text{equivalent to: every nonempty set of naturals has a least element}"
+      }
+     ],
+     "subtopic": "induction",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.in-sums",
+     "title": "Sums proved by induction",
+     "info": "Standard results.",
+     "formulas": [
+      {
+       "label": "Natural numbers",
+       "tex": "\\sum_{i=1}^{n}i=\\frac{n(n+1)}{2}"
+      },
+      {
+       "label": "Squares",
+       "tex": "\\sum_{i=1}^{n}i^{2}=\\frac{n(n+1)(2n+1)}{6}"
+      },
+      {
+       "label": "Cubes",
+       "tex": "\\sum_{i=1}^{n}i^{3}=\\left[\\frac{n(n+1)}{2}\\right]^{2}"
+      },
+      {
+       "label": "Geometric",
+       "tex": "\\sum_{i=0}^{n}r^{i}=\\frac{r^{n+1}-1}{r-1}"
+      },
+      {
+       "label": "Odd numbers",
+       "tex": "\\sum_{i=1}^{n}(2i-1)=n^{2}"
+      },
+      {
+       "label": "Telescoping",
+       "tex": "\\sum_{i=1}^{n}\\frac1{i(i+1)}=\\frac{n}{n+1}"
+      }
+     ],
+     "example": {
+      "q": "Step for Σi",
+      "a": "n(n+1)/2 + (n+1) = (n+1)(n+2)/2."
+     },
+     "subtopic": "induction",
+     "formula_count": 6
+    },
+    {
+     "id": "logic.in-div",
+     "title": "Divisibility results",
+     "info": "Show $m\\mid f(n)$.",
+     "formulas": [
+      {
+       "label": "$6\\mid n^3-n$",
+       "tex": "n^{3}-n=(n-1)n(n+1)"
+      },
+      {
+       "label": "$3\\mid n^3+2n$",
+       "tex": "(k+1)^{3}+2(k+1)=k^{3}+2k+3(k^{2}+k+1)"
+      },
+      {
+       "label": "$7\\mid8^{n}-1$",
+       "tex": "8^{k+1}-1=8(8^{k}-1)+7"
+      },
+      {
+       "label": "$4\\mid5^{n}-1$",
+       "tex": "5^{k+1}-1=5(5^{k}-1)+4"
+      },
+      {
+       "label": "General",
+       "tex": "a-b\\mid a^{n}-b^{n}"
+      }
+     ],
+     "subtopic": "induction",
+     "formula_count": 5
+    },
+    {
+     "id": "logic.in-ineq",
+     "title": "Inequalities by induction",
+     "info": "Common examples.",
+     "formulas": [
+      {
+       "label": "Powers of two",
+       "tex": "2^{n}>n\\quad(n\\ge1)"
+      },
+      {
+       "label": "Factorial",
+       "tex": "n!>2^{n}\\quad(n\\ge4)"
+      },
+      {
+       "label": "Bernoulli",
+       "tex": "(1+x)^{n}\\ge1+nx\\quad(x\\ge-1)"
+      },
+      {
+       "label": "Square",
+       "tex": "2^{n}>n^{2}\\quad(n\\ge5)"
+      }
+     ],
+     "subtopic": "induction",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.in-template",
+     "title": "Template",
+     "info": "Write every induction proof in this shape.",
+     "formulas": [
+      {
+       "label": "1",
+       "tex": "\\text{State }P(n)\\text{ clearly}"
+      },
+      {
+       "label": "2",
+       "tex": "\\text{Base case: check }P(n_0)"
+      },
+      {
+       "label": "3",
+       "tex": "\\text{Hypothesis: assume }P(k)\\text{ for some }k\\ge n_0"
+      },
+      {
+       "label": "4",
+       "tex": "\\text{Step: use the hypothesis to prove }P(k+1)"
+      },
+      {
+       "label": "5",
+       "tex": "\\text{Conclude for all }n\\ge n_0"
+      }
+     ],
+     "subtopic": "induction",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "prop-logic",
+   "title": "Propositional logic",
+   "cards": [
+    {
+     "id": "logic.pl-syntax",
+     "title": "Syntax and precedence",
+     "info": "Formulas built from variables and connectives.",
+     "formulas": [
+      {
+       "label": "Atoms",
+       "tex": "p,q,r,\\ldots"
+      },
+      {
+       "label": "Formulas",
+       "tex": "\\varphi::=p\\mid\\neg\\varphi\\mid\\varphi\\land\\psi\\mid\\varphi\\lor\\psi\\mid\\varphi\\to\\psi\\mid\\varphi\\leftrightarrow\\psi"
+      },
+      {
+       "label": "Precedence",
+       "tex": "\\neg>\\land>\\lor>\\to>\\leftrightarrow"
+      },
+      {
+       "label": "Implication",
+       "tex": "p\\to q\\to r\\ \\text{is read}\\ p\\to(q\\to r)"
+      }
+     ],
+     "subtopic": "prop-logic",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.pl-rules",
+     "title": "Rules of inference",
+     "info": "Valid argument forms.",
+     "formulas": [
+      {
+       "label": "Modus ponens",
+       "tex": "\\big((p\\to q)\\land p\\big)\\to q"
+      },
+      {
+       "label": "Modus tollens",
+       "tex": "\\big((p\\to q)\\land\\neg q\\big)\\to\\neg p"
+      },
+      {
+       "label": "Hypothetical syllogism",
+       "tex": "\\big((p\\to q)\\land(q\\to r)\\big)\\to(p\\to r)"
+      },
+      {
+       "label": "Disjunctive syllogism",
+       "tex": "\\big((p\\lor q)\\land\\neg p\\big)\\to q"
+      },
+      {
+       "label": "Addition",
+       "tex": "p\\to(p\\lor q)"
+      },
+      {
+       "label": "Simplification",
+       "tex": "(p\\land q)\\to p"
+      },
+      {
+       "label": "Resolution",
+       "tex": "\\big((p\\lor q)\\land(\\neg p\\lor r)\\big)\\to(q\\lor r)"
+      }
+     ],
+     "subtopic": "prop-logic",
+     "formula_count": 7
+    },
+    {
+     "id": "logic.pl-fallacy",
+     "title": "Common fallacies",
+     "info": "Invalid forms.",
+     "formulas": [
+      {
+       "label": "Affirming the consequent",
+       "tex": "(p\\to q)\\land q\\ \\not\\Rightarrow\\ p"
+      },
+      {
+       "label": "Denying the antecedent",
+       "tex": "(p\\to q)\\land\\neg p\\ \\not\\Rightarrow\\ \\neg q"
+      },
+      {
+       "label": "Valid forms instead",
+       "tex": "\\text{use modus ponens or modus tollens}"
+      }
+     ],
+     "subtopic": "prop-logic",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.pl-normal",
+     "title": "Normal forms",
+     "info": "Standard shapes of formulas.",
+     "formulas": [
+      {
+       "label": "Negation normal form",
+       "tex": "\\neg\\text{ only on atoms}"
+      },
+      {
+       "label": "CNF",
+       "tex": "\\bigwedge_i\\bigvee_j\\ell_{ij}"
+      },
+      {
+       "label": "DNF",
+       "tex": "\\bigvee_i\\bigwedge_j\\ell_{ij}"
+      },
+      {
+       "label": "Every formula",
+       "tex": "\\text{is equivalent to a CNF and a DNF}"
+      }
+     ],
+     "subtopic": "prop-logic",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.pl-sem",
+     "title": "Semantics and completeness",
+     "info": "Truth versus proof.",
+     "formulas": [
+      {
+       "label": "Entailment",
+       "tex": "\\Gamma\\models\\varphi"
+      },
+      {
+       "label": "Derivation",
+       "tex": "\\Gamma\\vdash\\varphi"
+      },
+      {
+       "label": "Soundness",
+       "tex": "\\Gamma\\vdash\\varphi\\Rightarrow\\Gamma\\models\\varphi"
+      },
+      {
+       "label": "Completeness",
+       "tex": "\\Gamma\\models\\varphi\\Rightarrow\\Gamma\\vdash\\varphi"
+      },
+      {
+       "label": "Satisfiability",
+       "tex": "\\text{SAT: is there an assignment making }\\varphi\\text{ true?}"
+      }
+     ],
+     "subtopic": "prop-logic",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "log-equiv",
+   "title": "Logical equivalences",
+   "cards": [
+    {
+     "id": "logic.le-demorgan",
+     "title": "De Morgan and negation",
+     "info": "Distribute negation.",
+     "formulas": [
+      {
+       "label": "De Morgan (and)",
+       "tex": "\\neg(p\\land q)\\equiv\\neg p\\lor\\neg q"
+      },
+      {
+       "label": "De Morgan (or)",
+       "tex": "\\neg(p\\lor q)\\equiv\\neg p\\land\\neg q"
+      },
+      {
+       "label": "Double negation",
+       "tex": "\\neg\\neg p\\equiv p"
+      },
+      {
+       "label": "Negated implication",
+       "tex": "\\neg(p\\to q)\\equiv p\\land\\neg q"
+      },
+      {
+       "label": "Negated biconditional",
+       "tex": "\\neg(p\\leftrightarrow q)\\equiv p\\oplus q"
+      }
+     ],
+     "subtopic": "log-equiv",
+     "formula_count": 5
+    },
+    {
+     "id": "logic.le-basic",
+     "title": "Basic laws",
+     "info": "Same as the algebra of sets.",
+     "formulas": [
+      {
+       "label": "Commutative",
+       "tex": "p\\land q\\equiv q\\land p,\\quad p\\lor q\\equiv q\\lor p"
+      },
+      {
+       "label": "Associative",
+       "tex": "(p\\land q)\\land r\\equiv p\\land(q\\land r)"
+      },
+      {
+       "label": "Distributive",
+       "tex": "p\\land(q\\lor r)\\equiv(p\\land q)\\lor(p\\land r),\\quad p\\lor(q\\land r)\\equiv(p\\lor q)\\land(p\\lor r)"
+      },
+      {
+       "label": "Idempotent",
+       "tex": "p\\land p\\equiv p,\\quad p\\lor p\\equiv p"
+      },
+      {
+       "label": "Absorption",
+       "tex": "p\\lor(p\\land q)\\equiv p,\\quad p\\land(p\\lor q)\\equiv p"
+      }
+     ],
+     "subtopic": "log-equiv",
+     "formula_count": 5
+    },
+    {
+     "id": "logic.le-const",
+     "title": "Identity, domination, complement",
+     "info": "With $T$ true and $F$ false.",
+     "formulas": [
+      {
+       "label": "Identity",
+       "tex": "p\\land T\\equiv p,\\quad p\\lor F\\equiv p"
+      },
+      {
+       "label": "Domination",
+       "tex": "p\\lor T\\equiv T,\\quad p\\land F\\equiv F"
+      },
+      {
+       "label": "Complement",
+       "tex": "p\\lor\\neg p\\equiv T,\\quad p\\land\\neg p\\equiv F"
+      }
+     ],
+     "subtopic": "log-equiv",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.le-impl",
+     "title": "Rewriting implications",
+     "info": "Remove $\\to$ and $\\leftrightarrow$.",
+     "formulas": [
+      {
+       "label": "Implication",
+       "tex": "p\\to q\\equiv\\neg p\\lor q"
+      },
+      {
+       "label": "Contrapositive",
+       "tex": "p\\to q\\equiv\\neg q\\to\\neg p"
+      },
+      {
+       "label": "Biconditional",
+       "tex": "p\\leftrightarrow q\\equiv(p\\to q)\\land(q\\to p)\\equiv(p\\land q)\\lor(\\neg p\\land\\neg q)"
+      },
+      {
+       "label": "Exportation",
+       "tex": "(p\\land q)\\to r\\equiv p\\to(q\\to r)"
+      },
+      {
+       "label": "Or as implication",
+       "tex": "p\\lor q\\equiv\\neg p\\to q"
+      }
+     ],
+     "subtopic": "log-equiv",
+     "formula_count": 5
+    },
+    {
+     "id": "logic.le-xor",
+     "title": "Exclusive or",
+     "info": "$p\\oplus q$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "p\\oplus q\\equiv(p\\lor q)\\land\\neg(p\\land q)"
+      },
+      {
+       "label": "As biconditional",
+       "tex": "p\\oplus q\\equiv\\neg(p\\leftrightarrow q)"
+      },
+      {
+       "label": "Algebra",
+       "tex": "p\\oplus p\\equiv F,\\quad p\\oplus F\\equiv p,\\quad p\\oplus T\\equiv\\neg p"
+      }
+     ],
+     "subtopic": "log-equiv",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "contrapositive",
+   "title": "Contrapositive",
+   "cards": [
+    {
+     "id": "logic.cp-forms",
+     "title": "Converse, inverse, contrapositive",
+     "info": "Starting from $p\\to q$.",
+     "formulas": [
+      {
+       "label": "Statement",
+       "tex": "p\\to q"
+      },
+      {
+       "label": "Converse",
+       "tex": "q\\to p"
+      },
+      {
+       "label": "Inverse",
+       "tex": "\\neg p\\to\\neg q"
+      },
+      {
+       "label": "Contrapositive",
+       "tex": "\\neg q\\to\\neg p"
+      },
+      {
+       "label": "Equivalences",
+       "tex": "(p\\to q)\\equiv(\\neg q\\to\\neg p),\\quad(q\\to p)\\equiv(\\neg p\\to\\neg q)"
+      }
+     ],
+     "subtopic": "contrapositive",
+     "formula_count": 5
+    },
+    {
+     "id": "logic.cp-nec",
+     "title": "Necessary and sufficient",
+     "info": "Wording of implications.",
+     "formulas": [
+      {
+       "label": "$p$ sufficient for $q$",
+       "tex": "p\\to q"
+      },
+      {
+       "label": "$p$ necessary for $q$",
+       "tex": "q\\to p"
+      },
+      {
+       "label": "Only if",
+       "tex": "p\\text{ only if }q\\equiv p\\to q"
+      },
+      {
+       "label": "If and only if",
+       "tex": "p\\leftrightarrow q"
+      }
+     ],
+     "subtopic": "contrapositive",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.cp-use",
+     "title": "Using the contrapositive",
+     "info": "When a direct proof is awkward.",
+     "formulas": [
+      {
+       "label": "Scheme",
+       "tex": "\\text{assume }\\neg q,\\ \\text{prove }\\neg p"
+      },
+      {
+       "label": "Quantified",
+       "tex": "\\forall x\\,(P\\to Q)\\equiv\\forall x\\,(\\neg Q\\to\\neg P)"
+      }
+     ],
+     "example": {
+      "q": "If n² is even then n is even",
+      "a": "Assume n is odd: then n² is odd, so the contrapositive holds."
+     },
+     "subtopic": "contrapositive",
+     "formula_count": 2
+    },
+    {
+     "id": "logic.cp-ex",
+     "title": "Contrapositive examples",
+     "info": "Standard cases.",
+     "formulas": [
+      {
+       "label": "Divisibility",
+       "tex": "3\\mid n^{2}\\Rightarrow3\\mid n"
+      },
+      {
+       "label": "Monotone",
+       "tex": "f(x)\\ne f(y)\\Rightarrow x\\ne y\\ \\text{(always true)}"
+      },
+      {
+       "label": "Injective",
+       "tex": "f(a)=f(b)\\Rightarrow a=b"
+      }
+     ],
+     "subtopic": "contrapositive",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "contradiction",
+   "title": "Proof by contradiction",
+   "cards": [
+    {
+     "id": "logic.bc-scheme",
+     "title": "Scheme",
+     "info": "Assume the opposite and reach an impossibility.",
+     "formulas": [
+      {
+       "label": "Statement",
+       "tex": "\\neg p\\to F\\ \\equiv\\ p"
+      },
+      {
+       "label": "Implications",
+       "tex": "(p\\land\\neg q)\\to F\\ \\equiv\\ p\\to q"
+      },
+      {
+       "label": "Contradiction",
+       "tex": "r\\land\\neg r"
+      }
+     ],
+     "subtopic": "contradiction",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.bc-sqrt2",
+     "title": "$\\sqrt2$ is irrational",
+     "info": "Classic proof.",
+     "formulas": [
+      {
+       "label": "Assume",
+       "tex": "\\sqrt2=\\tfrac ab,\\ \\gcd(a,b)=1"
+      },
+      {
+       "label": "Square",
+       "tex": "a^{2}=2b^{2}\\Rightarrow a\\text{ even},\\ a=2c"
+      },
+      {
+       "label": "Then",
+       "tex": "4c^{2}=2b^{2}\\Rightarrow b^{2}=2c^{2}\\Rightarrow b\\text{ even}"
+      },
+      {
+       "label": "Contradiction",
+       "tex": "\\gcd(a,b)\\ge2"
+      }
+     ],
+     "subtopic": "contradiction",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.bc-primes",
+     "title": "Infinitely many primes",
+     "info": "Euclid.",
+     "formulas": [
+      {
+       "label": "Assume finitely many",
+       "tex": "p_1,p_2,\\ldots,p_k"
+      },
+      {
+       "label": "Construct",
+       "tex": "N=p_1p_2\\cdots p_k+1"
+      },
+      {
+       "label": "Contradiction",
+       "tex": "\\text{no }p_i\\mid N,\\ \\text{so a new prime divides }N"
+      }
+     ],
+     "subtopic": "contradiction",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.bc-other",
+     "title": "Other classics",
+     "info": "Common targets.",
+     "formulas": [
+      {
+       "label": "No largest number",
+       "tex": "\\text{assume }M\\text{ is largest; then }M+1>M"
+      },
+      {
+       "label": "Pigeonhole",
+       "tex": "\\text{assume every box has}\\le1\\text{ object}"
+      },
+      {
+       "label": "Irrationality",
+       "tex": "\\text{assume }x=\\tfrac pq\\text{ and track factors}"
+      },
+      {
+       "label": "Infinite descent",
+       "tex": "\\text{a smaller counterexample forever}\\Rightarrow\\text{contradiction}"
+      }
+     ],
+     "subtopic": "contradiction",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "strong-ind",
+   "title": "Strong induction",
+   "cards": [
+    {
+     "id": "logic.si-princ",
+     "title": "Principle",
+     "info": "Assume all earlier cases.",
+     "formulas": [
+      {
+       "label": "Strong induction",
+       "tex": "\\Big[\\forall k\\ \\big(\\forall j<k\\ P(j)\\big)\\to P(k)\\Big]\\Rightarrow\\forall n\\,P(n)"
+      },
+      {
+       "label": "With base cases",
+       "tex": "P(n_0),\\ldots,P(n_0+m)\\ \\text{and}\\ \\big(P(n_0),\\ldots,P(k)\\big)\\to P(k+1)"
+      },
+      {
+       "label": "Equivalent to",
+       "tex": "\\text{ordinary induction and the well-ordering principle}"
+      }
+     ],
+     "subtopic": "strong-ind",
+     "formula_count": 3
+    },
+    {
+     "id": "logic.si-primes",
+     "title": "Prime factorization",
+     "info": "Every integer $n\\ge2$ is a product of primes.",
+     "formulas": [
+      {
+       "label": "Step",
+       "tex": "n=ab,\\ 2\\le a,b<n\\Rightarrow a,b\\text{ are products of primes}"
+      },
+      {
+       "label": "Conclusion",
+       "tex": "n=\\text{(product)}\\cdot\\text{(product)}"
+      }
+     ],
+     "subtopic": "strong-ind",
+     "formula_count": 2
+    },
+    {
+     "id": "logic.si-stamps",
+     "title": "Postage with 4 and 5 cent stamps",
+     "info": "Every amount $n\\ge12$ can be made.",
+     "formulas": [
+      {
+       "label": "Base cases",
+       "tex": "12=3\\cdot4,\\ 13=2\\cdot4+5,\\ 14=4+2\\cdot5,\\ 15=3\\cdot5"
+      },
+      {
+       "label": "Step",
+       "tex": "n+1=(n-3)+4\\ \\text{with}\\ n-3\\ge12"
+      }
+     ],
+     "subtopic": "strong-ind",
+     "formula_count": 2
+    },
+    {
+     "id": "logic.si-seq",
+     "title": "Recurrences",
+     "info": "Bounds that depend on several earlier terms.",
+     "formulas": [
+      {
+       "label": "Fibonacci bound",
+       "tex": "F_n<2^{n}"
+      },
+      {
+       "label": "Step",
+       "tex": "F_{k+1}=F_k+F_{k-1}<2^{k}+2^{k-1}<2^{k+1}"
+      },
+      {
+       "label": "Binet link",
+       "tex": "F_n=\\frac{\\varphi^{n}-\\psi^{n}}{\\sqrt5}"
+      },
+      {
+       "label": "Number of base cases",
+       "tex": "\\text{as many as terms the recurrence uses}"
+      }
+     ],
+     "subtopic": "strong-ind",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "set-proofs",
+   "title": "Set proofs",
+   "cards": [
+    {
+     "id": "logic.sp-sub",
+     "title": "Subsets and equality",
+     "info": "Element method.",
+     "formulas": [
+      {
+       "label": "Subset",
+       "tex": "A\\subseteq B\\iff\\forall x\\,(x\\in A\\to x\\in B)"
+      },
+      {
+       "label": "Equality",
+       "tex": "A=B\\iff A\\subseteq B\\land B\\subseteq A"
+      },
+      {
+       "label": "Proper subset",
+       "tex": "A\\subset B\\iff A\\subseteq B\\land A\\ne B"
+      },
+      {
+       "label": "Empty set",
+       "tex": "\\varnothing\\subseteq A\\ \\text{for every set }A"
+      }
+     ],
+     "subtopic": "set-proofs",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.sp-ops",
+     "title": "Operations",
+     "info": "Membership definitions.",
+     "formulas": [
+      {
+       "label": "Union",
+       "tex": "x\\in A\\cup B\\iff x\\in A\\lor x\\in B"
+      },
+      {
+       "label": "Intersection",
+       "tex": "x\\in A\\cap B\\iff x\\in A\\land x\\in B"
+      },
+      {
+       "label": "Difference",
+       "tex": "A\\setminus B=A\\cap B^{c}"
+      },
+      {
+       "label": "Complement",
+       "tex": "x\\in A^{c}\\iff x\\notin A"
+      },
+      {
+       "label": "Symmetric difference",
+       "tex": "A\\triangle B=(A\\setminus B)\\cup(B\\setminus A)"
+      }
+     ],
+     "subtopic": "set-proofs",
+     "formula_count": 5
+    },
+    {
+     "id": "logic.sp-laws",
+     "title": "Set identities",
+     "info": "Parallel to the laws of logic.",
+     "formulas": [
+      {
+       "label": "De Morgan",
+       "tex": "(A\\cup B)^{c}=A^{c}\\cap B^{c},\\quad(A\\cap B)^{c}=A^{c}\\cup B^{c}"
+      },
+      {
+       "label": "Distributive",
+       "tex": "A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C),\\quad A\\cup(B\\cap C)=(A\\cup B)\\cap(A\\cup C)"
+      },
+      {
+       "label": "Absorption",
+       "tex": "A\\cup(A\\cap B)=A,\\quad A\\cap(A\\cup B)=A"
+      },
+      {
+       "label": "Equivalent forms",
+       "tex": "A\\subseteq B\\iff A\\cap B=A\\iff A\\cup B=B\\iff B^{c}\\subseteq A^{c}"
+      }
+     ],
+     "subtopic": "set-proofs",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.sp-count",
+     "title": "Counting",
+     "info": "Finite sets.",
+     "formulas": [
+      {
+       "label": "Two sets",
+       "tex": "|A\\cup B|=|A|+|B|-|A\\cap B|"
+      },
+      {
+       "label": "Three sets",
+       "tex": "|A\\cup B\\cup C|=|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|+|A\\cap B\\cap C|"
+      },
+      {
+       "label": "Power set",
+       "tex": "|\\mathcal P(A)|=2^{|A|}"
+      },
+      {
+       "label": "Product",
+       "tex": "|A\\times B|=|A|\\,|B|"
+      }
+     ],
+     "subtopic": "set-proofs",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.sp-method",
+     "title": "Proof patterns",
+     "info": "How to show $A=B$.",
+     "formulas": [
+      {
+       "label": "Two inclusions",
+       "tex": "\\text{let }x\\in A,\\ \\text{show }x\\in B;\\ \\text{then the reverse}"
+      },
+      {
+       "label": "Chain of equivalences",
+       "tex": "x\\in A\\iff\\cdots\\iff x\\in B"
+      },
+      {
+       "label": "Indicator functions",
+       "tex": "\\mathbf 1_{A\\cap B}=\\mathbf 1_A\\mathbf 1_B,\\quad\\mathbf 1_{A^{c}}=1-\\mathbf 1_A"
+      }
+     ],
+     "subtopic": "set-proofs",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "predicate",
+   "title": "Predicate logic",
+   "cards": [
+    {
+     "id": "logic.pr-syntax",
+     "title": "Syntax",
+     "info": "Language with predicates, functions and constants.",
+     "formulas": [
+      {
+       "label": "Atomic formula",
+       "tex": "P(t_1,\\ldots,t_n)"
+      },
+      {
+       "label": "Formula",
+       "tex": "\\varphi::=P(\\bar t)\\mid\\neg\\varphi\\mid\\varphi\\land\\psi\\mid\\forall x\\,\\varphi\\mid\\exists x\\,\\varphi"
+      },
+      {
+       "label": "Free and bound",
+       "tex": "x\\text{ is bound in }\\forall x\\,P(x)\\text{ and free in }P(x)"
+      },
+      {
+       "label": "Sentence",
+       "tex": "\\text{a formula with no free variables}"
+      }
+     ],
+     "subtopic": "predicate",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.pr-rules",
+     "title": "Quantifier rules",
+     "info": "Natural deduction.",
+     "formulas": [
+      {
+       "label": "Universal instantiation",
+       "tex": "\\forall x\\,P(x)\\vdash P(c)"
+      },
+      {
+       "label": "Universal generalization",
+       "tex": "P(c)\\ \\text{for arbitrary }c\\vdash\\forall x\\,P(x)"
+      },
+      {
+       "label": "Existential generalization",
+       "tex": "P(c)\\vdash\\exists x\\,P(x)"
+      },
+      {
+       "label": "Existential instantiation",
+       "tex": "\\exists x\\,P(x)\\vdash P(c)\\ \\text{for a fresh }c"
+      }
+     ],
+     "subtopic": "predicate",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.pr-equiv",
+     "title": "Equivalences with quantifiers",
+     "info": "Moving quantifiers.",
+     "formulas": [
+      {
+       "label": "Negation",
+       "tex": "\\neg\\forall x\\,P\\equiv\\exists x\\,\\neg P"
+      },
+      {
+       "label": "Swap",
+       "tex": "\\forall x\\forall y\\,P\\equiv\\forall y\\forall x\\,P"
+      },
+      {
+       "label": "Pulling out",
+       "tex": "\\forall x\\,(P(x)\\land Q)\\equiv\\forall x\\,P(x)\\land Q\\ \\ (x\\text{ not free in }Q)"
+      },
+      {
+       "label": "Implication",
+       "tex": "\\forall x\\,(P(x)\\to Q)\\equiv\\exists x\\,P(x)\\to Q"
+      }
+     ],
+     "subtopic": "predicate",
+     "formula_count": 4
+    },
+    {
+     "id": "logic.pr-prenex",
+     "title": "Prenex normal form",
+     "info": "Quantifiers first.",
+     "formulas": [
+      {
+       "label": "Shape",
+       "tex": "Q_1x_1\\cdots Q_nx_n\\ \\varphi\\ \\ (\\varphi\\text{ quantifier-free})"
+      },
+      {
+       "label": "Method",
+       "tex": "\\text{rename variables, remove }\\to,\\leftrightarrow,\\ \\text{push quantifiers out}"
+      }
+     ],
+     "subtopic": "predicate",
+     "formula_count": 2
+    },
+    {
+     "id": "logic.pr-models",
+     "title": "Models and validity",
+     "info": "Semantics.",
+     "formulas": [
+      {
+       "label": "Satisfaction",
+       "tex": "\\mathcal M\\models\\varphi[s]"
+      },
+      {
+       "label": "Valid",
+       "tex": "\\models\\varphi\\iff\\mathcal M\\models\\varphi\\text{ in every model}"
+      },
+      {
+       "label": "Satisfiable",
+       "tex": "\\mathcal M\\models\\varphi\\text{ for some model}"
+      },
+      {
+       "label": "Barbara",
+       "tex": "\\forall x\\,(A\\to B),\\ \\forall x\\,(B\\to C)\\vdash\\forall x\\,(A\\to C)"
+      }
+     ],
+     "subtopic": "predicate",
+     "formula_count": 4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1513 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "discrete-mathematics",
+  "title": "Discrete mathematics"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 12,
+  "cards": 48,
+  "formulas": 240
+ },
+ "subtopics": [
+  {
+   "id": "sets",
+   "title": "Sets",
+   "cards": [
+    {
+     "id": "discrete-mathematics.sets-set-operations-identities",
+     "title": "Set operations and identities",
+     "info": "Here $A,B,C$ are sets and $U$ is the universal set; $A^c$ is the complement of $A$ in $U$.",
+     "formulas": [
+      {
+       "label": "Commutative union",
+       "tex": "A\\cup B=B\\cup A"
+      },
+      {
+       "label": "Associative intersection",
+       "tex": "(A\\cap B)\\cap C=A\\cap (B\\cap C)"
+      },
+      {
+       "label": "Distributive union over intersection",
+       "tex": "A\\cup (B\\cap C)=(A\\cup B)\\cap (A\\cup C)"
+      },
+      {
+       "label": "Distributive intersection over union",
+       "tex": "A\\cap (B\\cup C)=(A\\cap B)\\cup (A\\cap C)"
+      },
+      {
+       "label": "Double complement",
+       "tex": "(A^c)^c=A"
+      }
+     ],
+     "subtopic": "sets",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.sets-power-set-cardinality",
+     "title": "Power set and cardinality",
+     "info": "Here $|A|$ is the number of elements of $A$ and $\\mathcal{P}(A)$ is the set of all subsets of $A$.",
+     "formulas": [
+      {
+       "label": "Power set size",
+       "tex": "|\\mathcal{P}(A)|=2^{|A|}"
+      },
+      {
+       "label": "Power set of empty set",
+       "tex": "|\\mathcal{P}(\\emptyset)|=1"
+      },
+      {
+       "label": "Subset count by size",
+       "tex": "|\\{S\\subseteq A : |S|=k\\}|=\\binom{|A|}{k}"
+      },
+      {
+       "label": "Proper subset count",
+       "tex": "|\\{S\\subsetneq A\\}|=2^{|A|}-1"
+      },
+      {
+       "label": "Cardinality of union bound",
+       "tex": "|A\\cup B|\\le |A|+|B|"
+      }
+     ],
+     "subtopic": "sets",
+     "formula_count": 5,
+     "example": {
+      "q": "How many subsets does a $3$-element set have?",
+      "a": "$2^{3}=8$ subsets."
+     }
+    },
+    {
+     "id": "discrete-mathematics.sets-inclusion-exclusion-sets",
+     "title": "Inclusion-exclusion for sets",
+     "info": "Inclusion-exclusion corrects for double counting; it adds back intersections subtracted too many times.",
+     "formulas": [
+      {
+       "label": "Inclusion-exclusion two sets",
+       "tex": "|A\\cup B|=|A|+|B|-|A\\cap B|"
+      },
+      {
+       "label": "Inclusion-exclusion three sets",
+       "tex": "|A\\cup B\\cup C|=|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|+|A\\cap B\\cap C|"
+      },
+      {
+       "label": "Inclusion-exclusion disjoint",
+       "tex": "A\\cap B=\\emptyset \\implies |A\\cup B|=|A|+|B|"
+      },
+      {
+       "label": "Complement counting",
+       "tex": "|A^c|=|U|-|A|"
+      },
+      {
+       "label": "Union via complement",
+       "tex": "|A\\cup B|=|U|-|A^c\\cap B^c|"
+      }
+     ],
+     "subtopic": "sets",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.sets-cartesian-product-difference",
+     "title": "Cartesian product and difference",
+     "info": "Here $A\\times B$ is the set of ordered pairs $(a,b)$ with $a\\in A$ and $b\\in B$; $A-B$ removes elements of $B$.",
+     "formulas": [
+      {
+       "label": "Cartesian product size",
+       "tex": "|A\\times B|=|A|\\cdot |B|"
+      },
+      {
+       "label": "Set difference size",
+       "tex": "|A-B|=|A|-|A\\cap B|"
+      },
+      {
+       "label": "Symmetric difference",
+       "tex": "A\\triangle B=(A-B)\\cup (B-A)"
+      },
+      {
+       "label": "Symmetric difference size",
+       "tex": "|A\\triangle B|=|A|+|B|-2|A\\cap B|"
+      },
+      {
+       "label": "De Morgan for sets",
+       "tex": "(A\\cup B)^c=A^c\\cap B^c"
+      }
+     ],
+     "subtopic": "sets",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "logic",
+   "title": "Logic",
+   "cards": [
+    {
+     "id": "discrete-mathematics.logic-logical-equivalences",
+     "title": "Logical equivalences",
+     "info": "Here $p,q,r$ are propositions; $\\equiv$ denotes logical equivalence and $\\lnot$ is negation.",
+     "formulas": [
+      {
+       "label": "Double negation",
+       "tex": "\\lnot\\lnot p\\equiv p"
+      },
+      {
+       "label": "Commutative conjunction",
+       "tex": "p\\land q\\equiv q\\land p"
+      },
+      {
+       "label": "Associative disjunction",
+       "tex": "(p\\lor q)\\lor r\\equiv p\\lor (q\\lor r)"
+      },
+      {
+       "label": "Distributive conjunction",
+       "tex": "p\\land (q\\lor r)\\equiv (p\\land q)\\lor (p\\land r)"
+      },
+      {
+       "label": "Distributive disjunction",
+       "tex": "p\\lor (q\\land r)\\equiv (p\\lor q)\\land (p\\lor r)"
+      }
+     ],
+     "subtopic": "logic",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.logic-implication-de-morgan",
+     "title": "Implication and De Morgan laws",
+     "info": "An implication $p\\to q$ is false only when $p$ is true and $q$ is false; $\\leftrightarrow$ is the biconditional.",
+     "formulas": [
+      {
+       "label": "Implication as disjunction",
+       "tex": "p\\to q\\equiv \\lnot p\\lor q"
+      },
+      {
+       "label": "Contrapositive",
+       "tex": "p\\to q\\equiv \\lnot q\\to \\lnot p"
+      },
+      {
+       "label": "De Morgan conjunction",
+       "tex": "\\lnot(p\\land q)\\equiv \\lnot p\\lor \\lnot q"
+      },
+      {
+       "label": "De Morgan disjunction",
+       "tex": "\\lnot(p\\lor q)\\equiv \\lnot p\\land \\lnot q"
+      },
+      {
+       "label": "Biconditional as conjunction",
+       "tex": "p\\leftrightarrow q\\equiv (p\\to q)\\land (q\\to p)"
+      }
+     ],
+     "subtopic": "logic",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.logic-quantifiers-normal-forms",
+     "title": "Quantifiers and normal forms",
+     "info": "Here $P(x)$ is a predicate on a domain; $\\forall$ is for all and $\\exists$ is there exists.",
+     "formulas": [
+      {
+       "label": "Negation of universal",
+       "tex": "\\lnot\\forall x\\, P(x)\\equiv \\exists x\\, \\lnot P(x)"
+      },
+      {
+       "label": "Negation of existential",
+       "tex": "\\lnot\\exists x\\, P(x)\\equiv \\forall x\\, \\lnot P(x)"
+      },
+      {
+       "label": "Conjunctive normal form reversed",
+       "tex": "(p\\lor q)\\land (p\\lor r)\\equiv p\\lor (q\\land r)"
+      },
+      {
+       "label": "Disjunctive normal form reversed",
+       "tex": "(p\\land q)\\lor (p\\land r)\\equiv p\\land (q\\lor r)"
+      },
+      {
+       "label": "Quantifier order",
+       "tex": "\\forall x\\,\\exists y\\, P(x,y) \\not\\equiv \\exists y\\,\\forall x\\, P(x,y)"
+      }
+     ],
+     "subtopic": "logic",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.logic-inference-rules",
+     "title": "Inference rules and tautologies",
+     "info": "An argument is valid when the conclusion follows whenever the premises are true; $\\therefore$ marks the conclusion.",
+     "formulas": [
+      {
+       "label": "Modus ponens",
+       "tex": "p\\to q, p \\therefore q"
+      },
+      {
+       "label": "Modus tollens",
+       "tex": "p\\to q, \\lnot q \\therefore \\lnot p"
+      },
+      {
+       "label": "Hypothetical syllogism",
+       "tex": "p\\to q, q\\to r \\therefore p\\to r"
+      },
+      {
+       "label": "Disjunctive syllogism",
+       "tex": "p\\lor q, \\lnot p \\therefore q"
+      },
+      {
+       "label": "Absorption as conjunction",
+       "tex": "p\\land (p\\to q)\\equiv p\\land q"
+      }
+     ],
+     "subtopic": "logic",
+     "formula_count": 5,
+     "example": {
+      "q": "From $p\\to q$ and $p$, what follows?",
+      "a": "By modus ponens, $q$ follows."
+     }
+    }
+   ]
+  },
+  {
+   "id": "graph-theory",
+   "title": "Graph theory",
+   "cards": [
+    {
+     "id": "discrete-mathematics.graph-theory-handshake-lemma",
+     "title": "Handshake lemma and degrees",
+     "info": "For a graph $G$, $V$ is its vertex set, $E$ is its edge set, and $\\deg(v)$ is the number of edges incident to $v$.",
+     "formulas": [
+      {
+       "label": "Handshake lemma",
+       "tex": "\\sum_{v\\in V}\\deg(v)=2|E|"
+      },
+      {
+       "label": "Even number of odd-degree vertices",
+       "tex": "|\\{v:\\deg(v) \\text{ odd}\\}|\\equiv 0\\pmod{2}"
+      },
+      {
+       "label": "Complete graph edges",
+       "tex": "|E(K_n)|=\\frac{n(n-1)}{2}"
+      },
+      {
+       "label": "Complete bipartite edges",
+       "tex": "|E(K_{m,n})|=mn"
+      },
+      {
+       "label": "Average degree",
+       "tex": "\\frac{1}{|V|}\\sum_{v\\in V}\\deg(v)=\\frac{2|E|}{|V|}"
+      }
+     ],
+     "subtopic": "graph-theory",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.graph-theory-euler-circuit-path",
+     "title": "Euler circuits and paths",
+     "info": "An Euler circuit uses every edge exactly once and returns to the start; an Euler trail uses every edge exactly once without returning.",
+     "formulas": [
+      {
+       "label": "Euler circuit condition",
+       "tex": "G\\text{ connected}:\\ \\ \\deg(v)\\equiv0\\pmod2\\ \\ \\forall v\\iff\\exists\\text{ Euler circuit}"
+      },
+      {
+       "label": "Euler trail condition",
+       "tex": "G\\text{ connected}:\\ \\ \\#\\{v:\\deg(v)\\text{ odd}\\}\\in\\{0,2\\}\\iff\\exists\\text{ Euler trail}"
+      },
+      {
+       "label": "Euler trail endpoints",
+       "tex": "\\{u,v\\}=\\text{odd vertices}"
+      },
+      {
+       "label": "No Euler trail",
+       "tex": "\\#\\{v:\\deg(v)\\text{ odd}\\}>2\\implies\\nexists\\text{ Euler trail}"
+      },
+      {
+       "label": "Euler circuit in complete graphs",
+       "tex": "K_n\\ (n\\ge3):\\ \\ \\exists\\text{ Euler circuit}\\iff n\\text{ odd}"
+      }
+     ],
+     "subtopic": "graph-theory",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.graph-theory-planar-graphs-euler-formula",
+     "title": "Planar graphs and Euler's formula",
+     "info": "For a connected planar embedding, $F$ is the number of faces including the outer face; the formula relates $V$, $E$, and $F$.",
+     "formulas": [
+      {
+       "label": "Euler formula planar",
+       "tex": "|V|-|E|+|F|=2"
+      },
+      {
+       "label": "Planar edge bound",
+       "tex": "|V|\\ge 3 \\implies |E|\\le 3|V|-6"
+      },
+      {
+       "label": "Planar bipartite edge bound",
+       "tex": "G \\text{ bipartite planar}, |V|\\ge 3 \\implies |E|\\le 2|V|-4"
+      },
+      {
+       "label": "Kuratowski forbidden",
+       "tex": "G\\text{ planar}\\iff\\nexists\\,H\\subseteq G:\\ H\\text{ subdivides }K_5\\text{ or }K_{3,3}"
+      },
+      {
+       "label": "Faces from Euler formula",
+       "tex": "|F|=2-|V|+|E|"
+      }
+     ],
+     "subtopic": "graph-theory",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.graph-theory-connectivity-bipartite",
+     "title": "Connectivity and bipartite graphs",
+     "info": "A graph is connected when there is a path between any two vertices; it is bipartite when vertices split into two independent sets.",
+     "formulas": [
+      {
+       "label": "Bipartite odd cycle",
+       "tex": "G\\text{ bipartite}\\iff\\nexists\\,C_{2k+1}\\subseteq G"
+      },
+      {
+       "label": "Bipartite partition",
+       "tex": "V=X\\sqcup Y,\\quad E\\subseteq\\{\\{x,y\\}:\\ x\\in X,\\ y\\in Y\\}"
+      },
+      {
+       "label": "Connected edge minimum",
+       "tex": "G \\text{ connected} \\implies |E|\\ge |V|-1"
+      },
+      {
+       "label": "Tree connected characterization",
+       "tex": "G\\text{ connected},\\ |E|=|V|-1\\implies G\\text{ tree}"
+      },
+      {
+       "label": "Connectedness via distance",
+       "tex": "\\operatorname{dist}(u,v)<\\infty\\ \\ \\forall u,v\\iff G\\text{ connected}"
+      }
+     ],
+     "subtopic": "graph-theory",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "recurrence-relations",
+   "title": "Recurrence relations",
+   "cards": [
+    {
+     "id": "discrete-mathematics.recurrence-relations-linear-homogeneous-recurrence",
+     "title": "Linear homogeneous recurrences",
+     "info": "A linear homogeneous recurrence with constant coefficients expresses $a_n$ as a combination of earlier terms; $c_k\\ne 0$ is the last coefficient.",
+     "formulas": [
+      {
+       "label": "General linear recurrence",
+       "tex": "a_n=c_1a_{n-1}+c_2a_{n-2}+\\cdots+c_ka_{n-k}"
+      },
+      {
+       "label": "First-order recurrence",
+       "tex": "a_n=c\\,a_{n-1}"
+      },
+      {
+       "label": "First-order solution",
+       "tex": "a_n=a_0c^n"
+      },
+      {
+       "label": "Second-order recurrence",
+       "tex": "a_n=c_1a_{n-1}+c_2a_{n-2}"
+      },
+      {
+       "label": "Order k condition",
+       "tex": "a_n=\\sum_{j=1}^{k}c_ja_{n-j}\\ \\ (n\\ge k),\\quad c_k\\ne0"
+      }
+     ],
+     "subtopic": "recurrence-relations",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.recurrence-relations-characteristic-equation",
+     "title": "Characteristic equation",
+     "info": "Trying $a_n=r^n$ in a linear recurrence gives the characteristic equation; its roots determine the general solution. Here $\\alpha_1,\\alpha_2$ are fixed by $a_0$ and $a_1$ when $r_1\\ne r_2$.",
+     "formulas": [
+      {
+       "label": "Characteristic equation",
+       "tex": "r^k-c_1r^{k-1}-\\cdots-c_k=0"
+      },
+      {
+       "label": "Second-order characteristic",
+       "tex": "r^2-c_1r-c_2=0"
+      },
+      {
+       "label": "Distinct roots solution",
+       "tex": "a_n=\\alpha_1r_1^n+\\alpha_2r_2^n"
+      },
+      {
+       "label": "Repeated root solution",
+       "tex": "a_n=(\\alpha_1+\\alpha_2n)r^n"
+      },
+      {
+       "label": "Constants from initial values",
+       "tex": "\\alpha_1+\\alpha_2=a_0,\\quad\\alpha_1r_1+\\alpha_2r_2=a_1"
+      }
+     ],
+     "subtopic": "recurrence-relations",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.recurrence-relations-fibonacci-binet",
+     "title": "Fibonacci numbers and Binet's formula",
+     "info": "Fibonacci numbers satisfy $F_0=0$, $F_1=1$, and $F_n=F_{n-1}+F_{n-2}$; $\\phi$ is the golden ratio $(1+\\sqrt{5})/2$.",
+     "formulas": [
+      {
+       "label": "Fibonacci recurrence",
+       "tex": "F_n=F_{n-1}+F_{n-2}"
+      },
+      {
+       "label": "Binet formula",
+       "tex": "F_n=\\frac{\\phi^n-\\psi^n}{\\sqrt{5}}"
+      },
+      {
+       "label": "Golden ratio",
+       "tex": "\\phi=\\frac{1+\\sqrt{5}}{2}"
+      },
+      {
+       "label": "Conjugate golden ratio",
+       "tex": "\\psi=\\frac{1-\\sqrt{5}}{2}"
+      },
+      {
+       "label": "Fibonacci sum",
+       "tex": "\\sum_{i=0}^{n}F_i=F_{n+2}-1"
+      }
+     ],
+     "subtopic": "recurrence-relations",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $F_6$ by recurrence.",
+      "a": "$0,1,1,2,3,5,8$, so $F_6=8$."
+     }
+    },
+    {
+     "id": "discrete-mathematics.recurrence-relations-master-theorem-nonhomogeneous",
+     "title": "Master theorem and nonhomogeneous recurrences",
+     "info": "For $T(n)=aT(n/b)+f(n)$ with $a\\ge 1$ and $b>1$, the Master theorem compares $f(n)$ with $n^{\\log_b a}$.",
+     "formulas": [
+      {
+       "label": "Master theorem form",
+       "tex": "T(n)=aT\\left(\\frac{n}{b}\\right)+f(n)"
+      },
+      {
+       "label": "Master case 1",
+       "tex": "f(n)=O(n^{\\log_b a-\\epsilon}) \\implies T(n)=\\Theta(n^{\\log_b a})"
+      },
+      {
+       "label": "Master case 2",
+       "tex": "f(n)=\\Theta(n^{\\log_b a}) \\implies T(n)=\\Theta(n^{\\log_b a}\\log n)"
+      },
+      {
+       "label": "Master case 3",
+       "tex": "f(n)=\\Omega(n^{\\log_b a+\\epsilon}),\\ af(n/b)\\le cf(n)\\ (c<1)\\implies T(n)=\\Theta(f(n))"
+      },
+      {
+       "label": "Nonhomogeneous particular",
+       "tex": "a_n=c_1a_{n-1}+f(n) \\implies a_n=a_n^{(h)}+a_n^{(p)}"
+      }
+     ],
+     "subtopic": "recurrence-relations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "relations-and-functions",
+   "title": "Relations and functions",
+   "cards": [
+    {
+     "id": "discrete-mathematics.relations-and-functions-relation-properties",
+     "title": "Relation properties",
+     "info": "A relation $R$ on a set $A$ is a subset of $A\\times A$; reflexive, symmetric, and transitive are its basic properties.",
+     "formulas": [
+      {
+       "label": "Reflexive",
+       "tex": "\\forall a\\in A, (a,a)\\in R"
+      },
+      {
+       "label": "Symmetric",
+       "tex": "(a,b)\\in R \\implies (b,a)\\in R"
+      },
+      {
+       "label": "Antisymmetric",
+       "tex": "(a,b)\\in R \\text{ and } (b,a)\\in R \\implies a=b"
+      },
+      {
+       "label": "Transitive",
+       "tex": "(a,b)\\in R \\text{ and } (b,c)\\in R \\implies (a,c)\\in R"
+      },
+      {
+       "label": "Equivalence relation",
+       "tex": "\\forall a:(a,a)\\in R;\\quad(a,b)\\in R\\Rightarrow(b,a)\\in R;\\quad(a,b),(b,c)\\in R\\Rightarrow(a,c)\\in R"
+      }
+     ],
+     "subtopic": "relations-and-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.relations-and-functions-relation-counts",
+     "title": "Counting relations",
+     "info": "For a set with $|A|=n$, relations are subsets of $A\\times A$; counts use powers of $2$ and choices of pairs.",
+     "formulas": [
+      {
+       "label": "Total relations",
+       "tex": "|\\{R : R\\subseteq A\\times A\\}|=2^{n^2}"
+      },
+      {
+       "label": "Reflexive relations",
+       "tex": "|\\{R \\text{ reflexive}\\}|=2^{n^2-n}"
+      },
+      {
+       "label": "Symmetric relations",
+       "tex": "|\\{R \\text{ symmetric}\\}|=2^{\\frac{n(n+1)}{2}}"
+      },
+      {
+       "label": "Equivalence classes partition",
+       "tex": "A=\\bigsqcup_{i} [a_i]"
+      },
+      {
+       "label": "Partial order",
+       "tex": "(a,a)\\in R;\\quad(a,b),(b,a)\\in R\\Rightarrow a=b;\\quad(a,b),(b,c)\\in R\\Rightarrow(a,c)\\in R"
+      }
+     ],
+     "subtopic": "relations-and-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.relations-and-functions-function-counts",
+     "title": "Function counts",
+     "info": "A function $f:A\\to B$ assigns each $a\\in A$ exactly one $b\\in B$; here $|A|=m$ and $|B|=n$.",
+     "formulas": [
+      {
+       "label": "Total functions",
+       "tex": "|\\{f : A\\to B\\}|=n^m"
+      },
+      {
+       "label": "Injective functions",
+       "tex": "|\\{f \\text{ injective}\\}|=n(n-1)\\cdots(n-m+1)"
+      },
+      {
+       "label": "Injective when equal size",
+       "tex": "m=n \\implies |\\{f \\text{ bijective}\\}|=n!"
+      },
+      {
+       "label": "Surjective via inclusion-exclusion",
+       "tex": "|\\{f \\text{ surjective}\\}|=\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}(n-k)^m"
+      },
+      {
+       "label": "Constant functions",
+       "tex": "|\\{f \\text{ constant}\\}|=n"
+      }
+     ],
+     "subtopic": "relations-and-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.relations-and-functions-composition-inverse",
+     "title": "Composition and inverse functions",
+     "info": "Composition applies $g$ after $f$; a function has an inverse exactly when it is bijective.",
+     "formulas": [
+      {
+       "label": "Composition",
+       "tex": "(g\\circ f)(x)=g(f(x))"
+      },
+      {
+       "label": "Composition associativity",
+       "tex": "(h\\circ g)\\circ f=h\\circ (g\\circ f)"
+      },
+      {
+       "label": "Inverse condition",
+       "tex": "f^{-1}\\text{ exists}\\iff f\\text{ bijective}"
+      },
+      {
+       "label": "Inverse composition",
+       "tex": "f^{-1}(f(x))=x"
+      },
+      {
+       "label": "Bijective composition",
+       "tex": "f,g \\text{ bijective} \\implies g\\circ f \\text{ bijective}"
+      }
+     ],
+     "subtopic": "relations-and-functions",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "boolean-algebra",
+   "title": "Boolean algebra",
+   "cards": [
+    {
+     "id": "discrete-mathematics.boolean-algebra-boolean-laws",
+     "title": "Boolean algebra laws",
+     "info": "Here $x,y,z$ are Boolean variables with values $0$ and $1$; $+$ is OR, $\\cdot$ is AND, and $'$ is NOT.",
+     "formulas": [
+      {
+       "label": "Boolean identity OR",
+       "tex": "x+0=x"
+      },
+      {
+       "label": "Boolean identity AND",
+       "tex": "x\\cdot 1=x"
+      },
+      {
+       "label": "Boolean annihilator OR",
+       "tex": "x+1=1"
+      },
+      {
+       "label": "Boolean annihilator AND",
+       "tex": "x\\cdot 0=0"
+      },
+      {
+       "label": "Boolean idempotent",
+       "tex": "x+x=x"
+      }
+     ],
+     "subtopic": "boolean-algebra",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.boolean-algebra-boolean-de-morgan-complement",
+     "title": "Boolean De Morgan and complement",
+     "info": "De Morgan's laws swap AND and OR under complement; complement laws give $0$ and $1$ for $x\\cdot x'$ and $x+x'$.",
+     "formulas": [
+      {
+       "label": "Boolean De Morgan OR",
+       "tex": "(x+y)'=x'\\cdot y'"
+      },
+      {
+       "label": "Boolean De Morgan AND",
+       "tex": "(x\\cdot y)'=x'+y'"
+      },
+      {
+       "label": "Boolean complement AND",
+       "tex": "x\\cdot x'=0"
+      },
+      {
+       "label": "Boolean complement OR",
+       "tex": "x+x'=1"
+      },
+      {
+       "label": "Boolean double complement",
+       "tex": "(x')'=x"
+      }
+     ],
+     "subtopic": "boolean-algebra",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.boolean-algebra-boolean-distributive-absorption",
+     "title": "Distributive and absorption laws",
+     "info": "Absorption removes a redundant term; distributivity lets AND distribute over OR and OR over AND.",
+     "formulas": [
+      {
+       "label": "Boolean distributive AND over OR",
+       "tex": "x\\cdot (y+z)=x\\cdot y+x\\cdot z"
+      },
+      {
+       "label": "Boolean distributive OR over AND",
+       "tex": "x+(y\\cdot z)=(x+y)\\cdot (x+z)"
+      },
+      {
+       "label": "Boolean absorption OR",
+       "tex": "x+x\\cdot y=x"
+      },
+      {
+       "label": "Boolean absorption AND",
+       "tex": "x\\cdot (x+y)=x"
+      },
+      {
+       "label": "Boolean consensus",
+       "tex": "x\\cdot y+x'\\cdot z+y\\cdot z=x\\cdot y+x'\\cdot z"
+      }
+     ],
+     "subtopic": "boolean-algebra",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.boolean-algebra-boolean-normal-forms",
+     "title": "Boolean normal forms",
+     "info": "A minterm is a product with each variable complemented or not; a maxterm is a sum of the same form.",
+     "formulas": [
+      {
+       "label": "Sum of products",
+       "tex": "F=\\sum \\text{minterms where } F=1"
+      },
+      {
+       "label": "Product of sums",
+       "tex": "F=\\prod \\text{maxterms where } F=0"
+      },
+      {
+       "label": "Minterm count",
+       "tex": "\\#\\text{minterms}=2^{n}"
+      },
+      {
+       "label": "Boolean duality",
+       "tex": "F^d=\\text{dual}(F)"
+      },
+      {
+       "label": "Boolean simplification",
+       "tex": "x\\cdot y+x\\cdot y'=x"
+      }
+     ],
+     "subtopic": "boolean-algebra",
+     "formula_count": 5,
+     "example": {
+      "q": "Simplify $x\\cdot y+x\\cdot y'$.",
+      "a": "$x\\cdot(y+y')=x\\cdot 1=x$."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trees",
+   "title": "Trees",
+   "cards": [
+    {
+     "id": "discrete-mathematics.trees-tree-properties",
+     "title": "Tree properties",
+     "info": "A tree is a connected acyclic graph; $V$ is its vertex set and $E$ is its edge set.",
+     "formulas": [
+      {
+       "label": "Tree edge count",
+       "tex": "|E|=|V|-1"
+      },
+      {
+       "label": "Tree unique path",
+       "tex": "|\\text{Paths}(u,v)|=1"
+      },
+      {
+       "label": "Tree acyclic connected",
+       "tex": "G\\text{ connected},\\ \\nexists\\,C_k\\subseteq G\\iff G\\text{ tree}"
+      },
+      {
+       "label": "Tree leaf existence",
+       "tex": "T\\text{ tree},\\ |V|\\ge2\\implies\\#\\text{leaves}\\ge2"
+      },
+      {
+       "label": "Tree edge removal",
+       "tex": "T\\text{ tree}\\implies T-e\\text{ disconnected}\\ \\ \\forall e\\in E"
+      }
+     ],
+     "subtopic": "trees",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.trees-rooted-trees",
+     "title": "Rooted trees and leaves",
+     "info": "A rooted tree has a distinguished root; a leaf is a vertex with no children, and the height is the longest root-to-leaf path length. In a full binary tree, $\\ell$ is the number of leaves and $m$ the number of internal vertices.",
+     "formulas": [
+      {
+       "label": "Full binary tree leaves",
+       "tex": "\\ell=m+1\\quad(m\\text{ internal vertices})"
+      },
+      {
+       "label": "Binary tree leaves bound",
+       "tex": "\\text{Leaves}\\le 2^{h}"
+      },
+      {
+       "label": "Rooted tree height",
+       "tex": "h=\\max_{\\ell\\in\\text{leaves}}\\operatorname{depth}(\\ell)"
+      },
+      {
+       "label": "Vertices in full m-ary tree",
+       "tex": "|V|=m\\cdot i+1"
+      },
+      {
+       "label": "Leaves in full m-ary tree",
+       "tex": "\\text{Leaves}=(m-1)i+1"
+      }
+     ],
+     "subtopic": "trees",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.trees-cayley-spanning-trees",
+     "title": "Cayley formula and spanning trees",
+     "info": "A spanning tree of $G$ includes all vertices of $G$ and is a tree; Cayley's formula counts labelled trees. Here $\\tau(G)$ is the number of spanning trees of $G$.",
+     "formulas": [
+      {
+       "label": "Cayley formula",
+       "tex": "\\tau(K_n)=n^{n-2}"
+      },
+      {
+       "label": "Cayley for n=2",
+       "tex": "n=2 \\implies 2^{0}=1 \\text{ labelled tree}"
+      },
+      {
+       "label": "Spanning trees of complete bipartite graph",
+       "tex": "\\tau(K_{m,n})=m^{n-1}n^{m-1}"
+      },
+      {
+       "label": "Spanning tree edge count",
+       "tex": "|E(T)|=|V|-1"
+      },
+      {
+       "label": "Spanning tree existence",
+       "tex": "\\tau(G)\\ge1\\iff G\\text{ connected}"
+      }
+     ],
+     "subtopic": "trees",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.trees-binary-tree-counts",
+     "title": "Binary tree traversals and counts",
+     "info": "A binary tree has at most two children per node; traversals visit nodes in preorder, inorder, and postorder.",
+     "formulas": [
+      {
+       "label": "Binary tree max vertices",
+       "tex": "|V|\\le 2^{h+1}-1"
+      },
+      {
+       "label": "Binary tree height bound",
+       "tex": "h\\ge \\log_2(|V|+1)-1"
+      },
+      {
+       "label": "Catalan tree count",
+       "tex": "C_n=\\frac{1}{n+1}\\binom{2n}{n}"
+      },
+      {
+       "label": "Perfect binary tree size",
+       "tex": "n=2^{h+1}-1\\quad(\\text{perfect tree of height }h)"
+      },
+      {
+       "label": "Leaf bound by height",
+       "tex": "\\ell\\le2^{h}"
+      }
+     ],
+     "subtopic": "trees",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "counting-principles",
+   "title": "Counting principles",
+   "cards": [
+    {
+     "id": "discrete-mathematics.counting-principles-sum-product-rules",
+     "title": "Sum and product rules",
+     "info": "The sum rule counts disjoint choices; the product rule counts sequences of independent choices. Division rule: if each outcome is counted $k$ times in a total of $T$, the number of distinct outcomes is $N=T/k$.",
+     "formulas": [
+      {
+       "label": "Sum rule",
+       "tex": "|A\\cup B|=|A|+|B| \\text{ if } A\\cap B=\\emptyset"
+      },
+      {
+       "label": "Product rule",
+       "tex": "|\\{(a,b) : a\\in A, b\\in B\\}|=|A|\\cdot |B|"
+      },
+      {
+       "label": "Product rule for k steps",
+       "tex": "|S_1\\times\\cdots\\times S_k|=\\prod_{i=1}^{k}|S_i|"
+      },
+      {
+       "label": "Subtraction via union",
+       "tex": "|A-B|=|A\\cup B|-|B|"
+      },
+      {
+       "label": "Division rule",
+       "tex": "N=\\frac{T}{k}"
+      }
+     ],
+     "subtopic": "counting-principles",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.counting-principles-permutations-counting",
+     "title": "Permutations in counting",
+     "info": "A permutation orders $k$ distinct objects from $n$; $P(n,k)$ counts ordered selections without repetition.",
+     "formulas": [
+      {
+       "label": "Permutations",
+       "tex": "P(n,k)=\\frac{n!}{(n-k)!}"
+      },
+      {
+       "label": "Permutations of all n",
+       "tex": "P(n,n)=n!"
+      },
+      {
+       "label": "Permutations with repetition",
+       "tex": "n^{k}"
+      },
+      {
+       "label": "Circular permutations",
+       "tex": "\\frac{n!}{n}=(n-1)!"
+      },
+      {
+       "label": "Permutations with identical items",
+       "tex": "P=\\frac{n!}{n_1!n_2!\\cdots n_k!}"
+      }
+     ],
+     "subtopic": "counting-principles",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.counting-principles-combinations-counting",
+     "title": "Combinations in counting",
+     "info": "A combination chooses $k$ objects from $n$ without order; $\\binom{n}{k}$ counts such choices.",
+     "formulas": [
+      {
+       "label": "Combinations",
+       "tex": "\\binom{n}{k}=\\frac{n!}{k!(n-k)!}"
+      },
+      {
+       "label": "Combinations symmetry",
+       "tex": "\\binom{n}{k}=\\binom{n}{n-k}"
+      },
+      {
+       "label": "Combinations with repetition",
+       "tex": "C=\\binom{n+k-1}{k}"
+      },
+      {
+       "label": "Pascal rule",
+       "tex": "\\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k}"
+      },
+      {
+       "label": "Binomial sum",
+       "tex": "\\sum_{k=0}^{n}\\binom{n}{k}=2^n"
+      }
+     ],
+     "subtopic": "counting-principles",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.counting-principles-stars-bars",
+     "title": "Stars and bars",
+     "info": "Stars and bars counts solutions in nonnegative integers to $x_1+\\cdots+x_k=n$; it also counts multisets.",
+     "formulas": [
+      {
+       "label": "Stars and bars solutions",
+       "tex": "|\\{(x_1,\\dots,x_k) : \\sum x_i=n, x_i\\ge 0\\}|=\\binom{n+k-1}{k-1}"
+      },
+      {
+       "label": "Stars and bars positive",
+       "tex": "|\\{(x_1,\\dots,x_k) : \\sum x_i=n, x_i\\ge 1\\}|=\\binom{n-1}{k-1}"
+      },
+      {
+       "label": "Stars and bars multisets",
+       "tex": "\\binom{n+k-1}{k}"
+      },
+      {
+       "label": "Stars and bars with upper bound",
+       "tex": "|\\{x_1+\\cdots+x_k=n, 0\\le x_i\\le m\\}| \\text{ by inclusion-exclusion}"
+      },
+      {
+       "label": "Stars and bars balls",
+       "tex": "x_1+\\cdots+x_k=n,\\ x_i\\ge0:\\ \\binom{n+k-1}{k-1}\\text{ solutions}"
+      }
+     ],
+     "subtopic": "counting-principles",
+     "formula_count": 5,
+     "example": {
+      "q": "How many solutions to $x_1+x_2+x_3=5$ with $x_i\\ge 0$?",
+      "a": "$\\binom{5+3-1}{3-1}=\\binom{7}{2}=21$."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pigeonhole-principle",
+   "title": "Pigeonhole principle",
+   "cards": [
+    {
+     "id": "discrete-mathematics.pigeonhole-principle-pigeonhole-basic",
+     "title": "Pigeonhole principle",
+     "info": "If more pigeons than holes are placed, some hole holds at least two pigeons; the principle is a counting argument. Here $f:A\\to B$ assigns each object in $A$ to a box in $B$.",
+     "formulas": [
+      {
+       "label": "Pigeonhole principle",
+       "tex": "|A|>|B|\\implies\\exists\\,b:\\ |f^{-1}(b)|\\ge2"
+      },
+      {
+       "label": "Infinite pigeonhole",
+       "tex": "A\\text{ infinite},\\ |B|<\\infty\\implies\\exists\\,b:\\ |f^{-1}(b)|=\\infty"
+      },
+      {
+       "label": "Pigeonhole contrapositive",
+       "tex": "f\\text{ injective}\\implies|A|\\le|B|"
+      },
+      {
+       "label": "Pigeonhole with multiplicity",
+       "tex": "|A|>m|B|\\implies\\exists\\,b:\\ |f^{-1}(b)|\\ge m+1"
+      },
+      {
+       "label": "Pigeonhole existence",
+       "tex": "\\exists \\text{box}:\\text{count}\\ge 2"
+      }
+     ],
+     "subtopic": "pigeonhole-principle",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.pigeonhole-principle-generalized-pigeonhole",
+     "title": "Generalized pigeonhole principle",
+     "info": "The generalized form gives a lower bound $\\lceil N/k\\rceil$ on the largest box when $N$ objects go into $k$ boxes. Here $|A|=N$ objects are placed in $|B|=k$ boxes by $f:A\\to B$.",
+     "formulas": [
+      {
+       "label": "Generalized pigeonhole",
+       "tex": "\\max_{b}|f^{-1}(b)|\\ge\\left\\lceil\\frac{N}{k}\\right\\rceil"
+      },
+      {
+       "label": "Generalized ceiling",
+       "tex": "\\left\\lceil \\frac{N}{k}\\right\\rceil \\ge \\frac{N}{k}"
+      },
+      {
+       "label": "Generalized with remainder",
+       "tex": "N=qk+r,\\ r>0\\implies\\max_{b}|f^{-1}(b)|\\ge q+1"
+      },
+      {
+       "label": "Generalized lower bound",
+       "tex": "\\max \\text{box size}\\ge \\left\\lceil \\frac{N}{k}\\right\\rceil"
+      },
+      {
+       "label": "Generalized average",
+       "tex": "\\frac1k\\sum_{b}|f^{-1}(b)|=\\frac Nk"
+      }
+     ],
+     "subtopic": "pigeonhole-principle",
+     "formula_count": 5,
+     "example": {
+      "q": "Among $25$ people, how many share a birth month?",
+      "a": "At least $\\lceil 25/12\\rceil=3$ share a month."
+     }
+    },
+    {
+     "id": "discrete-mathematics.pigeonhole-principle-pigeonhole-applications",
+     "title": "Pigeonhole applications",
+     "info": "Pigeonhole arguments use remainders, sums, or pairs as boxes; the Erdos-Szekeres bound is one classic application.",
+     "formulas": [
+      {
+       "label": "Same remainder",
+       "tex": "a_1,\\dots,a_{n+1}\\in\\mathbb Z\\implies\\exists\\,i\\ne j:\\ a_i\\equiv a_j\\pmod n"
+      },
+      {
+       "label": "Divisible difference",
+       "tex": "a\\equiv b \\pmod{n} \\implies n\\mid (a-b)"
+      },
+      {
+       "label": "Subset sum pigeonhole",
+       "tex": "a_1,\\dots,a_n\\in\\mathbb Z\\implies\\exists\\,i\\le j:\\ n\\mid(a_i+\\cdots+a_j)"
+      },
+      {
+       "label": "Erdos-Szekeres",
+       "tex": "N=(r-1)(s-1)+1\\implies L\\ge r \\text{ or } D\\ge s"
+      },
+      {
+       "label": "Dirichlet approximation",
+       "tex": "\\forall\\alpha\\in\\mathbb R,\\ N\\ge1\\ \\exists\\,p,q\\in\\mathbb Z,\\ 1\\le q\\le N:\\ \\left|\\alpha-\\frac pq\\right|<\\frac1{qN}"
+      }
+     ],
+     "subtopic": "pigeonhole-principle",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.pigeonhole-principle-pigeonhole-geometry",
+     "title": "Pigeonhole in geometry and graphs",
+     "info": "Dividing a region into small subregions creates boxes; two points in one subregion are close together. In the birthday case $b_i$ is the birthday of person $i$.",
+     "formulas": [
+      {
+       "label": "Unit square five points",
+       "tex": "P_1,\\dots,P_5\\in[0,1]^2\\implies\\exists\\,i\\ne j:\\ \\lVert P_i-P_j\\rVert\\le\\frac{\\sqrt2}{2}"
+      },
+      {
+       "label": "Unit square division",
+       "tex": "\\text{Side}=\\frac{1}{2},\\text{count}=4"
+      },
+      {
+       "label": "Graph degree pigeonhole",
+       "tex": "G\\text{ simple},\\ |V|\\ge2\\implies\\exists\\,u\\ne v:\\ \\deg(u)=\\deg(v)"
+      },
+      {
+       "label": "Graph degree range",
+       "tex": "\\max_v\\deg(v)=n-1\\implies\\min_v\\deg(v)\\ge1"
+      },
+      {
+       "label": "Birthday pigeonhole",
+       "tex": "367>366\\implies\\exists\\,i\\ne j:\\ b_i=b_j"
+      }
+     ],
+     "subtopic": "pigeonhole-principle",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "generating-functions",
+   "title": "Generating functions",
+   "cards": [
+    {
+     "id": "discrete-mathematics.generating-functions-ordinary-generating-functions",
+     "title": "Ordinary generating functions",
+     "info": "The ordinary generating function of $(a_n)$ is $A(x)=\\sum_{n\\ge 0} a_nx^n$; it encodes the whole sequence as coefficients.",
+     "formulas": [
+      {
+       "label": "Ordinary generating function",
+       "tex": "A(x)=\\sum_{n\\ge 0} a_nx^n"
+      },
+      {
+       "label": "Constant sequence GF",
+       "tex": "\\sum_{n\\ge 0} 1\\cdot x^n=\\frac{1}{1-x}"
+      },
+      {
+       "label": "Sequence n GF",
+       "tex": "\\sum_{n\\ge 0} nx^n=\\frac{x}{(1-x)^2}"
+      },
+      {
+       "label": "Geometric GF",
+       "tex": "\\sum_{n\\ge 0} a^nx^n=\\frac{1}{1-ax}"
+      },
+      {
+       "label": "Shifted GF",
+       "tex": "\\sum_{n\\ge 0} a_{n+1}x^n=\\frac{A(x)-a_0}{x}"
+      }
+     ],
+     "subtopic": "generating-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.generating-functions-exponential-generating-functions",
+     "title": "Exponential generating functions",
+     "info": "The exponential generating function divides by $n!$; it is suited to labelled structures and permutations.",
+     "formulas": [
+      {
+       "label": "Exponential generating function",
+       "tex": "E(x)=\\sum_{n\\ge 0} \\frac{a_n}{n!}x^n"
+      },
+      {
+       "label": "Exponential of 1",
+       "tex": "\\sum_{n\\ge 0} \\frac{x^n}{n!}=e^{x}"
+      },
+      {
+       "label": "Exponential of n",
+       "tex": "\\sum_{n\\ge 0} \\frac{n}{n!}x^n=xe^{x}"
+      },
+      {
+       "label": "Exponential product",
+       "tex": "E_1(x)E_2(x)=\\sum_{n\\ge 0}\\left(\\sum_{k=0}^{n}\\binom{n}{k}a_kb_{n-k}\\right)\\frac{x^n}{n!}"
+      },
+      {
+       "label": "Exponential for permutations",
+       "tex": "\\sum_{n\\ge 0} n!\\frac{x^n}{n!}=\\frac{1}{1-x}"
+      }
+     ],
+     "subtopic": "generating-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.generating-functions-gf-pairs",
+     "title": "Generating function pairs",
+     "info": "Standard pairs let a recurrence or counting problem be solved by matching a known generating function.",
+     "formulas": [
+      {
+       "label": "Binomial GF",
+       "tex": "\\sum_{n\\ge 0}\\binom{n}{k}x^n=\\frac{x^k}{(1-x)^{k+1}}"
+      },
+      {
+       "label": "Fibonacci GF",
+       "tex": "\\sum_{n\\ge 0}F_nx^n=\\frac{x}{1-x-x^2}"
+      },
+      {
+       "label": "Catalan GF",
+       "tex": "\\sum_{n\\ge 0}C_nx^n=\\frac{1-\\sqrt{1-4x}}{2x}"
+      },
+      {
+       "label": "Negative binomial GF",
+       "tex": "\\frac{1}{(1-x)^{k+1}}=\\sum_{n\\ge 0}\\binom{n+k}{k}x^n"
+      },
+      {
+       "label": "Even GF",
+       "tex": "\\sum_{n\\ge 0}x^{2n}=\\frac{1}{1-x^2}"
+      }
+     ],
+     "subtopic": "generating-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.generating-functions-gf-recurrences",
+     "title": "Generating functions for recurrences",
+     "info": "Multiplying a recurrence by $x^n$ and summing turns it into an equation for $A(x)$; solving gives a closed form.",
+     "formulas": [
+      {
+       "label": "GF of a Fibonacci-type recurrence",
+       "tex": "a_n=a_{n-1}+a_{n-2}\\ (n\\ge2)\\implies A(x)=\\frac{a_0+(a_1-a_0)x}{1-x-x^{2}}"
+      },
+      {
+       "label": "GF of shifted sequence",
+       "tex": "\\sum_{n\\ge 1} a_{n-1}x^n=xA(x)"
+      },
+      {
+       "label": "GF of twice shifted",
+       "tex": "\\sum_{n\\ge 2} a_{n-2}x^n=x^2A(x)"
+      },
+      {
+       "label": "GF convolution",
+       "tex": "A(x)B(x)=\\sum_{n\\ge 0}\\left(\\sum_{k=0}^{n}a_kb_{n-k}\\right)x^n"
+      },
+      {
+       "label": "GF coefficient extraction",
+       "tex": "a_n=[x^n]A(x)"
+      }
+     ],
+     "subtopic": "generating-functions",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "graph-coloring",
+   "title": "Graph coloring",
+   "cards": [
+    {
+     "id": "discrete-mathematics.graph-coloring-chromatic-number",
+     "title": "Chromatic number",
+     "info": "A proper coloring assigns different colors to adjacent vertices; $\\chi(G)$ is the smallest number of colors needed.",
+     "formulas": [
+      {
+       "label": "Chromatic number definition",
+       "tex": "\\chi(G)=\\min\\{k:\\ \\exists\\,c:V\\to\\{1,\\dots,k\\},\\ c(u)\\ne c(v)\\ \\forall uv\\in E\\}"
+      },
+      {
+       "label": "Bipartite chromatic",
+       "tex": "G \\text{ bipartite} \\iff \\chi(G)\\le 2"
+      },
+      {
+       "label": "Complete graph chromatic",
+       "tex": "\\chi(K_n)=n"
+      },
+      {
+       "label": "Odd cycle chromatic",
+       "tex": "\\chi(C_{2k+1})=3"
+      },
+      {
+       "label": "Even cycle chromatic",
+       "tex": "\\chi(C_{2k})=2"
+      }
+     ],
+     "subtopic": "graph-coloring",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.graph-coloring-chromatic-bounds-brooks",
+     "title": "Chromatic bounds and Brooks theorem",
+     "info": "Here $\\Delta$ is the maximum degree and $\\omega$ is the size of the largest clique; both bound $\\chi$ from below and above.",
+     "formulas": [
+      {
+       "label": "Greedy bound",
+       "tex": "\\chi(G)\\le \\Delta+1"
+      },
+      {
+       "label": "Clique lower bound",
+       "tex": "\\chi(G)\\ge \\omega(G)"
+      },
+      {
+       "label": "Brooks theorem",
+       "tex": "G\\text{ connected},\\ G\\ne K_n,\\ G\\ne C_{2k+1}\\implies\\chi(G)\\le\\Delta"
+      },
+      {
+       "label": "Brooks complete exception",
+       "tex": "G=K_n \\implies \\chi(G)=\\Delta+1"
+      },
+      {
+       "label": "Brooks odd cycle exception",
+       "tex": "G=C_{2k+1} \\implies \\chi(G)=3"
+      }
+     ],
+     "subtopic": "graph-coloring",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.graph-coloring-chromatic-polynomial",
+     "title": "Chromatic polynomial",
+     "info": "The chromatic polynomial $P(G,k)$ counts proper colorings with $k$ colors; it is a polynomial in $k$.",
+     "formulas": [
+      {
+       "label": "Chromatic polynomial of tree",
+       "tex": "P(T_n,k)=k(k-1)^{n-1}"
+      },
+      {
+       "label": "Chromatic polynomial of complete graph",
+       "tex": "P(K_n,k)=k(k-1)\\cdots(k-n+1)"
+      },
+      {
+       "label": "Chromatic polynomial of cycle",
+       "tex": "P(C_n,k)=(k-1)^n+(-1)^n(k-1)"
+      },
+      {
+       "label": "Chromatic polynomial of empty graph",
+       "tex": "P(\\overline{K_n},k)=k^n"
+      },
+      {
+       "label": "Chromatic polynomial deletion-contraction",
+       "tex": "P(G,k)=P(G-e,k)-P(G/e,k)"
+      }
+     ],
+     "subtopic": "graph-coloring",
+     "formula_count": 5,
+     "example": {
+      "q": "How many $3$-colorings of a tree on $4$ vertices?",
+      "a": "$3\\cdot 2^{3}=24$."
+     }
+    },
+    {
+     "id": "discrete-mathematics.graph-coloring-edge-coloring-planar",
+     "title": "Edge coloring and planar coloring",
+     "info": "An edge coloring assigns different colors to edges sharing a vertex; $\\chi'(G)$ is the edge chromatic number.",
+     "formulas": [
+      {
+       "label": "Edge chromatic lower bound",
+       "tex": "\\chi'(G)\\ge \\Delta"
+      },
+      {
+       "label": "Vizing theorem",
+       "tex": "\\Delta\\le \\chi'(G)\\le \\Delta+1"
+      },
+      {
+       "label": "Bipartite edge coloring",
+       "tex": "G \\text{ bipartite} \\implies \\chi'(G)=\\Delta"
+      },
+      {
+       "label": "Four color theorem",
+       "tex": "G\\text{ planar}\\implies\\chi(G)\\le4"
+      },
+      {
+       "label": "Five color theorem",
+       "tex": "G\\text{ planar}\\implies\\chi(G)\\le5"
+      }
+     ],
+     "subtopic": "graph-coloring",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "binary-and-number-systems",
+   "title": "Binary and number systems",
+   "cards": [
+    {
+     "id": "discrete-mathematics.binary-and-number-systems-base-conversion",
+     "title": "Base conversion",
+     "info": "A number in base $b$ is $\\sum d_i b^i$ with digits $0\\le d_i<b$; conversion uses division for integers and multiplication for fractions.",
+     "formulas": [
+      {
+       "label": "Base b expansion",
+       "tex": "N=\\sum_{i=0}^{k} d_i b^i"
+      },
+      {
+       "label": "Binary expansion",
+       "tex": "N=\\sum_{i=0}^{k} d_i 2^i"
+      },
+      {
+       "label": "Base conversion division",
+       "tex": "N=qb+r,\\quad 0\\le r<b"
+      },
+      {
+       "label": "Decimal to binary",
+       "tex": "N=\\sum_{i} d_i2^i \\implies \\text{binary digits } d_i"
+      },
+      {
+       "label": "Hex digits",
+       "tex": "\\text{Hex } A=10,\\dots,F=15"
+      }
+     ],
+     "subtopic": "binary-and-number-systems",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.binary-and-number-systems-binary-arithmetic",
+     "title": "Binary arithmetic",
+     "info": "Binary addition uses $1+1=10_2$ with a carry; binary multiplication is repeated shifting and adding.",
+     "formulas": [
+      {
+       "label": "Binary addition carry",
+       "tex": "1_2+1_2=10_2"
+      },
+      {
+       "label": "Binary addition example",
+       "tex": "1011_2+110_2=10001_2"
+      },
+      {
+       "label": "Binary subtraction borrow",
+       "tex": "10_2-1_2=1_2"
+      },
+      {
+       "label": "Binary shift left",
+       "tex": "x\\ll 1 = 2x"
+      },
+      {
+       "label": "Binary shift right",
+       "tex": "x\\gg 1 = \\left\\lfloor \\frac{x}{2}\\right\\rfloor"
+      }
+     ],
+     "subtopic": "binary-and-number-systems",
+     "formula_count": 5
+    },
+    {
+     "id": "discrete-mathematics.binary-and-number-systems-twos-complement",
+     "title": "Two's complement",
+     "info": "In $n$-bit two's complement, negative $x$ is stored as $2^n+x$; the range is $-2^{n-1}$ to $2^{n-1}-1$. Here $b_{n-1}\\dots b_0$ are the stored bits.",
+     "formulas": [
+      {
+       "label": "Two's complement encoding",
+       "tex": "\\text{Encode}(-x)=2^n-x"
+      },
+      {
+       "label": "Two's complement range",
+       "tex": "-2^{n-1}\\le x\\le 2^{n-1}-1"
+      },
+      {
+       "label": "Two's complement negation",
+       "tex": "-x = \\bar{x}+1"
+      },
+      {
+       "label": "Two's complement example (8 bits)",
+       "tex": "-5\\mapsto2^{8}-5=251=11111011_2"
+      },
+      {
+       "label": "Signed value from bits",
+       "tex": "x=-b_{n-1}2^{n-1}+\\sum_{i=0}^{n-2}b_i2^{i}"
+      }
+     ],
+     "subtopic": "binary-and-number-systems",
+     "formula_count": 5,
+     "example": {
+      "q": "Encode $-3$ in $4$-bit two's complement.",
+      "a": "$16-3=13=1101_2$."
+     }
+    },
+    {
+     "id": "discrete-mathematics.binary-and-number-systems-binary-fractions-ieee",
+     "title": "Binary fractions and floating point",
+     "info": "A binary fraction is $\\sum b_i2^{-i}$; floating point stores a sign, exponent, and mantissa.",
+     "formulas": [
+      {
+       "label": "Binary fraction",
+       "tex": "0.b_1b_2\\cdots_2=\\sum_{i\\ge 1} b_i2^{-i}"
+      },
+      {
+       "label": "Binary fraction example",
+       "tex": "0.1_2=\\frac{1}{2}"
+      },
+      {
+       "label": "Binary fraction halves",
+       "tex": "0.11_2=\\frac{3}{4}"
+      },
+      {
+       "label": "Floating point form",
+       "tex": "x=(-1)^s\\cdot m\\cdot 2^{e}"
+      },
+      {
+       "label": "Bit count",
+       "tex": "\\operatorname{bits}(N)=\\lfloor\\log_2N\\rfloor+1,\\quad N\\ge1"
+      }
+     ],
+     "subtopic": "binary-and-number-systems",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

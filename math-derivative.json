@@ -1,0 +1,2750 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "derivative",
+  "title": "Derivative"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 18,
+  "cards": 89,
+  "formulas": 448
+ },
+ "subtopics": [
+  {
+   "id": "rules",
+   "title": "Rules",
+   "cards": [
+    {
+     "id": "derivative.r-def",
+     "title": "Definition",
+     "info": "$f$ is defined near $x$ (or $a$).",
+     "formulas": [
+      {
+       "label": "Limit definition",
+       "tex": "f'(x)=\\lim_{h\\to0}\\dfrac{f(x+h)-f(x)}{h}"
+      },
+      {
+       "label": "At a point",
+       "tex": "f'(a)=\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}"
+      },
+      {
+       "label": "Notation",
+       "tex": "f'(x)=y'=\\dfrac{dy}{dx}=\\dfrac{d}{dx}f(x)=Df(x)"
+      },
+      {
+       "label": "One-sided derivatives",
+       "tex": "f'_{\\pm}(a)=\\lim_{h\\to0^{\\pm}}\\dfrac{f(a+h)-f(a)}{h}"
+      },
+      {
+       "label": "Differentiable implies continuous",
+       "tex": "f'(a)\\text{ exists}\\Rightarrow f\\text{ is continuous at }a"
+      }
+     ],
+     "example": {
+      "q": "$f(x)=x^2$",
+      "a": "$\\dfrac{(x+h)^2-x^2}{h}=2x+h\\to2x$."
+     },
+     "subtopic": "rules",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.r-basic",
+     "title": "Basic rules",
+     "info": "$c$ is a constant; $f,g$ differentiable.",
+     "formulas": [
+      {
+       "label": "Constant",
+       "tex": "\\dfrac{d}{dx}c=0"
+      },
+      {
+       "label": "Identity",
+       "tex": "\\dfrac{d}{dx}x=1"
+      },
+      {
+       "label": "Constant multiple",
+       "tex": "(cf)'=c\\,f'"
+      },
+      {
+       "label": "Sum and difference",
+       "tex": "(f\\pm g)'=f'\\pm g'"
+      },
+      {
+       "label": "Power rule",
+       "tex": "\\dfrac{d}{dx}x^n=nx^{n-1}"
+      }
+     ],
+     "example": {
+      "q": "$\\dfrac{d}{dx}(5x^3-2x+7)$",
+      "a": "$15x^2-2$."
+     },
+     "subtopic": "rules",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.r-power",
+     "title": "Power rule variants",
+     "info": "Rewrite roots and reciprocals as powers.",
+     "formulas": [
+      {
+       "label": "Square root",
+       "tex": "(\\sqrt x)'=\\dfrac1{2\\sqrt x}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\left(\\dfrac1x\\right)'=-\\dfrac1{x^2}"
+      },
+      {
+       "label": "Negative power",
+       "tex": "\\left(\\dfrac1{x^n}\\right)'=-\\dfrac n{x^{n+1}}"
+      },
+      {
+       "label": "$n$-th root",
+       "tex": "(\\sqrt[n]{x})'=\\dfrac1n\\,x^{\\frac1n-1}"
+      },
+      {
+       "label": "Real exponent",
+       "tex": "(x^{a})'=a\\,x^{a-1}\\quad(x>0)"
+      }
+     ],
+     "subtopic": "rules",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.r-poly",
+     "title": "Linear combinations and shifts",
+     "info": "$a,b,k$ are constants.",
+     "formulas": [
+      {
+       "label": "Linear combination",
+       "tex": "(af+bg)'=af'+bg'"
+      },
+      {
+       "label": "Polynomial",
+       "tex": "(a_nx^n+\\cdots+a_1x+a_0)'=na_nx^{n-1}+\\cdots+a_1"
+      },
+      {
+       "label": "Shift",
+       "tex": "\\dfrac{d}{dx}f(x-a)=f'(x-a)"
+      },
+      {
+       "label": "Scaling",
+       "tex": "\\dfrac{d}{dx}f(kx)=k\\,f'(kx)"
+      },
+      {
+       "label": "Reflection",
+       "tex": "\\dfrac{d}{dx}f(-x)=-f'(-x)"
+      }
+     ],
+     "subtopic": "rules",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.r-nodiff",
+     "title": "Where derivatives fail",
+     "info": "Differentiable at $a$ means both one-sided limits exist and are equal.",
+     "formulas": [
+      {
+       "label": "Differentiable at $a$",
+       "tex": "f'_{-}(a)=f'_{+}(a)\\in\\mathbb R"
+      },
+      {
+       "label": "Corner or cusp",
+       "tex": "f'_{-}(a)\\ne f'_{+}(a)"
+      },
+      {
+       "label": "Vertical tangent",
+       "tex": "\\lim_{x\\to a}|f'(x)|=\\infty,\\quad f\\text{ continuous at }a"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "|x|'=\\dfrac{x}{|x|}\\quad(x\\ne0)"
+      },
+      {
+       "label": "Even and odd functions",
+       "tex": "f\\text{ even}\\Rightarrow f'\\text{ odd},\\qquad f\\text{ odd}\\Rightarrow f'\\text{ even}"
+      }
+     ],
+     "subtopic": "rules",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "common",
+   "title": "Common derivatives",
+   "cards": [
+    {
+     "id": "derivative.cd-alg",
+     "title": "Algebraic functions",
+     "info": "Valid where the expression is defined.",
+     "formulas": [
+      {
+       "label": "Constant",
+       "tex": "(c)'=0"
+      },
+      {
+       "label": "Power",
+       "tex": "(x^n)'=nx^{n-1}"
+      },
+      {
+       "label": "Square root",
+       "tex": "(\\sqrt x)'=\\dfrac1{2\\sqrt x}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "(1/x)'=-1/x^2"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "(|x|)'=\\dfrac{x}{|x|}=\\operatorname{sgn}x\\quad(x\\ne0)"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cd-expl",
+     "title": "Exponentials and logarithms",
+     "info": "$a>0$, $a\\ne1$.",
+     "formulas": [
+      {
+       "label": "Natural exponential",
+       "tex": "(e^x)'=e^x"
+      },
+      {
+       "label": "General exponential",
+       "tex": "(a^x)'=a^x\\ln a"
+      },
+      {
+       "label": "Natural log",
+       "tex": "(\\ln x)'=\\dfrac1x"
+      },
+      {
+       "label": "General log",
+       "tex": "(\\log_a x)'=\\dfrac1{x\\ln a}"
+      },
+      {
+       "label": "Log of absolute value",
+       "tex": "(\\ln|x|)'=\\dfrac1x\\quad(x\\ne0)"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cd-trig",
+     "title": "Trigonometric functions",
+     "info": "$x$ in radians.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "(\\sin x)'=\\cos x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "(\\cos x)'=-\\sin x"
+      },
+      {
+       "label": "Tangent",
+       "tex": "(\\tan x)'=\\sec^2x"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "(\\cot x)'=-\\csc^2x"
+      },
+      {
+       "label": "Secant",
+       "tex": "(\\sec x)'=\\sec x\\tan x"
+      },
+      {
+       "label": "Cosecant",
+       "tex": "(\\csc x)'=-\\csc x\\cot x"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.cd-inv",
+     "title": "Inverse trigonometric functions",
+     "info": "On the interior of each domain.",
+     "formulas": [
+      {
+       "label": "Arcsine",
+       "tex": "(\\arcsin x)'=\\dfrac1{\\sqrt{1-x^2}}"
+      },
+      {
+       "label": "Arccosine",
+       "tex": "(\\arccos x)'=-\\dfrac1{\\sqrt{1-x^2}}"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "(\\arctan x)'=\\dfrac1{1+x^2}"
+      },
+      {
+       "label": "Arccotangent",
+       "tex": "(\\operatorname{arccot}x)'=-\\dfrac1{1+x^2}"
+      },
+      {
+       "label": "Arcsecant",
+       "tex": "(\\operatorname{arcsec}x)'=\\dfrac1{|x|\\sqrt{x^2-1}}"
+      },
+      {
+       "label": "Arccosecant",
+       "tex": "(\\operatorname{arccsc}x)'=-\\dfrac1{|x|\\sqrt{x^2-1}}"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.cd-hyp",
+     "title": "Hyperbolic functions",
+     "info": "And their inverses.",
+     "formulas": [
+      {
+       "label": "Hyperbolic sine",
+       "tex": "(\\sinh x)'=\\cosh x"
+      },
+      {
+       "label": "Hyperbolic cosine",
+       "tex": "(\\cosh x)'=\\sinh x"
+      },
+      {
+       "label": "Hyperbolic tangent",
+       "tex": "(\\tanh x)'=\\operatorname{sech}^2x"
+      },
+      {
+       "label": "Hyperbolic cotangent",
+       "tex": "(\\coth x)'=-\\operatorname{csch}^2x"
+      },
+      {
+       "label": "Inverse sinh",
+       "tex": "(\\operatorname{arsinh}x)'=\\dfrac1{\\sqrt{x^2+1}}"
+      },
+      {
+       "label": "Inverse cosh",
+       "tex": "(\\operatorname{arcosh}x)'=\\dfrac1{\\sqrt{x^2-1}}\\quad(x>1)"
+      },
+      {
+       "label": "Inverse tanh",
+       "tex": "(\\operatorname{artanh}x)'=\\dfrac1{1-x^2}\\quad(|x|<1)"
+      }
+     ],
+     "subtopic": "common",
+     "formula_count": 7
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Applications",
+   "cards": [
+    {
+     "id": "derivative.ap-rate",
+     "title": "Rates of change",
+     "info": "$s(t)$ is position; $t$ is time.",
+     "formulas": [
+      {
+       "label": "Average rate",
+       "tex": "\\dfrac{f(b)-f(a)}{b-a}"
+      },
+      {
+       "label": "Instantaneous rate",
+       "tex": "f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}"
+      },
+      {
+       "label": "Velocity",
+       "tex": "v(t)=s'(t)"
+      },
+      {
+       "label": "Acceleration",
+       "tex": "a(t)=v'(t)=s''(t)"
+      },
+      {
+       "label": "Speed",
+       "tex": "\\text{speed}=|v(t)|"
+      },
+      {
+       "label": "Marginal cost",
+       "tex": "C'(x)\\approx C(x+1)-C(x)"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.ap-slope",
+     "title": "Tangent and normal",
+     "info": "At the point $(a,f(a))$ with $f'(a)\\ne0$.",
+     "formulas": [
+      {
+       "label": "Slope of tangent",
+       "tex": "m=f'(a)"
+      },
+      {
+       "label": "Tangent line",
+       "tex": "y-f(a)=f'(a)(x-a)"
+      },
+      {
+       "label": "Normal line",
+       "tex": "y-f(a)=-\\dfrac1{f'(a)}(x-a)"
+      },
+      {
+       "label": "Angle of inclination",
+       "tex": "\\tan\\varphi=f'(a)"
+      },
+      {
+       "label": "Angle between curves",
+       "tex": "\\tan\\theta=\\left|\\dfrac{m_2-m_1}{1+m_1m_2}\\right|"
+      }
+     ],
+     "example": {
+      "q": "$f(x)=x^2$ at $x=3$",
+      "a": "$y-9=6(x-3)$."
+     },
+     "subtopic": "apps",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.ap-extrema",
+     "title": "Monotonicity and extrema",
+     "info": "On an interval where $f$ is differentiable.",
+     "formulas": [
+      {
+       "label": "Increasing",
+       "tex": "f'(x)>0\\Rightarrow f\\text{ increasing}"
+      },
+      {
+       "label": "Decreasing",
+       "tex": "f'(x)<0\\Rightarrow f\\text{ decreasing}"
+      },
+      {
+       "label": "Critical point",
+       "tex": "f'(c)=0\\ \\text{ or }\\ f'(c)\\text{ does not exist}"
+      },
+      {
+       "label": "Fermat's theorem",
+       "tex": "f\\text{ has a local extremum at interior }c\\Rightarrow f'(c)=0"
+      },
+      {
+       "label": "Second derivative test",
+       "tex": "f'(c)=0,\\ f''(c)>0\\Rightarrow\\text{local min}"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.ap-motion",
+     "title": "Motion",
+     "info": "Position $s$, velocity $v$, acceleration $a$.",
+     "formulas": [
+      {
+       "label": "Chain form of acceleration",
+       "tex": "a=\\dfrac{dv}{dt}=v\\,\\dfrac{dv}{ds}"
+      },
+      {
+       "label": "Speeding up",
+       "tex": "v\\,a>0"
+      },
+      {
+       "label": "Slowing down",
+       "tex": "v\\,a<0"
+      },
+      {
+       "label": "Free fall position",
+       "tex": "s(t)=s_0+v_0t-\\tfrac12gt^2"
+      },
+      {
+       "label": "Free fall velocity",
+       "tex": "v(t)=v_0-gt"
+      },
+      {
+       "label": "Time of maximum height",
+       "tex": "t=\\dfrac{v_0}{g}"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.ap-econ",
+     "title": "Economics",
+     "info": "$x$ units; revenue $R$, cost $C$, profit $P=R-C$.",
+     "formulas": [
+      {
+       "label": "Marginal revenue",
+       "tex": "R'(x)"
+      },
+      {
+       "label": "Profit maximum",
+       "tex": "P'(x)=0\\iff R'(x)=C'(x)"
+      },
+      {
+       "label": "Average cost",
+       "tex": "\\bar C(x)=\\dfrac{C(x)}{x}"
+      },
+      {
+       "label": "Minimum average cost",
+       "tex": "\\bar C'(x)=0\\iff C'(x)=\\dfrac{C(x)}{x}"
+      },
+      {
+       "label": "Price elasticity",
+       "tex": "E=\\dfrac pq\\,\\dfrac{dq}{dp}"
+      }
+     ],
+     "subtopic": "apps",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "implicit",
+   "title": "Implicit differentiation",
+   "cards": [
+    {
+     "id": "derivative.im-method",
+     "title": "Method",
+     "info": "$y$ is an implicit function of $x$.",
+     "formulas": [
+      {
+       "label": "Formula for $F(x,y)=0$",
+       "tex": "\\dfrac{dy}{dx}=-\\dfrac{F_x}{F_y}\\quad(F_y\\ne0)"
+      },
+      {
+       "label": "Power of $y$",
+       "tex": "\\dfrac{d}{dx}y^n=ny^{n-1}\\,y'"
+      },
+      {
+       "label": "Function of $y$",
+       "tex": "\\dfrac{d}{dx}f(y)=f'(y)\\,y'"
+      },
+      {
+       "label": "Product",
+       "tex": "\\dfrac{d}{dx}(xy)=y+x\\,y'"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\dfrac{d}{dx}\\dfrac yx=\\dfrac{xy'-y}{x^2}"
+      }
+     ],
+     "example": {
+      "q": "$x^2+y^2=25$",
+      "a": "$2x+2yy'=0\\Rightarrow y'=-x/y$."
+     },
+     "subtopic": "implicit",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.im-second",
+     "title": "Second derivative",
+     "info": "Differentiate $y'$ again and substitute $y'$.",
+     "formulas": [
+      {
+       "label": "General formula",
+       "tex": "y''=-\\dfrac{F_{xx}+2F_{xy}y'+F_{yy}(y')^2}{F_y}"
+      },
+      {
+       "label": "Circle $x^2+y^2=r^2$",
+       "tex": "y''=-\\dfrac{r^2}{y^3}"
+      },
+      {
+       "label": "Hyperbola $xy=c$",
+       "tex": "y'=-\\dfrac yx,\\qquad y''=\\dfrac{2y}{x^2}"
+      },
+      {
+       "label": "Parametric form",
+       "tex": "\\dfrac{d^2y}{dx^2}=\\dfrac{x'y''-y'x''}{(x')^3}"
+      }
+     ],
+     "subtopic": "implicit",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.im-conics",
+     "title": "Conics",
+     "info": "Slopes of the standard conics.",
+     "formulas": [
+      {
+       "label": "Circle $x^2+y^2=r^2$",
+       "tex": "y'=-\\dfrac xy"
+      },
+      {
+       "label": "Ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$",
+       "tex": "y'=-\\dfrac{b^2x}{a^2y}"
+      },
+      {
+       "label": "Hyperbola $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$",
+       "tex": "y'=\\dfrac{b^2x}{a^2y}"
+      },
+      {
+       "label": "Parabola $y^2=2px$",
+       "tex": "y'=\\dfrac py"
+      },
+      {
+       "label": "Curve $x^n+y^n=c$",
+       "tex": "y'=-\\dfrac{x^{n-1}}{y^{n-1}}"
+      }
+     ],
+     "subtopic": "implicit",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.im-tangent",
+     "title": "Tangent lines",
+     "info": "Curve $F(x,y)=0$ at $(x_0,y_0)$.",
+     "formulas": [
+      {
+       "label": "Tangent line",
+       "tex": "F_x(x_0,y_0)(x-x_0)+F_y(x_0,y_0)(y-y_0)=0"
+      },
+      {
+       "label": "Normal line",
+       "tex": "\\dfrac{x-x_0}{F_x}=\\dfrac{y-y_0}{F_y}"
+      },
+      {
+       "label": "Horizontal tangent",
+       "tex": "F_x=0,\\ F_y\\ne0"
+      },
+      {
+       "label": "Vertical tangent",
+       "tex": "F_y=0,\\ F_x\\ne0"
+      }
+     ],
+     "subtopic": "implicit",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.im-param",
+     "title": "Parametric and polar curves",
+     "info": "$x=x(t)$, $y=y(t)$; or $r=r(\\theta)$.",
+     "formulas": [
+      {
+       "label": "Parametric slope",
+       "tex": "\\dfrac{dy}{dx}=\\dfrac{dy/dt}{dx/dt}\\quad(x'(t)\\ne0)"
+      },
+      {
+       "label": "Polar slope",
+       "tex": "\\dfrac{dy}{dx}=\\dfrac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}"
+      },
+      {
+       "label": "Polar coordinates",
+       "tex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta"
+      },
+      {
+       "label": "Arc length element",
+       "tex": "ds=\\sqrt{x'(t)^2+y'(t)^2}\\,dt"
+      }
+     ],
+     "subtopic": "implicit",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "higher",
+   "title": "Higher-order derivatives",
+   "cards": [
+    {
+     "id": "derivative.ho-notation",
+     "title": "Notation",
+     "info": "$n$-th derivative of $y=f(x)$.",
+     "formulas": [
+      {
+       "label": "Second derivative",
+       "tex": "f''(x)=\\dfrac{d^2y}{dx^2}"
+      },
+      {
+       "label": "$n$-th derivative",
+       "tex": "f^{(n)}(x)=\\dfrac{d^ny}{dx^n}=D^nf"
+      },
+      {
+       "label": "Recursive definition",
+       "tex": "f^{(n)}=\\big(f^{(n-1)}\\big)'"
+      },
+      {
+       "label": "Linearity",
+       "tex": "(af+bg)^{(n)}=af^{(n)}+bg^{(n)}"
+      },
+      {
+       "label": "Polynomial of degree $n$",
+       "tex": "\\dfrac{d^{n}}{dx^{n}}x^n=n!,\\qquad\\dfrac{d^{n+1}}{dx^{n+1}}x^n=0"
+      }
+     ],
+     "subtopic": "higher",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.ho-powers",
+     "title": "Powers and exponentials",
+     "info": "$n$-th derivatives.",
+     "formulas": [
+      {
+       "label": "Power ($n\\le m$)",
+       "tex": "(x^m)^{(n)}=\\dfrac{m!}{(m-n)!}\\,x^{m-n}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\left(\\dfrac1x\\right)^{(n)}=\\dfrac{(-1)^nn!}{x^{n+1}}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "(e^{ax})^{(n)}=a^ne^{ax}"
+      },
+      {
+       "label": "General exponential",
+       "tex": "(a^x)^{(n)}=a^x(\\ln a)^n"
+      },
+      {
+       "label": "Linear inside power",
+       "tex": "\\big((ax+b)^m\\big)^{(n)}=\\dfrac{m!}{(m-n)!}a^n(ax+b)^{m-n}"
+      }
+     ],
+     "subtopic": "higher",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.ho-logtrig",
+     "title": "Logarithm and trigonometry",
+     "info": "$n$-th derivatives.",
+     "formulas": [
+      {
+       "label": "Natural log",
+       "tex": "(\\ln x)^{(n)}=\\dfrac{(-1)^{n-1}(n-1)!}{x^n}"
+      },
+      {
+       "label": "Log of linear",
+       "tex": "\\big(\\ln(ax+b)\\big)^{(n)}=\\dfrac{(-1)^{n-1}(n-1)!\\,a^n}{(ax+b)^n}"
+      },
+      {
+       "label": "Sine",
+       "tex": "(\\sin ax)^{(n)}=a^n\\sin\\!\\left(ax+\\dfrac{n\\pi}2\\right)"
+      },
+      {
+       "label": "Cosine",
+       "tex": "(\\cos ax)^{(n)}=a^n\\cos\\!\\left(ax+\\dfrac{n\\pi}2\\right)"
+      },
+      {
+       "label": "Exponential times sine",
+       "tex": "(e^{ax}\\sin bx)^{(n)}=(a^2+b^2)^{n/2}e^{ax}\\sin(bx+n\\varphi),\\ \\tan\\varphi=\\dfrac ba"
+      }
+     ],
+     "subtopic": "higher",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.ho-leibniz",
+     "title": "Leibniz rule",
+     "info": "For products of $n$-times differentiable functions.",
+     "formulas": [
+      {
+       "label": "General formula",
+       "tex": "(fg)^{(n)}=\\sum_{k=0}^{n}\\binom nk f^{(k)}g^{(n-k)}"
+      },
+      {
+       "label": "Second",
+       "tex": "(fg)''=f''g+2f'g'+fg''"
+      },
+      {
+       "label": "Third",
+       "tex": "(fg)'''=f'''g+3f''g'+3f'g''+fg'''"
+      },
+      {
+       "label": "Product with polynomial",
+       "tex": "(x^2f)''=x^2f''+4xf'+2f"
+      }
+     ],
+     "subtopic": "higher",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.ho-chain",
+     "title": "Chain and inverse",
+     "info": "Second and third derivatives of compositions.",
+     "formulas": [
+      {
+       "label": "Chain, second",
+       "tex": "(f\\circ g)''=f''(g)\\,(g')^2+f'(g)\\,g''"
+      },
+      {
+       "label": "Chain, third",
+       "tex": "(f\\circ g)'''=f'''(g)(g')^3+3f''(g)g'g''+f'(g)g'''"
+      },
+      {
+       "label": "Inverse function",
+       "tex": "(f^{-1})''(y)=-\\dfrac{f''(x)}{f'(x)^3}\\quad(y=f(x))"
+      },
+      {
+       "label": "Parametric",
+       "tex": "\\dfrac{d^2y}{dx^2}=\\dfrac{x'y''-y'x''}{(x')^3}"
+      }
+     ],
+     "subtopic": "higher",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "related",
+   "title": "Related rates",
+   "cards": [
+    {
+     "id": "derivative.rr-method",
+     "title": "Method",
+     "info": "Quantities depend on time $t$.",
+     "formulas": [
+      {
+       "label": "Chain rule in time",
+       "tex": "\\dfrac{d}{dt}f(x)=f'(x)\\,\\dfrac{dx}{dt}"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "\\dfrac{d}{dt}(x^2+y^2)=2x\\dot x+2y\\dot y"
+      },
+      {
+       "label": "Product",
+       "tex": "\\dfrac{d}{dt}(xy)=\\dot x\\,y+x\\,\\dot y"
+      },
+      {
+       "label": "Right triangle",
+       "tex": "x^2+y^2=z^2\\Rightarrow x\\dot x+y\\dot y=z\\dot z"
+      },
+      {
+       "label": "Similar triangles",
+       "tex": "\\dfrac yx=k\\Rightarrow\\dot y=k\\,\\dot x"
+      }
+     ],
+     "subtopic": "related",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.rr-geom",
+     "title": "Geometric quantities",
+     "info": "$r$ radius, $h$ height, $s$ side.",
+     "formulas": [
+      {
+       "label": "Circle area",
+       "tex": "\\dfrac{dA}{dt}=2\\pi r\\,\\dfrac{dr}{dt}"
+      },
+      {
+       "label": "Sphere volume",
+       "tex": "\\dfrac{dV}{dt}=4\\pi r^2\\,\\dfrac{dr}{dt}"
+      },
+      {
+       "label": "Sphere surface",
+       "tex": "\\dfrac{dS}{dt}=8\\pi r\\,\\dfrac{dr}{dt}"
+      },
+      {
+       "label": "Cube volume",
+       "tex": "\\dfrac{dV}{dt}=3s^2\\,\\dfrac{ds}{dt}"
+      },
+      {
+       "label": "Cylinder volume",
+       "tex": "\\dfrac{dV}{dt}=\\pi\\left(2rh\\,\\dfrac{dr}{dt}+r^2\\dfrac{dh}{dt}\\right)"
+      },
+      {
+       "label": "Cone volume",
+       "tex": "\\dfrac{dV}{dt}=\\dfrac\\pi3\\left(2rh\\,\\dfrac{dr}{dt}+r^2\\dfrac{dh}{dt}\\right)"
+      },
+      {
+       "label": "Rectangle area",
+       "tex": "\\dfrac{dA}{dt}=\\dot x\\,y+x\\,\\dot y"
+      }
+     ],
+     "subtopic": "related",
+     "formula_count": 7
+    },
+    {
+     "id": "derivative.rr-dist",
+     "title": "Distances and ladders",
+     "info": "Two moving points or a sliding ladder.",
+     "formulas": [
+      {
+       "label": "Ladder length $L$",
+       "tex": "\\dfrac{dy}{dt}=-\\dfrac xy\\,\\dfrac{dx}{dt}"
+      },
+      {
+       "label": "Distance between points",
+       "tex": "\\dot z=\\dfrac{x\\dot x+y\\dot y}{z},\\quad z=\\sqrt{x^2+y^2}"
+      },
+      {
+       "label": "Tangent relation",
+       "tex": "\\tan\\theta=\\dfrac yx\\Rightarrow\\sec^2\\theta\\,\\dot\\theta=\\dfrac{x\\dot y-y\\dot x}{x^2}"
+      },
+      {
+       "label": "Angular rate",
+       "tex": "\\dot\\theta=\\dfrac{x\\dot y-y\\dot x}{x^2+y^2},\\quad\\theta=\\arctan\\dfrac yx"
+      }
+     ],
+     "subtopic": "related",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.rr-phys",
+     "title": "Physics",
+     "info": "Gas, optics and circuits.",
+     "formulas": [
+      {
+       "label": "Boyle's law $pV=k$",
+       "tex": "\\dot pV+p\\dot V=0"
+      },
+      {
+       "label": "Ideal gas",
+       "tex": "\\dot pV+p\\dot V=nR\\dot T"
+      },
+      {
+       "label": "Lens equation",
+       "tex": "\\dfrac1f=\\dfrac1u+\\dfrac1v\\Rightarrow\\dot v=-\\dfrac{v^2}{u^2}\\dot u"
+      },
+      {
+       "label": "Parallel resistors",
+       "tex": "\\dfrac{\\dot R}{R^2}=\\dfrac{\\dot R_1}{R_1^2}+\\dfrac{\\dot R_2}{R_2^2}"
+      },
+      {
+       "label": "Circular motion",
+       "tex": "v=r\\omega,\\quad\\omega=\\dfrac{d\\theta}{dt}"
+      }
+     ],
+     "subtopic": "related",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "opt",
+   "title": "Optimization",
+   "cards": [
+    {
+     "id": "derivative.op-steps",
+     "title": "Procedure",
+     "info": "Maximize or minimize $f$ on an interval.",
+     "formulas": [
+      {
+       "label": "Critical numbers",
+       "tex": "f'(x)=0\\ \\text{ or }\\ f'(x)\\text{ undefined}"
+      },
+      {
+       "label": "Closed interval method",
+       "tex": "\\max/\\min\\text{ of }f\\text{ on }[a,b]\\in\\{f(a),f(b),f(c_i)\\}"
+      },
+      {
+       "label": "First derivative test",
+       "tex": "f'\\text{ changes }+\\to-\\Rightarrow\\max,\\quad-\\to+\\Rightarrow\\min"
+      },
+      {
+       "label": "Second derivative test",
+       "tex": "f'(c)=0,\\ f''(c)<0\\Rightarrow\\text{local max}"
+      },
+      {
+       "label": "One critical point",
+       "tex": "\\text{unique local max on an interval}\\Rightarrow\\text{absolute max}"
+      }
+     ],
+     "subtopic": "opt",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.op-geom",
+     "title": "Classic shape problems",
+     "info": "Standard results.",
+     "formulas": [
+      {
+       "label": "Rectangle with perimeter $P$",
+       "tex": "A_{\\max}=\\dfrac{P^2}{16}\\ \\text{(a square)}"
+      },
+      {
+       "label": "Rectangle with area $A$",
+       "tex": "P_{\\min}=4\\sqrt A\\ \\text{(a square)}"
+      },
+      {
+       "label": "Open box from square sheet of side $a$",
+       "tex": "x=\\dfrac a6,\\quad V_{\\max}=\\dfrac{2a^3}{27}"
+      },
+      {
+       "label": "Closed cylinder of volume $V$, minimal surface",
+       "tex": "h=2r,\\quad r=\\sqrt[3]{\\dfrac V{2\\pi}}"
+      },
+      {
+       "label": "Cylinder in sphere of radius $R$",
+       "tex": "h=\\dfrac{2R}{\\sqrt3}"
+      },
+      {
+       "label": "Cone in sphere of radius $R$",
+       "tex": "h=\\dfrac{4R}3"
+      }
+     ],
+     "subtopic": "opt",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.op-curve",
+     "title": "Inscribed figures and distances",
+     "info": "Constraints on curves.",
+     "formulas": [
+      {
+       "label": "Rectangle in semicircle of radius $R$",
+       "tex": "A_{\\max}=R^2"
+      },
+      {
+       "label": "Rectangle in ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$",
+       "tex": "A_{\\max}=2ab"
+      },
+      {
+       "label": "Closest point on a curve",
+       "tex": "\\dfrac{d}{dx}\\left[(x-x_0)^2+(f(x)-y_0)^2\\right]=0"
+      },
+      {
+       "label": "Point to line",
+       "tex": "d=\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}"
+      },
+      {
+       "label": "Sum with fixed product",
+       "tex": "x+\\dfrac1x\\ge2\\quad(x>0)"
+      }
+     ],
+     "subtopic": "opt",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.op-econ",
+     "title": "Economics",
+     "info": "Profit $P=R-C$.",
+     "formulas": [
+      {
+       "label": "Profit maximum",
+       "tex": "R'(x)=C'(x)"
+      },
+      {
+       "label": "Second-order condition",
+       "tex": "P''(x)<0\\iff R''(x)<C''(x)"
+      },
+      {
+       "label": "Revenue from demand $p(x)$",
+       "tex": "R'(x)=p+x\\,p'(x)"
+      },
+      {
+       "label": "Marginal revenue and elasticity",
+       "tex": "R'(q)=p\\left(1+\\dfrac1E\\right)"
+      },
+      {
+       "label": "Minimum average cost",
+       "tex": "C'(x)=\\dfrac{C(x)}x"
+      }
+     ],
+     "subtopic": "opt",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.op-phys",
+     "title": "Classic principles",
+     "info": "Fermat's principle and corner problems.",
+     "formulas": [
+      {
+       "label": "Snell's law",
+       "tex": "\\dfrac{\\sin\\theta_1}{v_1}=\\dfrac{\\sin\\theta_2}{v_2}"
+      },
+      {
+       "label": "Law of reflection",
+       "tex": "\\theta_{\\text{in}}=\\theta_{\\text{out}}"
+      },
+      {
+       "label": "Ladder around a corner",
+       "tex": "L_{\\min}=\\left(a^{2/3}+b^{2/3}\\right)^{3/2}"
+      },
+      {
+       "label": "Lagrange multipliers",
+       "tex": "\\nabla f=\\lambda\\,\\nabla g,\\quad g(x,y)=0"
+      }
+     ],
+     "subtopic": "opt",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "chain-pq",
+   "title": "Chain, product and quotient rules",
+   "cards": [
+    {
+     "id": "derivative.cp-product",
+     "title": "Product rule",
+     "info": "$f,g,h$ differentiable.",
+     "formulas": [
+      {
+       "label": "Two factors",
+       "tex": "(fg)'=f'g+fg'"
+      },
+      {
+       "label": "Three factors",
+       "tex": "(fgh)'=f'gh+fg'h+fgh'"
+      },
+      {
+       "label": "$n$ factors",
+       "tex": "(f_1\\cdots f_n)'=f_1\\cdots f_n\\sum_{i=1}^{n}\\dfrac{f_i'}{f_i}"
+      },
+      {
+       "label": "Mnemonic",
+       "tex": "(\\text{first})'\\cdot\\text{second}+\\text{first}\\cdot(\\text{second})'"
+      }
+     ],
+     "example": {
+      "q": "$(x^2\\sin x)'$",
+      "a": "$2x\\sin x+x^2\\cos x$."
+     },
+     "subtopic": "chain-pq",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.cp-quotient",
+     "title": "Quotient rule",
+     "info": "$g(x)\\ne0$.",
+     "formulas": [
+      {
+       "label": "Quotient",
+       "tex": "\\left(\\dfrac fg\\right)'=\\dfrac{f'g-fg'}{g^2}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\left(\\dfrac1g\\right)'=-\\dfrac{g'}{g^2}"
+      },
+      {
+       "label": "Constant denominator",
+       "tex": "\\left(\\dfrac fc\\right)'=\\dfrac{f'}c"
+      },
+      {
+       "label": "Three-function form",
+       "tex": "\\left(\\dfrac{fg}h\\right)'=\\dfrac{(f'g+fg')h-fgh'}{h^2}"
+      }
+     ],
+     "example": {
+      "q": "$\\left(\\dfrac x{x+1}\\right)'$",
+      "a": "$\\dfrac{(x+1)-x}{(x+1)^2}=\\dfrac1{(x+1)^2}$."
+     },
+     "subtopic": "chain-pq",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.cp-chain",
+     "title": "Chain rule",
+     "info": "$y=f(u)$, $u=g(x)$.",
+     "formulas": [
+      {
+       "label": "Composition",
+       "tex": "\\big(f(g(x))\\big)'=f'(g(x))\\,g'(x)"
+      },
+      {
+       "label": "Leibniz form",
+       "tex": "\\dfrac{dy}{dx}=\\dfrac{dy}{du}\\cdot\\dfrac{du}{dx}"
+      },
+      {
+       "label": "Three-fold",
+       "tex": "\\big(f(g(h(x)))\\big)'=f'(g(h))\\,g'(h)\\,h'"
+      },
+      {
+       "label": "Power of a function",
+       "tex": "\\big(f^n\\big)'=nf^{n-1}f'"
+      },
+      {
+       "label": "Square root",
+       "tex": "(\\sqrt f)'=\\dfrac{f'}{2\\sqrt f}"
+      }
+     ],
+     "example": {
+      "q": "$\\dfrac{d}{dx}(3x+1)^5$",
+      "a": "$5(3x+1)^4\\cdot3=15(3x+1)^4$."
+     },
+     "subtopic": "chain-pq",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cp-examples",
+     "title": "Common composite forms",
+     "info": "$a,b$ constants.",
+     "formulas": [
+      {
+       "label": "Linear inside",
+       "tex": "\\big((ax+b)^n\\big)'=na(ax+b)^{n-1}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "(e^{f})'=f'e^{f}"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "(\\ln f)'=\\dfrac{f'}{f}"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\big(\\sin(ax+b)\\big)'=a\\cos(ax+b)"
+      },
+      {
+       "label": "Root of quadratic",
+       "tex": "\\left(\\sqrt{x^2+a^2}\\right)'=\\dfrac x{\\sqrt{x^2+a^2}}"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\left(\\arctan\\dfrac xa\\right)'=\\dfrac a{a^2+x^2}"
+      }
+     ],
+     "subtopic": "chain-pq",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.cp-general",
+     "title": "Variable exponent",
+     "info": "$f>0$.",
+     "formulas": [
+      {
+       "label": "General power",
+       "tex": "(f^g)'=f^g\\left(g'\\ln f+g\\,\\dfrac{f'}f\\right)"
+      },
+      {
+       "label": "Special case",
+       "tex": "(x^x)'=x^x(\\ln x+1)"
+      },
+      {
+       "label": "Exponential base",
+       "tex": "(a^f)'=a^f\\ln a\\;f'"
+      },
+      {
+       "label": "Root with variable index",
+       "tex": "\\left(x^{1/x}\\right)'=x^{1/x}\\,\\dfrac{1-\\ln x}{x^2}"
+      }
+     ],
+     "subtopic": "chain-pq",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "sketch",
+   "title": "Curve sketching",
+   "cards": [
+    {
+     "id": "derivative.cs-steps",
+     "title": "Checklist",
+     "info": "Order of work for graphing $y=f(x)$.",
+     "formulas": [
+      {
+       "label": "Domain and intercepts",
+       "tex": "x\\in D(f),\\quad f(0),\\quad f(x)=0"
+      },
+      {
+       "label": "Even function",
+       "tex": "f(-x)=f(x)\\ \\text{(symmetric about the }y\\text{-axis)}"
+      },
+      {
+       "label": "Odd function",
+       "tex": "f(-x)=-f(x)\\ \\text{(symmetric about the origin)}"
+      },
+      {
+       "label": "Periodic function",
+       "tex": "f(x+T)=f(x)"
+      },
+      {
+       "label": "Derivative tables",
+       "tex": "f'(x),\\ f''(x)\\ \\text{signs and zeros}"
+      }
+     ],
+     "subtopic": "sketch",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cs-asym",
+     "title": "Asymptotes",
+     "info": "Vertical, horizontal and slant.",
+     "formulas": [
+      {
+       "label": "Vertical",
+       "tex": "\\lim_{x\\to a^{\\pm}}f(x)=\\pm\\infty\\Rightarrow x=a"
+      },
+      {
+       "label": "Horizontal",
+       "tex": "\\lim_{x\\to\\pm\\infty}f(x)=L\\Rightarrow y=L"
+      },
+      {
+       "label": "Slant slope",
+       "tex": "m=\\lim_{x\\to\\pm\\infty}\\dfrac{f(x)}x"
+      },
+      {
+       "label": "Slant intercept",
+       "tex": "b=\\lim_{x\\to\\pm\\infty}\\big(f(x)-mx\\big)"
+      },
+      {
+       "label": "Rational function",
+       "tex": "\\deg p<\\deg q\\Rightarrow y=0;\\quad\\deg p=\\deg q+1\\Rightarrow\\text{slant}"
+      }
+     ],
+     "subtopic": "sketch",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cs-mono",
+     "title": "Increase, decrease and extrema",
+     "info": "Use the sign of $f'$.",
+     "formulas": [
+      {
+       "label": "Increasing",
+       "tex": "f'>0\\text{ on }I\\Rightarrow f\\uparrow"
+      },
+      {
+       "label": "Decreasing",
+       "tex": "f'<0\\text{ on }I\\Rightarrow f\\downarrow"
+      },
+      {
+       "label": "Local maximum",
+       "tex": "f'\\text{ changes }+\\to-\\text{ at }c"
+      },
+      {
+       "label": "Local minimum",
+       "tex": "f'\\text{ changes }-\\to+\\text{ at }c"
+      },
+      {
+       "label": "No extremum",
+       "tex": "f'\\text{ keeps its sign at }c"
+      }
+     ],
+     "subtopic": "sketch",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cs-second",
+     "title": "Higher-order tests",
+     "info": "Suppose $f'(c)=0$.",
+     "formulas": [
+      {
+       "label": "Local minimum",
+       "tex": "f''(c)>0"
+      },
+      {
+       "label": "Local maximum",
+       "tex": "f''(c)<0"
+      },
+      {
+       "label": "Inconclusive",
+       "tex": "f''(c)=0"
+      },
+      {
+       "label": "First nonzero derivative",
+       "tex": "f^{(n)}(c)\\ne0:\\ n\\text{ even}\\Rightarrow\\text{extremum},\\ n\\text{ odd}\\Rightarrow\\text{inflection}"
+      }
+     ],
+     "subtopic": "sketch",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "mvt",
+   "title": "Mean value theorem",
+   "cards": [
+    {
+     "id": "derivative.mv-rolle",
+     "title": "Rolle's theorem",
+     "info": "$f$ continuous on $[a,b]$, differentiable on $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Statement",
+       "tex": "f(a)=f(b)\\Rightarrow\\exists\\,c\\in(a,b):\\ f'(c)=0"
+      },
+      {
+       "label": "Zeros of derivative",
+       "tex": "f\\text{ has }n\\text{ zeros}\\Rightarrow f'\\text{ has }\\ge n-1\\text{ zeros between them}"
+      },
+      {
+       "label": "Geometric meaning",
+       "tex": "\\text{horizontal tangent at some }c\\in(a,b)"
+      }
+     ],
+     "subtopic": "mvt",
+     "formula_count": 3
+    },
+    {
+     "id": "derivative.mv-lagrange",
+     "title": "Lagrange mean value theorem",
+     "info": "Same hypotheses as Rolle without $f(a)=f(b)$.",
+     "formulas": [
+      {
+       "label": "Statement",
+       "tex": "f(b)-f(a)=f'(c)(b-a),\\quad c\\in(a,b)"
+      },
+      {
+       "label": "Slope form",
+       "tex": "f'(c)=\\dfrac{f(b)-f(a)}{b-a}"
+      },
+      {
+       "label": "Increment form",
+       "tex": "f(a+h)=f(a)+h\\,f'(a+\\theta h),\\quad0<\\theta<1"
+      },
+      {
+       "label": "Geometric meaning",
+       "tex": "\\text{tangent parallel to the secant through }(a,f(a)),(b,f(b))"
+      }
+     ],
+     "subtopic": "mvt",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.mv-cauchy",
+     "title": "Cauchy theorem and L'Hôpital",
+     "info": "$f,g$ continuous on $[a,b]$, differentiable on $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Cauchy MVT",
+       "tex": "\\big(f(b)-f(a)\\big)g'(c)=\\big(g(b)-g(a)\\big)f'(c)"
+      },
+      {
+       "label": "Ratio form",
+       "tex": "\\dfrac{f'(c)}{g'(c)}=\\dfrac{f(b)-f(a)}{g(b)-g(a)}\\quad(g'\\ne0)"
+      },
+      {
+       "label": "Case $g(x)=x$",
+       "tex": "\\text{Lagrange mean value theorem}"
+      },
+      {
+       "label": "L'Hôpital rule",
+       "tex": "\\lim\\dfrac{f}{g}=\\lim\\dfrac{f'}{g'}\\quad(\\tfrac00\\text{ or }\\tfrac\\infty\\infty)"
+      }
+     ],
+     "subtopic": "mvt",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.mv-cons",
+     "title": "Consequences",
+     "info": "On an interval $I$.",
+     "formulas": [
+      {
+       "label": "Zero derivative",
+       "tex": "f'=0\\text{ on }I\\Rightarrow f\\text{ is constant}"
+      },
+      {
+       "label": "Equal derivatives",
+       "tex": "f'=g'\\text{ on }I\\Rightarrow f-g\\text{ is constant}"
+      },
+      {
+       "label": "Positive derivative",
+       "tex": "f'>0\\text{ on }I\\Rightarrow f\\text{ strictly increasing}"
+      },
+      {
+       "label": "Lipschitz bound",
+       "tex": "|f'|\\le M\\Rightarrow|f(x)-f(y)|\\le M|x-y|"
+      }
+     ],
+     "subtopic": "mvt",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.mv-ineq",
+     "title": "Inequalities from MVT",
+     "info": "Standard consequences.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "|\\sin a-\\sin b|\\le|a-b|"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "|\\arctan a-\\arctan b|\\le|a-b|"
+      },
+      {
+       "label": "Exponential",
+       "tex": "e^x\\ge1+x"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\ln x\\le x-1\\quad(x>0)"
+      },
+      {
+       "label": "Logarithm between",
+       "tex": "\\dfrac1{x+1}<\\ln\\!\\left(1+\\dfrac1x\\right)<\\dfrac1x\\quad(x>0)"
+      },
+      {
+       "label": "Bernoulli",
+       "tex": "(1+x)^n\\ge1+nx\\quad(x\\ge-1,\\ n\\ge1)"
+      }
+     ],
+     "subtopic": "mvt",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "diff",
+   "title": "Differentials",
+   "cards": [
+    {
+     "id": "derivative.df-def",
+     "title": "Definition",
+     "info": "$y=f(x)$.",
+     "formulas": [
+      {
+       "label": "Differential",
+       "tex": "dy=f'(x)\\,dx"
+      },
+      {
+       "label": "Increment",
+       "tex": "\\Delta y=f(x+\\Delta x)-f(x)"
+      },
+      {
+       "label": "Differential of $x$",
+       "tex": "dx=\\Delta x"
+      },
+      {
+       "label": "Approximation",
+       "tex": "\\Delta y\\approx dy"
+      },
+      {
+       "label": "Quotient of differentials",
+       "tex": "\\dfrac{dy}{dx}=f'(x)"
+      }
+     ],
+     "subtopic": "diff",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.df-rules",
+     "title": "Rules",
+     "info": "$u,v$ differentiable functions; $c$ a constant.",
+     "formulas": [
+      {
+       "label": "Constant",
+       "tex": "dc=0"
+      },
+      {
+       "label": "Sum",
+       "tex": "d(u\\pm v)=du\\pm dv"
+      },
+      {
+       "label": "Product",
+       "tex": "d(uv)=u\\,dv+v\\,du"
+      },
+      {
+       "label": "Quotient",
+       "tex": "d\\!\\left(\\dfrac uv\\right)=\\dfrac{v\\,du-u\\,dv}{v^2}"
+      },
+      {
+       "label": "Power",
+       "tex": "d(u^n)=nu^{n-1}\\,du"
+      },
+      {
+       "label": "Composite",
+       "tex": "d\\big(f(u)\\big)=f'(u)\\,du"
+      }
+     ],
+     "subtopic": "diff",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.df-error",
+     "title": "Error propagation",
+     "info": "Measured value $x$ with error $\\Delta x$.",
+     "formulas": [
+      {
+       "label": "Absolute error",
+       "tex": "|\\Delta f|\\approx|f'(x)|\\,|\\Delta x|"
+      },
+      {
+       "label": "Relative error",
+       "tex": "\\left|\\dfrac{\\Delta f}f\\right|\\approx\\left|\\dfrac{f'(x)}{f(x)}\\right||\\Delta x|"
+      },
+      {
+       "label": "Percentage error",
+       "tex": "100\\cdot\\left|\\dfrac{\\Delta f}f\\right|\\%"
+      },
+      {
+       "label": "Power",
+       "tex": "\\dfrac{\\Delta(x^n)}{x^n}\\approx n\\,\\dfrac{\\Delta x}x"
+      },
+      {
+       "label": "Product and quotient",
+       "tex": "\\dfrac{\\Delta(xy)}{xy}\\approx\\dfrac{\\Delta x}x+\\dfrac{\\Delta y}y"
+      },
+      {
+       "label": "Two variables",
+       "tex": "df=f_x\\,dx+f_y\\,dy"
+      }
+     ],
+     "subtopic": "diff",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.df-geom",
+     "title": "Geometric differentials",
+     "info": "Small changes in size.",
+     "formulas": [
+      {
+       "label": "Circle area",
+       "tex": "dA=2\\pi r\\,dr"
+      },
+      {
+       "label": "Sphere volume",
+       "tex": "dV=4\\pi r^2\\,dr"
+      },
+      {
+       "label": "Sphere surface",
+       "tex": "dS=8\\pi r\\,dr"
+      },
+      {
+       "label": "Cube volume",
+       "tex": "dV=3s^2\\,ds"
+      },
+      {
+       "label": "Cylinder volume",
+       "tex": "dV=2\\pi rh\\,dr+\\pi r^2\\,dh"
+      }
+     ],
+     "subtopic": "diff",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "dtrig",
+   "title": "Derivative of trig functions",
+   "cards": [
+    {
+     "id": "derivative.dt-basic",
+     "title": "Basic formulas",
+     "info": "$x$ in radians.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "(\\sin x)'=\\cos x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "(\\cos x)'=-\\sin x"
+      },
+      {
+       "label": "Tangent",
+       "tex": "(\\tan x)'=\\sec^2x=1+\\tan^2x"
+      },
+      {
+       "label": "Cotangent",
+       "tex": "(\\cot x)'=-\\csc^2x"
+      },
+      {
+       "label": "Secant",
+       "tex": "(\\sec x)'=\\sec x\\tan x"
+      },
+      {
+       "label": "Cosecant",
+       "tex": "(\\csc x)'=-\\csc x\\cot x"
+      }
+     ],
+     "subtopic": "dtrig",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.dt-chain",
+     "title": "Chain rule and powers",
+     "info": "$u=u(x)$.",
+     "formulas": [
+      {
+       "label": "Sine of $u$",
+       "tex": "(\\sin u)'=u'\\cos u"
+      },
+      {
+       "label": "Cosine of $u$",
+       "tex": "(\\cos u)'=-u'\\sin u"
+      },
+      {
+       "label": "Tangent of $u$",
+       "tex": "(\\tan u)'=u'\\sec^2u"
+      },
+      {
+       "label": "Linear argument",
+       "tex": "\\big(\\sin(ax+b)\\big)'=a\\cos(ax+b)"
+      },
+      {
+       "label": "Power of sine",
+       "tex": "(\\sin^nx)'=n\\sin^{n-1}x\\cos x"
+      },
+      {
+       "label": "Power of cosine",
+       "tex": "(\\cos^nx)'=-n\\cos^{n-1}x\\sin x"
+      },
+      {
+       "label": "Squares",
+       "tex": "(\\sin^2x)'=\\sin2x,\\qquad(\\cos^2x)'=-\\sin2x"
+      }
+     ],
+     "subtopic": "dtrig",
+     "formula_count": 7
+    },
+    {
+     "id": "derivative.dt-comb",
+     "title": "Products and quotients",
+     "info": "Common combinations.",
+     "formulas": [
+      {
+       "label": "Product $x\\sin x$",
+       "tex": "(x\\sin x)'=\\sin x+x\\cos x"
+      },
+      {
+       "label": "$\\sin x\\cos x$",
+       "tex": "(\\sin x\\cos x)'=\\cos2x"
+      },
+      {
+       "label": "Ratio $\\frac{\\sin x}x$",
+       "tex": "\\left(\\dfrac{\\sin x}x\\right)'=\\dfrac{x\\cos x-\\sin x}{x^2}"
+      },
+      {
+       "label": "Ratio $\\tan x$",
+       "tex": "\\left(\\dfrac{\\sin x}{\\cos x}\\right)'=\\sec^2x"
+      }
+     ],
+     "subtopic": "dtrig",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.dt-log",
+     "title": "Logarithms of trig functions",
+     "info": "Where defined.",
+     "formulas": [
+      {
+       "label": "$\\ln|\\sin x|$",
+       "tex": "(\\ln|\\sin x|)'=\\cot x"
+      },
+      {
+       "label": "$\\ln|\\cos x|$",
+       "tex": "(\\ln|\\cos x|)'=-\\tan x"
+      },
+      {
+       "label": "$\\ln|\\tan x|$",
+       "tex": "(\\ln|\\tan x|)'=\\dfrac2{\\sin2x}"
+      },
+      {
+       "label": "$\\ln|\\sec x+\\tan x|$",
+       "tex": "(\\ln|\\sec x+\\tan x|)'=\\sec x"
+      },
+      {
+       "label": "$\\ln|\\csc x-\\cot x|$",
+       "tex": "(\\ln|\\csc x-\\cot x|)'=\\csc x"
+      }
+     ],
+     "subtopic": "dtrig",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.dt-exp",
+     "title": "Exponential times trigonometric",
+     "info": "$a,b$ constants.",
+     "formulas": [
+      {
+       "label": "With sine",
+       "tex": "(e^{ax}\\sin bx)'=e^{ax}(a\\sin bx+b\\cos bx)"
+      },
+      {
+       "label": "With cosine",
+       "tex": "(e^{ax}\\cos bx)'=e^{ax}(a\\cos bx-b\\sin bx)"
+      },
+      {
+       "label": "Hyperbolic analogues",
+       "tex": "(\\sinh x)'=\\cosh x,\\quad(\\cosh x)'=\\sinh x"
+      },
+      {
+       "label": "Amplitude form",
+       "tex": "(e^{ax}\\sin bx)'=\\sqrt{a^2+b^2}\\,e^{ax}\\sin(bx+\\varphi),\\ \\tan\\varphi=\\dfrac ba"
+      }
+     ],
+     "subtopic": "dtrig",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.dt-lim",
+     "title": "Limits behind the formulas",
+     "info": "Needed to derive $(\\sin x)'$.",
+     "formulas": [
+      {
+       "label": "Basic limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{\\sin h}h=1"
+      },
+      {
+       "label": "Cosine limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{\\cos h-1}h=0"
+      },
+      {
+       "label": "Second-order limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{1-\\cos h}{h^2}=\\dfrac12"
+      },
+      {
+       "label": "Tangent limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{\\tan h}h=1"
+      },
+      {
+       "label": "Degrees",
+       "tex": "\\dfrac{d}{dx}\\sin x^\\circ=\\dfrac\\pi{180}\\cos x^\\circ"
+      }
+     ],
+     "subtopic": "dtrig",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "dexp",
+   "title": "Derivative of exponentials and logs",
+   "cards": [
+    {
+     "id": "derivative.de-exp",
+     "title": "Exponentials",
+     "info": "$a>0$, $a\\ne1$.",
+     "formulas": [
+      {
+       "label": "Natural",
+       "tex": "(e^x)'=e^x"
+      },
+      {
+       "label": "Base $a$",
+       "tex": "(a^x)'=a^x\\ln a"
+      },
+      {
+       "label": "Composite",
+       "tex": "(e^{f})'=f'e^{f}"
+      },
+      {
+       "label": "Base $a$ composite",
+       "tex": "(a^{f})'=a^{f}\\ln a\\;f'"
+      },
+      {
+       "label": "Linear exponent",
+       "tex": "(e^{ax})'=a\\,e^{ax}"
+      },
+      {
+       "label": "Gaussian",
+       "tex": "\\left(e^{-x^2}\\right)'=-2x\\,e^{-x^2}"
+      }
+     ],
+     "subtopic": "dexp",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.de-log",
+     "title": "Logarithms",
+     "info": "Where the argument is positive.",
+     "formulas": [
+      {
+       "label": "Natural",
+       "tex": "(\\ln x)'=\\dfrac1x"
+      },
+      {
+       "label": "Base $a$",
+       "tex": "(\\log_ax)'=\\dfrac1{x\\ln a}"
+      },
+      {
+       "label": "Composite",
+       "tex": "(\\ln f)'=\\dfrac{f'}f"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "(\\ln|x|)'=\\dfrac1x"
+      },
+      {
+       "label": "Linear argument",
+       "tex": "\\big(\\ln(ax+b)\\big)'=\\dfrac a{ax+b}"
+      }
+     ],
+     "subtopic": "dexp",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.de-comb",
+     "title": "Combinations",
+     "info": "Frequently used derivatives.",
+     "formulas": [
+      {
+       "label": "$xe^x$",
+       "tex": "(xe^x)'=(1+x)e^x"
+      },
+      {
+       "label": "$x\\ln x$",
+       "tex": "(x\\ln x)'=\\ln x+1"
+      },
+      {
+       "label": "Logistic",
+       "tex": "\\left(\\dfrac{e^x}{1+e^x}\\right)'=\\dfrac{e^x}{(1+e^x)^2}"
+      },
+      {
+       "label": "Inverse hyperbolic",
+       "tex": "\\left(\\ln\\!\\big(x+\\sqrt{x^2+1}\\big)\\right)'=\\dfrac1{\\sqrt{x^2+1}}"
+      },
+      {
+       "label": "Ratio",
+       "tex": "\\left(\\ln\\dfrac{1+x}{1-x}\\right)'=\\dfrac2{1-x^2}"
+      },
+      {
+       "label": "Half angle",
+       "tex": "\\left(\\ln\\tan\\dfrac x2\\right)'=\\dfrac1{\\sin x}"
+      }
+     ],
+     "subtopic": "dexp",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.de-lim",
+     "title": "Defining limits",
+     "info": "How $e$ and $\\ln$ arise.",
+     "formulas": [
+      {
+       "label": "Definition of $e$",
+       "tex": "e=\\lim_{n\\to\\infty}\\left(1+\\dfrac1n\\right)^n=\\lim_{h\\to0}(1+h)^{1/h}"
+      },
+      {
+       "label": "Exponential limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{e^h-1}h=1"
+      },
+      {
+       "label": "Base $a$ limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{a^h-1}h=\\ln a"
+      },
+      {
+       "label": "Logarithm limit",
+       "tex": "\\lim_{h\\to0}\\dfrac{\\ln(1+h)}h=1"
+      }
+     ],
+     "subtopic": "dexp",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.de-growth",
+     "title": "Growth and decay",
+     "info": "Models built on $y'=ky$.",
+     "formulas": [
+      {
+       "label": "Differential equation",
+       "tex": "y'=ky\\Rightarrow y=y_0e^{kt}"
+      },
+      {
+       "label": "Doubling time",
+       "tex": "T=\\dfrac{\\ln2}k"
+      },
+      {
+       "label": "Half-life",
+       "tex": "T_{1/2}=\\dfrac{\\ln2}{|k|}"
+      },
+      {
+       "label": "Newton's cooling",
+       "tex": "T'=-k(T-T_a)"
+      },
+      {
+       "label": "Continuous interest",
+       "tex": "A=Pe^{rt},\\quad A'=rA"
+      },
+      {
+       "label": "Logistic growth",
+       "tex": "P'=rP\\left(1-\\dfrac PK\\right)"
+      }
+     ],
+     "subtopic": "dexp",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "inv",
+   "title": "Inverse function derivative",
+   "cards": [
+    {
+     "id": "derivative.in-rule",
+     "title": "Rule",
+     "info": "$f$ differentiable and invertible; $f'\\ne0$.",
+     "formulas": [
+      {
+       "label": "Derivative of inverse",
+       "tex": "(f^{-1})'(y)=\\dfrac1{f'(x)},\\quad y=f(x)"
+      },
+      {
+       "label": "At a point",
+       "tex": "(f^{-1})'(b)=\\dfrac1{f'\\big(f^{-1}(b)\\big)}"
+      },
+      {
+       "label": "Leibniz form",
+       "tex": "\\dfrac{dx}{dy}=\\dfrac1{dy/dx}"
+      },
+      {
+       "label": "Geometric meaning",
+       "tex": "\\text{slopes at mirrored points are reciprocal}"
+      }
+     ],
+     "example": {
+      "q": "$f(x)=x^3+x$, $f(1)=2$",
+      "a": "$(f^{-1})'(2)=\\dfrac1{f'(1)}=\\dfrac14$."
+     },
+     "subtopic": "inv",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.in-trig",
+     "title": "Inverse trigonometric functions",
+     "info": "$|x|<1$ for arcsin and arccos.",
+     "formulas": [
+      {
+       "label": "Arcsine",
+       "tex": "(\\arcsin x)'=\\dfrac1{\\sqrt{1-x^2}}"
+      },
+      {
+       "label": "Arccosine",
+       "tex": "(\\arccos x)'=-\\dfrac1{\\sqrt{1-x^2}}"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "(\\arctan x)'=\\dfrac1{1+x^2}"
+      },
+      {
+       "label": "Arccotangent",
+       "tex": "(\\operatorname{arccot}x)'=-\\dfrac1{1+x^2}"
+      },
+      {
+       "label": "Arcsecant",
+       "tex": "(\\operatorname{arcsec}x)'=\\dfrac1{|x|\\sqrt{x^2-1}}"
+      },
+      {
+       "label": "Arccosecant",
+       "tex": "(\\operatorname{arccsc}x)'=-\\dfrac1{|x|\\sqrt{x^2-1}}"
+      }
+     ],
+     "subtopic": "inv",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.in-chain",
+     "title": "Chain rule forms",
+     "info": "$u=u(x)$; $a>0$.",
+     "formulas": [
+      {
+       "label": "Arcsine of $u$",
+       "tex": "(\\arcsin u)'=\\dfrac{u'}{\\sqrt{1-u^2}}"
+      },
+      {
+       "label": "Arctangent of $u$",
+       "tex": "(\\arctan u)'=\\dfrac{u'}{1+u^2}"
+      },
+      {
+       "label": "Arcsine of $x/a$",
+       "tex": "\\left(\\arcsin\\dfrac xa\\right)'=\\dfrac1{\\sqrt{a^2-x^2}}"
+      },
+      {
+       "label": "Arctangent of $x/a$",
+       "tex": "\\left(\\arctan\\dfrac xa\\right)'=\\dfrac a{a^2+x^2}"
+      },
+      {
+       "label": "Arcsecant of $u$",
+       "tex": "(\\operatorname{arcsec}u)'=\\dfrac{u'}{|u|\\sqrt{u^2-1}}"
+      }
+     ],
+     "subtopic": "inv",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.in-hyp",
+     "title": "Inverse hyperbolic functions",
+     "info": "On their domains.",
+     "formulas": [
+      {
+       "label": "Inverse sinh",
+       "tex": "(\\operatorname{arsinh}x)'=\\dfrac1{\\sqrt{x^2+1}}"
+      },
+      {
+       "label": "Inverse cosh",
+       "tex": "(\\operatorname{arcosh}x)'=\\dfrac1{\\sqrt{x^2-1}}\\quad(x>1)"
+      },
+      {
+       "label": "Inverse tanh",
+       "tex": "(\\operatorname{artanh}x)'=\\dfrac1{1-x^2}\\quad(|x|<1)"
+      },
+      {
+       "label": "Inverse coth",
+       "tex": "(\\operatorname{arcoth}x)'=\\dfrac1{1-x^2}\\quad(|x|>1)"
+      },
+      {
+       "label": "Inverse sech",
+       "tex": "(\\operatorname{arsech}x)'=-\\dfrac1{x\\sqrt{1-x^2}}\\quad(0<x<1)"
+      },
+      {
+       "label": "Inverse csch",
+       "tex": "(\\operatorname{arcsch}x)'=-\\dfrac1{|x|\\sqrt{1+x^2}}"
+      }
+     ],
+     "subtopic": "inv",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.in-ident",
+     "title": "Identities used in the proofs",
+     "info": "Valid on the stated domains.",
+     "formulas": [
+      {
+       "label": "Sine of arcsine",
+       "tex": "\\cos(\\arcsin x)=\\sqrt{1-x^2}"
+      },
+      {
+       "label": "Tangent of arcsine",
+       "tex": "\\tan(\\arcsin x)=\\dfrac x{\\sqrt{1-x^2}}"
+      },
+      {
+       "label": "Sine of arctangent",
+       "tex": "\\sin(\\arctan x)=\\dfrac x{\\sqrt{1+x^2}}"
+      },
+      {
+       "label": "Cosine of arctangent",
+       "tex": "\\cos(\\arctan x)=\\dfrac1{\\sqrt{1+x^2}}"
+      },
+      {
+       "label": "Complementary pair",
+       "tex": "\\arcsin x+\\arccos x=\\dfrac\\pi2"
+      },
+      {
+       "label": "Reciprocal pair",
+       "tex": "\\arctan x+\\arctan\\dfrac1x=\\dfrac\\pi2\\quad(x>0)"
+      }
+     ],
+     "subtopic": "inv",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.in-second",
+     "title": "Higher derivatives of the inverse",
+     "info": "$y=f(x)$.",
+     "formulas": [
+      {
+       "label": "Second derivative",
+       "tex": "(f^{-1})''(y)=-\\dfrac{f''(x)}{f'(x)^3}"
+      },
+      {
+       "label": "In differential form",
+       "tex": "\\dfrac{d^2x}{dy^2}=-\\dfrac{d^2y/dx^2}{(dy/dx)^3}"
+      },
+      {
+       "label": "Third derivative",
+       "tex": "(f^{-1})'''(y)=\\dfrac{3f''(x)^2-f'(x)f'''(x)}{f'(x)^5}"
+      }
+     ],
+     "subtopic": "inv",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "logd",
+   "title": "Logarithmic differentiation",
+   "cards": [
+    {
+     "id": "derivative.ld-method",
+     "title": "Method",
+     "info": "$y=f(x)>0$.",
+     "formulas": [
+      {
+       "label": "Take logs",
+       "tex": "\\ln y=\\ln f(x)"
+      },
+      {
+       "label": "Differentiate",
+       "tex": "\\dfrac{y'}y=\\big(\\ln f(x)\\big)'"
+      },
+      {
+       "label": "Solve for $y'$",
+       "tex": "y'=f(x)\\,\\big(\\ln f(x)\\big)'"
+      },
+      {
+       "label": "When to use",
+       "tex": "\\text{products, quotients, or variable exponents}"
+      }
+     ],
+     "subtopic": "logd",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.ld-power",
+     "title": "Variable exponents",
+     "info": "$u>0$.",
+     "formulas": [
+      {
+       "label": "General",
+       "tex": "(u^v)'=u^v\\left(v'\\ln u+\\dfrac{vu'}u\\right)"
+      },
+      {
+       "label": "$x^x$",
+       "tex": "(x^x)'=x^x(1+\\ln x)"
+      },
+      {
+       "label": "$x^{1/x}$",
+       "tex": "(x^{1/x})'=x^{1/x}\\,\\dfrac{1-\\ln x}{x^2}"
+      },
+      {
+       "label": "$x^{\\sin x}$",
+       "tex": "(x^{\\sin x})'=x^{\\sin x}\\left(\\cos x\\ln x+\\dfrac{\\sin x}x\\right)"
+      },
+      {
+       "label": "$(\\sin x)^x$",
+       "tex": "\\big((\\sin x)^x\\big)'=(\\sin x)^x(\\ln\\sin x+x\\cot x)"
+      },
+      {
+       "label": "$(1+\\frac1x)^x$",
+       "tex": "\\left(\\left(1+\\dfrac1x\\right)^x\\right)'=\\left(1+\\dfrac1x\\right)^x\\left[\\ln\\!\\left(1+\\dfrac1x\\right)-\\dfrac1{x+1}\\right]"
+      }
+     ],
+     "subtopic": "logd",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.ld-prod",
+     "title": "Products and quotients",
+     "info": "Sum of logarithmic derivatives.",
+     "formulas": [
+      {
+       "label": "Product of powers",
+       "tex": "y=\\prod f_i^{a_i}\\Rightarrow\\dfrac{y'}y=\\sum a_i\\dfrac{f_i'}{f_i}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "y=\\dfrac fg\\Rightarrow y'=y\\left(\\dfrac{f'}f-\\dfrac{g'}g\\right)"
+      },
+      {
+       "label": "Three factors",
+       "tex": "y=\\dfrac{fg}h\\Rightarrow y'=y\\left(\\dfrac{f'}f+\\dfrac{g'}g-\\dfrac{h'}h\\right)"
+      },
+      {
+       "label": "Example",
+       "tex": "y=\\sqrt{\\dfrac{(x-1)(x-2)}{x-3}}\\Rightarrow\\dfrac{y'}y=\\dfrac12\\left(\\dfrac1{x-1}+\\dfrac1{x-2}-\\dfrac1{x-3}\\right)"
+      }
+     ],
+     "subtopic": "logd",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.ld-elast",
+     "title": "Logarithmic derivative and elasticity",
+     "info": "$f>0$.",
+     "formulas": [
+      {
+       "label": "Logarithmic derivative",
+       "tex": "\\dfrac{f'}f=(\\ln f)'"
+      },
+      {
+       "label": "Elasticity",
+       "tex": "E_x(f)=\\dfrac{x\\,f'(x)}{f(x)}=\\dfrac{d\\ln f}{d\\ln x}"
+      },
+      {
+       "label": "Power law $y=Ax^n$",
+       "tex": "E_x=n"
+      },
+      {
+       "label": "Exponential $y=Ae^{kx}$",
+       "tex": "\\dfrac{y'}y=k"
+      },
+      {
+       "label": "Rules",
+       "tex": "\\dfrac{(fg)'}{fg}=\\dfrac{f'}f+\\dfrac{g'}g,\\qquad\\dfrac{(f^n)'}{f^n}=n\\dfrac{f'}f"
+      }
+     ],
+     "subtopic": "logd",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "lin",
+   "title": "Tangent line and linearization",
+   "cards": [
+    {
+     "id": "derivative.tl-tangent",
+     "title": "Tangent and normal lines",
+     "info": "Curve $y=f(x)$ at $x=a$.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "y=f(a)+f'(a)(x-a)"
+      },
+      {
+       "label": "Normal",
+       "tex": "y=f(a)-\\dfrac{x-a}{f'(a)}"
+      },
+      {
+       "label": "$x$-intercept of tangent",
+       "tex": "x=a-\\dfrac{f(a)}{f'(a)}"
+      },
+      {
+       "label": "$y$-intercept of tangent",
+       "tex": "y=f(a)-a\\,f'(a)"
+      },
+      {
+       "label": "Horizontal tangent",
+       "tex": "f'(a)=0"
+      }
+     ],
+     "subtopic": "lin",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.tl-lin",
+     "title": "Linearization",
+     "info": "$f$ differentiable at $a$.",
+     "formulas": [
+      {
+       "label": "Linear approximation",
+       "tex": "L(x)=f(a)+f'(a)(x-a)"
+      },
+      {
+       "label": "Approximation",
+       "tex": "f(x)\\approx L(x)\\quad(x\\text{ near }a)"
+      },
+      {
+       "label": "Error bound",
+       "tex": "|f(x)-L(x)|\\le\\dfrac M2(x-a)^2,\\quad|f''|\\le M"
+      },
+      {
+       "label": "Concave up",
+       "tex": "f''>0\\Rightarrow L\\text{ underestimates }f"
+      },
+      {
+       "label": "Concave down",
+       "tex": "f''<0\\Rightarrow L\\text{ overestimates }f"
+      }
+     ],
+     "subtopic": "lin",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.tl-common",
+     "title": "Standard approximations near 0",
+     "info": "For small $x$.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin x\\approx x"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos x\\approx1"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan x\\approx x"
+      },
+      {
+       "label": "Exponential",
+       "tex": "e^x\\approx1+x"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\ln(1+x)\\approx x"
+      },
+      {
+       "label": "Power",
+       "tex": "(1+x)^k\\approx1+kx"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\sqrt{1+x}\\approx1+\\dfrac x2"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\dfrac1{1+x}\\approx1-x"
+      }
+     ],
+     "subtopic": "lin",
+     "formula_count": 8
+    },
+    {
+     "id": "derivative.tl-other",
+     "title": "Approximations near a point $a$",
+     "info": "For small $h$.",
+     "formulas": [
+      {
+       "label": "Square root",
+       "tex": "\\sqrt{a^2+h}\\approx a+\\dfrac h{2a}"
+      },
+      {
+       "label": "Cube root",
+       "tex": "\\sqrt[3]{a^3+h}\\approx a+\\dfrac h{3a^2}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\dfrac1{a+h}\\approx\\dfrac1a-\\dfrac h{a^2}"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\sin(a+h)\\approx\\sin a+h\\cos a"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\ln(a+h)\\approx\\ln a+\\dfrac ha"
+      }
+     ],
+     "subtopic": "lin",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.tl-newton",
+     "title": "Newton's method",
+     "info": "Iterates from an initial guess $x_0$.",
+     "formulas": [
+      {
+       "label": "Iteration",
+       "tex": "x_{n+1}=x_n-\\dfrac{f(x_n)}{f'(x_n)}"
+      },
+      {
+       "label": "Square root of $c$",
+       "tex": "x_{n+1}=\\dfrac12\\left(x_n+\\dfrac c{x_n}\\right)"
+      },
+      {
+       "label": "Reciprocal of $c$",
+       "tex": "x_{n+1}=x_n(2-cx_n)"
+      },
+      {
+       "label": "$k$-th root of $c$",
+       "tex": "x_{n+1}=\\dfrac{(k-1)x_n+c/x_n^{k-1}}k"
+      },
+      {
+       "label": "Quadratic convergence",
+       "tex": "e_{n+1}\\approx\\dfrac{f''(r)}{2f'(r)}\\,e_n^2"
+      }
+     ],
+     "subtopic": "lin",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.tl-conics",
+     "title": "Tangents to conics",
+     "info": "At the point $(x_0,y_0)$ on the curve.",
+     "formulas": [
+      {
+       "label": "Circle $x^2+y^2=r^2$",
+       "tex": "xx_0+yy_0=r^2"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "\\dfrac{xx_0}{a^2}+\\dfrac{yy_0}{b^2}=1"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "\\dfrac{xx_0}{a^2}-\\dfrac{yy_0}{b^2}=1"
+      },
+      {
+       "label": "Parabola $y^2=4ax$",
+       "tex": "yy_0=2a(x+x_0)"
+      },
+      {
+       "label": "Parabola with slope $m$",
+       "tex": "y=mx+\\dfrac am"
+      }
+     ],
+     "subtopic": "lin",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "conc",
+   "title": "Concavity and inflection",
+   "cards": [
+    {
+     "id": "derivative.cv-def",
+     "title": "Concavity",
+     "info": "$f$ twice differentiable on an interval $I$.",
+     "formulas": [
+      {
+       "label": "Concave up",
+       "tex": "f''>0\\Rightarrow f\\text{ concave up}"
+      },
+      {
+       "label": "Concave down",
+       "tex": "f''<0\\Rightarrow f\\text{ concave down}"
+      },
+      {
+       "label": "Convexity inequality",
+       "tex": "f\\big(\\lambda x+(1-\\lambda)y\\big)\\le\\lambda f(x)+(1-\\lambda)f(y)"
+      },
+      {
+       "label": "Tangent lies below",
+       "tex": "f(x)\\ge f(a)+f'(a)(x-a)"
+      },
+      {
+       "label": "Increasing derivative",
+       "tex": "f\\text{ convex}\\iff f'\\text{ increasing}"
+      }
+     ],
+     "subtopic": "conc",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.cv-infl",
+     "title": "Inflection points",
+     "info": "Concavity changes at $c$.",
+     "formulas": [
+      {
+       "label": "Candidate",
+       "tex": "f''(c)=0\\ \\text{ or }\\ f''(c)\\text{ undefined}"
+      },
+      {
+       "label": "Sign change",
+       "tex": "f''\\text{ changes sign at }c"
+      },
+      {
+       "label": "Third derivative test",
+       "tex": "f''(c)=0,\\ f'''(c)\\ne0\\Rightarrow\\text{inflection point}"
+      },
+      {
+       "label": "Cubic $ax^3+bx^2+cx+d$",
+       "tex": "x_0=-\\dfrac b{3a}"
+      }
+     ],
+     "subtopic": "conc",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.cv-known",
+     "title": "Known convex and concave functions",
+     "info": "Used in inequalities.",
+     "formulas": [
+      {
+       "label": "Convex",
+       "tex": "e^x,\\quad x^p\\ (p\\ge1,\\ x\\ge0),\\quad|x|,\\quad x^2"
+      },
+      {
+       "label": "Concave",
+       "tex": "\\ln x,\\quad\\sqrt x,\\quad\\sin x\\ (0\\le x\\le\\pi)"
+      },
+      {
+       "label": "Jensen's inequality",
+       "tex": "f\\left(\\dfrac{\\sum x_i}n\\right)\\le\\dfrac{\\sum f(x_i)}n\\quad(f\\text{ convex})"
+      },
+      {
+       "label": "AM–GM from concavity of $\\ln$",
+       "tex": "\\dfrac{x_1+\\cdots+x_n}n\\ge\\sqrt[n]{x_1\\cdots x_n}"
+      }
+     ],
+     "subtopic": "conc",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.cv-curv",
+     "title": "Curvature",
+     "info": "Measures how fast the curve turns.",
+     "formulas": [
+      {
+       "label": "Graph $y=f(x)$",
+       "tex": "\\kappa=\\dfrac{|f''|}{\\left(1+f'^2\\right)^{3/2}}"
+      },
+      {
+       "label": "Radius of curvature",
+       "tex": "R=\\dfrac1\\kappa"
+      },
+      {
+       "label": "Parametric",
+       "tex": "\\kappa=\\dfrac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}}"
+      },
+      {
+       "label": "Polar",
+       "tex": "\\kappa=\\dfrac{|r^2+2r'^2-rr''|}{(r^2+r'^2)^{3/2}}"
+      }
+     ],
+     "subtopic": "conc",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "taylor",
+   "title": "Taylor polynomials",
+   "cards": [
+    {
+     "id": "derivative.ty-def",
+     "title": "Definition",
+     "info": "$f$ is $n$ times differentiable at $a$.",
+     "formulas": [
+      {
+       "label": "Taylor polynomial",
+       "tex": "P_n(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(a)}{k!}(x-a)^k"
+      },
+      {
+       "label": "Maclaurin ($a=0$)",
+       "tex": "P_n(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(0)}{k!}x^k"
+      },
+      {
+       "label": "Degree 1",
+       "tex": "P_1(x)=f(a)+f'(a)(x-a)"
+      },
+      {
+       "label": "Degree 2",
+       "tex": "P_2(x)=f(a)+f'(a)(x-a)+\\dfrac{f''(a)}2(x-a)^2"
+      },
+      {
+       "label": "Remainder",
+       "tex": "f(x)=P_n(x)+R_n(x)"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 5
+    },
+    {
+     "id": "derivative.ty-rem",
+     "title": "Remainder",
+     "info": "$f^{(n+1)}$ exists between $a$ and $x$.",
+     "formulas": [
+      {
+       "label": "Lagrange form",
+       "tex": "R_n(x)=\\dfrac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}"
+      },
+      {
+       "label": "Integral form",
+       "tex": "R_n(x)=\\dfrac1{n!}\\int_a^x(x-t)^nf^{(n+1)}(t)\\,dt"
+      },
+      {
+       "label": "Bound",
+       "tex": "|R_n(x)|\\le\\dfrac{M|x-a|^{n+1}}{(n+1)!},\\quad|f^{(n+1)}|\\le M"
+      },
+      {
+       "label": "Peano form",
+       "tex": "R_n(x)=o\\big((x-a)^n\\big)\\quad(x\\to a)"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 4
+    },
+    {
+     "id": "derivative.ty-mac",
+     "title": "Maclaurin series",
+     "info": "Standard expansions.",
+     "formulas": [
+      {
+       "label": "Exponential",
+       "tex": "e^x=\\sum_{n=0}^{\\infty}\\dfrac{x^n}{n!}"
+      },
+      {
+       "label": "Sine",
+       "tex": "\\sin x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{(2n)!}"
+      },
+      {
+       "label": "Natural log",
+       "tex": "\\ln(1+x)=\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}x^n}n\\quad(-1<x\\le1)"
+      },
+      {
+       "label": "Geometric",
+       "tex": "\\dfrac1{1-x}=\\sum_{n=0}^{\\infty}x^n\\quad(|x|<1)"
+      },
+      {
+       "label": "Binomial",
+       "tex": "(1+x)^\\alpha=\\sum_{n=0}^{\\infty}\\binom\\alpha n x^n\\quad(|x|<1)"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\arctan x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{2n+1}\\quad(|x|\\le1)"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 7
+    },
+    {
+     "id": "derivative.ty-more",
+     "title": "More expansions",
+     "info": "First terms.",
+     "formulas": [
+      {
+       "label": "Hyperbolic sine",
+       "tex": "\\sinh x=x+\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}+\\cdots"
+      },
+      {
+       "label": "Hyperbolic cosine",
+       "tex": "\\cosh x=1+\\dfrac{x^2}{2!}+\\dfrac{x^4}{4!}+\\cdots"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan x=x+\\dfrac{x^3}3+\\dfrac{2x^5}{15}+\\cdots"
+      },
+      {
+       "label": "Secant",
+       "tex": "\\sec x=1+\\dfrac{x^2}2+\\dfrac{5x^4}{24}+\\cdots"
+      },
+      {
+       "label": "Arcsine",
+       "tex": "\\arcsin x=x+\\dfrac{x^3}6+\\dfrac{3x^5}{40}+\\cdots"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\sqrt{1+x}=1+\\dfrac x2-\\dfrac{x^2}8+\\dfrac{x^3}{16}-\\cdots"
+      },
+      {
+       "label": "Gaussian",
+       "tex": "e^{-x^2}=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{n!}"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 7
+    },
+    {
+     "id": "derivative.ty-ops",
+     "title": "Building new series",
+     "info": "Substitution, products and calculus.",
+     "formulas": [
+      {
+       "label": "Substitution",
+       "tex": "e^{ax}=\\sum_{n=0}^{\\infty}\\dfrac{(ax)^n}{n!}"
+      },
+      {
+       "label": "Composite",
+       "tex": "\\sin(x^2)=x^2-\\dfrac{x^6}{6}+\\dfrac{x^{10}}{120}-\\cdots"
+      },
+      {
+       "label": "Product",
+       "tex": "e^x\\sin x=x+x^2+\\dfrac{x^3}3-\\dfrac{x^5}{30}+\\cdots"
+      },
+      {
+       "label": "At $a\\ne0$",
+       "tex": "\\ln x=\\ln a+\\dfrac{x-a}a-\\dfrac{(x-a)^2}{2a^2}+\\cdots"
+      },
+      {
+       "label": "Differentiate term by term",
+       "tex": "\\dfrac{d}{dx}\\sum a_nx^n=\\sum na_nx^{n-1}"
+      },
+      {
+       "label": "Integrate term by term",
+       "tex": "\\int\\sum a_nx^n\\,dx=\\sum\\dfrac{a_n}{n+1}x^{n+1}"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 6
+    },
+    {
+     "id": "derivative.ty-lim",
+     "title": "Limits with Taylor series",
+     "info": "Expand and cancel.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\sin x-x}{x^3}=-\\dfrac16"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^2}=\\dfrac12"
+      },
+      {
+       "label": "Exponential",
+       "tex": "\\lim_{x\\to0}\\dfrac{e^x-1-x}{x^2}=\\dfrac12"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\ln(1+x)-x}{x^2}=-\\dfrac12"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\tan x-x}{x^3}=\\dfrac13"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

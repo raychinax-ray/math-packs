@@ -1,0 +1,2524 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "analytic",
+  "title": "Analytic geometry"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 19,
+  "cards": 89,
+  "formulas": 387
+ },
+ "subtopics": [
+  {
+   "id": "dist-mid",
+   "title": "Distance and midpoint",
+   "cards": [
+    {
+     "id": "analytic.dm-dist",
+     "title": "Distance formula",
+     "info": "Points $P_1(x_1,y_1)$ and $P_2(x_2,y_2)$.",
+     "formulas": [
+      {
+       "label": "Plane",
+       "tex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}"
+      },
+      {
+       "label": "Squared",
+       "tex": "d^2=(x_2-x_1)^2+(y_2-y_1)^2"
+      },
+      {
+       "label": "Space",
+       "tex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}"
+      },
+      {
+       "label": "From the origin",
+       "tex": "d=\\sqrt{x^2+y^2}"
+      },
+      {
+       "label": "Same horizontal line",
+       "tex": "d=|x_2-x_1|"
+      }
+     ],
+     "example": {
+      "q": "Distance from $(1,2)$ to $(4,6)$",
+      "a": "$\\sqrt{9+16}=5$."
+     },
+     "subtopic": "dist-mid",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.dm-mid",
+     "title": "Midpoint",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Plane",
+       "tex": "M=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2}\\right)"
+      },
+      {
+       "label": "Space",
+       "tex": "M=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)"
+      },
+      {
+       "label": "Missing endpoint",
+       "tex": "x_2=2x_m-x_1,\\ \\ y_2=2y_m-y_1"
+      },
+      {
+       "label": "Vector form",
+       "tex": "\\mathbf m=\\tfrac12(\\mathbf p_1+\\mathbf p_2)"
+      }
+     ],
+     "subtopic": "dist-mid",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.dm-section",
+     "title": "Dividing a segment",
+     "info": "$P$ divides $P_1P_2$ in the ratio $m:n$.",
+     "formulas": [
+      {
+       "label": "Internal division",
+       "tex": "P=\\left(\\frac{mx_2+nx_1}{m+n},\\frac{my_2+ny_1}{m+n}\\right)"
+      },
+      {
+       "label": "External division",
+       "tex": "P=\\left(\\frac{mx_2-nx_1}{m-n},\\frac{my_2-ny_1}{m-n}\\right)"
+      },
+      {
+       "label": "Parameter form",
+       "tex": "P=(1-t)P_1+tP_2"
+      },
+      {
+       "label": "Point of trisection",
+       "tex": "P=\\left(\\frac{2x_1+x_2}{3},\\frac{2y_1+y_2}{3}\\right)"
+      }
+     ],
+     "subtopic": "dist-mid",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.dm-centroid",
+     "title": "Centroid and related facts",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Centroid of a triangle",
+       "tex": "G=\\left(\\frac{x_1+x_2+x_3}{3},\\frac{y_1+y_2+y_3}{3}\\right)"
+      },
+      {
+       "label": "Centroid divides each median",
+       "tex": "2:1\\ \\text{from the vertex}"
+      },
+      {
+       "label": "Collinear points",
+       "tex": "AB+BC=AC"
+      },
+      {
+       "label": "Parallelogram $ABCD$",
+       "tex": "D=A+C-B"
+      },
+      {
+       "label": "Centroid of $n$ points",
+       "tex": "\\left(\\frac{\\sum x_i}{n},\\frac{\\sum y_i}{n}\\right)"
+      }
+     ],
+     "subtopic": "dist-mid",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.dm-other",
+     "title": "Other distances",
+     "info": "$\\Delta x=x_2-x_1$, $\\Delta y=y_2-y_1$.",
+     "formulas": [
+      {
+       "label": "Manhattan",
+       "tex": "d_1=|\\Delta x|+|\\Delta y|"
+      },
+      {
+       "label": "Chebyshev",
+       "tex": "d_\\infty=\\max(|\\Delta x|,|\\Delta y|)"
+      },
+      {
+       "label": "Minkowski",
+       "tex": "d_p=\\left(|\\Delta x|^p+|\\Delta y|^p\\right)^{1/p}"
+      },
+      {
+       "label": "Triangle inequality",
+       "tex": "d(A,C)\\le d(A,B)+d(B,C)"
+      }
+     ],
+     "subtopic": "dist-mid",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "title": "Lines",
+   "cards": [
+    {
+     "id": "analytic.ln-forms",
+     "title": "Equations of a line",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Slope-intercept",
+       "tex": "y=mx+b"
+      },
+      {
+       "label": "Point-slope",
+       "tex": "y-y_1=m(x-x_1)"
+      },
+      {
+       "label": "Two-point",
+       "tex": "\\frac{y-y_1}{y_2-y_1}=\\frac{x-x_1}{x_2-x_1}"
+      },
+      {
+       "label": "Intercept form",
+       "tex": "\\frac xa+\\frac yb=1"
+      },
+      {
+       "label": "General form",
+       "tex": "Ax+By+C=0"
+      }
+     ],
+     "example": {
+      "q": "Line through $(1,2)$ with slope $3$",
+      "a": "$y-2=3(x-1)$, so $y=3x-1$."
+     },
+     "subtopic": "lines",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ln-slope",
+     "title": "Slope and intercepts",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Slope",
+       "tex": "m=\\frac{y_2-y_1}{x_2-x_1}=\\tan\\alpha"
+      },
+      {
+       "label": "From general form",
+       "tex": "m=-\\frac AB"
+      },
+      {
+       "label": "$y$-intercept",
+       "tex": "b=-\\frac CB"
+      },
+      {
+       "label": "$x$-intercept",
+       "tex": "a=-\\frac CA"
+      }
+     ],
+     "subtopic": "lines",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.ln-par",
+     "title": "Parallel and perpendicular lines",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Parallel",
+       "tex": "m_1=m_2"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "m_1m_2=-1"
+      },
+      {
+       "label": "Parallel (general)",
+       "tex": "A_1B_2=A_2B_1"
+      },
+      {
+       "label": "Perpendicular (general)",
+       "tex": "A_1A_2+B_1B_2=0"
+      },
+      {
+       "label": "Perpendicular through $(x_0,y_0)$",
+       "tex": "B(x-x_0)-A(y-y_0)=0"
+      }
+     ],
+     "subtopic": "lines",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ln-vec",
+     "title": "Vector and normal forms",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Parametric",
+       "tex": "x=x_0+at,\\ \\ y=y_0+bt"
+      },
+      {
+       "label": "Symmetric",
+       "tex": "\\frac{x-x_0}{a}=\\frac{y-y_0}{b}"
+      },
+      {
+       "label": "Vector",
+       "tex": "\\mathbf r=\\mathbf r_0+t\\mathbf d"
+      },
+      {
+       "label": "Normal form",
+       "tex": "x\\cos\\varphi+y\\sin\\varphi=p"
+      },
+      {
+       "label": "Direction and normal of $Ax+By+C=0$",
+       "tex": "\\mathbf d=(B,-A),\\ \\ \\mathbf n=(A,B)"
+      }
+     ],
+     "subtopic": "lines",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ln-inter",
+     "title": "Intersections and families",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Intersection $x$",
+       "tex": "x=\\frac{c_1b_2-c_2b_1}{a_1b_2-a_2b_1}"
+      },
+      {
+       "label": "Intersection $y$",
+       "tex": "y=\\frac{a_1c_2-a_2c_1}{a_1b_2-a_2b_1}"
+      },
+      {
+       "label": "Line pencil",
+       "tex": "L_1+\\lambda L_2=0"
+      },
+      {
+       "label": "Three lines concurrent",
+       "tex": "\\begin{vmatrix}A_1&B_1&C_1\\\\A_2&B_2&C_2\\\\A_3&B_3&C_3\\end{vmatrix}=0"
+      }
+     ],
+     "subtopic": "lines",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "title": "Circle",
+   "cards": [
+    {
+     "id": "analytic.ci-std",
+     "title": "Equation of a circle",
+     "info": "Center $(h,k)$, radius $r$.",
+     "formulas": [
+      {
+       "label": "Standard form",
+       "tex": "(x-h)^2+(y-k)^2=r^2"
+      },
+      {
+       "label": "Center at origin",
+       "tex": "x^2+y^2=r^2"
+      },
+      {
+       "label": "General form",
+       "tex": "x^2+y^2+Dx+Ey+F=0"
+      },
+      {
+       "label": "Center",
+       "tex": "\\left(-\\frac D2,-\\frac E2\\right)"
+      },
+      {
+       "label": "Radius",
+       "tex": "r=\\tfrac12\\sqrt{D^2+E^2-4F}"
+      }
+     ],
+     "example": {
+      "q": "$x^2+y^2-6x+4y-12=0$",
+      "a": "$(x-3)^2+(y+2)^2=25$: center $(3,-2)$, radius $5$."
+     },
+     "subtopic": "circle",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ci-def",
+     "title": "Circle through given points",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Three points",
+       "tex": "\\begin{vmatrix}x^2+y^2&x&y&1\\\\x_1^2+y_1^2&x_1&y_1&1\\\\x_2^2+y_2^2&x_2&y_2&1\\\\x_3^2+y_3^2&x_3&y_3&1\\end{vmatrix}=0"
+      },
+      {
+       "label": "Diameter endpoints",
+       "tex": "(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0"
+      },
+      {
+       "label": "Circumradius of a triangle",
+       "tex": "R=\\frac{abc}{4K}"
+      }
+     ],
+     "subtopic": "circle",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.ci-param",
+     "title": "Parametric form and measures",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Parametric",
+       "tex": "x=h+r\\cos t,\\ \\ y=k+r\\sin t"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\pi r^2"
+      },
+      {
+       "label": "Circumference",
+       "tex": "C=2\\pi r"
+      },
+      {
+       "label": "Power of a point",
+       "tex": "p=(x_0-h)^2+(y_0-k)^2-r^2"
+      },
+      {
+       "label": "Inside, on, outside",
+       "tex": "p<0,\\ \\ p=0,\\ \\ p>0"
+      }
+     ],
+     "subtopic": "circle",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ci-line",
+     "title": "Line and circle",
+     "info": "$d$ is the distance from the center to the line.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{|Ah+Bk+C|}{\\sqrt{A^2+B^2}}"
+      },
+      {
+       "label": "Secant",
+       "tex": "d<r"
+      },
+      {
+       "label": "Tangent",
+       "tex": "d=r"
+      },
+      {
+       "label": "Misses the circle",
+       "tex": "d>r"
+      },
+      {
+       "label": "Chord length",
+       "tex": "2\\sqrt{r^2-d^2}"
+      }
+     ],
+     "subtopic": "circle",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ci-two",
+     "title": "Two circles",
+     "info": "$d$ is the distance between centers.",
+     "formulas": [
+      {
+       "label": "Separate",
+       "tex": "d>r_1+r_2"
+      },
+      {
+       "label": "Externally tangent",
+       "tex": "d=r_1+r_2"
+      },
+      {
+       "label": "Intersecting",
+       "tex": "|r_1-r_2|<d<r_1+r_2"
+      },
+      {
+       "label": "Internally tangent",
+       "tex": "d=|r_1-r_2|"
+      },
+      {
+       "label": "Radical axis",
+       "tex": "S_1-S_2=0"
+      }
+     ],
+     "subtopic": "circle",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "parabola",
+   "title": "Parabola",
+   "cards": [
+    {
+     "id": "analytic.pa-std",
+     "title": "Vertex at the origin",
+     "info": "$p>0$ is the distance from vertex to focus.",
+     "formulas": [
+      {
+       "label": "Opens right",
+       "tex": "y^2=4px,\\ \\ F(p,0),\\ \\ x=-p"
+      },
+      {
+       "label": "Opens left",
+       "tex": "y^2=-4px,\\ \\ F(-p,0),\\ \\ x=p"
+      },
+      {
+       "label": "Opens up",
+       "tex": "x^2=4py,\\ \\ F(0,p),\\ \\ y=-p"
+      },
+      {
+       "label": "Opens down",
+       "tex": "x^2=-4py,\\ \\ F(0,-p),\\ \\ y=p"
+      }
+     ],
+     "example": {
+      "q": "$y^2=8x$",
+      "a": "$4p=8$, so $p=2$: focus $(2,0)$, directrix $x=-2$."
+     },
+     "subtopic": "parabola",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.pa-vertex",
+     "title": "Vertex at $(h,k)$",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Horizontal axis",
+       "tex": "(y-k)^2=4p(x-h)"
+      },
+      {
+       "label": "Focus and directrix",
+       "tex": "F(h+p,k),\\ \\ x=h-p"
+      },
+      {
+       "label": "Vertical axis",
+       "tex": "(x-h)^2=4p(y-k)"
+      },
+      {
+       "label": "Focus and directrix",
+       "tex": "F(h,k+p),\\ \\ y=k-p"
+      }
+     ],
+     "subtopic": "parabola",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.pa-quad",
+     "title": "Parabola $y=ax^2+bx+c$",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Vertex",
+       "tex": "\\left(-\\frac{b}{2a},\\ c-\\frac{b^2}{4a}\\right)"
+      },
+      {
+       "label": "Axis",
+       "tex": "x=-\\frac{b}{2a}"
+      },
+      {
+       "label": "Focal distance",
+       "tex": "p=\\frac{1}{4a}"
+      },
+      {
+       "label": "Focus",
+       "tex": "\\left(-\\frac{b}{2a},\\ c-\\frac{b^2}{4a}+\\frac{1}{4a}\\right)"
+      },
+      {
+       "label": "Directrix",
+       "tex": "y=c-\\frac{b^2}{4a}-\\frac{1}{4a}"
+      }
+     ],
+     "subtopic": "parabola",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pa-prop",
+     "title": "Properties",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "PF=d(P,\\text{directrix})"
+      },
+      {
+       "label": "Focal radius",
+       "tex": "PF=x+p\\ \\ (y^2=4px)"
+      },
+      {
+       "label": "Latus rectum",
+       "tex": "4p"
+      },
+      {
+       "label": "Parametric",
+       "tex": "x=pt^2,\\ \\ y=2pt"
+      },
+      {
+       "label": "Focal chord",
+       "tex": "(pt_1^2,2pt_1),\\ (pt_2^2,2pt_2):\\ t_1t_2=-1"
+      }
+     ],
+     "subtopic": "parabola",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pa-area",
+     "title": "Area",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Parabolic segment",
+       "tex": "A=\\tfrac23\\times\\text{base}\\times\\text{height}"
+      },
+      {
+       "label": "Under $y=ax^2$ from $0$ to $x_0$",
+       "tex": "\\tfrac13ax_0^3"
+      },
+      {
+       "label": "Reflective property",
+       "tex": "\\text{rays parallel to the axis meet at }F"
+      }
+     ],
+     "subtopic": "parabola",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "ellipse",
+   "title": "Ellipse",
+   "cards": [
+    {
+     "id": "analytic.el-std",
+     "title": "Standard form",
+     "info": "Center at the origin, $a>b>0$.",
+     "formulas": [
+      {
+       "label": "Horizontal major axis",
+       "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1"
+      },
+      {
+       "label": "Vertices and co-vertices",
+       "tex": "(\\pm a,0),\\ \\ (0,\\pm b)"
+      },
+      {
+       "label": "Focal length",
+       "tex": "c^2=a^2-b^2"
+      },
+      {
+       "label": "Foci",
+       "tex": "(\\pm c,0)"
+      },
+      {
+       "label": "Vertical major axis",
+       "tex": "\\frac{x^2}{b^2}+\\frac{y^2}{a^2}=1,\\ \\ F(0,\\pm c)"
+      }
+     ],
+     "example": {
+      "q": "$\\frac{x^2}{25}+\\frac{y^2}{9}=1$",
+      "a": "$c=4$: foci $(\\pm4,0)$, vertices $(\\pm5,0)$."
+     },
+     "subtopic": "ellipse",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.el-off",
+     "title": "Center at $(h,k)$",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Horizontal",
+       "tex": "\\frac{(x-h)^2}{a^2}+\\frac{(y-k)^2}{b^2}=1"
+      },
+      {
+       "label": "Foci",
+       "tex": "(h\\pm c,k)"
+      },
+      {
+       "label": "Vertical",
+       "tex": "\\frac{(x-h)^2}{b^2}+\\frac{(y-k)^2}{a^2}=1"
+      },
+      {
+       "label": "Foci",
+       "tex": "(h,k\\pm c)"
+      },
+      {
+       "label": "General form",
+       "tex": "Ax^2+Cy^2+Dx+Ey+F=0,\\ \\ AC>0,\\ A\\ne C"
+      }
+     ],
+     "subtopic": "ellipse",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.el-meas",
+     "title": "Measures",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "PF_1+PF_2=2a"
+      },
+      {
+       "label": "Eccentricity",
+       "tex": "e=\\frac ca<1"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\pi ab"
+      },
+      {
+       "label": "Perimeter (Ramanujan)",
+       "tex": "P\\approx\\pi\\left[3(a+b)-\\sqrt{(3a+b)(a+3b)}\\right]"
+      },
+      {
+       "label": "Latus rectum",
+       "tex": "\\frac{2b^2}{a}"
+      },
+      {
+       "label": "Directrices",
+       "tex": "x=\\pm\\frac{a}{e}"
+      }
+     ],
+     "subtopic": "ellipse",
+     "formula_count": 6
+    },
+    {
+     "id": "analytic.el-param",
+     "title": "Parametric and focal forms",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Parametric",
+       "tex": "x=a\\cos t,\\ \\ y=b\\sin t"
+      },
+      {
+       "label": "Focal radii",
+       "tex": "r_{1,2}=a\\pm ex"
+      },
+      {
+       "label": "Minor semi-axis",
+       "tex": "b^2=a^2(1-e^2)"
+      },
+      {
+       "label": "Polar from a focus",
+       "tex": "r=\\frac{a(1-e^2)}{1+e\\cos\\theta}"
+      },
+      {
+       "label": "Circle as a special case",
+       "tex": "a=b,\\ \\ e=0"
+      }
+     ],
+     "subtopic": "ellipse",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "hyperbola",
+   "title": "Hyperbola",
+   "cards": [
+    {
+     "id": "analytic.hy-std",
+     "title": "Standard form",
+     "info": "Center at the origin.",
+     "formulas": [
+      {
+       "label": "Horizontal",
+       "tex": "\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1"
+      },
+      {
+       "label": "Focal length",
+       "tex": "c^2=a^2+b^2"
+      },
+      {
+       "label": "Vertices and foci",
+       "tex": "(\\pm a,0),\\ \\ (\\pm c,0)"
+      },
+      {
+       "label": "Asymptotes",
+       "tex": "y=\\pm\\frac bax"
+      },
+      {
+       "label": "Vertical (conjugate)",
+       "tex": "\\frac{y^2}{a^2}-\\frac{x^2}{b^2}=1,\\ \\ y=\\pm\\frac abx"
+      }
+     ],
+     "example": {
+      "q": "$\\frac{x^2}{9}-\\frac{y^2}{16}=1$",
+      "a": "$c=5$: foci $(\\pm5,0)$, asymptotes $y=\\pm\\frac43x$."
+     },
+     "subtopic": "hyperbola",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.hy-off",
+     "title": "Center at $(h,k)$",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "\\frac{(x-h)^2}{a^2}-\\frac{(y-k)^2}{b^2}=1"
+      },
+      {
+       "label": "Foci",
+       "tex": "(h\\pm c,k)"
+      },
+      {
+       "label": "Asymptotes",
+       "tex": "y-k=\\pm\\frac ba(x-h)"
+      },
+      {
+       "label": "Transverse and conjugate axes",
+       "tex": "2a,\\ \\ 2b"
+      },
+      {
+       "label": "Directrices",
+       "tex": "x=h\\pm\\frac{a^2}{c}"
+      }
+     ],
+     "subtopic": "hyperbola",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.hy-meas",
+     "title": "Measures",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "|PF_1-PF_2|=2a"
+      },
+      {
+       "label": "Eccentricity",
+       "tex": "e=\\frac ca>1"
+      },
+      {
+       "label": "Latus rectum",
+       "tex": "\\frac{2b^2}{a}"
+      },
+      {
+       "label": "Rectangular hyperbola",
+       "tex": "a=b,\\ \\ e=\\sqrt2"
+      },
+      {
+       "label": "Asymptotic form",
+       "tex": "xy=k"
+      },
+      {
+       "label": "Focal radii",
+       "tex": "|r_{1,2}|=|ex\\pm a|"
+      }
+     ],
+     "subtopic": "hyperbola",
+     "formula_count": 6
+    },
+    {
+     "id": "analytic.hy-param",
+     "title": "Parametric forms",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Trigonometric",
+       "tex": "x=a\\sec t,\\ \\ y=b\\tan t"
+      },
+      {
+       "label": "Hyperbolic",
+       "tex": "x=a\\cosh u,\\ \\ y=b\\sinh u"
+      },
+      {
+       "label": "For $xy=c^2$",
+       "tex": "x=ct,\\ \\ y=\\frac ct"
+      },
+      {
+       "label": "Asymptote pair",
+       "tex": "\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=0"
+      }
+     ],
+     "subtopic": "hyperbola",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "space3d",
+   "title": "Space (3D)",
+   "cards": [
+    {
+     "id": "analytic.sp-basic",
+     "title": "Points and vectors",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=\\sqrt{\\Delta x^2+\\Delta y^2+\\Delta z^2}"
+      },
+      {
+       "label": "Midpoint",
+       "tex": "M=\\tfrac12(P_1+P_2)"
+      },
+      {
+       "label": "Direction cosines",
+       "tex": "\\cos\\alpha=\\frac{a}{|\\mathbf v|},\\ \\cos\\beta=\\frac{b}{|\\mathbf v|},\\ \\cos\\gamma=\\frac{c}{|\\mathbf v|}"
+      },
+      {
+       "label": "Identity",
+       "tex": "\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1"
+      }
+     ],
+     "subtopic": "space3d",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.sp-line",
+     "title": "Line in space",
+     "info": "Through $(x_0,y_0,z_0)$ with direction $(a,b,c)$.",
+     "formulas": [
+      {
+       "label": "Parametric",
+       "tex": "x=x_0+at,\\ y=y_0+bt,\\ z=z_0+ct"
+      },
+      {
+       "label": "Symmetric",
+       "tex": "\\frac{x-x_0}{a}=\\frac{y-y_0}{b}=\\frac{z-z_0}{c}"
+      },
+      {
+       "label": "Vector",
+       "tex": "\\mathbf r=\\mathbf r_0+t\\mathbf d"
+      },
+      {
+       "label": "Through two points",
+       "tex": "\\mathbf d=P_2-P_1"
+      }
+     ],
+     "subtopic": "space3d",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.sp-angle",
+     "title": "Angles and distances for lines",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Angle between lines",
+       "tex": "\\cos\\theta=\\frac{|\\mathbf d_1\\cdot\\mathbf d_2|}{|\\mathbf d_1||\\mathbf d_2|}"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "\\mathbf d_1\\cdot\\mathbf d_2=0"
+      },
+      {
+       "label": "Parallel",
+       "tex": "\\mathbf d_1\\times\\mathbf d_2=\\mathbf 0"
+      },
+      {
+       "label": "Point to line",
+       "tex": "d=\\frac{|(\\mathbf p-\\mathbf r_0)\\times\\mathbf d|}{|\\mathbf d|}"
+      },
+      {
+       "label": "Skew lines",
+       "tex": "d=\\frac{|(\\mathbf r_2-\\mathbf r_1)\\cdot(\\mathbf d_1\\times\\mathbf d_2)|}{|\\mathbf d_1\\times\\mathbf d_2|}"
+      }
+     ],
+     "subtopic": "space3d",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.sp-coord",
+     "title": "Cylindrical and spherical coordinates",
+     "info": "$\\theta$ is the angle from the $+z$ axis, $\\varphi$ is the angle in the $xy$-plane.",
+     "formulas": [
+      {
+       "label": "Cylindrical",
+       "tex": "x=\\rho\\cos\\varphi,\\ y=\\rho\\sin\\varphi,\\ z=z"
+      },
+      {
+       "label": "Spherical",
+       "tex": "x=r\\sin\\theta\\cos\\varphi,\\ y=r\\sin\\theta\\sin\\varphi,\\ z=r\\cos\\theta"
+      },
+      {
+       "label": "Radius",
+       "tex": "r=\\sqrt{x^2+y^2+z^2}"
+      },
+      {
+       "label": "Angles",
+       "tex": "\\tan\\varphi=\\frac yx,\\ \\ \\cos\\theta=\\frac zr"
+      }
+     ],
+     "subtopic": "space3d",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "conic-overview",
+   "title": "Conic sections overview",
+   "cards": [
+    {
+     "id": "analytic.co-class",
+     "title": "Classification",
+     "info": "$Ax^2+Bxy+Cy^2+Dx+Ey+F=0$.",
+     "formulas": [
+      {
+       "label": "General equation",
+       "tex": "Ax^2+Bxy+Cy^2+Dx+Ey+F=0"
+      },
+      {
+       "label": "Ellipse (or circle)",
+       "tex": "B^2-4AC<0"
+      },
+      {
+       "label": "Parabola",
+       "tex": "B^2-4AC=0"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "B^2-4AC>0"
+      },
+      {
+       "label": "Circle",
+       "tex": "A=C,\\ B=0"
+      }
+     ],
+     "subtopic": "conic-overview",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.co-ecc",
+     "title": "Focus-directrix definition",
+     "info": "$F$ is the focus, $\\ell$ the directrix.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\frac{PF}{d(P,\\ell)}=e"
+      },
+      {
+       "label": "Circle",
+       "tex": "e=0"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "0<e<1"
+      },
+      {
+       "label": "Parabola",
+       "tex": "e=1"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "e>1"
+      }
+     ],
+     "subtopic": "conic-overview",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.co-polar",
+     "title": "Polar equation",
+     "info": "Focus at the pole; $\\ell$ is the semi-latus rectum.",
+     "formulas": [
+      {
+       "label": "Conic",
+       "tex": "r=\\frac{\\ell}{1+e\\cos\\theta}"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "\\ell=a(1-e^2)"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "\\ell=a(e^2-1)"
+      },
+      {
+       "label": "Parabola",
+       "tex": "\\ell=2p"
+      },
+      {
+       "label": "Using the directrix distance $d$",
+       "tex": "r=\\frac{ed}{1+e\\cos\\theta}"
+      }
+     ],
+     "subtopic": "conic-overview",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.co-invariants",
+     "title": "Center and degenerate conics",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Center",
+       "tex": "2Ax+By+D=0,\\ \\ Bx+2Cy+E=0"
+      },
+      {
+       "label": "Invariant",
+       "tex": "\\Delta=\\begin{vmatrix}A&B/2&D/2\\\\B/2&C&E/2\\\\D/2&E/2&F\\end{vmatrix}"
+      },
+      {
+       "label": "Degenerate conic",
+       "tex": "\\Delta=0"
+      },
+      {
+       "label": "Degenerate cases",
+       "tex": "\\text{point, line, or pair of lines}"
+      }
+     ],
+     "subtopic": "conic-overview",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.co-cone",
+     "title": "Plane sections of a cone",
+     "info": "$\\beta$ is the angle between the plane and the axis; $\\alpha$ is the cone half-angle.",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "\\beta=90^\\circ"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "\\alpha<\\beta<90^\\circ"
+      },
+      {
+       "label": "Parabola",
+       "tex": "\\beta=\\alpha"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "\\beta<\\alpha"
+      }
+     ],
+     "subtopic": "conic-overview",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "polar",
+   "title": "Polar coordinates",
+   "cards": [
+    {
+     "id": "analytic.po-conv",
+     "title": "Conversions",
+     "info": "",
+     "formulas": [
+      {
+       "label": "To rectangular",
+       "tex": "x=r\\cos\\theta,\\ \\ y=r\\sin\\theta"
+      },
+      {
+       "label": "Radius",
+       "tex": "r=\\sqrt{x^2+y^2}"
+      },
+      {
+       "label": "Angle",
+       "tex": "\\tan\\theta=\\frac yx"
+      },
+      {
+       "label": "Equivalent points",
+       "tex": "(r,\\theta)=(-r,\\theta+\\pi)=(r,\\theta+2\\pi)"
+      }
+     ],
+     "example": {
+      "q": "$(x,y)=(1,1)$",
+      "a": "$r=\\sqrt2$, $\\theta=\\pi/4$."
+     },
+     "subtopic": "polar",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.po-lines",
+     "title": "Distance, lines and circles",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=\\sqrt{r_1^2+r_2^2-2r_1r_2\\cos(\\theta_2-\\theta_1)}"
+      },
+      {
+       "label": "Line through the pole",
+       "tex": "\\theta=\\theta_0"
+      },
+      {
+       "label": "Any line",
+       "tex": "r\\cos(\\theta-\\alpha)=p"
+      },
+      {
+       "label": "Circle at the pole",
+       "tex": "r=a"
+      },
+      {
+       "label": "Circles through the pole",
+       "tex": "r=2a\\cos\\theta,\\ \\ r=2a\\sin\\theta"
+      }
+     ],
+     "subtopic": "polar",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.po-curves",
+     "title": "Common curves",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Cardioid",
+       "tex": "r=a(1\\pm\\cos\\theta)"
+      },
+      {
+       "label": "Limacon",
+       "tex": "r=a\\pm b\\cos\\theta"
+      },
+      {
+       "label": "Rose",
+       "tex": "r=a\\cos n\\theta"
+      },
+      {
+       "label": "Lemniscate",
+       "tex": "r^2=a^2\\cos2\\theta"
+      },
+      {
+       "label": "Archimedean spiral",
+       "tex": "r=a\\theta"
+      },
+      {
+       "label": "Logarithmic spiral",
+       "tex": "r=ae^{b\\theta}"
+      }
+     ],
+     "subtopic": "polar",
+     "formula_count": 6
+    },
+    {
+     "id": "analytic.po-calc",
+     "title": "Area, length and slope",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12\\int_{\\alpha}^{\\beta}r^2\\,d\\theta"
+      },
+      {
+       "label": "Area between curves",
+       "tex": "A=\\tfrac12\\int_{\\alpha}^{\\beta}(r_2^2-r_1^2)\\,d\\theta"
+      },
+      {
+       "label": "Arc length",
+       "tex": "L=\\int_{\\alpha}^{\\beta}\\sqrt{r^2+\\left(\\tfrac{dr}{d\\theta}\\right)^2}\\,d\\theta"
+      },
+      {
+       "label": "Slope",
+       "tex": "\\frac{dy}{dx}=\\frac{r^{\\prime}\\sin\\theta+r\\cos\\theta}{r^{\\prime}\\cos\\theta-r\\sin\\theta}"
+      },
+      {
+       "label": "Cardioid area",
+       "tex": "\\tfrac32\\pi a^2"
+      }
+     ],
+     "subtopic": "polar",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.po-sym",
+     "title": "Symmetry tests",
+     "info": "",
+     "formulas": [
+      {
+       "label": "About the polar axis",
+       "tex": "(r,\\theta)\\to(r,-\\theta)"
+      },
+      {
+       "label": "About $\\theta=\\pi/2$",
+       "tex": "(r,\\theta)\\to(r,\\pi-\\theta)"
+      },
+      {
+       "label": "About the pole",
+       "tex": "(r,\\theta)\\to(-r,\\theta)"
+      },
+      {
+       "label": "Complex form",
+       "tex": "z=re^{i\\theta}"
+      }
+     ],
+     "subtopic": "polar",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "parametric",
+   "title": "Parametric equations",
+   "cards": [
+    {
+     "id": "analytic.pm-deriv",
+     "title": "Derivatives",
+     "info": "$x=f(t)$, $y=g(t)$.",
+     "formulas": [
+      {
+       "label": "Slope",
+       "tex": "\\frac{dy}{dx}=\\frac{g^{\\prime}(t)}{f^{\\prime}(t)}"
+      },
+      {
+       "label": "Second derivative",
+       "tex": "\\frac{d^2y}{dx^2}=\\frac{f^{\\prime}g^{\\prime\\prime}-g^{\\prime}f^{\\prime\\prime}}{(f^{\\prime})^3}"
+      },
+      {
+       "label": "Horizontal tangent",
+       "tex": "g^{\\prime}=0,\\ f^{\\prime}\\ne0"
+      },
+      {
+       "label": "Vertical tangent",
+       "tex": "f^{\\prime}=0,\\ g^{\\prime}\\ne0"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.pm-int",
+     "title": "Length, area and curvature",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Speed",
+       "tex": "\\sqrt{(x^{\\prime})^2+(y^{\\prime})^2}"
+      },
+      {
+       "label": "Arc length",
+       "tex": "L=\\int_a^b\\sqrt{(x^{\\prime})^2+(y^{\\prime})^2}\\,dt"
+      },
+      {
+       "label": "Area under curve",
+       "tex": "A=\\int y\\,x^{\\prime}\\,dt"
+      },
+      {
+       "label": "Curvature",
+       "tex": "\\kappa=\\frac{|x^{\\prime}y^{\\prime\\prime}-y^{\\prime}x^{\\prime\\prime}|}{\\left((x^{\\prime})^2+(y^{\\prime})^2\\right)^{3/2}}"
+      },
+      {
+       "label": "Surface of revolution about the $x$-axis",
+       "tex": "S=2\\pi\\int y\\sqrt{(x^{\\prime})^2+(y^{\\prime})^2}\\,dt"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pm-common",
+     "title": "Standard parametrizations",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Line",
+       "tex": "x=x_0+at,\\ y=y_0+bt"
+      },
+      {
+       "label": "Circle",
+       "tex": "x=r\\cos t,\\ y=r\\sin t"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "x=a\\cos t,\\ y=b\\sin t"
+      },
+      {
+       "label": "Parabola",
+       "tex": "x=t,\\ y=at^2"
+      },
+      {
+       "label": "Rational circle",
+       "tex": "x=\\frac{1-t^2}{1+t^2},\\ y=\\frac{2t}{1+t^2}"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pm-special",
+     "title": "Cycloid, astroid and Bezier curves",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Cycloid",
+       "tex": "x=a(t-\\sin t),\\ y=a(1-\\cos t)"
+      },
+      {
+       "label": "One arch of a cycloid",
+       "tex": "L=8a,\\ \\ A=3\\pi a^2"
+      },
+      {
+       "label": "Astroid",
+       "tex": "x=a\\cos^3t,\\ y=a\\sin^3t"
+      },
+      {
+       "label": "Astroid",
+       "tex": "x^{2/3}+y^{2/3}=a^{2/3},\\ \\ L=6a,\\ \\ A=\\tfrac{3\\pi a^2}{8}"
+      },
+      {
+       "label": "Quadratic Bezier",
+       "tex": "B(t)=(1-t)^2P_0+2(1-t)tP_1+t^2P_2"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pm-elim",
+     "title": "Eliminating the parameter",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Linear parameter",
+       "tex": "x=x_0+at\\Rightarrow t=\\frac{x-x_0}{a}"
+      },
+      {
+       "label": "Trig identity",
+       "tex": "\\cos^2t+\\sin^2t=1"
+      },
+      {
+       "label": "Hyperbolic identity",
+       "tex": "\\cosh^2u-\\sinh^2u=1"
+      },
+      {
+       "label": "Secant identity",
+       "tex": "\\sec^2t-\\tan^2t=1"
+      }
+     ],
+     "subtopic": "parametric",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "rotation",
+   "title": "Rotation of axes",
+   "cards": [
+    {
+     "id": "analytic.ra-rot",
+     "title": "Rotation formulas",
+     "info": "Axes rotated by angle $\\theta$.",
+     "formulas": [
+      {
+       "label": "Old in terms of new",
+       "tex": "x=x^{\\prime}\\cos\\theta-y^{\\prime}\\sin\\theta"
+      },
+      {
+       "label": "",
+       "tex": "y=x^{\\prime}\\sin\\theta+y^{\\prime}\\cos\\theta"
+      },
+      {
+       "label": "New in terms of old",
+       "tex": "x^{\\prime}=x\\cos\\theta+y\\sin\\theta"
+      },
+      {
+       "label": "",
+       "tex": "y^{\\prime}=-x\\sin\\theta+y\\cos\\theta"
+      }
+     ],
+     "subtopic": "rotation",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.ra-trans",
+     "title": "Translation of axes",
+     "info": "New origin at $(h,k)$.",
+     "formulas": [
+      {
+       "label": "Translation",
+       "tex": "x=x^{\\prime}+h,\\ \\ y=y^{\\prime}+k"
+      },
+      {
+       "label": "Combined",
+       "tex": "x=x^{\\prime}\\cos\\theta-y^{\\prime}\\sin\\theta+h"
+      },
+      {
+       "label": "",
+       "tex": "y=x^{\\prime}\\sin\\theta+y^{\\prime}\\cos\\theta+k"
+      },
+      {
+       "label": "Distance preserved",
+       "tex": "x^{\\prime2}+y^{\\prime2}=x^2+y^2\\ \\ (\\text{pure rotation})"
+      }
+     ],
+     "subtopic": "rotation",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.ra-elim",
+     "title": "Removing the $xy$ term",
+     "info": "$Ax^2+Bxy+Cy^2+Dx+Ey+F=0$.",
+     "formulas": [
+      {
+       "label": "Angle",
+       "tex": "\\cot2\\theta=\\frac{A-C}{B}"
+      },
+      {
+       "label": "$A^{\\prime}$",
+       "tex": "A^{\\prime}=A\\cos^2\\theta+B\\sin\\theta\\cos\\theta+C\\sin^2\\theta"
+      },
+      {
+       "label": "$C^{\\prime}$",
+       "tex": "C^{\\prime}=A\\sin^2\\theta-B\\sin\\theta\\cos\\theta+C\\cos^2\\theta"
+      },
+      {
+       "label": "$D^{\\prime}$",
+       "tex": "D^{\\prime}=D\\cos\\theta+E\\sin\\theta"
+      },
+      {
+       "label": "$E^{\\prime}$",
+       "tex": "E^{\\prime}=-D\\sin\\theta+E\\cos\\theta"
+      },
+      {
+       "label": "$F^{\\prime}$",
+       "tex": "F^{\\prime}=F"
+      }
+     ],
+     "subtopic": "rotation",
+     "formula_count": 6
+    },
+    {
+     "id": "analytic.ra-inv",
+     "title": "Invariants",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "A+C=A^{\\prime}+C^{\\prime}"
+      },
+      {
+       "label": "Discriminant",
+       "tex": "B^2-4AC=B^{\\prime2}-4A^{\\prime}C^{\\prime}"
+      },
+      {
+       "label": "Constant term",
+       "tex": "F=F^{\\prime}"
+      },
+      {
+       "label": "Linear terms",
+       "tex": "D^2+E^2=D^{\\prime2}+E^{\\prime2}"
+      }
+     ],
+     "subtopic": "rotation",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.ra-eig",
+     "title": "Eigenvalue method",
+     "info": "Matrix of the quadratic part: $\\begin{pmatrix}A&B/2\\\\B/2&C\\end{pmatrix}$.",
+     "formulas": [
+      {
+       "label": "Coefficients after rotation",
+       "tex": "\\lambda_{1,2}=\\frac{A+C\\pm\\sqrt{(A-C)^2+B^2}}{2}"
+      },
+      {
+       "label": "New equation",
+       "tex": "\\lambda_1x^{\\prime2}+\\lambda_2y^{\\prime2}+\\cdots=0"
+      },
+      {
+       "label": "$xy=k$ rotated by $45^\\circ$",
+       "tex": "\\frac{x^{\\prime2}}{2k}-\\frac{y^{\\prime2}}{2k}=1"
+      }
+     ],
+     "subtopic": "rotation",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "slope-angle",
+   "title": "Slope and angle between lines",
+   "cards": [
+    {
+     "id": "analytic.sa-slope",
+     "title": "Angle between two lines",
+     "info": "Slopes $m_1,m_2$.",
+     "formulas": [
+      {
+       "label": "Tangent of the angle",
+       "tex": "\\tan\\theta=\\left|\\frac{m_2-m_1}{1+m_1m_2}\\right|"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "1+m_1m_2=0"
+      },
+      {
+       "label": "Parallel",
+       "tex": "m_1=m_2"
+      },
+      {
+       "label": "Inclination",
+       "tex": "m=\\tan\\alpha,\\ \\ 0\\le\\alpha<\\pi"
+      }
+     ],
+     "example": {
+      "q": "Lines with slopes $1$ and $3$",
+      "a": "$\\tan\\theta=\\frac{2}{4}=\\frac12$, so $\\theta\\approx26.6^\\circ$."
+     },
+     "subtopic": "slope-angle",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.sa-general",
+     "title": "General form",
+     "info": "$A_1x+B_1y+C_1=0$ and $A_2x+B_2y+C_2=0$.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\theta=\\left|\\frac{A_1B_2-A_2B_1}{A_1A_2+B_1B_2}\\right|"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\theta=\\frac{|A_1A_2+B_1B_2|}{\\sqrt{A_1^2+B_1^2}\\sqrt{A_2^2+B_2^2}}"
+      },
+      {
+       "label": "Parallel",
+       "tex": "\\frac{A_1}{A_2}=\\frac{B_1}{B_2}"
+      }
+     ],
+     "subtopic": "slope-angle",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.sa-vec",
+     "title": "Vectors and bisectors",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Angle between direction vectors",
+       "tex": "\\cos\\theta=\\frac{\\mathbf u\\cdot\\mathbf v}{|\\mathbf u||\\mathbf v|}"
+      },
+      {
+       "label": "Direction vector of slope $m$",
+       "tex": "(1,m)"
+      },
+      {
+       "label": "Angle bisectors",
+       "tex": "\\frac{A_1x+B_1y+C_1}{\\sqrt{A_1^2+B_1^2}}=\\pm\\frac{A_2x+B_2y+C_2}{\\sqrt{A_2^2+B_2^2}}"
+      }
+     ],
+     "subtopic": "slope-angle",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.sa-misc",
+     "title": "Related results",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Line at angle $\\theta$ to a line of slope $m$",
+       "tex": "m^{\\prime}=\\frac{m\\pm\\tan\\theta}{1\\mp m\\tan\\theta}"
+      },
+      {
+       "label": "Collinear points",
+       "tex": "m_{AB}=m_{BC}"
+      },
+      {
+       "label": "Grade",
+       "tex": "\\text{grade}=100\\,m\\%"
+      }
+     ],
+     "subtopic": "slope-angle",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "pt-line",
+   "title": "Distance from a point to a line",
+   "cards": [
+    {
+     "id": "analytic.pl-line",
+     "title": "Point to line",
+     "info": "Point $(x_0,y_0)$, line $Ax+By+C=0$.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}"
+      },
+      {
+       "label": "For $y=mx+b$",
+       "tex": "d=\\frac{|mx_0-y_0+b|}{\\sqrt{1+m^2}}"
+      },
+      {
+       "label": "From the origin",
+       "tex": "d=\\frac{|C|}{\\sqrt{A^2+B^2}}"
+      },
+      {
+       "label": "Signed distance",
+       "tex": "\\frac{Ax_0+By_0+C}{\\sqrt{A^2+B^2}}"
+      }
+     ],
+     "example": {
+      "q": "Distance from $(2,3)$ to $3x+4y-5=0$",
+      "a": "$\\frac{|6+12-5|}{5}=\\frac{13}{5}$."
+     },
+     "subtopic": "pt-line",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.pl-foot",
+     "title": "Foot and reflection",
+     "info": "Let $t=\\dfrac{Ax_0+By_0+C}{A^2+B^2}$.",
+     "formulas": [
+      {
+       "label": "Foot of perpendicular",
+       "tex": "(x_0-At,\\ y_0-Bt)"
+      },
+      {
+       "label": "Reflection of the point",
+       "tex": "(x_0-2At,\\ y_0-2Bt)"
+      }
+     ],
+     "subtopic": "pt-line",
+     "formula_count": 2
+    },
+    {
+     "id": "analytic.pl-parallel",
+     "title": "Parallel lines",
+     "info": "$Ax+By+C_1=0$ and $Ax+By+C_2=0$.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{|C_1-C_2|}{\\sqrt{A^2+B^2}}"
+      },
+      {
+       "label": "Midway line",
+       "tex": "Ax+By+\\frac{C_1+C_2}{2}=0"
+      },
+      {
+       "label": "Same side test",
+       "tex": "(Ax_1+By_1+C)(Ax_2+By_2+C)>0"
+      }
+     ],
+     "subtopic": "pt-line",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.pl-3d",
+     "title": "In space",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Point to plane",
+       "tex": "d=\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}"
+      },
+      {
+       "label": "Parallel planes",
+       "tex": "d=\\frac{|D_1-D_2|}{\\sqrt{A^2+B^2+C^2}}"
+      },
+      {
+       "label": "Point to line",
+       "tex": "d=\\frac{|(\\mathbf p-\\mathbf r_0)\\times\\mathbf d|}{|\\mathbf d|}"
+      }
+     ],
+     "subtopic": "pt-line",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.pl-app",
+     "title": "Applications",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Tangent to a circle",
+       "tex": "|Ah+Bk+C|=r\\sqrt{A^2+B^2}"
+      },
+      {
+       "label": "Triangle height",
+       "tex": "h=\\frac{2K}{b}"
+      },
+      {
+       "label": "Point to circle",
+       "tex": "|d-r|\\ \\ (d=\\text{distance to center})"
+      },
+      {
+       "label": "Incircle radius",
+       "tex": "r=\\frac Ks"
+      }
+     ],
+     "subtopic": "pt-line",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "triangle-area",
+   "title": "Area of a triangle by coordinates",
+   "cards": [
+    {
+     "id": "analytic.at-shoelace",
+     "title": "Coordinate formula",
+     "info": "Vertices $(x_1,y_1),(x_2,y_2),(x_3,y_3)$.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "K=\\tfrac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|"
+      },
+      {
+       "label": "Determinant form",
+       "tex": "K=\\tfrac12\\left|\\begin{vmatrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{vmatrix}\\right|"
+      },
+      {
+       "label": "Collinear",
+       "tex": "K=0"
+      }
+     ],
+     "example": {
+      "q": "$(0,0),(4,0),(0,3)$",
+      "a": "$K=\\frac12|0+4(3-0)+0|=6$."
+     },
+     "subtopic": "triangle-area",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.at-poly",
+     "title": "Polygons",
+     "info": "Vertices in order; $(x_{n+1},y_{n+1})=(x_1,y_1)$.",
+     "formulas": [
+      {
+       "label": "Shoelace formula",
+       "tex": "K=\\tfrac12\\left|\\sum_{i=1}^{n}(x_iy_{i+1}-x_{i+1}y_i)\\right|"
+      },
+      {
+       "label": "Signed area",
+       "tex": ">0\\ \\text{for counterclockwise order}"
+      },
+      {
+       "label": "Pick theorem",
+       "tex": "K=I+\\tfrac B2-1"
+      }
+     ],
+     "subtopic": "triangle-area",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.at-vec",
+     "title": "Vector forms",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Triangle",
+       "tex": "K=\\tfrac12|\\overrightarrow{AB}\\times\\overrightarrow{AC}|"
+      },
+      {
+       "label": "Plane cross product",
+       "tex": "u_xv_y-u_yv_x"
+      },
+      {
+       "label": "Parallelogram",
+       "tex": "|\\mathbf u\\times\\mathbf v|"
+      },
+      {
+       "label": "Tetrahedron volume",
+       "tex": "V=\\tfrac16\\left|\\det[\\overrightarrow{AB}\\ \\overrightarrow{AC}\\ \\overrightarrow{AD}]\\right|"
+      }
+     ],
+     "subtopic": "triangle-area",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.at-other",
+     "title": "Other triangle area formulas",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Base and height",
+       "tex": "K=\\tfrac12bh"
+      },
+      {
+       "label": "Two sides and angle",
+       "tex": "K=\\tfrac12ab\\sin C"
+      },
+      {
+       "label": "Heron",
+       "tex": "K=\\sqrt{s(s-a)(s-b)(s-c)}"
+      },
+      {
+       "label": "Inradius",
+       "tex": "K=rs"
+      },
+      {
+       "label": "Circumradius",
+       "tex": "K=\\frac{abc}{4R}"
+      }
+     ],
+     "subtopic": "triangle-area",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "tangents",
+   "title": "Tangent lines to conics",
+   "cards": [
+    {
+     "id": "analytic.tl-circle",
+     "title": "Circle",
+     "info": "Point $(x_1,y_1)$ on the circle.",
+     "formulas": [
+      {
+       "label": "Tangent to $x^2+y^2=r^2$",
+       "tex": "xx_1+yy_1=r^2"
+      },
+      {
+       "label": "Tangent to $(x-h)^2+(y-k)^2=r^2$",
+       "tex": "(x-h)(x_1-h)+(y-k)(y_1-k)=r^2"
+      },
+      {
+       "label": "Slope form",
+       "tex": "y=mx\\pm r\\sqrt{1+m^2}"
+      },
+      {
+       "label": "Tangent length from $(x_0,y_0)$",
+       "tex": "\\sqrt{x_0^2+y_0^2-r^2}"
+      }
+     ],
+     "subtopic": "tangents",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.tl-parab",
+     "title": "Parabola",
+     "info": "$y^2=4px$.",
+     "formulas": [
+      {
+       "label": "At $(x_1,y_1)$",
+       "tex": "yy_1=2p(x+x_1)"
+      },
+      {
+       "label": "Slope form",
+       "tex": "y=mx+\\frac pm"
+      },
+      {
+       "label": "At $(pt^2,2pt)$",
+       "tex": "ty=x+pt^2"
+      },
+      {
+       "label": "Tangent condition for $y=mx+c$",
+       "tex": "c=\\frac pm"
+      },
+      {
+       "label": "For $x^2=4py$ at $(x_1,y_1)$",
+       "tex": "xx_1=2p(y+y_1)"
+      }
+     ],
+     "subtopic": "tangents",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.tl-ellipse",
+     "title": "Ellipse",
+     "info": "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$.",
+     "formulas": [
+      {
+       "label": "At $(x_1,y_1)$",
+       "tex": "\\frac{xx_1}{a^2}+\\frac{yy_1}{b^2}=1"
+      },
+      {
+       "label": "Slope form",
+       "tex": "y=mx\\pm\\sqrt{a^2m^2+b^2}"
+      },
+      {
+       "label": "Tangent condition",
+       "tex": "c^2=a^2m^2+b^2"
+      },
+      {
+       "label": "At parameter $t$",
+       "tex": "\\frac{x\\cos t}{a}+\\frac{y\\sin t}{b}=1"
+      },
+      {
+       "label": "Normal at $(x_1,y_1)$",
+       "tex": "\\frac{a^2x}{x_1}-\\frac{b^2y}{y_1}=a^2-b^2"
+      }
+     ],
+     "subtopic": "tangents",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.tl-hyper",
+     "title": "Hyperbola",
+     "info": "$\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$.",
+     "formulas": [
+      {
+       "label": "At $(x_1,y_1)$",
+       "tex": "\\frac{xx_1}{a^2}-\\frac{yy_1}{b^2}=1"
+      },
+      {
+       "label": "Slope form",
+       "tex": "y=mx\\pm\\sqrt{a^2m^2-b^2}"
+      },
+      {
+       "label": "Tangent condition",
+       "tex": "c^2=a^2m^2-b^2"
+      },
+      {
+       "label": "Normal at $(x_1,y_1)$",
+       "tex": "\\frac{a^2x}{x_1}+\\frac{b^2y}{y_1}=a^2+b^2"
+      },
+      {
+       "label": "For $xy=c^2$",
+       "tex": "\\frac{x}{x_1}+\\frac{y}{y_1}=2"
+      }
+     ],
+     "subtopic": "tangents",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.tl-polar",
+     "title": "Polar line and director circle",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Polar of $(x_0,y_0)$",
+       "tex": "Axx_0+B\\frac{xy_0+x_0y}{2}+Cyy_0+D\\frac{x+x_0}{2}+E\\frac{y+y_0}{2}+F=0"
+      },
+      {
+       "label": "Chord of contact",
+       "tex": "\\text{the polar of an external point}"
+      },
+      {
+       "label": "Director circle of an ellipse",
+       "tex": "x^2+y^2=a^2+b^2"
+      },
+      {
+       "label": "Director circle of a hyperbola",
+       "tex": "x^2+y^2=a^2-b^2"
+      }
+     ],
+     "subtopic": "tangents",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "ecc-foci",
+   "title": "Eccentricity and foci",
+   "cards": [
+    {
+     "id": "analytic.ef-ecc",
+     "title": "Eccentricity",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "e=\\frac ca"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "e=\\sqrt{1-\\frac{b^2}{a^2}}"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "e=\\sqrt{1+\\frac{b^2}{a^2}}"
+      },
+      {
+       "label": "Parabola",
+       "tex": "e=1"
+      },
+      {
+       "label": "Circle",
+       "tex": "e=0"
+      }
+     ],
+     "subtopic": "ecc-foci",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ef-foci",
+     "title": "Foci",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Ellipse",
+       "tex": "c^2=a^2-b^2"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "c^2=a^2+b^2"
+      },
+      {
+       "label": "Parabola",
+       "tex": "c=p"
+      },
+      {
+       "label": "Distance between foci",
+       "tex": "2c"
+      },
+      {
+       "label": "Ellipse focal radii",
+       "tex": "r_{1,2}=a\\pm ex"
+      }
+     ],
+     "example": {
+      "q": "Ellipse with $a=5$, $b=3$",
+      "a": "$c=4$ and $e=\\frac45$."
+     },
+     "subtopic": "ecc-foci",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ef-dir",
+     "title": "Directrices",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Ellipse and hyperbola",
+       "tex": "x=\\pm\\frac ae"
+      },
+      {
+       "label": "Parabola $y^2=4px$",
+       "tex": "x=-p"
+      },
+      {
+       "label": "Focus-directrix property",
+       "tex": "PF=e\\cdot d(P,\\ell)"
+      },
+      {
+       "label": "Focus to directrix (ellipse)",
+       "tex": "\\frac ae-ae=\\frac{b^2}{c}"
+      }
+     ],
+     "subtopic": "ecc-foci",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.ef-latus",
+     "title": "Latus rectum",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Ellipse",
+       "tex": "\\frac{2b^2}{a}=2a(1-e^2)"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "\\frac{2b^2}{a}=2a(e^2-1)"
+      },
+      {
+       "label": "Parabola",
+       "tex": "4p"
+      },
+      {
+       "label": "Semi-latus rectum",
+       "tex": "\\ell=\\frac{b^2}{a}"
+      },
+      {
+       "label": "Polar form",
+       "tex": "r=\\frac{\\ell}{1+e\\cos\\theta}"
+      }
+     ],
+     "subtopic": "ecc-foci",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.ef-orbit",
+     "title": "Orbits and optical properties",
+     "info": "Ellipse with the Sun at a focus.",
+     "formulas": [
+      {
+       "label": "Perihelion",
+       "tex": "a(1-e)"
+      },
+      {
+       "label": "Aphelion",
+       "tex": "a(1+e)"
+      },
+      {
+       "label": "Ellipse reflection",
+       "tex": "\\text{rays from one focus pass through the other}"
+      },
+      {
+       "label": "Hyperbola reflection",
+       "tex": "\\text{rays aimed at one focus appear to come from the other}"
+      }
+     ],
+     "subtopic": "ecc-foci",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "planes",
+   "title": "Planes in space",
+   "cards": [
+    {
+     "id": "analytic.pn-eq",
+     "title": "Equations of a plane",
+     "info": "Normal vector $\\mathbf n=(A,B,C)$.",
+     "formulas": [
+      {
+       "label": "General form",
+       "tex": "Ax+By+Cz+D=0"
+      },
+      {
+       "label": "Point-normal",
+       "tex": "A(x-x_0)+B(y-y_0)+C(z-z_0)=0"
+      },
+      {
+       "label": "Intercept form",
+       "tex": "\\frac xa+\\frac yb+\\frac zc=1"
+      },
+      {
+       "label": "Vector form",
+       "tex": "\\mathbf r=\\mathbf r_0+s\\mathbf u+t\\mathbf v"
+      },
+      {
+       "label": "Dot form",
+       "tex": "\\mathbf n\\cdot(\\mathbf r-\\mathbf r_0)=0"
+      }
+     ],
+     "subtopic": "planes",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pn-three",
+     "title": "Plane through three points",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Normal vector",
+       "tex": "\\mathbf n=\\overrightarrow{P_1P_2}\\times\\overrightarrow{P_1P_3}"
+      },
+      {
+       "label": "Determinant",
+       "tex": "\\begin{vmatrix}x-x_1&y-y_1&z-z_1\\\\x_2-x_1&y_2-y_1&z_2-z_1\\\\x_3-x_1&y_3-y_1&z_3-z_1\\end{vmatrix}=0"
+      },
+      {
+       "label": "Four points coplanar",
+       "tex": "\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}\\times\\overrightarrow{AD})=0"
+      }
+     ],
+     "subtopic": "planes",
+     "formula_count": 3
+    },
+    {
+     "id": "analytic.pn-angle",
+     "title": "Angles",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Between planes",
+       "tex": "\\cos\\theta=\\frac{|\\mathbf n_1\\cdot\\mathbf n_2|}{|\\mathbf n_1||\\mathbf n_2|}"
+      },
+      {
+       "label": "Parallel planes",
+       "tex": "\\mathbf n_1\\parallel\\mathbf n_2"
+      },
+      {
+       "label": "Perpendicular planes",
+       "tex": "\\mathbf n_1\\cdot\\mathbf n_2=0"
+      },
+      {
+       "label": "Line and plane",
+       "tex": "\\sin\\varphi=\\frac{|\\mathbf d\\cdot\\mathbf n|}{|\\mathbf d||\\mathbf n|}"
+      },
+      {
+       "label": "Line of intersection",
+       "tex": "\\mathbf d=\\mathbf n_1\\times\\mathbf n_2"
+      }
+     ],
+     "subtopic": "planes",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.pn-inter",
+     "title": "Line and plane",
+     "info": "Line $\\mathbf r_0+t\\mathbf d$ and plane $Ax+By+Cz+D=0$.",
+     "formulas": [
+      {
+       "label": "Intersection parameter",
+       "tex": "t=-\\frac{Ax_0+By_0+Cz_0+D}{Aa+Bb+Cc}"
+      },
+      {
+       "label": "Parallel",
+       "tex": "\\mathbf d\\cdot\\mathbf n=0"
+      },
+      {
+       "label": "Distance from a point",
+       "tex": "d=\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}"
+      },
+      {
+       "label": "Plane pencil",
+       "tex": "P_1+\\lambda P_2=0"
+      }
+     ],
+     "subtopic": "planes",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.pn-proj",
+     "title": "Projection and reflection of a point",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Projection onto the plane",
+       "tex": "\\mathbf p-\\frac{\\mathbf n\\cdot\\mathbf p+D}{|\\mathbf n|^2}\\mathbf n"
+      },
+      {
+       "label": "Reflection in the plane",
+       "tex": "\\mathbf p-2\\,\\frac{\\mathbf n\\cdot\\mathbf p+D}{|\\mathbf n|^2}\\mathbf n"
+      }
+     ],
+     "subtopic": "planes",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "spheres",
+   "title": "Spheres",
+   "cards": [
+    {
+     "id": "analytic.sh-std",
+     "title": "Equation of a sphere",
+     "info": "Center $(a,b,c)$, radius $r$.",
+     "formulas": [
+      {
+       "label": "Standard form",
+       "tex": "(x-a)^2+(y-b)^2+(z-c)^2=r^2"
+      },
+      {
+       "label": "Center at origin",
+       "tex": "x^2+y^2+z^2=r^2"
+      },
+      {
+       "label": "General form",
+       "tex": "x^2+y^2+z^2+Dx+Ey+Fz+G=0"
+      },
+      {
+       "label": "Center",
+       "tex": "\\left(-\\frac D2,-\\frac E2,-\\frac F2\\right)"
+      },
+      {
+       "label": "Radius",
+       "tex": "r=\\sqrt{\\frac{D^2+E^2+F^2}{4}-G}"
+      }
+     ],
+     "subtopic": "spheres",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.sh-meas",
+     "title": "Measures",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Volume",
+       "tex": "V=\\tfrac43\\pi r^3"
+      },
+      {
+       "label": "Surface area",
+       "tex": "S=4\\pi r^2"
+      },
+      {
+       "label": "Diameter form",
+       "tex": "(x-x_1)(x-x_2)+(y-y_1)(y-y_2)+(z-z_1)(z-z_2)=0"
+      },
+      {
+       "label": "Spherical cap volume",
+       "tex": "V=\\frac{\\pi h^2(3r-h)}{3}"
+      },
+      {
+       "label": "Spherical cap area",
+       "tex": "2\\pi rh"
+      }
+     ],
+     "subtopic": "spheres",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.sh-plane",
+     "title": "Plane and sphere",
+     "info": "$d$ is the distance from the center to the plane.",
+     "formulas": [
+      {
+       "label": "Cross-section radius",
+       "tex": "\\rho=\\sqrt{r^2-d^2}"
+      },
+      {
+       "label": "Tangent plane",
+       "tex": "d=r"
+      },
+      {
+       "label": "Tangent plane at $(x_1,y_1,z_1)$",
+       "tex": "(x_1-a)(x-a)+(y_1-b)(y-b)+(z_1-c)(z-c)=r^2"
+      },
+      {
+       "label": "No intersection",
+       "tex": "d>r"
+      }
+     ],
+     "subtopic": "spheres",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.sh-line",
+     "title": "Line and sphere; two spheres",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Line meets sphere",
+       "tex": "|\\mathbf d|^2t^2+2\\mathbf d\\cdot(\\mathbf r_0-\\mathbf c)t+|\\mathbf r_0-\\mathbf c|^2-r^2=0"
+      },
+      {
+       "label": "Tangent line",
+       "tex": "\\text{discriminant}=0"
+      },
+      {
+       "label": "Plane of intersection of two spheres",
+       "tex": "S_1-S_2=0"
+      },
+      {
+       "label": "Tangent length from $\\mathbf p$",
+       "tex": "\\sqrt{|\\mathbf p-\\mathbf c|^2-r^2}"
+      }
+     ],
+     "subtopic": "spheres",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "quadrics",
+   "title": "Quadric surfaces",
+   "cards": [
+    {
+     "id": "analytic.qs-ellipsoid",
+     "title": "Ellipsoid",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1"
+      },
+      {
+       "label": "Volume",
+       "tex": "V=\\tfrac43\\pi abc"
+      },
+      {
+       "label": "Sphere",
+       "tex": "a=b=c=r"
+      },
+      {
+       "label": "Spheroid",
+       "tex": "a=b\\ne c"
+      }
+     ],
+     "subtopic": "quadrics",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.qs-hyper",
+     "title": "Hyperboloids and cone",
+     "info": "",
+     "formulas": [
+      {
+       "label": "One sheet",
+       "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1"
+      },
+      {
+       "label": "Two sheets",
+       "tex": "-\\frac{x^2}{a^2}-\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1"
+      },
+      {
+       "label": "Elliptic cone",
+       "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=\\frac{z^2}{c^2}"
+      },
+      {
+       "label": "One sheet is ruled",
+       "tex": "\\text{contains straight lines}"
+      }
+     ],
+     "subtopic": "quadrics",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.qs-parab",
+     "title": "Paraboloids",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Elliptic paraboloid",
+       "tex": "z=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}"
+      },
+      {
+       "label": "Hyperbolic paraboloid",
+       "tex": "z=\\frac{x^2}{a^2}-\\frac{y^2}{b^2}"
+      },
+      {
+       "label": "Paraboloid of revolution",
+       "tex": "z=\\frac{x^2+y^2}{a^2}"
+      },
+      {
+       "label": "Volume up to height $h$ (base radius $R$)",
+       "tex": "V=\\tfrac12\\pi R^2h"
+      }
+     ],
+     "subtopic": "quadrics",
+     "formula_count": 4
+    },
+    {
+     "id": "analytic.qs-cyl",
+     "title": "Cylinders",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Elliptic cylinder",
+       "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1"
+      },
+      {
+       "label": "Parabolic cylinder",
+       "tex": "y=ax^2"
+      },
+      {
+       "label": "Hyperbolic cylinder",
+       "tex": "\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1"
+      },
+      {
+       "label": "Circular cylinder volume",
+       "tex": "V=\\pi r^2h"
+      },
+      {
+       "label": "Circular cone volume",
+       "tex": "V=\\tfrac13\\pi r^2h"
+      }
+     ],
+     "subtopic": "quadrics",
+     "formula_count": 5
+    },
+    {
+     "id": "analytic.qs-general",
+     "title": "General quadric",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Matrix form",
+       "tex": "\\mathbf x^{T}A\\mathbf x+\\mathbf b^{T}\\mathbf x+c=0"
+      },
+      {
+       "label": "Center",
+       "tex": "2A\\mathbf x=-\\mathbf b"
+      },
+      {
+       "label": "Principal axes",
+       "tex": "\\lambda_1x^{\\prime2}+\\lambda_2y^{\\prime2}+\\lambda_3z^{\\prime2}=k"
+      },
+      {
+       "label": "Signs $(+,+,+)$",
+       "tex": "\\text{ellipsoid}"
+      },
+      {
+       "label": "Signs $(+,+,-)$",
+       "tex": "\\text{hyperboloid}"
+      }
+     ],
+     "subtopic": "quadrics",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

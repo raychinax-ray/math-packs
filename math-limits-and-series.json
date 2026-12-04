@@ -1,0 +1,960 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "limits-and-series",
+  "title": "Limits and series"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 13,
+  "cards": 31,
+  "formulas": 140
+ },
+ "subtopics": [
+  {
+   "id": "limits",
+   "title": "Limits",
+   "cards": [
+    {
+     "id": "limits-and-series.limits.def",
+     "title": "Definition",
+     "info": "$a,L$ are real; $f$ is defined near $a$ (not necessarily at $a$).",
+     "formulas": [
+      {
+       "label": "Notation",
+       "tex": "\\lim_{x\\to a}f(x)=L"
+      },
+      {
+       "label": "Epsilon-delta",
+       "tex": "\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ 0<|x-a|<\\delta\\Rightarrow|f(x)-L|<\\varepsilon"
+      },
+      {
+       "label": "Two-sided vs one-sided",
+       "tex": "\\lim_{x\\to a}f(x)=L\\iff\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L"
+      },
+      {
+       "label": "Infinite limit",
+       "tex": "\\lim_{x\\to a}f(x)=\\infty\\iff\\forall M\\ \\exists\\delta:\\ 0<|x-a|<\\delta\\Rightarrow f(x)>M"
+      }
+     ],
+     "subtopic": "limits",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.limits.laws",
+     "title": "Limit laws",
+     "info": "$\\lim_{x\\to a}f=L$ and $\\lim_{x\\to a}g=M$ both exist.",
+     "formulas": [
+      {
+       "label": "Sum / difference",
+       "tex": "\\lim_{x\\to a}\\big(f\\pm g\\big)=L\\pm M"
+      },
+      {
+       "label": "Constant multiple",
+       "tex": "\\lim_{x\\to a}\\,c\\,f(x)=cL"
+      },
+      {
+       "label": "Product",
+       "tex": "\\lim_{x\\to a}f(x)g(x)=LM"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}=\\dfrac LM,\\quad M\\ne0"
+      },
+      {
+       "label": "Power and root",
+       "tex": "\\lim_{x\\to a}\\big[f(x)\\big]^{n}=L^{n},\\quad \\lim_{x\\to a}\\sqrt[n]{f(x)}=\\sqrt[n]{L}"
+      },
+      {
+       "label": "Composition",
+       "tex": "\\lim_{x\\to a}f(g(x))=f(M)\\ \\text{ if } f \\text{ is continuous at } M"
+      }
+     ],
+     "subtopic": "limits",
+     "formula_count": 6
+    },
+    {
+     "id": "limits-and-series.limits.eval",
+     "title": "Evaluating limits",
+     "info": "Use when direct substitution gives $\\frac00$.",
+     "formulas": [
+      {
+       "label": "Direct substitution",
+       "tex": "\\lim_{x\\to a}f(x)=f(a)\\ \\text{ if } f \\text{ is continuous at } a"
+      },
+      {
+       "label": "Factor and cancel",
+       "tex": "\\lim_{x\\to a}\\dfrac{x^{2}-a^{2}}{x-a}=\\lim_{x\\to a}(x+a)=2a"
+      },
+      {
+       "label": "Conjugate",
+       "tex": "\\lim_{x\\to a}\\dfrac{\\sqrt{x}-\\sqrt{a}}{x-a}=\\lim_{x\\to a}\\dfrac1{\\sqrt x+\\sqrt a}=\\dfrac1{2\\sqrt a}"
+      },
+      {
+       "label": "Common denominator",
+       "tex": "\\lim_{h\\to0}\\dfrac{\\frac1{x+h}-\\frac1x}{h}=-\\dfrac1{x^{2}}"
+      }
+     ],
+     "example": {
+      "q": "$\\displaystyle\\lim_{x\\to2}\\dfrac{x^2-4}{x-2}$",
+      "a": "Factor: $\\dfrac{(x-2)(x+2)}{x-2}=x+2\\to4$."
+     },
+     "subtopic": "limits",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "continuity",
+   "title": "Continuity",
+   "cards": [
+    {
+     "id": "limits-and-series.continuity.def",
+     "title": "Definition",
+     "info": "$f$ is defined on an open interval containing $a$.",
+     "formulas": [
+      {
+       "label": "Continuous at a point",
+       "tex": "\\lim_{x\\to a}f(x)=f(a)"
+      },
+      {
+       "label": "Three conditions",
+       "tex": "f(a)\\text{ defined},\\quad \\lim_{x\\to a}f(x)\\text{ exists},\\quad \\lim_{x\\to a}f(x)=f(a)"
+      },
+      {
+       "label": "Right-continuous",
+       "tex": "\\lim_{x\\to a^{+}}f(x)=f(a)"
+      },
+      {
+       "label": "Left-continuous",
+       "tex": "\\lim_{x\\to a^{-}}f(x)=f(a)"
+      },
+      {
+       "label": "On a closed interval",
+       "tex": "f\\text{ continuous on }[a,b]\\iff\\text{continuous on }(a,b),\\ \\text{right-cont. at }a,\\ \\text{left-cont. at }b"
+      }
+     ],
+     "subtopic": "continuity",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.continuity.disc",
+     "title": "Types of discontinuity",
+     "info": "$f$ is discontinuous at $a$.",
+     "formulas": [
+      {
+       "label": "Removable",
+       "tex": "\\lim_{x\\to a}f(x)\\text{ exists but }\\ne f(a)\\text{ (or }f(a)\\text{ undefined)}"
+      },
+      {
+       "label": "Jump",
+       "tex": "\\lim_{x\\to a^{-}}f(x)\\ne\\lim_{x\\to a^{+}}f(x)\\quad(\\text{both finite})"
+      },
+      {
+       "label": "Infinite",
+       "tex": "\\lim_{x\\to a^{\\pm}}f(x)=\\pm\\infty\\ \\text{ or }\\ \\mp\\infty"
+      },
+      {
+       "label": "Oscillating",
+       "tex": "\\lim_{x\\to0}\\sin\\dfrac1x\\ \\text{does not exist}"
+      }
+     ],
+     "subtopic": "continuity",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.continuity.thm",
+     "title": "Key theorems",
+     "info": "$f$ continuous on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Intermediate value theorem",
+       "tex": "N\\text{ between }f(a)\\text{ and }f(b)\\Rightarrow\\exists\\,c\\in(a,b):\\ f(c)=N"
+      },
+      {
+       "label": "Bolzano (root existence)",
+       "tex": "f(a)\\,f(b)<0\\Rightarrow\\exists\\,c\\in(a,b):\\ f(c)=0"
+      },
+      {
+       "label": "Extreme value theorem",
+       "tex": "\\exists\\,m,M\\in[a,b]:\\ f(m)\\le f(x)\\le f(M)\\ \\ \\forall x\\in[a,b]"
+      },
+      {
+       "label": "Closure",
+       "tex": "f\\pm g,\\ fg,\\ f/g\\ (g\\ne0),\\ f\\circ g\\ \\text{ are continuous}"
+      }
+     ],
+     "subtopic": "continuity",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "lhopital",
+   "title": "L'Hopital rule",
+   "cards": [
+    {
+     "id": "limits-and-series.lhopital.rule",
+     "title": "The rule",
+     "info": "$f,g$ differentiable near $a$, $g'(x)\\ne0$ near $a$.",
+     "formulas": [
+      {
+       "label": "Indeterminate forms",
+       "tex": "\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}\\ \\text{ of type }\\ \\dfrac00\\ \\text{ or }\\ \\dfrac{\\pm\\infty}{\\pm\\infty}"
+      },
+      {
+       "label": "Rule",
+       "tex": "\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}=\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}\\quad(\\text{if the right limit exists or is }\\pm\\infty)"
+      },
+      {
+       "label": "Valid for",
+       "tex": "x\\to a,\\ a^{\\pm},\\ \\pm\\infty"
+      },
+      {
+       "label": "Repeated use",
+       "tex": "\\text{if }\\dfrac{f'}{g'}\\text{ is still indeterminate, apply again to }\\dfrac{f''}{g''}"
+      }
+     ],
+     "example": {
+      "q": "$\\displaystyle\\lim_{x\\to0}\\dfrac{e^x-1-x}{x^2}$",
+      "a": "$\\to\\dfrac{e^x-1}{2x}\\to\\dfrac{e^x}{2}=\\dfrac12$."
+     },
+     "subtopic": "lhopital",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.lhopital.other",
+     "title": "Other indeterminate forms",
+     "info": "Rewrite first, then apply the rule.",
+     "formulas": [
+      {
+       "label": "$0\\cdot\\infty$",
+       "tex": "fg=\\dfrac{f}{1/g}\\ \\ \\text{or}\\ \\ \\dfrac{g}{1/f}"
+      },
+      {
+       "label": "$\\infty-\\infty$",
+       "tex": "f-g=\\dfrac{\\frac1g-\\frac1f}{\\frac1{fg}}"
+      },
+      {
+       "label": "$1^{\\infty},\\ 0^{0},\\ \\infty^{0}$",
+       "tex": "\\lim f^{g}=e^{L},\\quad L=\\lim g\\ln f"
+      },
+      {
+       "label": "Example: $x\\ln x$",
+       "tex": "\\lim_{x\\to0^{+}}x\\ln x=\\lim_{x\\to0^{+}}\\dfrac{\\ln x}{1/x}=\\lim_{x\\to0^{+}}(-x)=0"
+      }
+     ],
+     "subtopic": "lhopital",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "taylor",
+   "title": "Taylor and Maclaurin series",
+   "cards": [
+    {
+     "id": "limits-and-series.taylor.def",
+     "title": "Taylor series",
+     "info": "$f$ has derivatives of all orders at $a$.",
+     "formulas": [
+      {
+       "label": "Taylor series",
+       "tex": "f(x)=\\sum_{n=0}^{\\infty}\\dfrac{f^{(n)}(a)}{n!}(x-a)^{n}"
+      },
+      {
+       "label": "Maclaurin series ($a=0$)",
+       "tex": "f(x)=\\sum_{n=0}^{\\infty}\\dfrac{f^{(n)}(0)}{n!}x^{n}"
+      },
+      {
+       "label": "Taylor polynomial",
+       "tex": "P_n(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(a)}{k!}(x-a)^{k}"
+      },
+      {
+       "label": "Linearization",
+       "tex": "f(x)\\approx f(a)+f'(a)(x-a)"
+      },
+      {
+       "label": "Quadratic approximation",
+       "tex": "f(x)\\approx f(a)+f'(a)(x-a)+\\dfrac{f''(a)}{2}(x-a)^{2}"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.taylor.rem",
+     "title": "Remainder and error",
+     "info": "$R_n(x)=f(x)-P_n(x)$; $c$ lies between $a$ and $x$.",
+     "formulas": [
+      {
+       "label": "Lagrange form",
+       "tex": "R_n(x)=\\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}"
+      },
+      {
+       "label": "Error bound",
+       "tex": "|R_n(x)|\\le\\dfrac{M\\,|x-a|^{n+1}}{(n+1)!},\\quad M\\ge\\max|f^{(n+1)}|"
+      },
+      {
+       "label": "Integral form",
+       "tex": "R_n(x)=\\dfrac1{n!}\\int_a^{x}f^{(n+1)}(t)\\,(x-t)^{n}\\,dt"
+      },
+      {
+       "label": "Series converges to $f$",
+       "tex": "\\lim_{n\\to\\infty}R_n(x)=0"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.taylor.exp",
+     "title": "Exponential, trig, hyperbolic",
+     "info": "Maclaurin series.",
+     "formulas": [
+      {
+       "label": "$e^x$",
+       "tex": "e^{x}=\\sum_{n=0}^{\\infty}\\dfrac{x^{n}}{n!},\\quad x\\in\\mathbb R"
+      },
+      {
+       "label": "$\\sin x$",
+       "tex": "\\sin x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^{n}x^{2n+1}}{(2n+1)!},\\quad x\\in\\mathbb R"
+      },
+      {
+       "label": "$\\cos x$",
+       "tex": "\\cos x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^{n}x^{2n}}{(2n)!},\\quad x\\in\\mathbb R"
+      },
+      {
+       "label": "$\\sinh x$",
+       "tex": "\\sinh x=\\sum_{n=0}^{\\infty}\\dfrac{x^{2n+1}}{(2n+1)!},\\quad x\\in\\mathbb R"
+      },
+      {
+       "label": "$\\cosh x$",
+       "tex": "\\cosh x=\\sum_{n=0}^{\\infty}\\dfrac{x^{2n}}{(2n)!},\\quad x\\in\\mathbb R"
+      }
+     ],
+     "subtopic": "taylor",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.taylor.log",
+     "title": "Logarithm, geometric, binomial",
+     "info": "Maclaurin series.",
+     "formulas": [
+      {
+       "label": "$\\dfrac1{1-x}$",
+       "tex": "\\dfrac1{1-x}=\\sum_{n=0}^{\\infty}x^{n},\\quad |x|<1"
+      },
+      {
+       "label": "$\\ln(1+x)$",
+       "tex": "\\ln(1+x)=\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}x^{n}}{n},\\quad -1<x\\le1"
+      },
+      {
+       "label": "$\\arctan x$",
+       "tex": "\\arctan x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^{n}x^{2n+1}}{2n+1},\\quad |x|\\le1"
+      },
+      {
+       "label": "Binomial series",
+       "tex": "(1+x)^{k}=\\sum_{n=0}^{\\infty}\\binom kn x^{n},\\quad |x|<1"
+      }
+     ],
+     "example": {
+      "q": "Approximate $\\sqrt{1.2}$ to 2 terms",
+      "a": "$(1+x)^{1/2}\\approx1+\\dfrac x2-\\dfrac{x^2}{8}$, $x=0.2$: $1.095$."
+     },
+     "subtopic": "taylor",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "convergence",
+   "title": "Convergence tests",
+   "cards": [
+    {
+     "id": "limits-and-series.convergence.basic",
+     "title": "Basic tests",
+     "info": "$a_n,b_n$ are terms of series with $n\\ge1$.",
+     "formulas": [
+      {
+       "label": "Divergence test",
+       "tex": "\\lim_{n\\to\\infty}a_n\\ne0\\Rightarrow\\sum a_n\\ \\text{diverges}"
+      },
+      {
+       "label": "p-series",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac1{n^{p}}\\ \\text{converges}\\iff p>1"
+      },
+      {
+       "label": "Integral test",
+       "tex": "f\\ \\text{positive, decreasing},\\ a_n=f(n):\\ \\ \\sum a_n\\ \\text{and}\\ \\int_1^{\\infty}f(x)\\,dx\\ \\text{converge or diverge together}"
+      },
+      {
+       "label": "Direct comparison",
+       "tex": "0\\le a_n\\le b_n:\\ \\ \\sum b_n\\text{ conv.}\\Rightarrow\\sum a_n\\text{ conv.};\\ \\ \\sum a_n\\text{ div.}\\Rightarrow\\sum b_n\\text{ div.}"
+      },
+      {
+       "label": "Limit comparison",
+       "tex": "a_n,b_n>0,\\ \\lim\\dfrac{a_n}{b_n}=c,\\ 0<c<\\infty\\Rightarrow\\text{same behavior}"
+      }
+     ],
+     "subtopic": "convergence",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.convergence.ratio",
+     "title": "Ratio, root, absolute",
+     "info": "Tests for general series.",
+     "formulas": [
+      {
+       "label": "Ratio test",
+       "tex": "L=\\lim_{n\\to\\infty}\\left|\\dfrac{a_{n+1}}{a_n}\\right|:\\ L<1\\ \\text{abs. conv.};\\ L>1\\ \\text{div.};\\ L=1\\ \\text{inconclusive}"
+      },
+      {
+       "label": "Root test",
+       "tex": "L=\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}:\\ L<1\\ \\text{abs. conv.};\\ L>1\\ \\text{div.};\\ L=1\\ \\text{inconclusive}"
+      },
+      {
+       "label": "Absolute convergence",
+       "tex": "\\sum|a_n|\\ \\text{converges}\\Rightarrow\\sum a_n\\ \\text{converges}"
+      },
+      {
+       "label": "Cauchy condensation",
+       "tex": "a_n\\ge0,\\ \\text{decreasing}:\\ \\sum a_n\\ \\text{and}\\ \\sum2^{k}a_{2^{k}}\\ \\text{converge or diverge together}"
+      }
+     ],
+     "example": {
+      "q": "$\\displaystyle\\sum\\dfrac{n!}{n^n}$",
+      "a": "$\\dfrac{a_{n+1}}{a_n}=\\left(\\dfrac n{n+1}\\right)^n\\to\\dfrac1e<1$: converges."
+     },
+     "subtopic": "convergence",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "one-sided",
+   "title": "One-sided limits",
+   "cards": [
+    {
+     "id": "limits-and-series.one-sided.def",
+     "title": "Definition",
+     "info": "Approach $a$ from one side only.",
+     "formulas": [
+      {
+       "label": "From the left",
+       "tex": "\\lim_{x\\to a^{-}}f(x)=L\\iff\\forall\\varepsilon\\ \\exists\\delta:\\ a-\\delta<x<a\\Rightarrow|f(x)-L|<\\varepsilon"
+      },
+      {
+       "label": "From the right",
+       "tex": "\\lim_{x\\to a^{+}}f(x)=L\\iff\\forall\\varepsilon\\ \\exists\\delta:\\ a<x<a+\\delta\\Rightarrow|f(x)-L|<\\varepsilon"
+      },
+      {
+       "label": "Existence of limit",
+       "tex": "\\lim_{x\\to a}f(x)\\text{ exists}\\iff\\text{both one-sided limits exist and are equal}"
+      }
+     ],
+     "subtopic": "one-sided",
+     "formula_count": 3
+    },
+    {
+     "id": "limits-and-series.one-sided.ex",
+     "title": "Standard one-sided limits",
+     "formulas": [
+      {
+       "label": "$1/x$",
+       "tex": "\\lim_{x\\to0^{+}}\\dfrac1x=+\\infty,\\quad\\lim_{x\\to0^{-}}\\dfrac1x=-\\infty"
+      },
+      {
+       "label": "$|x|/x$",
+       "tex": "\\lim_{x\\to0^{\\pm}}\\dfrac{|x|}{x}=\\pm1"
+      },
+      {
+       "label": "$e^{1/x}$",
+       "tex": "\\lim_{x\\to0^{+}}e^{1/x}=\\infty,\\quad\\lim_{x\\to0^{-}}e^{1/x}=0"
+      },
+      {
+       "label": "$\\ln x$ and $x^x$",
+       "tex": "\\lim_{x\\to0^{+}}\\ln x=-\\infty,\\quad\\lim_{x\\to0^{+}}x^{x}=1"
+      },
+      {
+       "label": "Floor function",
+       "tex": "\\lim_{x\\to n^{-}}\\lfloor x\\rfloor=n-1,\\quad\\lim_{x\\to n^{+}}\\lfloor x\\rfloor=n"
+      },
+      {
+       "label": "$\\tan x$",
+       "tex": "\\lim_{x\\to(\\pi/2)^{-}}\\tan x=+\\infty,\\quad\\lim_{x\\to(\\pi/2)^{+}}\\tan x=-\\infty"
+      }
+     ],
+     "subtopic": "one-sided",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "at-infinity",
+   "title": "Limits at infinity",
+   "cards": [
+    {
+     "id": "limits-and-series.at-infinity.rational",
+     "title": "Rational functions",
+     "info": "$P(x)=a_mx^m+\\cdots$, $Q(x)=b_nx^n+\\cdots$.",
+     "formulas": [
+      {
+       "label": "Basic",
+       "tex": "\\lim_{x\\to\\pm\\infty}\\dfrac1{x^{p}}=0\\quad(p>0)"
+      },
+      {
+       "label": "Degree $m<n$",
+       "tex": "\\lim_{x\\to\\pm\\infty}\\dfrac{P(x)}{Q(x)}=0"
+      },
+      {
+       "label": "Degree $m=n$",
+       "tex": "\\lim_{x\\to\\pm\\infty}\\dfrac{P(x)}{Q(x)}=\\dfrac{a_m}{b_n}"
+      },
+      {
+       "label": "Degree $m>n$",
+       "tex": "\\lim_{x\\to\\pm\\infty}\\dfrac{P(x)}{Q(x)}=\\pm\\infty\\ \\ (\\text{sign from }a_m/b_n\\text{ and parity of }m-n)"
+      }
+     ],
+     "example": {
+      "q": "$\\displaystyle\\lim_{x\\to\\infty}\\dfrac{3x^2+x}{5x^2-1}$",
+      "a": "Equal degrees: $\\dfrac35$."
+     },
+     "subtopic": "at-infinity",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.at-infinity.fn",
+     "title": "Functions and asymptotes",
+     "formulas": [
+      {
+       "label": "Exponential",
+       "tex": "\\lim_{x\\to\\infty}e^{x}=\\infty,\\quad\\lim_{x\\to-\\infty}e^{x}=0"
+      },
+      {
+       "label": "Arctangent",
+       "tex": "\\lim_{x\\to\\pm\\infty}\\arctan x=\\pm\\dfrac\\pi2"
+      },
+      {
+       "label": "Growth hierarchy",
+       "tex": "\\lim_{x\\to\\infty}\\dfrac{(\\ln x)^{a}}{x^{b}}=0,\\quad\\lim_{x\\to\\infty}\\dfrac{x^{b}}{e^{cx}}=0\\quad(a,b,c>0)"
+      },
+      {
+       "label": "Horizontal asymptote",
+       "tex": "y=L\\ \\text{ if }\\ \\lim_{x\\to\\pm\\infty}f(x)=L"
+      },
+      {
+       "label": "Slant asymptote",
+       "tex": "y=mx+b,\\quad m=\\lim_{x\\to\\pm\\infty}\\dfrac{f(x)}{x},\\ \\ b=\\lim_{x\\to\\pm\\infty}\\big(f(x)-mx\\big)"
+      }
+     ],
+     "subtopic": "at-infinity",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "squeeze",
+   "title": "Squeeze theorem",
+   "cards": [
+    {
+     "id": "limits-and-series.squeeze.thm",
+     "title": "Theorem",
+     "info": "$g\\le f\\le h$ near $a$ (except possibly at $a$).",
+     "formulas": [
+      {
+       "label": "Squeeze theorem",
+       "tex": "\\lim_{x\\to a}g(x)=\\lim_{x\\to a}h(x)=L\\Rightarrow\\lim_{x\\to a}f(x)=L"
+      },
+      {
+       "label": "Absolute-value form",
+       "tex": "|f(x)|\\le g(x)\\ \\text{and}\\ \\lim g(x)=0\\Rightarrow\\lim f(x)=0"
+      },
+      {
+       "label": "Sequences",
+       "tex": "a_n\\le b_n\\le c_n,\\ \\ a_n\\to L,\\ c_n\\to L\\Rightarrow b_n\\to L"
+      }
+     ],
+     "example": {
+      "q": "$\\displaystyle\\lim_{x\\to0}x\\sin\\dfrac1x$",
+      "a": "$-|x|\\le x\\sin\\dfrac1x\\le|x|$ and both bounds $\\to0$, so the limit is $0$."
+     },
+     "subtopic": "squeeze",
+     "formula_count": 3
+    },
+    {
+     "id": "limits-and-series.squeeze.ex",
+     "title": "Classic applications",
+     "formulas": [
+      {
+       "label": "$x\\sin(1/x)$",
+       "tex": "\\lim_{x\\to0}x\\sin\\dfrac1x=0"
+      },
+      {
+       "label": "$\\sin x/x$",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1"
+      },
+      {
+       "label": "$(1-\\cos x)/x$",
+       "tex": "\\lim_{x\\to0}\\dfrac{1-\\cos x}{x}=0"
+      },
+      {
+       "label": "$\\sin n/n$",
+       "tex": "\\lim_{n\\to\\infty}\\dfrac{\\sin n}{n}=0"
+      },
+      {
+       "label": "Bounds for $\\sin x/x$",
+       "tex": "\\cos x\\le\\dfrac{\\sin x}{x}\\le1\\quad\\left(0<|x|<\\dfrac\\pi2\\right)"
+      }
+     ],
+     "subtopic": "squeeze",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special limits",
+   "cards": [
+    {
+     "id": "limits-and-series.special.trig",
+     "title": "Trigonometric",
+     "info": "As $x\\to0$ ($x$ in radians).",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\tan x}{x}=1"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12,\\quad\\lim_{x\\to0}\\dfrac{1-\\cos x}{x}=0"
+      },
+      {
+       "label": "Inverse",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\arcsin x}{x}=1,\\quad\\lim_{x\\to0}\\dfrac{\\arctan x}{x}=1"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.special.exp",
+     "title": "Exponential and logarithmic",
+     "formulas": [
+      {
+       "label": "Number $e$",
+       "tex": "\\lim_{n\\to\\infty}\\left(1+\\dfrac1n\\right)^{n}=\\lim_{x\\to0}(1+x)^{1/x}=e"
+      },
+      {
+       "label": "General form",
+       "tex": "\\lim_{x\\to\\infty}\\left(1+\\dfrac ax\\right)^{x}=e^{a}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "\\lim_{x\\to0}\\dfrac{e^{x}-1}{x}=1,\\quad\\lim_{x\\to0}\\dfrac{a^{x}-1}{x}=\\ln a"
+      },
+      {
+       "label": "Logarithm",
+       "tex": "\\lim_{x\\to0}\\dfrac{\\ln(1+x)}{x}=1,\\quad\\lim_{x\\to0}\\dfrac{\\log_a(1+x)}{x}=\\dfrac1{\\ln a}"
+      },
+      {
+       "label": "Power",
+       "tex": "\\lim_{x\\to0}\\dfrac{(1+x)^{k}-1}{x}=k"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.special.seq",
+     "title": "Sequences",
+     "info": "As $n\\to\\infty$.",
+     "formulas": [
+      {
+       "label": "Roots",
+       "tex": "\\sqrt[n]{n}\\to1,\\quad\\sqrt[n]{a}\\to1\\ \\ (a>0)"
+      },
+      {
+       "label": "Geometric",
+       "tex": "r^{n}\\to0\\ \\ (|r|<1)"
+      },
+      {
+       "label": "Polynomial vs exponential",
+       "tex": "\\dfrac{n^{k}}{a^{n}}\\to0\\ \\ (a>1),\\quad\\dfrac{a^{n}}{n!}\\to0"
+      },
+      {
+       "label": "Stirling",
+       "tex": "n!\\sim\\sqrt{2\\pi n}\\left(\\dfrac ne\\right)^{n}"
+      },
+      {
+       "label": "Harmonic and Euler constant",
+       "tex": "\\lim_{n\\to\\infty}\\left(\\sum_{k=1}^{n}\\dfrac1k-\\ln n\\right)=\\gamma\\approx0.5772"
+      },
+      {
+       "label": "Conjugate trick",
+       "tex": "\\lim_{n\\to\\infty}\\left(\\sqrt{n^{2}+n}-n\\right)=\\dfrac12"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "power-series",
+   "title": "Power series",
+   "cards": [
+    {
+     "id": "limits-and-series.power-series.def",
+     "title": "Definition and coefficients",
+     "info": "$c_n$ are constants; $a$ is the center.",
+     "formulas": [
+      {
+       "label": "Power series",
+       "tex": "\\sum_{n=0}^{\\infty}c_n(x-a)^{n}"
+      },
+      {
+       "label": "Convergence set",
+       "tex": "\\text{converges for }|x-a|<R,\\ \\text{diverges for }|x-a|>R"
+      },
+      {
+       "label": "Coefficients",
+       "tex": "c_n=\\dfrac{f^{(n)}(a)}{n!}"
+      },
+      {
+       "label": "Uniqueness",
+       "tex": "\\sum c_n(x-a)^{n}=\\sum d_n(x-a)^{n}\\ \\text{near }a\\Rightarrow c_n=d_n"
+      }
+     ],
+     "subtopic": "power-series",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.power-series.ops",
+     "title": "Operations",
+     "info": "Series $f=\\sum a_nx^n$, $g=\\sum b_nx^n$ with radii $\\ge R$.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "f+g=\\sum_{n=0}^{\\infty}(a_n+b_n)x^{n}"
+      },
+      {
+       "label": "Product (Cauchy)",
+       "tex": "fg=\\sum_{n=0}^{\\infty}\\Big(\\sum_{k=0}^{n}a_kb_{n-k}\\Big)x^{n}"
+      },
+      {
+       "label": "Differentiation",
+       "tex": "f'(x)=\\sum_{n=1}^{\\infty}n\\,c_n(x-a)^{n-1}"
+      },
+      {
+       "label": "Integration",
+       "tex": "\\int f(x)\\,dx=C+\\sum_{n=0}^{\\infty}c_n\\dfrac{(x-a)^{n+1}}{n+1}"
+      },
+      {
+       "label": "Substitution",
+       "tex": "f(kx^{m})=\\sum_{n=0}^{\\infty}a_nk^{n}x^{mn}"
+      }
+     ],
+     "subtopic": "power-series",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "geometric",
+   "title": "Geometric series",
+   "cards": [
+    {
+     "id": "limits-and-series.geometric.sum",
+     "title": "Sums",
+     "info": "$a$ is the first term, $r$ the common ratio.",
+     "formulas": [
+      {
+       "label": "Finite sum",
+       "tex": "S_n=\\sum_{k=0}^{n-1}ar^{k}=a\\,\\dfrac{1-r^{n}}{1-r},\\quad r\\ne1"
+      },
+      {
+       "label": "Infinite sum",
+       "tex": "\\sum_{k=0}^{\\infty}ar^{k}=\\dfrac a{1-r},\\quad|r|<1"
+      },
+      {
+       "label": "Divergence",
+       "tex": "|r|\\ge1,\\ a\\ne0\\Rightarrow\\text{series diverges}"
+      },
+      {
+       "label": "Starting at $n=m$",
+       "tex": "\\sum_{n=m}^{\\infty}r^{n}=\\dfrac{r^{m}}{1-r},\\quad|r|<1"
+      },
+      {
+       "label": "Repeating decimal",
+       "tex": "0.\\overline{d_1d_2\\ldots d_k}=\\dfrac{d_1d_2\\ldots d_k}{10^{k}-1}"
+      }
+     ],
+     "example": {
+      "q": "$0.\\overline{3}$",
+      "a": "$\\dfrac{3/10}{1-1/10}=\\dfrac13$."
+     },
+     "subtopic": "geometric",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.geometric.rel",
+     "title": "Related series",
+     "info": "$|r|<1$.",
+     "formulas": [
+      {
+       "label": "$\\sum nr^{n}$",
+       "tex": "\\sum_{n=1}^{\\infty}nr^{n}=\\dfrac{r}{(1-r)^{2}}"
+      },
+      {
+       "label": "$\\sum n^{2}r^{n}$",
+       "tex": "\\sum_{n=1}^{\\infty}n^{2}r^{n}=\\dfrac{r(1+r)}{(1-r)^{3}}"
+      },
+      {
+       "label": "Telescoping",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac1{n(n+1)}=\\sum_{n=1}^{\\infty}\\left(\\dfrac1n-\\dfrac1{n+1}\\right)=1"
+      },
+      {
+       "label": "Tail after $n$ terms",
+       "tex": "\\sum_{k=n}^{\\infty}ar^{k}=\\dfrac{ar^{n}}{1-r}"
+      }
+     ],
+     "subtopic": "geometric",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "alternating",
+   "title": "Alternating series",
+   "cards": [
+    {
+     "id": "limits-and-series.alternating.test",
+     "title": "Leibniz test",
+     "info": "Series $\\sum(-1)^{n-1}b_n$ with $b_n>0$.",
+     "formulas": [
+      {
+       "label": "Conditions",
+       "tex": "b_{n+1}\\le b_n\\ \\ \\text{and}\\ \\ \\lim_{n\\to\\infty}b_n=0"
+      },
+      {
+       "label": "Conclusion",
+       "tex": "\\sum_{n=1}^{\\infty}(-1)^{n-1}b_n\\ \\text{converges}"
+      },
+      {
+       "label": "Error bound",
+       "tex": "|S-S_n|\\le b_{n+1}"
+      },
+      {
+       "label": "Absolute convergence",
+       "tex": "\\sum|a_n|<\\infty"
+      },
+      {
+       "label": "Conditional convergence",
+       "tex": "\\sum a_n\\ \\text{converges but}\\ \\sum|a_n|\\ \\text{diverges}"
+      }
+     ],
+     "subtopic": "alternating",
+     "formula_count": 5
+    },
+    {
+     "id": "limits-and-series.alternating.ex",
+     "title": "Known sums",
+     "formulas": [
+      {
+       "label": "Alternating harmonic",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n-1}}{n}=\\ln2"
+      },
+      {
+       "label": "Leibniz series for $\\pi$",
+       "tex": "\\sum_{n=0}^{\\infty}\\dfrac{(-1)^{n}}{2n+1}=\\dfrac\\pi4"
+      },
+      {
+       "label": "Exponential at $-1$",
+       "tex": "\\sum_{n=0}^{\\infty}\\dfrac{(-1)^{n}}{n!}=\\dfrac1e"
+      },
+      {
+       "label": "Alternating zeta(2)",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n-1}}{n^{2}}=\\dfrac{\\pi^{2}}{12}"
+      },
+      {
+       "label": "Basel problem",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac1{n^{2}}=\\dfrac{\\pi^{2}}{6}"
+      }
+     ],
+     "subtopic": "alternating",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "radius",
+   "title": "Radius of convergence",
+   "cards": [
+    {
+     "id": "limits-and-series.radius.form",
+     "title": "Formulas",
+     "info": "Series $\\sum c_n(x-a)^n$.",
+     "formulas": [
+      {
+       "label": "Ratio formula",
+       "tex": "R=\\lim_{n\\to\\infty}\\left|\\dfrac{c_n}{c_{n+1}}\\right|"
+      },
+      {
+       "label": "Root formula (Cauchy-Hadamard)",
+       "tex": "R=\\dfrac1{\\limsup\\limits_{n\\to\\infty}\\sqrt[n]{|c_n|}}"
+      },
+      {
+       "label": "Interval",
+       "tex": "(a-R,\\ a+R)\\ \\text{plus endpoints tested separately}"
+      },
+      {
+       "label": "Special cases",
+       "tex": "R=0:\\ \\text{only }x=a;\\qquad R=\\infty:\\ \\text{all }x"
+      }
+     ],
+     "example": {
+      "q": "$\\displaystyle\\sum\\dfrac{x^n}{n\\,2^n}$",
+      "a": "$R=\\lim\\dfrac{(n+1)2^{n+1}}{n\\,2^n}=2$; $x=2$ diverges, $x=-2$ converges: $[-2,2)$."
+     },
+     "subtopic": "radius",
+     "formula_count": 4
+    },
+    {
+     "id": "limits-and-series.radius.table",
+     "title": "Standard examples",
+     "formulas": [
+      {
+       "label": "$\\sum x^n$",
+       "tex": "R=1,\\ \\ (-1,1)"
+      },
+      {
+       "label": "$\\sum x^n/n$",
+       "tex": "R=1,\\ \\ [-1,1)"
+      },
+      {
+       "label": "$\\sum x^n/n^{2}$",
+       "tex": "R=1,\\ \\ [-1,1]"
+      },
+      {
+       "label": "$\\sum x^n/n!$",
+       "tex": "R=\\infty,\\ \\ (-\\infty,\\infty)"
+      },
+      {
+       "label": "$\\sum n!\\,x^n$",
+       "tex": "R=0,\\ \\ \\{0\\}"
+      }
+     ],
+     "subtopic": "radius",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

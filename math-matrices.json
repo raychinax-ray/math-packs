@@ -1,0 +1,2591 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "matrices",
+  "title": "Matrices"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 19,
+  "cards": 88,
+  "formulas": 405
+ },
+ "subtopics": [
+  {
+   "id": "basic-ops",
+   "title": "Basic operations",
+   "cards": [
+    {
+     "id": "matrices.bo-add",
+     "title": "Addition and subtraction",
+     "info": "$A,B$ are $m\\times n$ matrices.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "(A+B)_{ij}=a_{ij}+b_{ij}"
+      },
+      {
+       "label": "Difference",
+       "tex": "(A-B)_{ij}=a_{ij}-b_{ij}"
+      },
+      {
+       "label": "Commutative",
+       "tex": "A+B=B+A"
+      },
+      {
+       "label": "Associative",
+       "tex": "(A+B)+C=A+(B+C)"
+      },
+      {
+       "label": "Zero matrix",
+       "tex": "A+O=A"
+      }
+     ],
+     "example": {
+      "q": "$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}+\\begin{pmatrix}5&6\\\\7&8\\end{pmatrix}$",
+      "a": "$\\begin{pmatrix}6&8\\\\10&12\\end{pmatrix}$"
+     },
+     "subtopic": "basic-ops",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.bo-scalar",
+     "title": "Scalar multiplication",
+     "info": "$k,l$ are scalars.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "(kA)_{ij}=k\\,a_{ij}"
+      },
+      {
+       "label": "Distributes over sum",
+       "tex": "k(A+B)=kA+kB"
+      },
+      {
+       "label": "Distributes over scalars",
+       "tex": "(k+l)A=kA+lA"
+      },
+      {
+       "label": "Associative",
+       "tex": "(kl)A=k(lA)"
+      },
+      {
+       "label": "Identity",
+       "tex": "1\\cdot A=A"
+      }
+     ],
+     "subtopic": "basic-ops",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.bo-mult",
+     "title": "Matrix product",
+     "info": "$A$ is $m\\times n$ and $B$ is $n\\times p$.",
+     "formulas": [
+      {
+       "label": "Entry",
+       "tex": "(AB)_{ij}=\\sum_{k=1}^{n}a_{ik}b_{kj}"
+      },
+      {
+       "label": "Size",
+       "tex": "(m\\times n)(n\\times p)=m\\times p"
+      },
+      {
+       "label": "Row by column",
+       "tex": "(AB)_{ij}=\\text{row}_i(A)\\cdot\\text{col}_j(B)"
+      },
+      {
+       "label": "2x2 case",
+       "tex": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\begin{pmatrix}e&f\\\\g&h\\end{pmatrix}=\\begin{pmatrix}ae+bg&af+bh\\\\ce+dg&cf+dh\\end{pmatrix}"
+      }
+     ],
+     "example": {
+      "q": "$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$",
+      "a": "$\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$"
+     },
+     "subtopic": "basic-ops",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.bo-laws",
+     "title": "Laws of multiplication",
+     "info": "Sizes must be compatible.",
+     "formulas": [
+      {
+       "label": "Associative",
+       "tex": "(AB)C=A(BC)"
+      },
+      {
+       "label": "Left distributive",
+       "tex": "A(B+C)=AB+AC"
+      },
+      {
+       "label": "Right distributive",
+       "tex": "(A+B)C=AC+BC"
+      },
+      {
+       "label": "Scalars",
+       "tex": "k(AB)=(kA)B=A(kB)"
+      },
+      {
+       "label": "Not commutative",
+       "tex": "AB\\ne BA\\ \\text{in general}"
+      }
+     ],
+     "subtopic": "basic-ops",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.bo-vec",
+     "title": "Matrix-vector and vector products",
+     "info": "$A$ is $m\\times n$ with columns $\\mathbf a_1,\\dots,\\mathbf a_n$.",
+     "formulas": [
+      {
+       "label": "Entries",
+       "tex": "(A\\mathbf x)_i=\\sum_{j=1}^{n}a_{ij}x_j"
+      },
+      {
+       "label": "Column combination",
+       "tex": "A\\mathbf x=x_1\\mathbf a_1+\\cdots+x_n\\mathbf a_n"
+      },
+      {
+       "label": "Linear system",
+       "tex": "A\\mathbf x=\\mathbf b"
+      },
+      {
+       "label": "Inner product",
+       "tex": "\\mathbf u^{T}\\mathbf v=\\sum_i u_iv_i"
+      },
+      {
+       "label": "Outer product",
+       "tex": "(\\mathbf u\\mathbf v^{T})_{ij}=u_iv_j"
+      }
+     ],
+     "subtopic": "basic-ops",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "determinants",
+   "title": "Determinants",
+   "cards": [
+    {
+     "id": "matrices.det-small",
+     "title": "2x2 and 3x3 determinants",
+     "info": "Only for square matrices.",
+     "formulas": [
+      {
+       "label": "2x2",
+       "tex": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc"
+      },
+      {
+       "label": "3x3 expansion",
+       "tex": "\\begin{vmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)"
+      },
+      {
+       "label": "Sarrus",
+       "tex": "aei+bfg+cdh-ceg-bdi-afh"
+      },
+      {
+       "label": "Triangular",
+       "tex": "\\det A=a_{11}a_{22}\\cdots a_{nn}"
+      }
+     ],
+     "example": {
+      "q": "$\\begin{vmatrix}3&1\\\\2&5\\end{vmatrix}$",
+      "a": "$15-2=13$."
+     },
+     "subtopic": "determinants",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.det-cofactor",
+     "title": "Cofactor expansion",
+     "info": "$M_{ij}$ is the minor: delete row $i$ and column $j$.",
+     "formulas": [
+      {
+       "label": "Cofactor",
+       "tex": "C_{ij}=(-1)^{i+j}M_{ij}"
+      },
+      {
+       "label": "Along row $i$",
+       "tex": "\\det A=\\sum_{j=1}^{n}a_{ij}C_{ij}"
+      },
+      {
+       "label": "Along column $j$",
+       "tex": "\\det A=\\sum_{i=1}^{n}a_{ij}C_{ij}"
+      },
+      {
+       "label": "Wrong row gives 0",
+       "tex": "\\sum_{j}a_{ij}C_{kj}=0\\quad(i\\ne k)"
+      },
+      {
+       "label": "Leibniz formula",
+       "tex": "\\det A=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{i=1}^{n}a_{i\\sigma(i)}"
+      }
+     ],
+     "subtopic": "determinants",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.det-props",
+     "title": "Properties",
+     "info": "$A,B$ are $n\\times n$.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\det(AB)=\\det A\\,\\det B"
+      },
+      {
+       "label": "Transpose",
+       "tex": "\\det A^{T}=\\det A"
+      },
+      {
+       "label": "Scalar",
+       "tex": "\\det(kA)=k^{n}\\det A"
+      },
+      {
+       "label": "Inverse",
+       "tex": "\\det A^{-1}=\\frac{1}{\\det A}"
+      },
+      {
+       "label": "Power",
+       "tex": "\\det(A^{m})=(\\det A)^{m}"
+      }
+     ],
+     "subtopic": "determinants",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.det-rowops",
+     "title": "Effect of row operations",
+     "info": "Column operations behave the same way.",
+     "formulas": [
+      {
+       "label": "Swap two rows",
+       "tex": "\\det\\to-\\det"
+      },
+      {
+       "label": "Multiply a row by $k$",
+       "tex": "\\det\\to k\\det"
+      },
+      {
+       "label": "Add a multiple of a row",
+       "tex": "\\det\\ \\text{unchanged}"
+      },
+      {
+       "label": "Two equal rows",
+       "tex": "\\det A=0"
+      },
+      {
+       "label": "Zero row",
+       "tex": "\\det A=0"
+      }
+     ],
+     "subtopic": "determinants",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.det-special",
+     "title": "Special determinants",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Vandermonde 3x3",
+       "tex": "\\begin{vmatrix}1&x&x^2\\\\1&y&y^2\\\\1&z&z^2\\end{vmatrix}=(y-x)(z-x)(z-y)"
+      },
+      {
+       "label": "Vandermonde $n\\times n$",
+       "tex": "\\prod_{1\\le i<j\\le n}(x_j-x_i)"
+      },
+      {
+       "label": "Parallelogram area",
+       "tex": "\\left|\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\right|"
+      },
+      {
+       "label": "Parallelepiped volume",
+       "tex": "V=|\\det[\\mathbf a\\ \\mathbf b\\ \\mathbf c]|"
+      },
+      {
+       "label": "Singular test",
+       "tex": "\\det A=0\\iff A\\text{ is not invertible}"
+      }
+     ],
+     "subtopic": "determinants",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "title": "Inverse matrix",
+   "cards": [
+    {
+     "id": "matrices.inv-def",
+     "title": "Definition",
+     "info": "Only square matrices can have an inverse.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "AA^{-1}=A^{-1}A=I"
+      },
+      {
+       "label": "Exists iff",
+       "tex": "\\det A\\ne0"
+      },
+      {
+       "label": "Unique",
+       "tex": "AB=I\\Rightarrow B=A^{-1}"
+      },
+      {
+       "label": "Double inverse",
+       "tex": "(A^{-1})^{-1}=A"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.inv-2x2",
+     "title": "Inverse of a 2x2 matrix",
+     "info": "$ad-bc\\ne0$.",
+     "formulas": [
+      {
+       "label": "Formula",
+       "tex": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}"
+      },
+      {
+       "label": "Rule",
+       "tex": "\\text{swap } a,d;\\ \\text{negate } b,c;\\ \\text{divide by } \\det"
+      },
+      {
+       "label": "Check",
+       "tex": "AA^{-1}=I"
+      }
+     ],
+     "example": {
+      "q": "Invert $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$",
+      "a": "$\\det=1$, so the inverse is $\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$."
+     },
+     "subtopic": "inverse",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.inv-adj",
+     "title": "Adjugate formula",
+     "info": "$C$ is the matrix of cofactors.",
+     "formulas": [
+      {
+       "label": "Inverse",
+       "tex": "A^{-1}=\\frac{1}{\\det A}\\operatorname{adj}A"
+      },
+      {
+       "label": "Adjugate",
+       "tex": "\\operatorname{adj}A=C^{T}"
+      },
+      {
+       "label": "Key identity",
+       "tex": "A\\operatorname{adj}A=(\\det A)I"
+      },
+      {
+       "label": "Determinant of adjugate",
+       "tex": "\\det(\\operatorname{adj}A)=(\\det A)^{n-1}"
+      },
+      {
+       "label": "Product",
+       "tex": "\\operatorname{adj}(AB)=\\operatorname{adj}B\\operatorname{adj}A"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.inv-rules",
+     "title": "Inverse rules",
+     "info": "$A,B$ invertible.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "(AB)^{-1}=B^{-1}A^{-1}"
+      },
+      {
+       "label": "Transpose",
+       "tex": "(A^{T})^{-1}=(A^{-1})^{T}"
+      },
+      {
+       "label": "Scalar",
+       "tex": "(kA)^{-1}=\\frac1kA^{-1}\\ (k\\ne0)"
+      },
+      {
+       "label": "Power",
+       "tex": "(A^{m})^{-1}=(A^{-1})^{m}"
+      },
+      {
+       "label": "Several factors",
+       "tex": "(A_1A_2\\cdots A_k)^{-1}=A_k^{-1}\\cdots A_1^{-1}"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.inv-methods",
+     "title": "Finding and using the inverse",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Gauss-Jordan",
+       "tex": "[A\\mid I]\\longrightarrow[I\\mid A^{-1}]"
+      },
+      {
+       "label": "Solve a system",
+       "tex": "A\\mathbf x=\\mathbf b\\Rightarrow\\mathbf x=A^{-1}\\mathbf b"
+      },
+      {
+       "label": "Diagonal matrix",
+       "tex": "\\operatorname{diag}(d_i)^{-1}=\\operatorname{diag}(1/d_i)"
+      },
+      {
+       "label": "Solve for $X$",
+       "tex": "AX=B\\Rightarrow X=A^{-1}B"
+      }
+     ],
+     "subtopic": "inverse",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "eigenvalues",
+   "title": "Eigenvalues",
+   "cards": [
+    {
+     "id": "matrices.eig-def",
+     "title": "Eigenvalues and eigenvectors",
+     "info": "$A$ is $n\\times n$ and $\\mathbf v\\ne\\mathbf 0$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "A\\mathbf v=\\lambda\\mathbf v"
+      },
+      {
+       "label": "Homogeneous system",
+       "tex": "(A-\\lambda I)\\mathbf v=\\mathbf 0"
+      },
+      {
+       "label": "Characteristic equation",
+       "tex": "\\det(A-\\lambda I)=0"
+      },
+      {
+       "label": "Eigenspace",
+       "tex": "E_\\lambda=\\ker(A-\\lambda I)"
+      }
+     ],
+     "example": {
+      "q": "Eigenvalues of $\\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$",
+      "a": "$\\lambda=2,3$ with eigenvectors $(1,0)^T$ and $(0,1)^T$."
+     },
+     "subtopic": "eigenvalues",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.eig-sums",
+     "title": "Sum, product and functions of eigenvalues",
+     "info": "Eigenvalues of $A$ are $\\lambda_1,\\dots,\\lambda_n$.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "\\sum\\lambda_i=\\operatorname{tr}A"
+      },
+      {
+       "label": "Product",
+       "tex": "\\prod\\lambda_i=\\det A"
+      },
+      {
+       "label": "Power",
+       "tex": "A^{k}\\ \\text{has eigenvalues}\\ \\lambda_i^{k}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "A^{-1}\\ \\text{has eigenvalues}\\ 1/\\lambda_i"
+      },
+      {
+       "label": "Shift",
+       "tex": "A+cI\\ \\text{has eigenvalues}\\ \\lambda_i+c"
+      },
+      {
+       "label": "Transpose",
+       "tex": "A^{T}\\ \\text{has the same eigenvalues as}\\ A"
+      }
+     ],
+     "subtopic": "eigenvalues",
+     "formula_count": 6
+    },
+    {
+     "id": "matrices.eig-2x2",
+     "title": "2x2 matrices",
+     "info": "$t=\\operatorname{tr}A$, $d=\\det A$.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "\\lambda^{2}-t\\lambda+d=0"
+      },
+      {
+       "label": "Roots",
+       "tex": "\\lambda=\\frac{t\\pm\\sqrt{t^{2}-4d}}{2}"
+      },
+      {
+       "label": "Eigenvector",
+       "tex": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}:\\ \\mathbf v=\\begin{pmatrix}b\\\\\\lambda-a\\end{pmatrix}\\ (b\\ne0)"
+      },
+      {
+       "label": "Complex pair",
+       "tex": "t^{2}<4d"
+      }
+     ],
+     "example": {
+      "q": "Eigenvalues of $\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$",
+      "a": "$\\lambda^2-7\\lambda+10=0$, so $\\lambda=5,2$."
+     },
+     "subtopic": "eigenvalues",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.eig-mult",
+     "title": "Multiplicity and diagonalization",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Algebraic multiplicity",
+       "tex": "m_a(\\lambda)=\\text{multiplicity of root }\\lambda"
+      },
+      {
+       "label": "Geometric multiplicity",
+       "tex": "m_g(\\lambda)=\\dim E_\\lambda"
+      },
+      {
+       "label": "Bounds",
+       "tex": "1\\le m_g(\\lambda)\\le m_a(\\lambda)"
+      },
+      {
+       "label": "Diagonalizable",
+       "tex": "m_g(\\lambda)=m_a(\\lambda)\\ \\text{for every}\\ \\lambda"
+      },
+      {
+       "label": "Distinct eigenvalues",
+       "tex": "n\\ \\text{distinct}\\ \\lambda\\Rightarrow\\text{diagonalizable}"
+      }
+     ],
+     "subtopic": "eigenvalues",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.eig-special",
+     "title": "Special cases",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Triangular matrix",
+       "tex": "\\lambda_i=a_{ii}"
+      },
+      {
+       "label": "Real symmetric",
+       "tex": "\\lambda_i\\in\\mathbb R,\\ \\text{orthogonal eigenvectors}"
+      },
+      {
+       "label": "Cayley-Hamilton",
+       "tex": "p(A)=O"
+      },
+      {
+       "label": "Rayleigh quotient",
+       "tex": "R(\\mathbf x)=\\frac{\\mathbf x^{T}A\\mathbf x}{\\mathbf x^{T}\\mathbf x}"
+      }
+     ],
+     "subtopic": "eigenvalues",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special matrices",
+   "cards": [
+    {
+     "id": "matrices.sp-shape",
+     "title": "Shape-based types",
+     "info": "$A=(a_{ij})$ is square.",
+     "formulas": [
+      {
+       "label": "Diagonal",
+       "tex": "a_{ij}=0\\ \\text{for}\\ i\\ne j"
+      },
+      {
+       "label": "Upper triangular",
+       "tex": "a_{ij}=0\\ \\text{for}\\ i>j"
+      },
+      {
+       "label": "Lower triangular",
+       "tex": "a_{ij}=0\\ \\text{for}\\ i<j"
+      },
+      {
+       "label": "Scalar",
+       "tex": "A=kI"
+      },
+      {
+       "label": "Permutation",
+       "tex": "\\text{exactly one }1\\text{ in each row and column}"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.sp-power",
+     "title": "Power-based types",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Idempotent",
+       "tex": "P^{2}=P\\ \\ (\\lambda=0,1)"
+      },
+      {
+       "label": "Involutory",
+       "tex": "A^{2}=I\\ \\ (\\lambda=\\pm1)"
+      },
+      {
+       "label": "Nilpotent",
+       "tex": "N^{k}=O\\ \\ (\\lambda=0)"
+      },
+      {
+       "label": "Orthogonal",
+       "tex": "Q^{T}Q=I"
+      },
+      {
+       "label": "Projection",
+       "tex": "P^{2}=P=P^{T}"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.sp-tri",
+     "title": "Triangular and diagonal rules",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Determinant",
+       "tex": "\\det T=\\prod_i t_{ii}"
+      },
+      {
+       "label": "Product",
+       "tex": "\\text{triangular}\\times\\text{triangular}=\\text{triangular}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "\\text{inverse of triangular is triangular}"
+      },
+      {
+       "label": "Diagonal product",
+       "tex": "\\operatorname{diag}(d_i)\\operatorname{diag}(e_i)=\\operatorname{diag}(d_ie_i)"
+      },
+      {
+       "label": "Diagonal power",
+       "tex": "D^{k}=\\operatorname{diag}(d_i^{k})"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.sp-complex",
+     "title": "Complex matrices",
+     "info": "$A^{*}=\\overline{A}^{T}$ is the conjugate transpose.",
+     "formulas": [
+      {
+       "label": "Hermitian",
+       "tex": "A^{*}=A"
+      },
+      {
+       "label": "Skew-Hermitian",
+       "tex": "A^{*}=-A"
+      },
+      {
+       "label": "Unitary",
+       "tex": "U^{*}U=UU^{*}=I"
+      },
+      {
+       "label": "Normal",
+       "tex": "AA^{*}=A^{*}A"
+      },
+      {
+       "label": "Hermitian eigenvalues",
+       "tex": "\\lambda\\in\\mathbb R"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.sp-struct",
+     "title": "Structured matrices",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Toeplitz",
+       "tex": "a_{ij}=t_{i-j}"
+      },
+      {
+       "label": "Hankel",
+       "tex": "a_{ij}=h_{i+j}"
+      },
+      {
+       "label": "Vandermonde",
+       "tex": "a_{ij}=x_i^{\\,j-1}"
+      },
+      {
+       "label": "Column stochastic",
+       "tex": "a_{ij}\\ge0,\\ \\sum_i a_{ij}=1"
+      },
+      {
+       "label": "Positive definite",
+       "tex": "\\mathbf x^{T}A\\mathbf x>0\\ (\\mathbf x\\ne\\mathbf 0)"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "gauss",
+   "title": "Gaussian elimination",
+   "cards": [
+    {
+     "id": "matrices.ge-ops",
+     "title": "Elementary row operations",
+     "info": "They do not change the solution set.",
+     "formulas": [
+      {
+       "label": "Swap",
+       "tex": "R_i\\leftrightarrow R_j"
+      },
+      {
+       "label": "Scale",
+       "tex": "R_i\\to kR_i\\ \\ (k\\ne0)"
+      },
+      {
+       "label": "Replace",
+       "tex": "R_i\\to R_i+kR_j"
+      },
+      {
+       "label": "Elementary matrix",
+       "tex": "E\\,A=\\text{row operation applied to }A"
+      },
+      {
+       "label": "Undo",
+       "tex": "E^{-1}\\ \\text{is the inverse operation}"
+      }
+     ],
+     "subtopic": "gauss",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ge-forms",
+     "title": "Echelon forms",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Row echelon",
+       "tex": "\\text{leading entries step to the right; zeros below}"
+      },
+      {
+       "label": "Reduced",
+       "tex": "\\text{leading entries are }1\\text{ with zeros above and below}"
+      },
+      {
+       "label": "Augmented matrix",
+       "tex": "[A\\mid\\mathbf b]"
+      },
+      {
+       "label": "Rank",
+       "tex": "\\operatorname{rank}A=\\text{number of pivots}"
+      }
+     ],
+     "subtopic": "gauss",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.ge-solutions",
+     "title": "Number of solutions",
+     "info": "$A$ is $m\\times n$, $r=\\operatorname{rank}A$.",
+     "formulas": [
+      {
+       "label": "Unique",
+       "tex": "r=\\operatorname{rank}[A\\mid\\mathbf b]=n"
+      },
+      {
+       "label": "Infinitely many",
+       "tex": "r=\\operatorname{rank}[A\\mid\\mathbf b]<n\\ \\ (n-r\\ \\text{free variables})"
+      },
+      {
+       "label": "None",
+       "tex": "\\operatorname{rank}A<\\operatorname{rank}[A\\mid\\mathbf b]"
+      },
+      {
+       "label": "Homogeneous",
+       "tex": "A\\mathbf x=\\mathbf 0\\ \\text{always has }\\mathbf x=\\mathbf 0"
+      }
+     ],
+     "subtopic": "gauss",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.ge-subst",
+     "title": "Elimination and substitution",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Multiplier",
+       "tex": "m_{ij}=\\frac{a_{ij}}{a_{jj}}"
+      },
+      {
+       "label": "Update",
+       "tex": "a_{ik}\\leftarrow a_{ik}-m_{ij}\\,a_{jk}"
+      },
+      {
+       "label": "Back substitution",
+       "tex": "x_i=\\frac{1}{u_{ii}}\\left(b_i-\\sum_{j>i}u_{ij}x_j\\right)"
+      },
+      {
+       "label": "Forward substitution",
+       "tex": "y_i=\\frac{1}{l_{ii}}\\left(b_i-\\sum_{j<i}l_{ij}y_j\\right)"
+      },
+      {
+       "label": "Cost",
+       "tex": "\\approx\\tfrac23n^{3}\\ \\text{operations}"
+      }
+     ],
+     "example": {
+      "q": "$x+y=3,\\ 2x-y=0$",
+      "a": "Add the equations: $3x=3$, so $x=1$, $y=2$."
+     },
+     "subtopic": "gauss",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "decomp",
+   "title": "Matrix decomposition",
+   "cards": [
+    {
+     "id": "matrices.dec-lu",
+     "title": "LU decomposition",
+     "info": "$L$ is unit lower triangular, $U$ is upper triangular.",
+     "formulas": [
+      {
+       "label": "Factorization",
+       "tex": "A=LU"
+      },
+      {
+       "label": "With pivoting",
+       "tex": "PA=LU"
+      },
+      {
+       "label": "Solve",
+       "tex": "L\\mathbf y=\\mathbf b,\\ \\ U\\mathbf x=\\mathbf y"
+      },
+      {
+       "label": "Determinant",
+       "tex": "\\det A=\\prod_i u_{ii}"
+      },
+      {
+       "label": "Entries of $L$",
+       "tex": "l_{ij}=m_{ij}"
+      }
+     ],
+     "subtopic": "decomp",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.dec-qr",
+     "title": "QR decomposition",
+     "info": "$Q$ has orthonormal columns, $R$ is upper triangular.",
+     "formulas": [
+      {
+       "label": "Factorization",
+       "tex": "A=QR"
+      },
+      {
+       "label": "Orthonormal columns",
+       "tex": "Q^{T}Q=I"
+      },
+      {
+       "label": "Least squares",
+       "tex": "R\\mathbf x=Q^{T}\\mathbf b"
+      },
+      {
+       "label": "Gram-Schmidt",
+       "tex": "\\mathbf u_k=\\mathbf a_k-\\sum_{j<k}\\frac{\\mathbf a_k\\cdot\\mathbf u_j}{\\mathbf u_j\\cdot\\mathbf u_j}\\mathbf u_j"
+      },
+      {
+       "label": "Entries of $R$",
+       "tex": "r_{jk}=\\mathbf q_j\\cdot\\mathbf a_k"
+      }
+     ],
+     "subtopic": "decomp",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.dec-eig",
+     "title": "Eigendecomposition",
+     "info": "The columns of $P$ are eigenvectors.",
+     "formulas": [
+      {
+       "label": "Diagonalization",
+       "tex": "A=PDP^{-1}"
+      },
+      {
+       "label": "Diagonal matrix",
+       "tex": "D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)"
+      },
+      {
+       "label": "Powers",
+       "tex": "A^{k}=PD^{k}P^{-1}"
+      },
+      {
+       "label": "Symmetric case",
+       "tex": "A=Q\\Lambda Q^{T}"
+      }
+     ],
+     "subtopic": "decomp",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.dec-svd",
+     "title": "Singular value decomposition",
+     "info": "$A$ is $m\\times n$; $U,V$ are orthogonal.",
+     "formulas": [
+      {
+       "label": "Factorization",
+       "tex": "A=U\\Sigma V^{T}"
+      },
+      {
+       "label": "Singular values",
+       "tex": "\\sigma_i=\\sqrt{\\lambda_i(A^{T}A)}"
+      },
+      {
+       "label": "Rank",
+       "tex": "\\operatorname{rank}A=\\#\\{\\sigma_i>0\\}"
+      },
+      {
+       "label": "Spectral norm",
+       "tex": "\\|A\\|_2=\\sigma_1"
+      },
+      {
+       "label": "Pseudoinverse",
+       "tex": "A^{+}=V\\Sigma^{+}U^{T}"
+      }
+     ],
+     "subtopic": "decomp",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.dec-chol",
+     "title": "Cholesky decomposition",
+     "info": "$A$ symmetric positive definite.",
+     "formulas": [
+      {
+       "label": "Factorization",
+       "tex": "A=LL^{T}"
+      },
+      {
+       "label": "Diagonal",
+       "tex": "l_{jj}=\\sqrt{a_{jj}-\\sum_{k<j}l_{jk}^{2}}"
+      },
+      {
+       "label": "Below diagonal",
+       "tex": "l_{ij}=\\frac{1}{l_{jj}}\\left(a_{ij}-\\sum_{k<j}l_{ik}l_{jk}\\right)"
+      },
+      {
+       "label": "Determinant",
+       "tex": "\\det A=\\left(\\prod_i l_{ii}\\right)^{2}"
+      }
+     ],
+     "subtopic": "decomp",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "rank-trace",
+   "title": "Rank and trace",
+   "cards": [
+    {
+     "id": "matrices.rt-rank",
+     "title": "Rank",
+     "info": "$A$ is $m\\times n$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\operatorname{rank}A=\\dim\\operatorname{col}(A)"
+      },
+      {
+       "label": "Bound",
+       "tex": "\\operatorname{rank}A\\le\\min(m,n)"
+      },
+      {
+       "label": "Transpose",
+       "tex": "\\operatorname{rank}A^{T}=\\operatorname{rank}A"
+      },
+      {
+       "label": "Rank-nullity",
+       "tex": "\\operatorname{rank}A+\\operatorname{nullity}A=n"
+      },
+      {
+       "label": "Invertible",
+       "tex": "\\operatorname{rank}A=n\\iff A\\ \\text{invertible}"
+      }
+     ],
+     "subtopic": "rank-trace",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.rt-rules",
+     "title": "Rank inequalities",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\operatorname{rank}(AB)\\le\\min(\\operatorname{rank}A,\\operatorname{rank}B)"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\operatorname{rank}(A+B)\\le\\operatorname{rank}A+\\operatorname{rank}B"
+      },
+      {
+       "label": "Sylvester",
+       "tex": "\\operatorname{rank}A+\\operatorname{rank}B-n\\le\\operatorname{rank}(AB)"
+      },
+      {
+       "label": "Gram matrix",
+       "tex": "\\operatorname{rank}(A^{T}A)=\\operatorname{rank}A"
+      }
+     ],
+     "subtopic": "rank-trace",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.rt-trace",
+     "title": "Trace",
+     "info": "$A,B$ are $n\\times n$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\operatorname{tr}A=\\sum_{i=1}^{n}a_{ii}"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\operatorname{tr}(A+B)=\\operatorname{tr}A+\\operatorname{tr}B"
+      },
+      {
+       "label": "Scalar",
+       "tex": "\\operatorname{tr}(kA)=k\\operatorname{tr}A"
+      },
+      {
+       "label": "Transpose",
+       "tex": "\\operatorname{tr}A^{T}=\\operatorname{tr}A"
+      },
+      {
+       "label": "Product",
+       "tex": "\\operatorname{tr}(AB)=\\operatorname{tr}(BA)"
+      }
+     ],
+     "subtopic": "rank-trace",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.rt-trace2",
+     "title": "More trace identities",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Cyclic",
+       "tex": "\\operatorname{tr}(ABC)=\\operatorname{tr}(BCA)=\\operatorname{tr}(CAB)"
+      },
+      {
+       "label": "Eigenvalues",
+       "tex": "\\operatorname{tr}A=\\sum\\lambda_i"
+      },
+      {
+       "label": "Similarity",
+       "tex": "\\operatorname{tr}(P^{-1}AP)=\\operatorname{tr}A"
+      },
+      {
+       "label": "Frobenius norm",
+       "tex": "\\operatorname{tr}(A^{T}A)=\\sum_{i,j}a_{ij}^{2}=\\|A\\|_F^{2}"
+      },
+      {
+       "label": "Identity",
+       "tex": "\\operatorname{tr}I_n=n"
+      }
+     ],
+     "subtopic": "rank-trace",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "lin-trans",
+   "title": "Linear transformations",
+   "cards": [
+    {
+     "id": "matrices.lt-def",
+     "title": "Definition and matrix",
+     "info": "$T:\\mathbb R^n\\to\\mathbb R^m$.",
+     "formulas": [
+      {
+       "label": "Additive",
+       "tex": "T(\\mathbf u+\\mathbf v)=T\\mathbf u+T\\mathbf v"
+      },
+      {
+       "label": "Homogeneous",
+       "tex": "T(c\\mathbf u)=c\\,T\\mathbf u"
+      },
+      {
+       "label": "Matrix form",
+       "tex": "T(\\mathbf x)=A\\mathbf x"
+      },
+      {
+       "label": "Columns of $A$",
+       "tex": "A=[\\,T(\\mathbf e_1)\\ \\cdots\\ T(\\mathbf e_n)\\,]"
+      },
+      {
+       "label": "Composition",
+       "tex": "(S\\circ T)(\\mathbf x)=BA\\mathbf x"
+      }
+     ],
+     "subtopic": "lin-trans",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.lt-2d",
+     "title": "Plane transformations",
+     "info": "$\\theta$ is measured counterclockwise.",
+     "formulas": [
+      {
+       "label": "Rotation",
+       "tex": "\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "Reflection in the line at angle $\\theta$",
+       "tex": "\\begin{pmatrix}\\cos2\\theta&\\sin2\\theta\\\\\\sin2\\theta&-\\cos2\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "Scaling",
+       "tex": "\\begin{pmatrix}k&0\\\\0&l\\end{pmatrix}"
+      },
+      {
+       "label": "Horizontal shear",
+       "tex": "\\begin{pmatrix}1&k\\\\0&1\\end{pmatrix}"
+      },
+      {
+       "label": "Projection onto the $x$-axis",
+       "tex": "\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}"
+      },
+      {
+       "label": "Projection onto unit vector $\\mathbf u$",
+       "tex": "P=\\mathbf u\\mathbf u^{T}"
+      }
+     ],
+     "example": {
+      "q": "Rotate $(1,0)$ by $90^\\circ$",
+      "a": "The matrix is $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, giving $(0,1)$."
+     },
+     "subtopic": "lin-trans",
+     "formula_count": 6
+    },
+    {
+     "id": "matrices.lt-kernel",
+     "title": "Kernel and image",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Kernel",
+       "tex": "\\ker T=\\{\\mathbf x:A\\mathbf x=\\mathbf 0\\}"
+      },
+      {
+       "label": "Image",
+       "tex": "\\operatorname{im}T=\\operatorname{col}(A)"
+      },
+      {
+       "label": "Dimension",
+       "tex": "\\dim\\ker T+\\dim\\operatorname{im}T=n"
+      },
+      {
+       "label": "Injective",
+       "tex": "\\ker T=\\{\\mathbf 0\\}"
+      },
+      {
+       "label": "Surjective",
+       "tex": "\\operatorname{rank}A=m"
+      }
+     ],
+     "subtopic": "lin-trans",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.lt-3d",
+     "title": "Rotations in space",
+     "info": "",
+     "formulas": [
+      {
+       "label": "About the $x$-axis",
+       "tex": "R_x(\\theta)=\\begin{pmatrix}1&0&0\\\\0&\\cos\\theta&-\\sin\\theta\\\\0&\\sin\\theta&\\cos\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "About the $y$-axis",
+       "tex": "R_y(\\theta)=\\begin{pmatrix}\\cos\\theta&0&\\sin\\theta\\\\0&1&0\\\\-\\sin\\theta&0&\\cos\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "About the $z$-axis",
+       "tex": "R_z(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}"
+      },
+      {
+       "label": "Area or volume factor",
+       "tex": "|\\det A|"
+      },
+      {
+       "label": "Orientation reversed",
+       "tex": "\\det A<0"
+      }
+     ],
+     "subtopic": "lin-trans",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.lt-hom",
+     "title": "Homogeneous coordinates",
+     "info": "A point $(x,y)$ is written $(x,y,1)^{T}$.",
+     "formulas": [
+      {
+       "label": "Translation",
+       "tex": "\\begin{pmatrix}1&0&t_x\\\\0&1&t_y\\\\0&0&1\\end{pmatrix}"
+      },
+      {
+       "label": "Scaling",
+       "tex": "\\begin{pmatrix}s_x&0&0\\\\0&s_y&0\\\\0&0&1\\end{pmatrix}"
+      },
+      {
+       "label": "Rotation",
+       "tex": "\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}"
+      },
+      {
+       "label": "Apply in order",
+       "tex": "M=M_k\\cdots M_2M_1\\ \\ (M_1\\ \\text{acts first})"
+      }
+     ],
+     "subtopic": "lin-trans",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "cramer",
+   "title": "Cramer rule",
+   "cards": [
+    {
+     "id": "matrices.cr-rule",
+     "title": "Cramer rule",
+     "info": "$A\\mathbf x=\\mathbf b$, $A$ is $n\\times n$, $\\det A\\ne0$.",
+     "formulas": [
+      {
+       "label": "Formula",
+       "tex": "x_i=\\frac{\\det A_i}{\\det A}"
+      },
+      {
+       "label": "Meaning of $A_i$",
+       "tex": "A_i=A\\ \\text{with column }i\\text{ replaced by }\\mathbf b"
+      },
+      {
+       "label": "Condition",
+       "tex": "\\det A\\ne0\\ \\Rightarrow\\ \\text{unique solution}"
+      }
+     ],
+     "subtopic": "cramer",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.cr-2x2",
+     "title": "Two equations",
+     "info": "$ax+by=e$, $cx+dy=f$.",
+     "formulas": [
+      {
+       "label": "Determinant",
+       "tex": "D=\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc"
+      },
+      {
+       "label": "$x$",
+       "tex": "x=\\frac{\\begin{vmatrix}e&b\\\\f&d\\end{vmatrix}}{D}=\\frac{ed-bf}{ad-bc}"
+      },
+      {
+       "label": "$y$",
+       "tex": "y=\\frac{\\begin{vmatrix}a&e\\\\c&f\\end{vmatrix}}{D}=\\frac{af-ec}{ad-bc}"
+      }
+     ],
+     "example": {
+      "q": "$2x+y=5,\\ x-y=1$",
+      "a": "$D=-3$, $x=\\frac{-6}{-3}=2$, $y=\\frac{-3}{-3}=1$."
+     },
+     "subtopic": "cramer",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.cr-3x3",
+     "title": "Three equations",
+     "info": "$D=\\det A$, and $D_x,D_y,D_z$ replace the matching column by $\\mathbf b$.",
+     "formulas": [
+      {
+       "label": "Solution",
+       "tex": "x=\\frac{D_x}{D},\\ y=\\frac{D_y}{D},\\ z=\\frac{D_z}{D}"
+      },
+      {
+       "label": "Unique solution",
+       "tex": "D\\ne0"
+      },
+      {
+       "label": "No solution",
+       "tex": "D=0\\ \\text{and some }D_x,D_y,D_z\\ne0"
+      },
+      {
+       "label": "Dependent system",
+       "tex": "D=D_x=D_y=D_z=0\\ \\text{(infinitely many or none)}"
+      }
+     ],
+     "subtopic": "cramer",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.cr-uses",
+     "title": "Related results",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Inverse entries",
+       "tex": "(A^{-1})_{ij}=\\frac{C_{ji}}{\\det A}"
+      },
+      {
+       "label": "Homogeneous system",
+       "tex": "A\\mathbf x=\\mathbf 0\\ \\text{has nonzero solutions}\\iff\\det A=0"
+      },
+      {
+       "label": "Collinear points",
+       "tex": "\\begin{vmatrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{vmatrix}=0"
+      },
+      {
+       "label": "Triangle area",
+       "tex": "K=\\frac12\\left|\\begin{vmatrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{vmatrix}\\right|"
+      }
+     ],
+     "subtopic": "cramer",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "vector-spaces",
+   "title": "Vector spaces",
+   "cards": [
+    {
+     "id": "matrices.vs-axioms",
+     "title": "Axioms",
+     "info": "$V$ is a vector space over $\\mathbb R$.",
+     "formulas": [
+      {
+       "label": "Closure",
+       "tex": "\\mathbf u+\\mathbf v\\in V,\\ \\ c\\mathbf u\\in V"
+      },
+      {
+       "label": "Commutative",
+       "tex": "\\mathbf u+\\mathbf v=\\mathbf v+\\mathbf u"
+      },
+      {
+       "label": "Zero vector",
+       "tex": "\\mathbf u+\\mathbf 0=\\mathbf u"
+      },
+      {
+       "label": "Additive inverse",
+       "tex": "\\mathbf u+(-\\mathbf u)=\\mathbf 0"
+      },
+      {
+       "label": "Distributive",
+       "tex": "c(\\mathbf u+\\mathbf v)=c\\mathbf u+c\\mathbf v,\\ \\ (c+d)\\mathbf u=c\\mathbf u+d\\mathbf u"
+      }
+     ],
+     "subtopic": "vector-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.vs-sub",
+     "title": "Subspaces and span",
+     "info": "$W\\subseteq V$.",
+     "formulas": [
+      {
+       "label": "Test 1",
+       "tex": "\\mathbf 0\\in W"
+      },
+      {
+       "label": "Test 2",
+       "tex": "\\mathbf u,\\mathbf v\\in W\\Rightarrow\\mathbf u+\\mathbf v\\in W"
+      },
+      {
+       "label": "Test 3",
+       "tex": "\\mathbf u\\in W,\\ c\\in\\mathbb R\\Rightarrow c\\mathbf u\\in W"
+      },
+      {
+       "label": "Span",
+       "tex": "\\operatorname{span}\\{\\mathbf v_i\\}=\\left\\{\\sum c_i\\mathbf v_i\\right\\}"
+      },
+      {
+       "label": "Sum of subspaces",
+       "tex": "U+W=\\{\\mathbf u+\\mathbf w\\}"
+      }
+     ],
+     "subtopic": "vector-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.vs-indep",
+     "title": "Linear independence",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\sum c_i\\mathbf v_i=\\mathbf 0\\Rightarrow c_1=\\cdots=c_k=0"
+      },
+      {
+       "label": "Test in $\\mathbb R^n$",
+       "tex": "\\det[\\mathbf v_1\\cdots\\mathbf v_n]\\ne0"
+      },
+      {
+       "label": "Too many vectors",
+       "tex": "k>n\\ \\text{vectors in }\\mathbb R^n\\ \\text{are dependent}"
+      },
+      {
+       "label": "Rank test",
+       "tex": "\\operatorname{rank}[\\mathbf v_1\\cdots\\mathbf v_k]=k"
+      }
+     ],
+     "subtopic": "vector-spaces",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.vs-basis",
+     "title": "Basis and dimension",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Basis",
+       "tex": "\\text{linearly independent and spanning}"
+      },
+      {
+       "label": "Dimension",
+       "tex": "\\dim\\mathbb R^{n}=n"
+      },
+      {
+       "label": "Coordinates",
+       "tex": "\\mathbf x=c_1\\mathbf b_1+\\cdots+c_n\\mathbf b_n"
+      },
+      {
+       "label": "Change of basis",
+       "tex": "[\\mathbf x]_B=P_B^{-1}\\mathbf x"
+      },
+      {
+       "label": "Sum dimension",
+       "tex": "\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)"
+      }
+     ],
+     "subtopic": "vector-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.vs-fund",
+     "title": "Four fundamental subspaces",
+     "info": "$A$ is $m\\times n$ with rank $r$.",
+     "formulas": [
+      {
+       "label": "Column space",
+       "tex": "\\dim\\operatorname{col}A=r\\ \\ (\\subseteq\\mathbb R^{m})"
+      },
+      {
+       "label": "Row space",
+       "tex": "\\dim\\operatorname{row}A=r\\ \\ (\\subseteq\\mathbb R^{n})"
+      },
+      {
+       "label": "Null space",
+       "tex": "\\dim\\operatorname{null}A=n-r"
+      },
+      {
+       "label": "Left null space",
+       "tex": "\\dim\\operatorname{null}A^{T}=m-r"
+      },
+      {
+       "label": "Orthogonality",
+       "tex": "\\operatorname{null}A=(\\operatorname{row}A)^{\\perp}"
+      }
+     ],
+     "subtopic": "vector-spaces",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "transpose",
+   "title": "Transpose",
+   "cards": [
+    {
+     "id": "matrices.tp-def",
+     "title": "Definition",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Entries",
+       "tex": "(A^{T})_{ij}=a_{ji}"
+      },
+      {
+       "label": "Size",
+       "tex": "A\\ (m\\times n)\\Rightarrow A^{T}\\ (n\\times m)"
+      },
+      {
+       "label": "Double transpose",
+       "tex": "(A^{T})^{T}=A"
+      }
+     ],
+     "example": {
+      "q": "$\\begin{pmatrix}1&2&3\\\\4&5&6\\end{pmatrix}^{T}$",
+      "a": "$\\begin{pmatrix}1&4\\\\2&5\\\\3&6\\end{pmatrix}$"
+     },
+     "subtopic": "transpose",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.tp-rules",
+     "title": "Transpose rules",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "(A+B)^{T}=A^{T}+B^{T}"
+      },
+      {
+       "label": "Scalar",
+       "tex": "(kA)^{T}=kA^{T}"
+      },
+      {
+       "label": "Product",
+       "tex": "(AB)^{T}=B^{T}A^{T}"
+      },
+      {
+       "label": "Three factors",
+       "tex": "(ABC)^{T}=C^{T}B^{T}A^{T}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "(A^{-1})^{T}=(A^{T})^{-1}"
+      },
+      {
+       "label": "Power",
+       "tex": "(A^{k})^{T}=(A^{T})^{k}"
+      }
+     ],
+     "subtopic": "transpose",
+     "formula_count": 6
+    },
+    {
+     "id": "matrices.tp-split",
+     "title": "Symmetric and skew parts",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Symmetric part",
+       "tex": "\\tfrac12(A+A^{T})"
+      },
+      {
+       "label": "Skew part",
+       "tex": "\\tfrac12(A-A^{T})"
+      },
+      {
+       "label": "Decomposition",
+       "tex": "A=\\tfrac12(A+A^{T})+\\tfrac12(A-A^{T})"
+      },
+      {
+       "label": "Gram matrices",
+       "tex": "AA^{T}\\ \\text{and}\\ A^{T}A\\ \\text{are symmetric}"
+      }
+     ],
+     "subtopic": "transpose",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.tp-inner",
+     "title": "Transpose and inner product",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Dot product",
+       "tex": "\\mathbf u\\cdot\\mathbf v=\\mathbf u^{T}\\mathbf v"
+      },
+      {
+       "label": "Adjoint property",
+       "tex": "(A\\mathbf x)\\cdot\\mathbf y=\\mathbf x\\cdot(A^{T}\\mathbf y)"
+      },
+      {
+       "label": "Determinant",
+       "tex": "\\det A^{T}=\\det A"
+      },
+      {
+       "label": "Rank",
+       "tex": "\\operatorname{rank}A^{T}=\\operatorname{rank}A"
+      },
+      {
+       "label": "Trace",
+       "tex": "\\operatorname{tr}A^{T}=\\operatorname{tr}A"
+      }
+     ],
+     "subtopic": "transpose",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "identity-zero",
+   "title": "Identity and zero matrices",
+   "cards": [
+    {
+     "id": "matrices.iz-id",
+     "title": "Identity matrix",
+     "info": "$I_n$ is the $n\\times n$ identity.",
+     "formulas": [
+      {
+       "label": "Entries",
+       "tex": "I_{ij}=\\delta_{ij}"
+      },
+      {
+       "label": "Neutral element",
+       "tex": "AI=IA=A"
+      },
+      {
+       "label": "Powers",
+       "tex": "I^{k}=I"
+      },
+      {
+       "label": "Inverse",
+       "tex": "I^{-1}=I"
+      },
+      {
+       "label": "Determinant",
+       "tex": "\\det I=1"
+      }
+     ],
+     "subtopic": "identity-zero",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.iz-zero",
+     "title": "Zero matrix",
+     "info": "$O$ has every entry $0$.",
+     "formulas": [
+      {
+       "label": "Addition",
+       "tex": "A+O=A"
+      },
+      {
+       "label": "Product",
+       "tex": "AO=OA=O"
+      },
+      {
+       "label": "Cancellation",
+       "tex": "A-A=O"
+      },
+      {
+       "label": "Scalar zero",
+       "tex": "0\\cdot A=O"
+      },
+      {
+       "label": "Zero divisors",
+       "tex": "AB=O\\ \\not\\Rightarrow\\ A=O\\text{ or }B=O"
+      }
+     ],
+     "example": {
+      "q": "$\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$",
+      "a": "The product is $O$ although neither factor is $O$."
+     },
+     "subtopic": "identity-zero",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.iz-props",
+     "title": "Invariants",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Transpose",
+       "tex": "I^{T}=I"
+      },
+      {
+       "label": "Trace",
+       "tex": "\\operatorname{tr}I_n=n"
+      },
+      {
+       "label": "Eigenvalues",
+       "tex": "\\lambda=1\\ \\text{(multiplicity }n)"
+      },
+      {
+       "label": "Rank",
+       "tex": "\\operatorname{rank}I_n=n,\\ \\ \\operatorname{rank}O=0"
+      },
+      {
+       "label": "Scalar matrix",
+       "tex": "(kI)A=kA"
+      }
+     ],
+     "subtopic": "identity-zero",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.iz-elem",
+     "title": "Elementary matrices",
+     "info": "$E$ is $I$ with one row operation applied.",
+     "formulas": [
+      {
+       "label": "Row swap",
+       "tex": "\\det E=-1"
+      },
+      {
+       "label": "Row scaling",
+       "tex": "\\det E=k"
+      },
+      {
+       "label": "Row replacement",
+       "tex": "\\det E=1"
+      },
+      {
+       "label": "Left product",
+       "tex": "EA\\ \\text{does the row operation}"
+      },
+      {
+       "label": "Right product",
+       "tex": "AE\\ \\text{does the column operation}"
+      }
+     ],
+     "subtopic": "identity-zero",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.iz-basis",
+     "title": "Standard basis",
+     "info": "$\\mathbf e_i$ is column $i$ of $I$.",
+     "formulas": [
+      {
+       "label": "Identity sum",
+       "tex": "I=\\sum_i\\mathbf e_i\\mathbf e_i^{T}"
+      },
+      {
+       "label": "Matrix units",
+       "tex": "E_{ij}=\\mathbf e_i\\mathbf e_j^{T}"
+      },
+      {
+       "label": "Expansion",
+       "tex": "A=\\sum_{i,j}a_{ij}E_{ij}"
+      },
+      {
+       "label": "Product of units",
+       "tex": "E_{ij}E_{kl}=\\delta_{jk}E_{il}"
+      },
+      {
+       "label": "Square inverse",
+       "tex": "AB=I\\Rightarrow BA=I"
+      }
+     ],
+     "subtopic": "identity-zero",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "powers",
+   "title": "Matrix powers",
+   "cards": [
+    {
+     "id": "matrices.pw-def",
+     "title": "Definition and laws",
+     "info": "$A$ is square.",
+     "formulas": [
+      {
+       "label": "Zero power",
+       "tex": "A^{0}=I"
+      },
+      {
+       "label": "Repeated product",
+       "tex": "A^{n}=\\underbrace{A\\cdots A}_{n}"
+      },
+      {
+       "label": "Add exponents",
+       "tex": "A^{m}A^{n}=A^{m+n}"
+      },
+      {
+       "label": "Multiply exponents",
+       "tex": "(A^{m})^{n}=A^{mn}"
+      },
+      {
+       "label": "Negative power",
+       "tex": "A^{-n}=(A^{-1})^{n}"
+      },
+      {
+       "label": "Product",
+       "tex": "(AB)^{n}=A^{n}B^{n}\\ \\text{only if }AB=BA"
+      }
+     ],
+     "subtopic": "powers",
+     "formula_count": 6
+    },
+    {
+     "id": "matrices.pw-diag",
+     "title": "Powers by diagonalization",
+     "info": "$A=PDP^{-1}$.",
+     "formulas": [
+      {
+       "label": "Power",
+       "tex": "A^{n}=PD^{n}P^{-1}"
+      },
+      {
+       "label": "Diagonal power",
+       "tex": "D^{n}=\\operatorname{diag}(\\lambda_i^{n})"
+      },
+      {
+       "label": "Any function",
+       "tex": "f(A)=P\\,f(D)\\,P^{-1}"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\sqrt A=P\\sqrt D\\,P^{-1}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "e^{A}=Pe^{D}P^{-1}"
+      }
+     ],
+     "subtopic": "powers",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.pw-2x2",
+     "title": "2x2 matrix powers",
+     "info": "Eigenvalues $\\lambda_1\\ne\\lambda_2$.",
+     "formulas": [
+      {
+       "label": "Cayley-Hamilton",
+       "tex": "A^{2}=(\\operatorname{tr}A)A-(\\det A)I"
+      },
+      {
+       "label": "General power",
+       "tex": "A^{n}=\\frac{\\lambda_1^{n}-\\lambda_2^{n}}{\\lambda_1-\\lambda_2}A-\\lambda_1\\lambda_2\\frac{\\lambda_1^{n-1}-\\lambda_2^{n-1}}{\\lambda_1-\\lambda_2}I"
+      },
+      {
+       "label": "Fibonacci",
+       "tex": "\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}^{n}=\\begin{pmatrix}F_{n+1}&F_n\\\\F_n&F_{n-1}\\end{pmatrix}"
+      }
+     ],
+     "subtopic": "powers",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.pw-special",
+     "title": "Standard powers",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Rotation",
+       "tex": "R_\\theta^{\\,n}=R_{n\\theta}"
+      },
+      {
+       "label": "Shear",
+       "tex": "\\begin{pmatrix}1&k\\\\0&1\\end{pmatrix}^{n}=\\begin{pmatrix}1&nk\\\\0&1\\end{pmatrix}"
+      },
+      {
+       "label": "Jordan block",
+       "tex": "\\begin{pmatrix}\\lambda&1\\\\0&\\lambda\\end{pmatrix}^{n}=\\begin{pmatrix}\\lambda^{n}&n\\lambda^{n-1}\\\\0&\\lambda^{n}\\end{pmatrix}"
+      },
+      {
+       "label": "Binomial with nilpotent",
+       "tex": "(I+N)^{n}=\\sum_{k}\\binom nkN^{k}"
+      },
+      {
+       "label": "Idempotent",
+       "tex": "P^{n}=P"
+      }
+     ],
+     "subtopic": "powers",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.pw-dyn",
+     "title": "Powers in dynamics",
+     "info": "$\\mathbf x_{k+1}=A\\mathbf x_k$.",
+     "formulas": [
+      {
+       "label": "State after $k$ steps",
+       "tex": "\\mathbf x_k=A^{k}\\mathbf x_0"
+      },
+      {
+       "label": "Steady state",
+       "tex": "A\\mathbf s=\\mathbf s"
+      },
+      {
+       "label": "Spectral radius",
+       "tex": "\\rho(A)=\\max|\\lambda_i|"
+      },
+      {
+       "label": "Convergence",
+       "tex": "A^{k}\\to O\\iff\\rho(A)<1"
+      },
+      {
+       "label": "Neumann series",
+       "tex": "(I-A)^{-1}=\\sum_{k=0}^{\\infty}A^{k}\\ \\ (\\rho(A)<1)"
+      }
+     ],
+     "subtopic": "powers",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "char-poly",
+   "title": "Characteristic polynomial",
+   "cards": [
+    {
+     "id": "matrices.cp-def",
+     "title": "Definition",
+     "info": "$A$ is $n\\times n$.",
+     "formulas": [
+      {
+       "label": "Polynomial",
+       "tex": "p(\\lambda)=\\det(\\lambda I-A)"
+      },
+      {
+       "label": "Expanded",
+       "tex": "p(\\lambda)=\\lambda^{n}-(\\operatorname{tr}A)\\lambda^{n-1}+\\cdots+(-1)^{n}\\det A"
+      },
+      {
+       "label": "Roots",
+       "tex": "p(\\lambda)=0\\iff\\lambda\\ \\text{is an eigenvalue}"
+      },
+      {
+       "label": "Factored",
+       "tex": "p(\\lambda)=\\prod_{i=1}^{n}(\\lambda-\\lambda_i)"
+      }
+     ],
+     "subtopic": "char-poly",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.cp-small",
+     "title": "Small matrices",
+     "info": "",
+     "formulas": [
+      {
+       "label": "2x2",
+       "tex": "\\lambda^{2}-(\\operatorname{tr}A)\\lambda+\\det A"
+      },
+      {
+       "label": "3x3",
+       "tex": "\\lambda^{3}-(\\operatorname{tr}A)\\lambda^{2}+E_2\\lambda-\\det A"
+      },
+      {
+       "label": "Sum of principal 2x2 minors",
+       "tex": "E_2=\\tfrac12\\left[(\\operatorname{tr}A)^{2}-\\operatorname{tr}(A^{2})\\right]"
+      }
+     ],
+     "example": {
+      "q": "Characteristic polynomial of $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$",
+      "a": "$\\lambda^2-5\\lambda-2$."
+     },
+     "subtopic": "char-poly",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.cp-ch",
+     "title": "Cayley-Hamilton theorem",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Theorem",
+       "tex": "p(A)=O"
+      },
+      {
+       "label": "2x2 form",
+       "tex": "A^{2}-(\\operatorname{tr}A)A+(\\det A)I=O"
+      },
+      {
+       "label": "2x2 inverse",
+       "tex": "A^{-1}=\\frac{1}{\\det A}\\left((\\operatorname{tr}A)I-A\\right)"
+      },
+      {
+       "label": "Minimal polynomial",
+       "tex": "m(\\lambda)\\mid p(\\lambda)"
+      }
+     ],
+     "subtopic": "char-poly",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.cp-prop",
+     "title": "Properties",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Similar matrices",
+       "tex": "p_{P^{-1}AP}(\\lambda)=p_A(\\lambda)"
+      },
+      {
+       "label": "Transpose",
+       "tex": "p_{A^{T}}=p_A"
+      },
+      {
+       "label": "Product",
+       "tex": "p_{AB}=p_{BA}\\ \\ (A,B\\ \\text{square})"
+      },
+      {
+       "label": "Sign convention",
+       "tex": "\\det(A-\\lambda I)=(-1)^{n}p(\\lambda)"
+      },
+      {
+       "label": "Companion matrix",
+       "tex": "x^{n}+a_{n-1}x^{n-1}+\\cdots+a_0\\ \\text{is the char. poly. of its companion matrix}"
+      }
+     ],
+     "subtopic": "char-poly",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "title": "Block matrices",
+   "cards": [
+    {
+     "id": "matrices.bk-ops",
+     "title": "Block operations",
+     "info": "Blocks must have compatible sizes.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}\\begin{pmatrix}E&F\\\\G&H\\end{pmatrix}=\\begin{pmatrix}AE+BG&AF+BH\\\\CE+DG&CF+DH\\end{pmatrix}"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\begin{pmatrix}A_1&B_1\\\\C_1&D_1\\end{pmatrix}+\\begin{pmatrix}A_2&B_2\\\\C_2&D_2\\end{pmatrix}=\\begin{pmatrix}A_1+A_2&B_1+B_2\\\\C_1+C_2&D_1+D_2\\end{pmatrix}"
+      },
+      {
+       "label": "Transpose",
+       "tex": "\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}^{T}=\\begin{pmatrix}A^{T}&C^{T}\\\\B^{T}&D^{T}\\end{pmatrix}"
+      }
+     ],
+     "subtopic": "block",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.bk-det",
+     "title": "Block determinants",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Block triangular",
+       "tex": "\\det\\begin{pmatrix}A&B\\\\O&D\\end{pmatrix}=\\det A\\,\\det D"
+      },
+      {
+       "label": "Block diagonal",
+       "tex": "\\det\\begin{pmatrix}A&O\\\\O&D\\end{pmatrix}=\\det A\\,\\det D"
+      },
+      {
+       "label": "Schur ($A$ invertible)",
+       "tex": "\\det\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}=\\det A\\,\\det(D-CA^{-1}B)"
+      },
+      {
+       "label": "Schur ($D$ invertible)",
+       "tex": "\\det\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}=\\det D\\,\\det(A-BD^{-1}C)"
+      },
+      {
+       "label": "Commuting $C,D$",
+       "tex": "\\det\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}=\\det(AD-BC)"
+      }
+     ],
+     "subtopic": "block",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.bk-inv",
+     "title": "Block inverses",
+     "info": "$S=D-CA^{-1}B$ is the Schur complement.",
+     "formulas": [
+      {
+       "label": "Block diagonal",
+       "tex": "\\begin{pmatrix}A&O\\\\O&D\\end{pmatrix}^{-1}=\\begin{pmatrix}A^{-1}&O\\\\O&D^{-1}\\end{pmatrix}"
+      },
+      {
+       "label": "Block triangular",
+       "tex": "\\begin{pmatrix}A&B\\\\O&D\\end{pmatrix}^{-1}=\\begin{pmatrix}A^{-1}&-A^{-1}BD^{-1}\\\\O&D^{-1}\\end{pmatrix}"
+      },
+      {
+       "label": "General",
+       "tex": "\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}^{-1}=\\begin{pmatrix}A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\\\-S^{-1}CA^{-1}&S^{-1}\\end{pmatrix}"
+      }
+     ],
+     "subtopic": "block",
+     "formula_count": 3
+    },
+    {
+     "id": "matrices.bk-kron",
+     "title": "Block diagonal and Kronecker product",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Block diagonal rank",
+       "tex": "\\operatorname{rank}(A\\oplus D)=\\operatorname{rank}A+\\operatorname{rank}D"
+      },
+      {
+       "label": "Block diagonal eigenvalues",
+       "tex": "\\sigma(A\\oplus D)=\\sigma(A)\\cup\\sigma(D)"
+      },
+      {
+       "label": "Kronecker product",
+       "tex": "A\\otimes B=(a_{ij}B)"
+      },
+      {
+       "label": "Mixed product",
+       "tex": "(A\\otimes B)(C\\otimes D)=AC\\otimes BD"
+      },
+      {
+       "label": "Kronecker determinant",
+       "tex": "\\det(A\\otimes B)=(\\det A)^{q}(\\det B)^{p}\\ \\ (A:p\\times p,\\ B:q\\times q)"
+      }
+     ],
+     "subtopic": "block",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "orthogonal",
+   "title": "Orthogonal matrices",
+   "cards": [
+    {
+     "id": "matrices.ort-def",
+     "title": "Definition",
+     "info": "$Q$ is real and square.",
+     "formulas": [
+      {
+       "label": "Defining equation",
+       "tex": "Q^{T}Q=QQ^{T}=I"
+      },
+      {
+       "label": "Inverse",
+       "tex": "Q^{-1}=Q^{T}"
+      },
+      {
+       "label": "Orthonormal columns",
+       "tex": "\\mathbf q_i\\cdot\\mathbf q_j=\\delta_{ij}"
+      },
+      {
+       "label": "Determinant",
+       "tex": "\\det Q=\\pm1"
+      }
+     ],
+     "subtopic": "orthogonal",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.ort-prop",
+     "title": "Properties",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Preserves length",
+       "tex": "\\|Q\\mathbf x\\|=\\|\\mathbf x\\|"
+      },
+      {
+       "label": "Preserves dot product",
+       "tex": "(Q\\mathbf x)\\cdot(Q\\mathbf y)=\\mathbf x\\cdot\\mathbf y"
+      },
+      {
+       "label": "Product",
+       "tex": "Q_1Q_2\\ \\text{is orthogonal}"
+      },
+      {
+       "label": "Eigenvalues",
+       "tex": "|\\lambda|=1"
+      },
+      {
+       "label": "Spectral norm",
+       "tex": "\\|Q\\|_2=1"
+      }
+     ],
+     "subtopic": "orthogonal",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ort-ex",
+     "title": "Examples",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Rotation ($\\det=1$)",
+       "tex": "\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "Reflection ($\\det=-1$)",
+       "tex": "\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\\sin\\theta&-\\cos\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "Householder",
+       "tex": "H=I-\\frac{2\\mathbf v\\mathbf v^{T}}{\\mathbf v^{T}\\mathbf v}"
+      },
+      {
+       "label": "Permutation matrices",
+       "tex": "P^{-1}=P^{T}"
+      },
+      {
+       "label": "Special orthogonal group",
+       "tex": "SO(n):\\ \\det Q=1"
+      }
+     ],
+     "subtopic": "orthogonal",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ort-proj",
+     "title": "Orthogonal projections",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Onto a vector",
+       "tex": "P=\\frac{\\mathbf a\\mathbf a^{T}}{\\mathbf a^{T}\\mathbf a}"
+      },
+      {
+       "label": "Orthonormal columns $Q$",
+       "tex": "P=QQ^{T}"
+      },
+      {
+       "label": "General",
+       "tex": "P=A(A^{T}A)^{-1}A^{T}"
+      },
+      {
+       "label": "Projection properties",
+       "tex": "P^{2}=P=P^{T}"
+      },
+      {
+       "label": "Split",
+       "tex": "\\mathbf x=P\\mathbf x+(I-P)\\mathbf x"
+      }
+     ],
+     "subtopic": "orthogonal",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ort-gs",
+     "title": "Gram-Schmidt",
+     "info": "Builds orthonormal $\\mathbf q_k$ from independent $\\mathbf a_k$.",
+     "formulas": [
+      {
+       "label": "Remove components",
+       "tex": "\\mathbf u_k=\\mathbf a_k-\\sum_{j<k}(\\mathbf q_j\\cdot\\mathbf a_k)\\mathbf q_j"
+      },
+      {
+       "label": "Normalize",
+       "tex": "\\mathbf q_k=\\frac{\\mathbf u_k}{\\|\\mathbf u_k\\|}"
+      },
+      {
+       "label": "QR entries",
+       "tex": "r_{jk}=\\mathbf q_j\\cdot\\mathbf a_k,\\ \\ r_{kk}=\\|\\mathbf u_k\\|"
+      },
+      {
+       "label": "Complex analogue",
+       "tex": "U^{*}U=I"
+      }
+     ],
+     "subtopic": "orthogonal",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "sym-skew",
+   "title": "Symmetric and skew matrices",
+   "cards": [
+    {
+     "id": "matrices.ss-def",
+     "title": "Definitions",
+     "info": "$A$ is square.",
+     "formulas": [
+      {
+       "label": "Symmetric",
+       "tex": "A^{T}=A\\iff a_{ij}=a_{ji}"
+      },
+      {
+       "label": "Skew-symmetric",
+       "tex": "A^{T}=-A\\iff a_{ij}=-a_{ji}"
+      },
+      {
+       "label": "Skew diagonal",
+       "tex": "a_{ii}=0"
+      },
+      {
+       "label": "Free entries (symmetric)",
+       "tex": "\\tfrac{n(n+1)}{2}"
+      },
+      {
+       "label": "Free entries (skew)",
+       "tex": "\\tfrac{n(n-1)}{2}"
+      }
+     ],
+     "subtopic": "sym-skew",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ss-props",
+     "title": "Properties",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Gram matrix",
+       "tex": "A^{T}A\\ \\text{is symmetric}"
+      },
+      {
+       "label": "Symmetric product",
+       "tex": "AB\\ \\text{symmetric}\\iff AB=BA\\ \\ (A,B\\ \\text{symmetric})"
+      },
+      {
+       "label": "Symmetric inverse",
+       "tex": "(A^{-1})^{T}=A^{-1}"
+      },
+      {
+       "label": "Skew form",
+       "tex": "\\mathbf x^{T}K\\mathbf x=0"
+      },
+      {
+       "label": "Skew square",
+       "tex": "K^{2}\\ \\text{is symmetric}"
+      },
+      {
+       "label": "Odd skew determinant",
+       "tex": "\\det K=0\\ \\ (n\\ \\text{odd})"
+      }
+     ],
+     "subtopic": "sym-skew",
+     "formula_count": 6
+    },
+    {
+     "id": "matrices.ss-spectral",
+     "title": "Spectral theorem",
+     "info": "$A$ real symmetric.",
+     "formulas": [
+      {
+       "label": "Decomposition",
+       "tex": "A=Q\\Lambda Q^{T}"
+      },
+      {
+       "label": "Sum of projections",
+       "tex": "A=\\sum_i\\lambda_i\\mathbf q_i\\mathbf q_i^{T}"
+      },
+      {
+       "label": "Eigenvalues",
+       "tex": "\\lambda_i\\in\\mathbb R"
+      },
+      {
+       "label": "Eigenvectors",
+       "tex": "\\lambda_i\\ne\\lambda_j\\Rightarrow\\mathbf q_i\\perp\\mathbf q_j"
+      },
+      {
+       "label": "Skew eigenvalues",
+       "tex": "\\lambda=i\\beta,\\ \\beta\\in\\mathbb R"
+      }
+     ],
+     "subtopic": "sym-skew",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ss-posdef",
+     "title": "Positive definiteness",
+     "info": "$A$ symmetric.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\mathbf x^{T}A\\mathbf x>0\\ \\ (\\mathbf x\\ne\\mathbf 0)"
+      },
+      {
+       "label": "Eigenvalue test",
+       "tex": "\\lambda_i>0\\ \\text{for all }i"
+      },
+      {
+       "label": "Sylvester criterion",
+       "tex": "\\text{all leading principal minors}>0"
+      },
+      {
+       "label": "Factorization",
+       "tex": "A=B^{T}B,\\ \\ B\\ \\text{invertible}"
+      },
+      {
+       "label": "Semidefinite",
+       "tex": "\\mathbf x^{T}A\\mathbf x\\ge0"
+      }
+     ],
+     "subtopic": "sym-skew",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.ss-quad",
+     "title": "Quadratic forms",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "q(\\mathbf x)=\\mathbf x^{T}A\\mathbf x=\\sum_{i,j}a_{ij}x_ix_j"
+      },
+      {
+       "label": "Two variables",
+       "tex": "ax^{2}+2bxy+cy^{2}\\leftrightarrow\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}"
+      },
+      {
+       "label": "2x2 positive definite",
+       "tex": "a>0,\\ ac-b^{2}>0"
+      },
+      {
+       "label": "Extreme values on $\\|\\mathbf x\\|=1$",
+       "tex": "\\lambda_{\\min}\\le q(\\mathbf x)\\le\\lambda_{\\max}"
+      },
+      {
+       "label": "Principal axes",
+       "tex": "q=\\lambda_1y_1^{2}+\\cdots+\\lambda_ny_n^{2}"
+      }
+     ],
+     "subtopic": "sym-skew",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "jordan",
+   "title": "Jordan form",
+   "cards": [
+    {
+     "id": "matrices.jf-block",
+     "title": "Jordan block",
+     "info": "$N$ has $1$s on the superdiagonal.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "J_k(\\lambda)=\\lambda I_k+N"
+      },
+      {
+       "label": "3x3 block",
+       "tex": "J_3(\\lambda)=\\begin{pmatrix}\\lambda&1&0\\\\0&\\lambda&1\\\\0&0&\\lambda\\end{pmatrix}"
+      },
+      {
+       "label": "Nilpotent part",
+       "tex": "N^{k}=O"
+      },
+      {
+       "label": "Eigenvectors",
+       "tex": "\\text{only one eigenvector per block}"
+      }
+     ],
+     "subtopic": "jordan",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.jf-form",
+     "title": "Jordan canonical form",
+     "info": "Over $\\mathbb C$ every square matrix has one.",
+     "formulas": [
+      {
+       "label": "Factorization",
+       "tex": "A=PJP^{-1}"
+      },
+      {
+       "label": "Block diagonal",
+       "tex": "J=\\operatorname{diag}\\big(J_{k_1}(\\lambda_1),\\dots,J_{k_r}(\\lambda_r)\\big)"
+      },
+      {
+       "label": "Sizes add up",
+       "tex": "\\sum(\\text{block sizes for }\\lambda)=m_a(\\lambda)"
+      },
+      {
+       "label": "Number of blocks",
+       "tex": "\\#\\text{blocks for }\\lambda=m_g(\\lambda)"
+      },
+      {
+       "label": "Diagonalizable",
+       "tex": "\\text{all blocks are }1\\times1"
+      }
+     ],
+     "subtopic": "jordan",
+     "formula_count": 5
+    },
+    {
+     "id": "matrices.jf-gen",
+     "title": "Generalized eigenvectors",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "(A-\\lambda I)^{k}\\mathbf v=\\mathbf 0,\\ \\ (A-\\lambda I)^{k-1}\\mathbf v\\ne\\mathbf 0"
+      },
+      {
+       "label": "Chain",
+       "tex": "(A-\\lambda I)\\mathbf v_j=\\mathbf v_{j-1},\\ \\ \\mathbf v_0=\\mathbf 0"
+      },
+      {
+       "label": "Generalized eigenspace",
+       "tex": "\\ker(A-\\lambda I)^{m_a}"
+      },
+      {
+       "label": "Its dimension",
+       "tex": "\\dim=m_a(\\lambda)"
+      }
+     ],
+     "subtopic": "jordan",
+     "formula_count": 4
+    },
+    {
+     "id": "matrices.jf-func",
+     "title": "Functions of a Jordan block",
+     "info": "",
+     "formulas": [
+      {
+       "label": "Power",
+       "tex": "J_k(\\lambda)^{n}=\\sum_{j=0}^{k-1}\\binom nj\\lambda^{n-j}N^{j}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "e^{tJ_k(\\lambda)}=e^{\\lambda t}\\sum_{j=0}^{k-1}\\frac{t^{j}N^{j}}{j!}"
+      },
+      {
+       "label": "2x2 exponential",
+       "tex": "e^{t\\begin{pmatrix}\\lambda&1\\\\0&\\lambda\\end{pmatrix}}=e^{\\lambda t}\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}"
+      },
+      {
+       "label": "General matrix",
+       "tex": "A^{n}=PJ^{n}P^{-1}"
+      }
+     ],
+     "subtopic": "jordan",
+     "formula_count": 4
+    }
+   ]
+  }
+ ]
+}

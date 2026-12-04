@@ -1,0 +1,3380 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "arithmetic",
+  "title": "Arithmetic and applications"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 18,
+  "cards": 116,
+  "formulas": 419
+ },
+ "subtopics": [
+  {
+   "id": "number-skills",
+   "title": "Number skills",
+   "cards": [
+    {
+     "id": "ns-divisibility",
+     "title": "Divisibility rules",
+     "info": "$n$ is a whole number with decimal digits $d_k\\ldots d_1d_0$; $d_0$ is the units digit.",
+     "formulas": [
+      {
+       "label": "By 2",
+       "tex": "2\\mid n \\iff d_0\\in\\{0,2,4,6,8\\}"
+      },
+      {
+       "label": "By 3",
+       "tex": "3\\mid n \\iff 3\\mid (d_0+d_1+\\cdots+d_k)"
+      },
+      {
+       "label": "By 4",
+       "tex": "4\\mid n \\iff 4\\mid \\overline{d_1d_0}"
+      },
+      {
+       "label": "By 5",
+       "tex": "5\\mid n \\iff d_0\\in\\{0,5\\}"
+      },
+      {
+       "label": "By 6",
+       "tex": "6\\mid n \\iff 2\\mid n \\text{ and } 3\\mid n"
+      },
+      {
+       "label": "By 7",
+       "tex": "n=10a+b:\\; 7\\mid n \\iff 7\\mid (a-2b)"
+      },
+      {
+       "label": "By 8",
+       "tex": "8\\mid n \\iff 8\\mid \\overline{d_2d_1d_0}"
+      },
+      {
+       "label": "By 9",
+       "tex": "9\\mid n \\iff 9\\mid (d_0+d_1+\\cdots+d_k)"
+      },
+      {
+       "label": "By 10",
+       "tex": "10\\mid n \\iff d_0=0"
+      },
+      {
+       "label": "By 11",
+       "tex": "11\\mid n \\iff 11\\mid (d_0-d_1+d_2-d_3+\\cdots)"
+      }
+     ],
+     "notes": [
+      "$\\overline{d_1d_0}$ means the two-digit number formed by the last two digits.",
+      "For 7: remove the last digit $b$, double it and subtract it from the rest $a$; repeat if needed."
+     ],
+     "example": {
+      "q": "Is 3729 divisible by 3, 9 and 11?",
+      "a": "Digit sum 3+7+2+9 = 21: divisible by 3, not by 9. Alternating sum 9−2+7−3 = 11: divisible by 11 (3729 = 11 · 339)."
+     },
+     "subtopic": "number-skills",
+     "formula_count": 10
+    },
+    {
+     "id": "ns-factorization",
+     "title": "Prime factorization and divisors",
+     "info": "$n>1$ is an integer, $p_i$ are distinct primes, $a_i\\ge 1$.",
+     "formulas": [
+      {
+       "label": "Prime factorization",
+       "tex": "n=p_1^{a_1}p_2^{a_2}\\cdots p_k^{a_k}"
+      },
+      {
+       "label": "Number of divisors",
+       "tex": "\\tau(n)=(a_1+1)(a_2+1)\\cdots(a_k+1)"
+      },
+      {
+       "label": "Sum of divisors",
+       "tex": "\\sigma(n)=\\prod_{i=1}^{k}\\frac{p_i^{\\,a_i+1}-1}{p_i-1}"
+      },
+      {
+       "label": "Product of divisors",
+       "tex": "\\prod_{d\\mid n} d = n^{\\tau(n)/2}"
+      },
+      {
+       "label": "Primality test",
+       "tex": "n \\text{ is prime if no prime } p\\le\\sqrt n \\text{ divides } n"
+      }
+     ],
+     "notes": [
+      "$n$ is a perfect square exactly when every exponent $a_i$ is even, i.e. $\\tau(n)$ is odd."
+     ],
+     "example": {
+      "q": "For 360 find the number and the sum of divisors.",
+      "a": "360 = 2³·3²·5. τ = 4·3·2 = 24. σ = 15·13·6 = 1170."
+     },
+     "subtopic": "number-skills",
+     "formula_count": 5
+    },
+    {
+     "id": "ns-gcd-lcm",
+     "title": "GCD and LCM",
+     "info": "$a,b$ are positive integers; $\\gcd$ is the greatest common divisor, $\\operatorname{lcm}$ the least common multiple.",
+     "formulas": [
+      {
+       "label": "Product rule",
+       "tex": "\\gcd(a,b)\\cdot\\operatorname{lcm}(a,b)=ab"
+      },
+      {
+       "label": "From factorization",
+       "tex": "\\gcd=\\prod p_i^{\\min(\\alpha_i,\\beta_i)},\\quad \\operatorname{lcm}=\\prod p_i^{\\max(\\alpha_i,\\beta_i)}"
+      },
+      {
+       "label": "Euclid's algorithm",
+       "tex": "\\gcd(a,b)=\\gcd(b,\\;a \\bmod b),\\quad \\gcd(a,0)=a"
+      },
+      {
+       "label": "Three numbers",
+       "tex": "\\operatorname{lcm}(a,b,c)=\\operatorname{lcm}\\big(\\operatorname{lcm}(a,b),c\\big)"
+      },
+      {
+       "label": "Coprime numbers",
+       "tex": "\\gcd(a,b)=1 \\Rightarrow \\operatorname{lcm}(a,b)=ab"
+      }
+     ],
+     "notes": [
+      "The product rule holds for two numbers only, not for three or more."
+     ],
+     "example": {
+      "q": "Find gcd and lcm of 84 and 36.",
+      "a": "gcd = 12 (84 = 2²·3·7, 36 = 2²·3²). lcm = 84·36 / 12 = 252."
+     },
+     "subtopic": "number-skills",
+     "formula_count": 5
+    },
+    {
+     "id": "ns-sums",
+     "title": "Sums of number patterns",
+     "info": "$n$ is the number of terms, $a$ the first term, $l$ the last term, $d$ the common difference.",
+     "formulas": [
+      {
+       "label": "First $n$ naturals",
+       "tex": "1+2+\\cdots+n=\\frac{n(n+1)}{2}"
+      },
+      {
+       "label": "First $n$ odd numbers",
+       "tex": "1+3+5+\\cdots+(2n-1)=n^2"
+      },
+      {
+       "label": "First $n$ even numbers",
+       "tex": "2+4+\\cdots+2n=n(n+1)"
+      },
+      {
+       "label": "First $n$ squares",
+       "tex": "1^2+2^2+\\cdots+n^2=\\frac{n(n+1)(2n+1)}{6}"
+      },
+      {
+       "label": "First $n$ cubes",
+       "tex": "1^3+2^3+\\cdots+n^3=\\left[\\frac{n(n+1)}{2}\\right]^2"
+      },
+      {
+       "label": "Number of terms",
+       "tex": "n=\\frac{l-a}{d}+1"
+      },
+      {
+       "label": "Sum of an even-spaced list",
+       "tex": "S=\\frac{n(a+l)}{2}"
+      }
+     ],
+     "notes": [
+      "Gauss pairing: first + last = second + second-last = …"
+     ],
+     "example": {
+      "q": "Add 5 + 10 + 15 + … + 100.",
+      "a": "n = (100−5)/5 + 1 = 20, S = 20(5+100)/2 = 1050."
+     },
+     "subtopic": "number-skills",
+     "formula_count": 7
+    },
+    {
+     "id": "ns-parity",
+     "title": "Even, odd and sign rules",
+     "info": "$e$ denotes an even integer, $o$ an odd integer.",
+     "formulas": [
+      {
+       "label": "Sums",
+       "tex": "e+e=e,\\quad o+o=e,\\quad e+o=o"
+      },
+      {
+       "label": "Products",
+       "tex": "e\\cdot x=e,\\quad o\\cdot o=o"
+      },
+      {
+       "label": "Powers",
+       "tex": "e^n=e,\\quad o^n=o\\quad(n\\ge1)"
+      },
+      {
+       "label": "Sign of a product",
+       "tex": "(+)(+)=+,\\; (-)(-)=+,\\; (+)(-)=-"
+      },
+      {
+       "label": "Powers of $-1$",
+       "tex": "(-1)^n=\\begin{cases}1,& n \\text{ even}\\\\ -1,& n \\text{ odd}\\end{cases}"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "|a|=\\begin{cases}a,& a\\ge0\\\\ -a,& a<0\\end{cases}"
+      }
+     ],
+     "notes": [
+      "A product is odd only when every factor is odd."
+     ],
+     "subtopic": "number-skills",
+     "formula_count": 6
+    },
+    {
+     "id": "ns-remainders",
+     "title": "Division algorithm and remainders",
+     "info": "$a$ is an integer, $b>0$ is the divisor, $q$ the quotient, $r$ the remainder.",
+     "formulas": [
+      {
+       "label": "Division algorithm",
+       "tex": "a=bq+r,\\quad 0\\le r<b"
+      },
+      {
+       "label": "Quotient and remainder",
+       "tex": "q=\\left\\lfloor \\frac{a}{b}\\right\\rfloor,\\quad r=a-b\\left\\lfloor \\frac{a}{b}\\right\\rfloor"
+      },
+      {
+       "label": "Remainder of a sum",
+       "tex": "(a+c)\\bmod m=\\big((a\\bmod m)+(c\\bmod m)\\big)\\bmod m"
+      },
+      {
+       "label": "Remainder of a product",
+       "tex": "(ac)\\bmod m=\\big((a\\bmod m)(c\\bmod m)\\big)\\bmod m"
+      },
+      {
+       "label": "Congruence",
+       "tex": "a\\equiv c \\pmod m \\iff m\\mid (a-c)"
+      }
+     ],
+     "example": {
+      "q": "Find 1000 mod 7.",
+      "a": "7 · 142 = 994, so the remainder is 6."
+     },
+     "subtopic": "number-skills",
+     "formula_count": 5
+    },
+    {
+     "id": "ns-counting-multiples",
+     "title": "Counting multiples",
+     "info": "$N$ is a positive integer; $\\lfloor x\\rfloor$ is the integer part of $x$.",
+     "formulas": [
+      {
+       "label": "Multiples of $k$ up to $N$",
+       "tex": "\\left\\lfloor \\frac{N}{k}\\right\\rfloor"
+      },
+      {
+       "label": "Multiples of $a$ or $b$",
+       "tex": "\\left\\lfloor\\frac{N}{a}\\right\\rfloor+\\left\\lfloor\\frac{N}{b}\\right\\rfloor-\\left\\lfloor\\frac{N}{\\operatorname{lcm}(a,b)}\\right\\rfloor"
+      },
+      {
+       "label": "Trailing zeros of $N!$",
+       "tex": "\\sum_{i\\ge1}\\left\\lfloor\\frac{N}{5^{i}}\\right\\rfloor"
+      }
+     ],
+     "example": {
+      "q": "How many numbers from 1 to 100 are divisible by 3 or 5?",
+      "a": "33 + 20 − 6 = 47. 100! ends in 20 + 4 = 24 zeros."
+     },
+     "subtopic": "number-skills",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "ratios-scale",
+   "title": "Ratios and scale",
+   "cards": [
+    {
+     "id": "rs-ratio",
+     "title": "Ratio basics",
+     "info": "$a,b$ are positive quantities of the same kind.",
+     "formulas": [
+      {
+       "label": "Ratio as a fraction",
+       "tex": "a:b=\\frac{a}{b}"
+      },
+      {
+       "label": "Equivalent ratios",
+       "tex": "a:b=ka:kb\\quad(k\\ne0)"
+      },
+      {
+       "label": "Simplest form",
+       "tex": "a:b=\\frac{a}{g}:\\frac{b}{g},\\quad g=\\gcd(a,b)"
+      },
+      {
+       "label": "Share of the total",
+       "tex": "\\frac{a}{a+b},\\quad \\frac{b}{a+b}"
+      },
+      {
+       "label": "Ratio of three",
+       "tex": "a:b:c"
+      }
+     ],
+     "notes": [
+      "A ratio has no unit when both quantities use the same unit."
+     ],
+     "example": {
+      "q": "Simplify 18 : 24.",
+      "a": "gcd = 6, so 18 : 24 = 3 : 4."
+     },
+     "subtopic": "ratios-scale",
+     "formula_count": 5
+    },
+    {
+     "id": "rs-proportion",
+     "title": "Proportion",
+     "info": "$a,b,c,d$ are nonzero; $\\dfrac{a}{b}=\\dfrac{c}{d}$ is a proportion.",
+     "formulas": [
+      {
+       "label": "Cross-multiplication",
+       "tex": "\\frac{a}{b}=\\frac{c}{d}\\iff ad=bc"
+      },
+      {
+       "label": "Solve for the unknown",
+       "tex": "\\frac{a}{b}=\\frac{c}{x}\\Rightarrow x=\\frac{bc}{a}"
+      },
+      {
+       "label": "Mean proportional",
+       "tex": "a:x=x:b\\Rightarrow x=\\sqrt{ab}"
+      },
+      {
+       "label": "Third proportional",
+       "tex": "a:b=b:x\\Rightarrow x=\\frac{b^2}{a}"
+      },
+      {
+       "label": "Componendo",
+       "tex": "\\frac{a}{b}=\\frac{c}{d}\\Rightarrow \\frac{a+b}{b}=\\frac{c+d}{d}"
+      }
+     ],
+     "example": {
+      "q": "Solve 3/5 = 12/x.",
+      "a": "x = 5·12 / 3 = 20."
+     },
+     "subtopic": "ratios-scale",
+     "formula_count": 5
+    },
+    {
+     "id": "rs-divide",
+     "title": "Dividing a quantity in a ratio",
+     "info": "$T$ is the total; the ratio is $a_1:a_2:\\cdots:a_k$.",
+     "formulas": [
+      {
+       "label": "Value of one part",
+       "tex": "u=\\frac{T}{a_1+a_2+\\cdots+a_k}"
+      },
+      {
+       "label": "Share $i$",
+       "tex": "T_i=a_i\\,u=T\\cdot\\frac{a_i}{a_1+\\cdots+a_k}"
+      },
+      {
+       "label": "Two parts",
+       "tex": "T_1=\\frac{aT}{a+b},\\quad T_2=\\frac{bT}{a+b}"
+      },
+      {
+       "label": "From a known share",
+       "tex": "T=\\frac{T_i}{a_i}\\,(a_1+\\cdots+a_k)"
+      }
+     ],
+     "example": {
+      "q": "Share 450 in the ratio 2 : 3 : 4.",
+      "a": "One part = 450/9 = 50, so the shares are 100, 150, 200."
+     },
+     "subtopic": "ratios-scale",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><rect x=\"20\" y=\"30\" width=\"80\" height=\"40\" fill=\"none\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><rect x=\"100\" y=\"30\" width=\"120\" height=\"40\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><rect x=\"220\" y=\"30\" width=\"80\" height=\"40\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><text x=\"60\" y=\"56\" fill=\"#ef7b7b\" text-anchor=\"middle\">2</text><text x=\"160\" y=\"56\" fill=\"#6cb8f6\" text-anchor=\"middle\">3</text><text x=\"260\" y=\"56\" fill=\"#9a9a9a\" text-anchor=\"middle\">4</text><text x=\"160\" y=\"98\" fill=\"#e6e6e6\" text-anchor=\"middle\">T = 9 parts</text></svg>",
+     "formula_count": 4
+    },
+    {
+     "id": "rs-combine",
+     "title": "Combining and comparing ratios",
+     "info": "$a:b=m:n$ and $b:c=p:q$.",
+     "formulas": [
+      {
+       "label": "Joined ratio",
+       "tex": "a:b:c=mp:np:nq"
+      },
+      {
+       "label": "Compound ratio",
+       "tex": "(a:b)\\times(c:d)=ac:bd"
+      },
+      {
+       "label": "Duplicate and triplicate",
+       "tex": "a^2:b^2,\\quad a^3:b^3"
+      },
+      {
+       "label": "Ratio after adding $x$",
+       "tex": "(a+x):(b+x)"
+      },
+      {
+       "label": "From a known difference",
+       "tex": "a:b=m:n,\\; a-b=D \\Rightarrow a=\\frac{mD}{m-n},\\; b=\\frac{nD}{m-n}"
+      }
+     ],
+     "example": {
+      "q": "If a : b = 2 : 3 and b : c = 4 : 5, find a : b : c.",
+      "a": "mp : np : nq = 8 : 12 : 15."
+     },
+     "subtopic": "ratios-scale",
+     "formula_count": 5
+    },
+    {
+     "id": "rs-scale",
+     "title": "Scale and maps",
+     "info": "Scale $1:k$ means 1 unit on the drawing is $k$ units in real life.",
+     "formulas": [
+      {
+       "label": "Real length",
+       "tex": "L_{\\text{real}}=k\\,L_{\\text{map}}"
+      },
+      {
+       "label": "Map length",
+       "tex": "L_{\\text{map}}=\\frac{L_{\\text{real}}}{k}"
+      },
+      {
+       "label": "Area scale",
+       "tex": "A_{\\text{real}}=k^{2}A_{\\text{map}}"
+      },
+      {
+       "label": "Volume scale",
+       "tex": "V_{\\text{real}}=k^{3}V_{\\text{map}}"
+      },
+      {
+       "label": "Finding the scale",
+       "tex": "k=\\frac{L_{\\text{real}}}{L_{\\text{map}}}\\;(\\text{same unit})"
+      }
+     ],
+     "notes": [
+      "Always convert to the same unit first: 1 km = 100 000 cm."
+     ],
+     "example": {
+      "q": "A map has scale 1 : 50 000. What real distance is 3.2 cm?",
+      "a": "3.2 × 50 000 = 160 000 cm = 1.6 km. An area of 1 cm² on the map is 0.25 km² in real life."
+     },
+     "subtopic": "ratios-scale",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "percentages",
+   "title": "Percentages",
+   "cards": [
+    {
+     "id": "pc-convert",
+     "title": "Percent, decimal and fraction",
+     "info": "$p$ is a number of hundredths.",
+     "formulas": [
+      {
+       "label": "Percent to decimal",
+       "tex": "p\\%=\\frac{p}{100}"
+      },
+      {
+       "label": "Decimal to percent",
+       "tex": "x=(100x)\\%"
+      },
+      {
+       "label": "Fraction to percent",
+       "tex": "\\frac{a}{b}=\\left(\\frac{100a}{b}\\right)\\%"
+      },
+      {
+       "label": "Percent as a ratio",
+       "tex": "p\\%=p:100"
+      }
+     ],
+     "notes": [
+      "Handy values: 50% = 1/2, 25% = 1/4, 20% = 1/5, 12.5% = 1/8, 10% = 1/10."
+     ],
+     "subtopic": "percentages",
+     "formula_count": 4
+    },
+    {
+     "id": "pc-basic",
+     "title": "The three basic percent problems",
+     "info": "$P$ is the part, $W$ the whole and $p$ the percent.",
+     "formulas": [
+      {
+       "label": "Find the part",
+       "tex": "P=\\frac{p}{100}\\times W"
+      },
+      {
+       "label": "Find the percent",
+       "tex": "p=\\frac{P}{W}\\times 100"
+      },
+      {
+       "label": "Find the whole",
+       "tex": "W=\\frac{P}{p/100}=\\frac{100\\,P}{p}"
+      }
+     ],
+     "example": {
+      "q": "(a) 15% of 240. (b) 54 is what % of 360? (c) 45 is 30% of what?",
+      "a": "(a) 36. (b) 15%. (c) 45 × 100 / 30 = 150."
+     },
+     "subtopic": "percentages",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><rect x=\"20\" y=\"30\" width=\"280\" height=\"36\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><rect x=\"20\" y=\"30\" width=\"105\" height=\"36\" fill=\"#ef7b7b\" fill-opacity=\".35\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><text x=\"72\" y=\"54\" fill=\"#ef7b7b\" text-anchor=\"middle\">part</text><text x=\"210\" y=\"54\" fill=\"#6cb8f6\" text-anchor=\"middle\">whole</text><text x=\"160\" y=\"96\" fill=\"#e6e6e6\" text-anchor=\"middle\">p% = part / whole × 100</text></svg>",
+     "formula_count": 3
+    },
+    {
+     "id": "pc-reverse",
+     "title": "Reverse percentages",
+     "info": "A quantity was changed by $p\\%$ to give the new value.",
+     "formulas": [
+      {
+       "label": "After an increase",
+       "tex": "\\text{original}=\\frac{\\text{new}}{1+p/100}"
+      },
+      {
+       "label": "After a decrease",
+       "tex": "\\text{original}=\\frac{\\text{new}}{1-p/100}"
+      }
+     ],
+     "notes": [
+      "Never take $p\\%$ of the new value to undo the change."
+     ],
+     "example": {
+      "q": "After a 20% rise a price is 300. What was it before? After a 20% drop a price is 240. And before?",
+      "a": "300 / 1.2 = 250. 240 / 0.8 = 300."
+     },
+     "subtopic": "percentages",
+     "formula_count": 2
+    },
+    {
+     "id": "pc-successive",
+     "title": "Successive percentage changes",
+     "info": "Changes $p_1\\%,p_2\\%,\\ldots$ are applied one after another.",
+     "formulas": [
+      {
+       "label": "Net factor",
+       "tex": "F=\\left(1+\\frac{p_1}{100}\\right)\\left(1+\\frac{p_2}{100}\\right)\\cdots"
+      },
+      {
+       "label": "Net percent change",
+       "tex": "(F-1)\\times100\\%"
+      },
+      {
+       "label": "Two changes",
+       "tex": "p_1+p_2+\\frac{p_1p_2}{100}"
+      }
+     ],
+     "notes": [
+      "A decrease uses a negative $p$."
+     ],
+     "example": {
+      "q": "A price rises 20% and then falls 10%. Net change?",
+      "a": "1.2 × 0.9 = 1.08, a net rise of 8%."
+     },
+     "subtopic": "percentages",
+     "formula_count": 3
+    },
+    {
+     "id": "pc-points",
+     "title": "Percentage points and relative change",
+     "info": "$r_1,r_2$ are two rates given in percent.",
+     "formulas": [
+      {
+       "label": "Change in percentage points",
+       "tex": "\\Delta=r_2-r_1"
+      },
+      {
+       "label": "Relative change",
+       "tex": "\\frac{r_2-r_1}{r_1}\\times100\\%"
+      }
+     ],
+     "notes": [
+      "A rate going from 40% to 50% rises by 10 percentage points but by 25% in relative terms."
+     ],
+     "subtopic": "percentages",
+     "formula_count": 2
+    },
+    {
+     "id": "pc-of-percent",
+     "title": "Percent of a percent",
+     "info": "Percent is a multiplier, so order does not matter.",
+     "formulas": [
+      {
+       "label": "Percent of percent",
+       "tex": "p\\%\\text{ of }q\\%=\\frac{pq}{100}\\%"
+      },
+      {
+       "label": "Swap rule",
+       "tex": "p\\%\\text{ of }y=y\\%\\text{ of }p"
+      },
+      {
+       "label": "Chain",
+       "tex": "A=p\\%\\text{ of }B,\\; B=q\\%\\text{ of }C \\Rightarrow A=\\frac{pq}{100}\\%\\text{ of }C"
+      }
+     ],
+     "example": {
+      "q": "Compute 8% of 50 and 50% of 8.",
+      "a": "Both equal 4."
+     },
+     "subtopic": "percentages",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "interest-growth",
+   "title": "Interest and growth",
+   "cards": [
+    {
+     "id": "ig-simple",
+     "title": "Simple interest",
+     "info": "$P$: principal; $r$: annual rate as a decimal; $t$: time in years; $I$: interest; $A$: amount.",
+     "formulas": [
+      {
+       "label": "Interest",
+       "tex": "I=Prt"
+      },
+      {
+       "label": "Amount",
+       "tex": "A=P(1+rt)"
+      },
+      {
+       "label": "Principal",
+       "tex": "P=\\frac{A}{1+rt}=\\frac{I}{rt}"
+      },
+      {
+       "label": "Rate",
+       "tex": "r=\\frac{I}{Pt}"
+      },
+      {
+       "label": "Time",
+       "tex": "t=\\frac{I}{Pr}"
+      }
+     ],
+     "notes": [
+      "Months: use $t=\\text{months}/12$; days: $t=\\text{days}/365$."
+     ],
+     "example": {
+      "q": "Find the interest and amount on 2000 at 5% for 3 years.",
+      "a": "I = 2000 × 0.05 × 3 = 300, A = 2300."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 5
+    },
+    {
+     "id": "ig-compound",
+     "title": "Compound interest",
+     "info": "$n$: compounding periods per year; $r$: annual rate as a decimal; $t$: years.",
+     "formulas": [
+      {
+       "label": "Amount",
+       "tex": "A=P\\left(1+\\frac{r}{n}\\right)^{nt}"
+      },
+      {
+       "label": "Interest earned",
+       "tex": "I=A-P"
+      },
+      {
+       "label": "Present value",
+       "tex": "P=\\frac{A}{\\left(1+r/n\\right)^{nt}}"
+      },
+      {
+       "label": "Yearly compounding",
+       "tex": "A=P(1+r)^t"
+      },
+      {
+       "label": "Time needed",
+       "tex": "t=\\frac{\\ln(A/P)}{n\\ln(1+r/n)}"
+      }
+     ],
+     "notes": [
+      "$n=1$ yearly, 2 half-yearly, 4 quarterly, 12 monthly, 365 daily."
+     ],
+     "example": {
+      "q": "5000 at 6% compounded monthly for 2 years.",
+      "a": "A = 5000(1.005)²⁴ ≈ 5635.80."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 5
+    },
+    {
+     "id": "ig-continuous",
+     "title": "Continuous compounding",
+     "info": "$e\\approx2.71828$; $r$ is the nominal annual rate.",
+     "formulas": [
+      {
+       "label": "Amount",
+       "tex": "A=Pe^{rt}"
+      },
+      {
+       "label": "Present value",
+       "tex": "P=Ae^{-rt}"
+      },
+      {
+       "label": "Time",
+       "tex": "t=\\frac{1}{r}\\ln\\frac{A}{P}"
+      },
+      {
+       "label": "Equivalent yearly rate",
+       "tex": "r_{\\text{eff}}=e^{r}-1"
+      }
+     ],
+     "example": {
+      "q": "1000 at 5% continuously for 10 years.",
+      "a": "A = 1000 e^0.5 ≈ 1648.72."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 4
+    },
+    {
+     "id": "ig-ear",
+     "title": "Effective annual rate",
+     "info": "Compares loans or accounts that compound at different frequencies.",
+     "formulas": [
+      {
+       "label": "EAR",
+       "tex": "\\text{EAR}=\\left(1+\\frac{r}{n}\\right)^{n}-1"
+      },
+      {
+       "label": "Nominal from EAR",
+       "tex": "r=n\\left[(1+\\text{EAR})^{1/n}-1\\right]"
+      },
+      {
+       "label": "Periodic rate",
+       "tex": "i=\\frac{r}{n}"
+      }
+     ],
+     "example": {
+      "q": "A 12% nominal rate compounded monthly: find EAR.",
+      "a": "(1.01)¹² − 1 ≈ 12.68%."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 3
+    },
+    {
+     "id": "ig-doubling",
+     "title": "Doubling time and the rule of 72",
+     "info": "$r$ is the yearly growth rate as a decimal; $p=100r$ is the rate in percent.",
+     "formulas": [
+      {
+       "label": "Exact doubling time",
+       "tex": "t_2=\\frac{\\ln2}{\\ln(1+r)}"
+      },
+      {
+       "label": "Rule of 72",
+       "tex": "t_2\\approx\\frac{72}{p}"
+      },
+      {
+       "label": "Tripling time",
+       "tex": "t_3=\\frac{\\ln3}{\\ln(1+r)}"
+      },
+      {
+       "label": "Continuous growth",
+       "tex": "t_2=\\frac{\\ln2}{r}\\approx\\frac{69.3}{p}"
+      }
+     ],
+     "notes": [
+      "The rule of 72 is most accurate for rates between 6% and 10%."
+     ],
+     "example": {
+      "q": "Doubling time at 6%.",
+      "a": "Exact: 11.90 years. Rule of 72: 72/6 = 12 years."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 4
+    },
+    {
+     "id": "ig-exp",
+     "title": "Exponential growth, decay and depreciation",
+     "info": "$N_0$: starting amount; $r$: rate per period; $T$: half-life.",
+     "formulas": [
+      {
+       "label": "Growth",
+       "tex": "N(t)=N_0(1+r)^t"
+      },
+      {
+       "label": "Natural form",
+       "tex": "N(t)=N_0e^{kt}"
+      },
+      {
+       "label": "Decay",
+       "tex": "N(t)=N_0(1-r)^t"
+      },
+      {
+       "label": "Half-life",
+       "tex": "N(t)=N_0\\left(\\tfrac12\\right)^{t/T}"
+      },
+      {
+       "label": "Straight-line depreciation",
+       "tex": "V=V_0-\\frac{V_0-S}{L}\\,t"
+      },
+      {
+       "label": "Declining balance",
+       "tex": "V=V_0(1-d)^t"
+      }
+     ],
+     "notes": [
+      "$S$ is scrap value and $L$ is the useful life in years."
+     ],
+     "example": {
+      "q": "A 80 000 car loses 15% of its value a year. Value after 3 years?",
+      "a": "80 000 × 0.85³ ≈ 49 130."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 6
+    },
+    {
+     "id": "ig-annuity",
+     "title": "Regular payments and loans",
+     "info": "$i$: interest rate per period; $N$: number of payments; $\\text{PMT}$: payment each period.",
+     "formulas": [
+      {
+       "label": "Future value",
+       "tex": "FV=\\text{PMT}\\cdot\\frac{(1+i)^N-1}{i}"
+      },
+      {
+       "label": "Present value",
+       "tex": "PV=\\text{PMT}\\cdot\\frac{1-(1+i)^{-N}}{i}"
+      },
+      {
+       "label": "Loan payment",
+       "tex": "\\text{PMT}=\\frac{PV\\cdot i}{1-(1+i)^{-N}}"
+      },
+      {
+       "label": "Total interest paid",
+       "tex": "N\\cdot\\text{PMT}-PV"
+      }
+     ],
+     "example": {
+      "q": "Loan 10 000 at 12% a year, paid monthly for 12 months.",
+      "a": "i = 0.01, PMT = 100 / (1 − 1.01⁻¹²) ≈ 888.49."
+     },
+     "subtopic": "interest-growth",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "fractions-decimals",
+   "title": "Fractions and decimals",
+   "cards": [
+    {
+     "id": "fd-forms",
+     "title": "Equivalent, mixed and improper fractions",
+     "info": "$a,b,c$ are integers, $b,c\\ne0$.",
+     "formulas": [
+      {
+       "label": "Equivalent",
+       "tex": "\\frac{a}{b}=\\frac{ka}{kb}"
+      },
+      {
+       "label": "Simplify",
+       "tex": "\\frac{a}{b}=\\frac{a/g}{b/g},\\; g=\\gcd(a,b)"
+      },
+      {
+       "label": "Mixed to improper",
+       "tex": "a\\tfrac{b}{c}=\\frac{ac+b}{c}"
+      },
+      {
+       "label": "Improper to mixed",
+       "tex": "\\frac{n}{c}=q\\tfrac{r}{c},\\; n=cq+r"
+      }
+     ],
+     "example": {
+      "q": "Write 3 2/5 as an improper fraction.",
+      "a": "(3·5 + 2)/5 = 17/5."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 4
+    },
+    {
+     "id": "fd-add",
+     "title": "Adding and subtracting fractions",
+     "info": "$b,d\\ne0$; use the lowest common denominator when possible.",
+     "formulas": [
+      {
+       "label": "Different denominators",
+       "tex": "\\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}"
+      },
+      {
+       "label": "Same denominator",
+       "tex": "\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}"
+      },
+      {
+       "label": "Using the LCD",
+       "tex": "\\frac{a}{b}+\\frac{c}{d}=\\frac{a\\cdot\\frac{L}{b}+c\\cdot\\frac{L}{d}}{L},\\; L=\\operatorname{lcm}(b,d)"
+      }
+     ],
+     "example": {
+      "q": "3/4 + 5/6.",
+      "a": "LCD 12: 9/12 + 10/12 = 19/12 = 1 7/12."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 3
+    },
+    {
+     "id": "fd-mult",
+     "title": "Multiplying and dividing fractions",
+     "info": "$b,c,d\\ne0$.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{a}{b}\\div\\frac{c}{d}=\\frac{a}{b}\\cdot\\frac{d}{c}=\\frac{ad}{bc}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\left(\\frac{a}{b}\\right)^{-1}=\\frac{b}{a}\\;(a\\ne0)"
+      },
+      {
+       "label": "Fraction of a quantity",
+       "tex": "\\frac{a}{b}\\text{ of }N=\\frac{aN}{b}"
+      }
+     ],
+     "example": {
+      "q": "2/3 ÷ 4/9.",
+      "a": "2/3 × 9/4 = 18/12 = 3/2."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 4
+    },
+    {
+     "id": "fd-compare",
+     "title": "Comparing fractions",
+     "info": "$b,d>0$.",
+     "formulas": [
+      {
+       "label": "Cross-multiplication",
+       "tex": "\\frac{a}{b}<\\frac{c}{d}\\iff ad<bc"
+      },
+      {
+       "label": "Mediant",
+       "tex": "\\frac{a}{b}<\\frac{c}{d}\\Rightarrow\\frac{a}{b}<\\frac{a+c}{b+d}<\\frac{c}{d}"
+      },
+      {
+       "label": "Same numerator",
+       "tex": "\\frac{a}{b}>\\frac{a}{d}\\iff b<d\\;(a>0)"
+      }
+     ],
+     "example": {
+      "q": "Which is bigger, 5/8 or 7/11?",
+      "a": "5·11 = 55 and 7·8 = 56, so 5/8 < 7/11."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 3
+    },
+    {
+     "id": "fd-complex",
+     "title": "Complex fractions and remainders",
+     "info": "Fractions inside fractions, and fractions of what is left.",
+     "formulas": [
+      {
+       "label": "Complex fraction",
+       "tex": "\\frac{a/b}{c/d}=\\frac{ad}{bc}"
+      },
+      {
+       "label": "Sum of reciprocals",
+       "tex": "\\frac{1}{\\frac1a+\\frac1b}=\\frac{ab}{a+b}"
+      },
+      {
+       "label": "Left after taking two fractions",
+       "tex": "N\\left(1-\\frac{a}{b}\\right)\\left(1-\\frac{c}{d}\\right)"
+      }
+     ],
+     "example": {
+      "q": "A person spends 1/3 of his money, then 1/4 of what is left. What fraction remains?",
+      "a": "(2/3)(3/4) = 1/2."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 3
+    },
+    {
+     "id": "fd-repeating",
+     "title": "Decimals to fractions",
+     "info": "$m$: number of non-repeating decimal digits; $k$: length of the repeating block.",
+     "formulas": [
+      {
+       "label": "Terminating",
+       "tex": "0.d_1d_2\\ldots d_k=\\frac{\\overline{d_1\\ldots d_k}}{10^{k}}"
+      },
+      {
+       "label": "Pure repeating",
+       "tex": "0.\\overline{a_1\\ldots a_k}=\\frac{\\overline{a_1\\ldots a_k}}{10^{k}-1}"
+      },
+      {
+       "label": "Mixed repeating",
+       "tex": "x=\\frac{(\\text{all digits})-(\\text{non-repeating digits})}{10^{m}\\,(10^{k}-1)}"
+      },
+      {
+       "label": "Terminating test",
+       "tex": "\\frac{a}{b}\\text{ (lowest terms) terminates}\\iff b=2^x5^y"
+      }
+     ],
+     "example": {
+      "q": "Write 0.(36) and 0.1(6) as fractions.",
+      "a": "0.(36) = 36/99 = 4/11. 0.1(6) = (16 − 1)/90 = 1/6."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 4
+    },
+    {
+     "id": "fd-decimals",
+     "title": "Decimal operations",
+     "info": "$p$ and $q$ are the numbers of decimal places.",
+     "formulas": [
+      {
+       "label": "Add and subtract",
+       "tex": "\\text{align the decimal points}"
+      },
+      {
+       "label": "Product",
+       "tex": "\\text{decimal places of the result}=p+q"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{x}{y}=\\frac{x\\cdot10^{q}}{y\\cdot10^{q}}"
+      },
+      {
+       "label": "Fraction to percent",
+       "tex": "\\frac{a}{b}\\times100\\%"
+      }
+     ],
+     "example": {
+      "q": "0.25 × 0.4.",
+      "a": "25 × 4 = 100 with 3 decimal places, so 0.100 = 0.1."
+     },
+     "subtopic": "fractions-decimals",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "exponents-scientific",
+   "title": "Exponents and scientific notation",
+   "cards": [
+    {
+     "id": "ex-laws",
+     "title": "Laws of exponents",
+     "info": "$a,b\\ne0$; $m,n$ are integers.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "a^m\\cdot a^n=a^{m+n}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{a^m}{a^n}=a^{m-n}"
+      },
+      {
+       "label": "Power of a power",
+       "tex": "(a^m)^n=a^{mn}"
+      },
+      {
+       "label": "Power of a product",
+       "tex": "(ab)^n=a^nb^n"
+      },
+      {
+       "label": "Power of a quotient",
+       "tex": "\\left(\\frac{a}{b}\\right)^n=\\frac{a^n}{b^n}"
+      },
+      {
+       "label": "Zero exponent",
+       "tex": "a^0=1"
+      },
+      {
+       "label": "Negative exponent",
+       "tex": "a^{-n}=\\frac{1}{a^n}"
+      }
+     ],
+     "example": {
+      "q": "Simplify 2⁵ · 2⁻².",
+      "a": "2³ = 8."
+     },
+     "subtopic": "exponents-scientific",
+     "formula_count": 7
+    },
+    {
+     "id": "ex-roots",
+     "title": "Fractional exponents and radicals",
+     "info": "$a,b\\ge0$ for even roots.",
+     "formulas": [
+      {
+       "label": "Root as power",
+       "tex": "a^{1/n}=\\sqrt[n]{a}"
+      },
+      {
+       "label": "General",
+       "tex": "a^{m/n}=\\left(\\sqrt[n]{a}\\right)^m=\\sqrt[n]{a^m}"
+      },
+      {
+       "label": "Product of roots",
+       "tex": "\\sqrt{ab}=\\sqrt a\\sqrt b"
+      },
+      {
+       "label": "Quotient of roots",
+       "tex": "\\sqrt{\\frac{a}{b}}=\\frac{\\sqrt a}{\\sqrt b}"
+      },
+      {
+       "label": "Square of a root",
+       "tex": "\\sqrt{a^2}=|a|"
+      },
+      {
+       "label": "Rationalize",
+       "tex": "\\frac{1}{\\sqrt a}=\\frac{\\sqrt a}{a},\\quad \\frac{1}{a+\\sqrt b}=\\frac{a-\\sqrt b}{a^2-b}"
+      }
+     ],
+     "example": {
+      "q": "Rationalize 1/(3 + √2).",
+      "a": "(3 − √2)/(9 − 2) = (3 − √2)/7."
+     },
+     "subtopic": "exponents-scientific",
+     "formula_count": 6
+    },
+    {
+     "id": "ex-prefix",
+     "title": "Powers of ten and prefixes",
+     "info": "Metric prefixes are powers of ten.",
+     "formulas": [
+      {
+       "label": "Large",
+       "tex": "\\text{kilo }10^{3},\\;\\text{mega }10^{6},\\;\\text{giga }10^{9},\\;\\text{tera }10^{12}"
+      },
+      {
+       "label": "Small",
+       "tex": "\\text{milli }10^{-3},\\;\\text{micro }10^{-6},\\;\\text{nano }10^{-9},\\;\\text{pico }10^{-12}"
+      },
+      {
+       "label": "Centi and deci",
+       "tex": "\\text{centi }10^{-2},\\;\\text{deci }10^{-1}"
+      }
+     ],
+     "subtopic": "exponents-scientific",
+     "formula_count": 3
+    },
+    {
+     "id": "ex-sci",
+     "title": "Scientific notation",
+     "info": "$a$ is the coefficient with $1\\le|a|<10$; $n$ is an integer.",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "N=a\\times10^{n}"
+      },
+      {
+       "label": "Large numbers",
+       "tex": "n>0:\\; \\text{move the point } n \\text{ places left}"
+      },
+      {
+       "label": "Small numbers",
+       "tex": "n<0:\\; \\text{move the point } |n| \\text{ places right}"
+      }
+     ],
+     "example": {
+      "q": "Write 45 600 000 and 0.00032 in scientific notation.",
+      "a": "4.56 × 10⁷ and 3.2 × 10⁻⁴."
+     },
+     "subtopic": "exponents-scientific",
+     "formula_count": 3
+    },
+    {
+     "id": "ex-sci-ops",
+     "title": "Operations in scientific notation",
+     "info": "Normalize the answer so that $1\\le|a|<10$.",
+     "formulas": [
+      {
+       "label": "Multiply",
+       "tex": "(a\\times10^m)(b\\times10^n)=ab\\times10^{m+n}"
+      },
+      {
+       "label": "Divide",
+       "tex": "\\frac{a\\times10^m}{b\\times10^n}=\\frac{a}{b}\\times10^{m-n}"
+      },
+      {
+       "label": "Add / subtract",
+       "tex": "a\\times10^m\\pm b\\times10^n=(a\\pm b\\cdot10^{n-m})\\times10^m"
+      },
+      {
+       "label": "Power",
+       "tex": "(a\\times10^m)^k=a^k\\times10^{mk}"
+      }
+     ],
+     "example": {
+      "q": "(3 × 10⁴)(2.5 × 10⁻²).",
+      "a": "7.5 × 10² = 750."
+     },
+     "subtopic": "exponents-scientific",
+     "formula_count": 4
+    },
+    {
+     "id": "ex-digits",
+     "title": "Digits, magnitude and last digits",
+     "info": "$N$ is a positive integer.",
+     "formulas": [
+      {
+       "label": "Number of digits",
+       "tex": "\\lfloor\\log_{10}N\\rfloor+1"
+      },
+      {
+       "label": "Order of magnitude",
+       "tex": "\\lfloor\\log_{10}N\\rfloor"
+      },
+      {
+       "label": "Last digit cycle",
+       "tex": "\\text{units digit of }a^{n}\\text{ repeats every 4 powers}"
+      },
+      {
+       "label": "Cycle position",
+       "tex": "n\\bmod4=1,2,3,0\\;\\Rightarrow\\;\\text{1st, 2nd, 3rd, 4th of the cycle}"
+      }
+     ],
+     "notes": [
+      "Cycles: 2 → 2,4,8,6; 3 → 3,9,7,1; 7 → 7,9,3,1; 8 → 8,4,2,6; 4, 9 → two values; 0, 1, 5, 6 → fixed."
+     ],
+     "example": {
+      "q": "How many digits has 2¹⁰⁰? What is the units digit of 7²⁰²³?",
+      "a": "100 · 0.30103 = 30.1, so 31 digits. 2023 mod 4 = 3, the third in 7, 9, 3, 1, so 3."
+     },
+     "subtopic": "exponents-scientific",
+     "formula_count": 4
+    },
+    {
+     "id": "ex-powers",
+     "title": "Useful powers",
+     "info": "Worth knowing by heart.",
+     "formulas": [
+      {
+       "label": "Powers of 2",
+       "tex": "2^{8}=256,\\;2^{10}=1024,\\;2^{16}=65\\,536,\\;2^{20}=1\\,048\\,576"
+      },
+      {
+       "label": "Powers of 3",
+       "tex": "3^{3}=27,\\;3^{4}=81,\\;3^{5}=243,\\;3^{6}=729"
+      },
+      {
+       "label": "Powers of 5",
+       "tex": "5^{3}=125,\\;5^{4}=625,\\;5^{5}=3125"
+      },
+      {
+       "label": "Squares",
+       "tex": "11^2=121,\\;12^2=144,\\;13^2=169,\\;15^2=225,\\;25^2=625"
+      },
+      {
+       "label": "Cubes",
+       "tex": "3^3=27,\\;4^3=64,\\;5^3=125,\\;6^3=216,\\;10^3=1000"
+      }
+     ],
+     "subtopic": "exponents-scientific",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "rounding-sigfigs",
+   "title": "Rounding and significant figures",
+   "cards": [
+    {
+     "id": "rf-round",
+     "title": "Rounding rules",
+     "info": "Round to $n$ decimal places, or to the nearest $10^k$.",
+     "formulas": [
+      {
+       "label": "Round half up",
+       "tex": "\\operatorname{round}(x,n)=\\frac{\\lfloor 10^{n}x+\\tfrac12\\rfloor}{10^{n}}"
+      },
+      {
+       "label": "Nearest $10^k$",
+       "tex": "\\operatorname{round}\\!\\left(\\frac{x}{10^{k}}\\right)\\cdot10^{k}"
+      },
+      {
+       "label": "Rule",
+       "tex": "\\text{next digit}\\ge5\\Rightarrow\\text{round up};\\quad \\text{next digit}<5\\Rightarrow\\text{keep}"
+      }
+     ],
+     "example": {
+      "q": "Round 3.14159 to 2 d.p. and 4 862 to the nearest hundred.",
+      "a": "3.14 and 4 900."
+     },
+     "subtopic": "rounding-sigfigs",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"50\" x2=\"300\" y2=\"50\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"20\" y1=\"42\" x2=\"20\" y2=\"58\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"90\" y1=\"42\" x2=\"90\" y2=\"58\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"160\" y1=\"42\" x2=\"160\" y2=\"58\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"230\" y1=\"42\" x2=\"230\" y2=\"58\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"300\" y1=\"42\" x2=\"300\" y2=\"58\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><text x=\"20\" y=\"80\" fill=\"#e6e6e6\" text-anchor=\"middle\">3.0</text><text x=\"160\" y=\"80\" fill=\"#ef7b7b\" text-anchor=\"middle\">3.5</text><text x=\"300\" y=\"80\" fill=\"#e6e6e6\" text-anchor=\"middle\">4.0</text><circle cx=\"123\" cy=\"50\" r=\"5\" fill=\"#6cb8f6\"/><text x=\"123\" y=\"32\" fill=\"#6cb8f6\" text-anchor=\"middle\">3.31</text></svg>",
+     "formula_count": 3
+    },
+    {
+     "id": "rf-floor",
+     "title": "Floor, ceiling and truncation",
+     "info": "$\\lfloor x\\rfloor$ rounds down, $\\lceil x\\rceil$ rounds up, truncation drops the decimals.",
+     "formulas": [
+      {
+       "label": "Floor",
+       "tex": "\\lfloor x\\rfloor=\\text{greatest integer}\\le x"
+      },
+      {
+       "label": "Ceiling",
+       "tex": "\\lceil x\\rceil=\\text{least integer}\\ge x"
+      },
+      {
+       "label": "Relation",
+       "tex": "\\lceil x\\rceil=-\\lfloor -x\\rfloor"
+      },
+      {
+       "label": "Round half up",
+       "tex": "\\operatorname{round}(x)=\\lfloor x+\\tfrac12\\rfloor"
+      },
+      {
+       "label": "Truncation",
+       "tex": "\\operatorname{trunc}(x)=\\begin{cases}\\lfloor x\\rfloor,&x\\ge0\\\\ \\lceil x\\rceil,&x<0\\end{cases}"
+      }
+     ],
+     "notes": [
+      "For −2.3: floor −3, ceiling −2, truncation −2."
+     ],
+     "subtopic": "rounding-sigfigs",
+     "formula_count": 5
+    },
+    {
+     "id": "rf-sf-count",
+     "title": "Counting significant figures",
+     "info": "Significant figures (s.f.) show the precision of a measurement.",
+     "formulas": [
+      {
+       "label": "Nonzero digits",
+       "tex": "\\text{always significant}"
+      },
+      {
+       "label": "Zeros between digits",
+       "tex": "\\text{significant: }1008\\to4"
+      },
+      {
+       "label": "Leading zeros",
+       "tex": "\\text{not significant: }0.0045\\to2"
+      },
+      {
+       "label": "Trailing zeros after the point",
+       "tex": "\\text{significant: }0.00450\\to3,\\;2.50\\to3"
+      },
+      {
+       "label": "Trailing zeros of an integer",
+       "tex": "1200\\to2\\text{ (unclear)};\\; 1.200\\times10^{3}\\to4"
+      }
+     ],
+     "notes": [
+      "Scientific notation removes any doubt about trailing zeros."
+     ],
+     "subtopic": "rounding-sigfigs",
+     "formula_count": 5
+    },
+    {
+     "id": "rf-sf-round",
+     "title": "Rounding to $n$ significant figures",
+     "info": "$k$ is the position of the leading digit.",
+     "formulas": [
+      {
+       "label": "Leading position",
+       "tex": "k=\\lfloor\\log_{10}|x|\\rfloor"
+      },
+      {
+       "label": "Rounded value",
+       "tex": "x_n=\\operatorname{round}\\!\\left(\\frac{x}{10^{\\,k-n+1}}\\right)\\cdot10^{\\,k-n+1}"
+      },
+      {
+       "label": "Decimal places needed",
+       "tex": "d=n-1-k"
+      }
+     ],
+     "example": {
+      "q": "Round 0.0034567 to 3 s.f.",
+      "a": "k = −3, so d = 5 and the answer is 0.00346."
+     },
+     "subtopic": "rounding-sigfigs",
+     "formula_count": 3
+    },
+    {
+     "id": "rf-sf-calc",
+     "title": "Calculating with significant figures",
+     "info": "Report the result with the precision of the least precise input.",
+     "formulas": [
+      {
+       "label": "Multiply / divide",
+       "tex": "\\text{result s.f.}=\\min(\\text{s.f. of the factors})"
+      },
+      {
+       "label": "Add / subtract",
+       "tex": "\\text{result d.p.}=\\min(\\text{d.p. of the terms})"
+      },
+      {
+       "label": "Exact numbers",
+       "tex": "\\text{counts and definitions have unlimited s.f.}"
+      }
+     ],
+     "notes": [
+      "Round only at the end, keep extra digits in between."
+     ],
+     "example": {
+      "q": "12.11 + 18.0 + 1.013 and 4.56 × 1.4.",
+      "a": "31.123 → 31.1 (1 d.p.). 6.384 → 6.4 (2 s.f.)."
+     },
+     "subtopic": "rounding-sigfigs",
+     "formula_count": 3
+    },
+    {
+     "id": "rf-error",
+     "title": "Errors and bounds",
+     "info": "$x_m$: measured value; $x_t$: true value.",
+     "formulas": [
+      {
+       "label": "Absolute error",
+       "tex": "\\Delta x=|x_m-x_t|"
+      },
+      {
+       "label": "Relative error",
+       "tex": "\\delta=\\frac{\\Delta x}{|x_t|}"
+      },
+      {
+       "label": "Percent error",
+       "tex": "\\delta\\times100\\%"
+      },
+      {
+       "label": "Rounding to $n$ d.p.",
+       "tex": "\\text{max error}=0.5\\times10^{-n}"
+      },
+      {
+       "label": "Bounds",
+       "tex": "x-\\tfrac{d}{2}\\le x_{\\text{true}}<x+\\tfrac{d}{2}"
+      },
+      {
+       "label": "Sum error",
+       "tex": "\\Delta(a+b)\\le\\Delta a+\\Delta b"
+      },
+      {
+       "label": "Product error",
+       "tex": "\\delta(ab)\\approx\\delta a+\\delta b"
+      }
+     ],
+     "notes": [
+      "$d$ is the rounding unit, e.g. 0.1 for one decimal place."
+     ],
+     "example": {
+      "q": "A length is measured as 5.2 and is truly 5.0.",
+      "a": "Absolute error 0.2, percent error 4%."
+     },
+     "subtopic": "rounding-sigfigs",
+     "formula_count": 7
+    }
+   ]
+  },
+  {
+   "id": "order-of-operations",
+   "title": "Order of operations",
+   "cards": [
+    {
+     "id": "oo-pemdas",
+     "title": "PEMDAS / BODMAS",
+     "info": "Work from the top of the list down; operations of the same rank go left to right.",
+     "formulas": [
+      {
+       "label": "1. Brackets",
+       "tex": "(\\;)\\;[\\;]\\;\\{\\;\\}"
+      },
+      {
+       "label": "2. Exponents and roots",
+       "tex": "a^{n},\\;\\sqrt a"
+      },
+      {
+       "label": "3. Multiply and divide",
+       "tex": "\\times,\\;\\div\\;\\text{(left to right)}"
+      },
+      {
+       "label": "4. Add and subtract",
+       "tex": "+,\\;-\\;\\text{(left to right)}"
+      }
+     ],
+     "example": {
+      "q": "8 + 6 × (5 − 3)² ÷ 4",
+      "a": "(5−3)=2, 2²=4, 6×4=24, 24÷4=6, 8+6 = 14."
+     },
+     "subtopic": "order-of-operations",
+     "formula_count": 4
+    },
+    {
+     "id": "oo-left",
+     "title": "Left-to-right rule",
+     "info": "Multiplication and division have equal rank, so do addition and subtraction.",
+     "formulas": [
+      {
+       "label": "Subtraction chain",
+       "tex": "a-b+c=(a-b)+c"
+      },
+      {
+       "label": "Division chain",
+       "tex": "a\\div b\\times c=(a\\div b)\\times c\\ne a\\div(bc)"
+      },
+      {
+       "label": "Common mistake",
+       "tex": "24\\div4\\times3=18\\quad(\\text{not }2)"
+      }
+     ],
+     "notes": [
+      "10 − 3 + 2 = 9, not 5."
+     ],
+     "subtopic": "order-of-operations",
+     "formula_count": 3
+    },
+    {
+     "id": "oo-negatives",
+     "title": "Exponents and negative signs",
+     "info": "The exponent binds tighter than the minus sign in front.",
+     "formulas": [
+      {
+       "label": "Minus before a power",
+       "tex": "-a^{2}=-(a^{2})"
+      },
+      {
+       "label": "Bracketed negative",
+       "tex": "(-a)^{2}=a^{2}"
+      },
+      {
+       "label": "Stacked exponents",
+       "tex": "a^{b^{c}}=a^{(b^{c})}"
+      },
+      {
+       "label": "Examples",
+       "tex": "-2^{4}=-16,\\;(-2)^{4}=16,\\;2^{3^{2}}=512"
+      }
+     ],
+     "subtopic": "order-of-operations",
+     "formula_count": 4
+    },
+    {
+     "id": "oo-group",
+     "title": "Grouping symbols",
+     "info": "Brackets, fraction bars, radicals and absolute values all group what is inside.",
+     "formulas": [
+      {
+       "label": "Fraction bar",
+       "tex": "\\frac{a+b}{c+d}=(a+b)\\div(c+d)"
+      },
+      {
+       "label": "Radical",
+       "tex": "\\sqrt{a+b}\\ne\\sqrt a+\\sqrt b"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "|a-b|\\text{ is evaluated like a bracket}"
+      },
+      {
+       "label": "Nested brackets",
+       "tex": "\\text{work from the innermost pair outward}"
+      }
+     ],
+     "example": {
+      "q": "(12 + 8)/(2 + 3)",
+      "a": "20 / 5 = 4."
+     },
+     "subtopic": "order-of-operations",
+     "formula_count": 4
+    },
+    {
+     "id": "oo-properties",
+     "title": "Properties of operations",
+     "info": "Rules that let you rearrange a calculation.",
+     "formulas": [
+      {
+       "label": "Commutative",
+       "tex": "a+b=b+a,\\quad ab=ba"
+      },
+      {
+       "label": "Associative",
+       "tex": "(a+b)+c=a+(b+c),\\quad (ab)c=a(bc)"
+      },
+      {
+       "label": "Distributive",
+       "tex": "a(b\\pm c)=ab\\pm ac"
+      },
+      {
+       "label": "Identities",
+       "tex": "a+0=a,\\quad a\\cdot1=a"
+      },
+      {
+       "label": "Inverses",
+       "tex": "a+(-a)=0,\\quad a\\cdot\\frac1a=1"
+      },
+      {
+       "label": "Zero product",
+       "tex": "ab=0\\iff a=0\\text{ or }b=0"
+      }
+     ],
+     "example": {
+      "q": "17 × 99 in your head.",
+      "a": "17 × (100 − 1) = 1700 − 17 = 1683."
+     },
+     "subtopic": "order-of-operations",
+     "formula_count": 6
+    },
+    {
+     "id": "oo-substitute",
+     "title": "Substituting into expressions",
+     "info": "Put each value in brackets before calculating.",
+     "formulas": [
+      {
+       "label": "Evaluate",
+       "tex": "x=-3:\\;x^2-2x+1=(-3)^2-2(-3)+1=16"
+      },
+      {
+       "label": "Square of a sum",
+       "tex": "(a+b)^2=a^2+2ab+b^2"
+      },
+      {
+       "label": "Difference of squares",
+       "tex": "a^2-b^2=(a-b)(a+b)"
+      }
+     ],
+     "subtopic": "order-of-operations",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "averages-rates",
+   "title": "Averages and rates",
+   "cards": [
+    {
+     "id": "av-mean",
+     "title": "Mean",
+     "info": "$x_1,\\ldots,x_n$ are the values; $f_i$ are frequencies.",
+     "formulas": [
+      {
+       "label": "Mean",
+       "tex": "\\bar x=\\frac{x_1+x_2+\\cdots+x_n}{n}=\\frac{\\sum x}{n}"
+      },
+      {
+       "label": "Total from mean",
+       "tex": "\\sum x=n\\bar x"
+      },
+      {
+       "label": "Mean from a frequency table",
+       "tex": "\\bar x=\\frac{\\sum f_ix_i}{\\sum f_i}"
+      }
+     ],
+     "example": {
+      "q": "Mean of 12, 15, 9, 20.",
+      "a": "56 / 4 = 14."
+     },
+     "subtopic": "averages-rates",
+     "formula_count": 3
+    },
+    {
+     "id": "av-weighted",
+     "title": "Weighted and combined means",
+     "info": "$w_i$ are weights; groups have sizes $n_i$ and means $\\bar x_i$.",
+     "formulas": [
+      {
+       "label": "Weighted mean",
+       "tex": "\\bar x_w=\\frac{\\sum w_ix_i}{\\sum w_i}"
+      },
+      {
+       "label": "Two groups",
+       "tex": "\\bar x=\\frac{n_1\\bar x_1+n_2\\bar x_2}{n_1+n_2}"
+      }
+     ],
+     "example": {
+      "q": "Class A: 20 students, mean 70. Class B: 30 students, mean 80. Overall mean?",
+      "a": "(1400 + 2400)/50 = 76."
+     },
+     "subtopic": "averages-rates",
+     "formula_count": 2
+    },
+    {
+     "id": "av-update",
+     "title": "Changing a mean",
+     "info": "The mean of $n$ values is $\\bar x$.",
+     "formulas": [
+      {
+       "label": "Add a value $x$",
+       "tex": "\\bar x_{\\text{new}}=\\frac{n\\bar x+x}{n+1}"
+      },
+      {
+       "label": "Remove a value $x$",
+       "tex": "\\bar x_{\\text{new}}=\\frac{n\\bar x-x}{n-1}"
+      },
+      {
+       "label": "Replace $x_{\text{old}}$ by $x_{\text{new}}$",
+       "tex": "\\Delta\\bar x=\\frac{x_{\\text{new}}-x_{\\text{old}}}{n}"
+      },
+      {
+       "label": "Arithmetic progression",
+       "tex": "\\bar x=\\frac{\\text{first}+\\text{last}}{2}"
+      }
+     ],
+     "example": {
+      "q": "The mean of 5 numbers is 20. A sixth number 32 is added.",
+      "a": "(100 + 32)/6 = 22."
+     },
+     "subtopic": "averages-rates",
+     "formula_count": 4
+    },
+    {
+     "id": "av-median",
+     "title": "Median, mode and range",
+     "info": "Values are sorted in increasing order $x_{(1)}\\le\\cdots\\le x_{(n)}$.",
+     "formulas": [
+      {
+       "label": "Median, $n$ odd",
+       "tex": "x_{\\left(\\frac{n+1}{2}\\right)}"
+      },
+      {
+       "label": "Median, $n$ even",
+       "tex": "\\frac{x_{(n/2)}+x_{(n/2+1)}}{2}"
+      },
+      {
+       "label": "Mode",
+       "tex": "\\text{the most frequent value}"
+      },
+      {
+       "label": "Range",
+       "tex": "\\max-\\min"
+      },
+      {
+       "label": "Midrange",
+       "tex": "\\frac{\\max+\\min}{2}"
+      }
+     ],
+     "example": {
+      "q": "Median of 3, 7, 8, 12.",
+      "a": "(7 + 8)/2 = 7.5."
+     },
+     "subtopic": "averages-rates",
+     "formula_count": 5
+    },
+    {
+     "id": "av-gm-hm",
+     "title": "Geometric and harmonic means",
+     "info": "For positive values only.",
+     "formulas": [
+      {
+       "label": "Geometric mean",
+       "tex": "G=\\sqrt[n]{x_1x_2\\cdots x_n}"
+      },
+      {
+       "label": "Harmonic mean",
+       "tex": "H=\\frac{n}{\\frac1{x_1}+\\cdots+\\frac1{x_n}}"
+      },
+      {
+       "label": "Two numbers",
+       "tex": "G=\\sqrt{ab},\\quad H=\\frac{2ab}{a+b}"
+      },
+      {
+       "label": "Order",
+       "tex": "H\\le G\\le A"
+      },
+      {
+       "label": "Link",
+       "tex": "G^2=A\\cdot H\\quad(\\text{two numbers})"
+      }
+     ],
+     "example": {
+      "q": "G of 4 and 9, and H of 40 and 60.",
+      "a": "G = 6. H = 2·40·60/100 = 48."
+     },
+     "subtopic": "averages-rates",
+     "formula_count": 5
+    },
+    {
+     "id": "av-rates",
+     "title": "Rates and average speed",
+     "info": "A rate compares two quantities, usually per unit of time.",
+     "formulas": [
+      {
+       "label": "Rate",
+       "tex": "\\text{rate}=\\frac{\\text{quantity}}{\\text{time}}"
+      },
+      {
+       "label": "Average rate",
+       "tex": "\\frac{\\text{total quantity}}{\\text{total time}}"
+      },
+      {
+       "label": "Equal distances",
+       "tex": "v_{\\text{avg}}=\\frac{2v_1v_2}{v_1+v_2}"
+      },
+      {
+       "label": "Equal times",
+       "tex": "v_{\\text{avg}}=\\frac{v_1+v_2}{2}"
+      }
+     ],
+     "notes": [
+      "The average of two rates is not the average rate unless the times are equal."
+     ],
+     "example": {
+      "q": "Out at 60 km/h and back at 40 km/h.",
+      "a": "2·60·40 / 100 = 48 km/h."
+     },
+     "subtopic": "averages-rates",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "percent-change",
+   "title": "Percent change",
+   "cards": [
+    {
+     "id": "pch-basic",
+     "title": "Percent change",
+     "info": "Compare a new value with the old value.",
+     "formulas": [
+      {
+       "label": "Percent change",
+       "tex": "\\%\\Delta=\\frac{\\text{new}-\\text{old}}{|\\text{old}|}\\times100"
+      },
+      {
+       "label": "New value",
+       "tex": "\\text{new}=\\text{old}\\left(1+\\frac{\\%\\Delta}{100}\\right)"
+      },
+      {
+       "label": "Old value",
+       "tex": "\\text{old}=\\frac{\\text{new}}{1+\\%\\Delta/100}"
+      },
+      {
+       "label": "Change factor",
+       "tex": "F=\\frac{\\text{new}}{\\text{old}}=1+\\frac{\\%\\Delta}{100}"
+      }
+     ],
+     "notes": [
+      "Positive means increase, negative means decrease."
+     ],
+     "example": {
+      "q": "80 to 100, and 100 to 80.",
+      "a": "+25% and −20%."
+     },
+     "subtopic": "percent-change",
+     "formula_count": 4
+    },
+    {
+     "id": "pch-diff",
+     "title": "Percent difference",
+     "info": "Symmetric comparison of two values when neither is the reference.",
+     "formulas": [
+      {
+       "label": "Percent difference",
+       "tex": "\\frac{|a-b|}{(a+b)/2}\\times100\\%"
+      }
+     ],
+     "example": {
+      "q": "Compare 40 and 60.",
+      "a": "20 / 50 × 100 = 40%."
+     },
+     "subtopic": "percent-change",
+     "formula_count": 1
+    },
+    {
+     "id": "pch-undo",
+     "title": "Undoing a percent change",
+     "info": "$p$ is the original percent change.",
+     "formulas": [
+      {
+       "label": "After an increase of $p\\%$",
+       "tex": "\\text{decrease needed}=\\frac{p}{100+p}\\times100\\%"
+      },
+      {
+       "label": "After a decrease of $p\\%$",
+       "tex": "\\text{increase needed}=\\frac{p}{100-p}\\times100\\%"
+      }
+     ],
+     "example": {
+      "q": "A price rises 25%. How much must it fall to return?",
+      "a": "25/125 = 20%."
+     },
+     "subtopic": "percent-change",
+     "formula_count": 2
+    },
+    {
+     "id": "pch-net",
+     "title": "Net effect of changes",
+     "info": "Changes of $a\\%$ then $b\\%$.",
+     "formulas": [
+      {
+       "label": "Two changes",
+       "tex": "a+b+\\frac{ab}{100}"
+      },
+      {
+       "label": "$n$ equal changes",
+       "tex": "\\left(1+\\frac{p}{100}\\right)^{n}-1"
+      },
+      {
+       "label": "Up then down by $x\\%$",
+       "tex": "-\\frac{x^{2}}{100}\\%"
+      }
+     ],
+     "example": {
+      "q": "+10% then −10%.",
+      "a": "Net change −1%."
+     },
+     "subtopic": "percent-change",
+     "formula_count": 3
+    },
+    {
+     "id": "pch-cagr",
+     "title": "Compound annual growth rate",
+     "info": "$V_0$ is the start value, $V_n$ the value after $n$ periods.",
+     "formulas": [
+      {
+       "label": "CAGR",
+       "tex": "\\text{CAGR}=\\left(\\frac{V_n}{V_0}\\right)^{1/n}-1"
+      },
+      {
+       "label": "Final value",
+       "tex": "V_n=V_0(1+\\text{CAGR})^{n}"
+      }
+     ],
+     "notes": [
+      "The plain average of yearly percent changes is not the CAGR."
+     ],
+     "example": {
+      "q": "100 grows to 121 in 2 years.",
+      "a": "(1.21)^(1/2) − 1 = 10%."
+     },
+     "subtopic": "percent-change",
+     "formula_count": 2
+    },
+    {
+     "id": "pch-product",
+     "title": "Percent change of products and ratios",
+     "info": "Quantity $a$ changes by $p\\%$ and quantity $b$ by $q\\%$.",
+     "formulas": [
+      {
+       "label": "Product $ab$",
+       "tex": "p+q+\\frac{pq}{100}"
+      },
+      {
+       "label": "Quotient $a/b$",
+       "tex": "\\left(\\frac{1+p/100}{1+q/100}-1\\right)\\times100"
+      },
+      {
+       "label": "Square of $a$",
+       "tex": "2p+\\frac{p^{2}}{100}"
+      }
+     ],
+     "example": {
+      "q": "Length +10%, width +20%. Area change?",
+      "a": "10 + 20 + 2 = +32%."
+     },
+     "subtopic": "percent-change",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "proportion-variation",
+   "title": "Proportion and variation",
+   "cards": [
+    {
+     "id": "pv-direct",
+     "title": "Direct variation",
+     "info": "$y$ varies directly as $x$; $k$ is the constant of proportionality.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "y=kx"
+      },
+      {
+       "label": "Constant",
+       "tex": "k=\\frac{y}{x}"
+      },
+      {
+       "label": "Two cases",
+       "tex": "\\frac{y_1}{x_1}=\\frac{y_2}{x_2}"
+      },
+      {
+       "label": "Notation",
+       "tex": "y\\propto x"
+      }
+     ],
+     "notes": [
+      "The graph is a straight line through the origin."
+     ],
+     "example": {
+      "q": "y = 15 when x = 3. Find y when x = 7.",
+      "a": "k = 5, so y = 35."
+     },
+     "subtopic": "proportion-variation",
+     "formula_count": 4
+    },
+    {
+     "id": "pv-inverse",
+     "title": "Inverse variation",
+     "info": "$y$ varies inversely as $x$.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "y=\\frac{k}{x}"
+      },
+      {
+       "label": "Constant",
+       "tex": "k=xy"
+      },
+      {
+       "label": "Two cases",
+       "tex": "x_1y_1=x_2y_2"
+      },
+      {
+       "label": "Inverse square",
+       "tex": "I=\\frac{k}{d^{2}},\\quad I_1d_1^{2}=I_2d_2^{2}"
+      }
+     ],
+     "example": {
+      "q": "6 workers need 10 days. How long for 4 workers?",
+      "a": "6·10 = 4·d, so d = 15 days."
+     },
+     "subtopic": "proportion-variation",
+     "formula_count": 4
+    },
+    {
+     "id": "pv-joint",
+     "title": "Joint and combined variation",
+     "info": "A quantity can depend on several others.",
+     "formulas": [
+      {
+       "label": "Joint",
+       "tex": "z=kxy"
+      },
+      {
+       "label": "Combined",
+       "tex": "z=\\frac{kx}{y}"
+      },
+      {
+       "label": "Square law",
+       "tex": "y=kx^{2}"
+      },
+      {
+       "label": "Root law",
+       "tex": "y=k\\sqrt x"
+      },
+      {
+       "label": "Scaling",
+       "tex": "y\\propto x^{n}\\Rightarrow x\\to mx\\text{ gives }y\\to m^{n}y"
+      }
+     ],
+     "example": {
+      "q": "y ∝ x², y = 12 at x = 2. Find y at x = 5.",
+      "a": "k = 3, y = 75."
+     },
+     "subtopic": "proportion-variation",
+     "formula_count": 5
+    },
+    {
+     "id": "pv-partial",
+     "title": "Partial variation",
+     "info": "Part of $y$ is fixed and part varies with $x$.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "y=kx+c"
+      },
+      {
+       "label": "From two points",
+       "tex": "k=\\frac{y_2-y_1}{x_2-x_1},\\quad c=y_1-kx_1"
+      }
+     ],
+     "example": {
+      "q": "A taxi costs 11 for 2 km and 20 for 5 km.",
+      "a": "k = 3 per km and c = 5, so y = 3x + 5."
+     },
+     "subtopic": "proportion-variation",
+     "formula_count": 2
+    },
+    {
+     "id": "pv-rule3",
+     "title": "Rule of three and unitary method",
+     "info": "For $a\\to b$ and $c\\to x$.",
+     "formulas": [
+      {
+       "label": "Direct",
+       "tex": "x=\\frac{b\\,c}{a}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "x=\\frac{a\\,b}{c}"
+      },
+      {
+       "label": "Unitary method",
+       "tex": "\\text{value of one}=\\frac{\\text{total}}{\\text{number}}"
+      }
+     ],
+     "example": {
+      "q": "5 pens cost 12.50. Cost of 8 pens?",
+      "a": "2.50 each, so 20.00."
+     },
+     "subtopic": "proportion-variation",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "unit-rates",
+   "title": "Unit rates",
+   "cards": [
+    {
+     "id": "ur-unit",
+     "title": "Unit rate and unit price",
+     "info": "A unit rate is a comparison per one unit of the second quantity.",
+     "formulas": [
+      {
+       "label": "Unit rate",
+       "tex": "\\text{unit rate}=\\frac{A}{B}\\;(\\text{per }1\\text{ of }B)"
+      },
+      {
+       "label": "Unit price",
+       "tex": "\\text{unit price}=\\frac{\\text{price}}{\\text{quantity}}"
+      },
+      {
+       "label": "Total",
+       "tex": "\\text{total}=\\text{unit rate}\\times\\text{amount}"
+      }
+     ],
+     "example": {
+      "q": "12 pens cost 9.",
+      "a": "9 / 12 = 0.75 per pen."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 3
+    },
+    {
+     "id": "ur-best",
+     "title": "Best buy",
+     "info": "Compare prices per the same unit.",
+     "formulas": [
+      {
+       "label": "Cost per unit",
+       "tex": "c_i=\\frac{p_i}{q_i}"
+      },
+      {
+       "label": "Best buy",
+       "tex": "\\min_i c_i"
+      },
+      {
+       "label": "Quantity per currency",
+       "tex": "\\frac{q_i}{p_i}\\;(\\text{larger is better})"
+      }
+     ],
+     "example": {
+      "q": "500 g for 4.50 or 750 g for 6.30?",
+      "a": "0.0090 per g against 0.0084 per g, so the 750 g pack."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 3
+    },
+    {
+     "id": "ur-speed",
+     "title": "Speed unit conversions",
+     "info": "Exact conversion factors.",
+     "formulas": [
+      {
+       "label": "km/h to m/s",
+       "tex": "\\times\\frac{5}{18}"
+      },
+      {
+       "label": "m/s to km/h",
+       "tex": "\\times\\frac{18}{5}"
+      },
+      {
+       "label": "mph to km/h",
+       "tex": "\\times1.609344"
+      },
+      {
+       "label": "Knots to km/h",
+       "tex": "\\times1.852"
+      }
+     ],
+     "example": {
+      "q": "72 km/h in m/s.",
+      "a": "72 × 5/18 = 20 m/s."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 4
+    },
+    {
+     "id": "ur-dim",
+     "title": "Dimensional analysis",
+     "info": "Multiply by conversion factors equal to 1 so that unwanted units cancel.",
+     "formulas": [
+      {
+       "label": "Conversion",
+       "tex": "\\text{new}=\\text{old}\\times\\frac{\\text{new unit}}{\\text{old unit}}"
+      },
+      {
+       "label": "Chaining",
+       "tex": "x\\,\\frac{\\text{a}}{\\text{b}}\\times\\frac{\\text{b}}{\\text{c}}=x\\,\\frac{\\text{a}}{\\text{c}}"
+      },
+      {
+       "label": "Volume units",
+       "tex": "1\\,\\text{L}=1000\\,\\text{cm}^3=1\\,\\text{dm}^3"
+      }
+     ],
+     "example": {
+      "q": "5 L/min in cm³/s.",
+      "a": "5 × 1000 / 60 ≈ 83.3 cm³/s."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 3
+    },
+    {
+     "id": "ur-fuel",
+     "title": "Fuel consumption",
+     "info": "Consumption can be given as volume per distance or distance per volume.",
+     "formulas": [
+      {
+       "label": "Litres per 100 km",
+       "tex": "\\frac{100\\cdot L}{d}"
+      },
+      {
+       "label": "km per litre",
+       "tex": "\\frac{d}{L}"
+      },
+      {
+       "label": "US mpg to L/100 km",
+       "tex": "\\frac{235.215}{\\text{mpg}}"
+      },
+      {
+       "label": "Fuel needed",
+       "tex": "L=\\frac{\\text{consumption}\\times d}{100}"
+      }
+     ],
+     "example": {
+      "q": "7.5 L/100 km in US mpg.",
+      "a": "235.215 / 7.5 ≈ 31.4 mpg."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 4
+    },
+    {
+     "id": "ur-wage",
+     "title": "Pay rates",
+     "info": "Hourly pay with overtime.",
+     "formulas": [
+      {
+       "label": "Basic pay",
+       "tex": "\\text{pay}=\\text{rate}\\times\\text{hours}"
+      },
+      {
+       "label": "With overtime",
+       "tex": "\\text{rate}\\cdot h_{\\text{reg}}+k\\cdot\\text{rate}\\cdot h_{\\text{ot}}"
+      },
+      {
+       "label": "Hourly from yearly",
+       "tex": "\\frac{\\text{annual}}{52\\times\\text{hours per week}}"
+      }
+     ],
+     "notes": [
+      "$k$ is the overtime multiplier, for example 1.5."
+     ],
+     "example": {
+      "q": "18 per hour, 45 hours, overtime after 40 at 1.5×.",
+      "a": "720 + 135 = 855."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 3
+    },
+    {
+     "id": "ur-flow",
+     "title": "Flow and density rates",
+     "info": "Amount, rate and time are linked like distance, speed and time.",
+     "formulas": [
+      {
+       "label": "Amount",
+       "tex": "\\text{amount}=\\text{rate}\\times\\text{time}"
+      },
+      {
+       "label": "Time",
+       "tex": "\\text{time}=\\frac{\\text{amount}}{\\text{rate}}"
+      },
+      {
+       "label": "Density",
+       "tex": "\\rho=\\frac{m}{V}"
+      },
+      {
+       "label": "Population density",
+       "tex": "\\frac{\\text{people}}{\\text{area}}"
+      }
+     ],
+     "example": {
+      "q": "Fill a 600 L tank at 25 L/min.",
+      "a": "600 / 25 = 24 min."
+     },
+     "subtopic": "unit-rates",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "discounts-markup",
+   "title": "Discounts and markup",
+   "cards": [
+    {
+     "id": "dm-discount",
+     "title": "Discount and sale price",
+     "info": "$M$: marked (list) price; $d$: discount rate as a percent.",
+     "formulas": [
+      {
+       "label": "Discount amount",
+       "tex": "D=\\frac{d}{100}M"
+      },
+      {
+       "label": "Sale price",
+       "tex": "S=M\\left(1-\\frac{d}{100}\\right)"
+      },
+      {
+       "label": "Discount rate",
+       "tex": "d=\\frac{M-S}{M}\\times100"
+      },
+      {
+       "label": "Marked price from sale price",
+       "tex": "M=\\frac{S}{1-d/100}"
+      }
+     ],
+     "example": {
+      "q": "80 with 15% off.",
+      "a": "Discount 12, sale price 68."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 4
+    },
+    {
+     "id": "dm-successive",
+     "title": "Successive discounts",
+     "info": "Discounts $d_1\\%$ and $d_2\\%$ are applied one after another.",
+     "formulas": [
+      {
+       "label": "Final price",
+       "tex": "S=M\\left(1-\\frac{d_1}{100}\\right)\\left(1-\\frac{d_2}{100}\\right)"
+      },
+      {
+       "label": "Single equivalent discount",
+       "tex": "d_1+d_2-\\frac{d_1d_2}{100}"
+      }
+     ],
+     "notes": [
+      "Two discounts never add up to their sum."
+     ],
+     "example": {
+      "q": "20% then 10% off.",
+      "a": "0.8 × 0.9 = 0.72, an equivalent discount of 28%."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 2
+    },
+    {
+     "id": "dm-profit",
+     "title": "Profit and loss",
+     "info": "$CP$: cost price; $SP$: selling price.",
+     "formulas": [
+      {
+       "label": "Profit",
+       "tex": "\\text{profit}=SP-CP"
+      },
+      {
+       "label": "Loss",
+       "tex": "\\text{loss}=CP-SP"
+      },
+      {
+       "label": "Profit percent",
+       "tex": "\\frac{SP-CP}{CP}\\times100"
+      },
+      {
+       "label": "Loss percent",
+       "tex": "\\frac{CP-SP}{CP}\\times100"
+      },
+      {
+       "label": "Selling price",
+       "tex": "SP=CP\\left(1\\pm\\frac{p}{100}\\right)"
+      },
+      {
+       "label": "Cost price",
+       "tex": "CP=\\frac{SP}{1\\pm p/100}"
+      }
+     ],
+     "notes": [
+      "Profit and loss percent are always taken on the cost price."
+     ],
+     "example": {
+      "q": "Bought at 400, sold at 500.",
+      "a": "Profit 100, which is 25%."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 6
+    },
+    {
+     "id": "dm-markup",
+     "title": "Markup and margin",
+     "info": "Markup is based on cost; margin is based on selling price.",
+     "formulas": [
+      {
+       "label": "Markup",
+       "tex": "\\text{markup}=\\frac{\\text{price}-\\text{cost}}{\\text{cost}}"
+      },
+      {
+       "label": "Margin",
+       "tex": "\\text{margin}=\\frac{\\text{price}-\\text{cost}}{\\text{price}}"
+      },
+      {
+       "label": "Margin from markup",
+       "tex": "m=\\frac{k}{1+k}"
+      },
+      {
+       "label": "Markup from margin",
+       "tex": "k=\\frac{m}{1-m}"
+      },
+      {
+       "label": "Price",
+       "tex": "\\text{price}=\\text{cost}(1+k)=\\frac{\\text{cost}}{1-m}"
+      }
+     ],
+     "example": {
+      "q": "A 25% markup is what margin?",
+      "a": "0.25/1.25 = 20%."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 5
+    },
+    {
+     "id": "dm-combined",
+     "title": "Marked price, discount and profit",
+     "info": "A trader marks goods up and then offers a discount.",
+     "formulas": [
+      {
+       "label": "Marked price",
+       "tex": "M=CP\\left(1+\\frac{m}{100}\\right)"
+      },
+      {
+       "label": "Selling price",
+       "tex": "SP=M\\left(1-\\frac{d}{100}\\right)"
+      },
+      {
+       "label": "Net profit factor",
+       "tex": "\\left(1+\\frac{m}{100}\\right)\\left(1-\\frac{d}{100}\\right)"
+      }
+     ],
+     "example": {
+      "q": "Marked 40% above cost, then 25% off.",
+      "a": "1.4 × 0.75 = 1.05, a 5% profit."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 3
+    },
+    {
+     "id": "dm-breakeven",
+     "title": "Break-even",
+     "info": "$F$: fixed costs; $p$: price per unit; $v$: variable cost per unit; $q$: units sold.",
+     "formulas": [
+      {
+       "label": "Profit",
+       "tex": "\\text{profit}=(p-v)q-F"
+      },
+      {
+       "label": "Break-even quantity",
+       "tex": "q^{*}=\\frac{F}{p-v}"
+      },
+      {
+       "label": "Contribution margin",
+       "tex": "p-v"
+      },
+      {
+       "label": "Break-even revenue",
+       "tex": "p\\,q^{*}"
+      }
+     ],
+     "example": {
+      "q": "F = 1200, p = 15, v = 9.",
+      "a": "q* = 1200 / 6 = 200 units."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 4
+    },
+    {
+     "id": "dm-commission",
+     "title": "Commission",
+     "info": "A seller is paid a share of what is sold.",
+     "formulas": [
+      {
+       "label": "Commission",
+       "tex": "\\text{commission}=\\frac{r}{100}\\times\\text{sales}"
+      },
+      {
+       "label": "Earnings",
+       "tex": "\\text{salary}+\\text{commission}"
+      },
+      {
+       "label": "Sales needed",
+       "tex": "\\text{sales}=\\frac{\\text{target commission}}{r/100}"
+      }
+     ],
+     "example": {
+      "q": "5% on sales of 240 000.",
+      "a": "12 000."
+     },
+     "subtopic": "discounts-markup",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "tax-tips",
+   "title": "Tax and tips",
+   "cards": [
+    {
+     "id": "tt-sales",
+     "title": "Sales tax",
+     "info": "$r$: tax rate as a decimal.",
+     "formulas": [
+      {
+       "label": "Tax",
+       "tex": "\\text{tax}=r\\times\\text{price}"
+      },
+      {
+       "label": "Total",
+       "tex": "\\text{total}=\\text{price}(1+r)"
+      }
+     ],
+     "example": {
+      "q": "45.00 with 8% tax.",
+      "a": "Tax 3.60, total 48.60."
+     },
+     "subtopic": "tax-tips",
+     "formula_count": 2
+    },
+    {
+     "id": "tt-reverse",
+     "title": "Price before tax",
+     "info": "The total already includes tax.",
+     "formulas": [
+      {
+       "label": "Price before tax",
+       "tex": "\\text{price}=\\frac{\\text{total}}{1+r}"
+      },
+      {
+       "label": "Tax inside the total",
+       "tex": "\\text{tax}=\\frac{r\\cdot\\text{total}}{1+r}"
+      }
+     ],
+     "example": {
+      "q": "Total 129.60 with 8% tax.",
+      "a": "129.60 / 1.08 = 120."
+     },
+     "subtopic": "tax-tips",
+     "formula_count": 2
+    },
+    {
+     "id": "tt-tip",
+     "title": "Tips and splitting a bill",
+     "info": "$t$: tip rate as a decimal; $n$: number of people.",
+     "formulas": [
+      {
+       "label": "Tip",
+       "tex": "\\text{tip}=t\\times\\text{bill}"
+      },
+      {
+       "label": "Total",
+       "tex": "\\text{total}=\\text{bill}(1+t)"
+      },
+      {
+       "label": "Each share",
+       "tex": "\\frac{\\text{total}}{n}"
+      }
+     ],
+     "notes": [
+      "Decide whether the tip is on the bill before or after tax."
+     ],
+     "example": {
+      "q": "62.50, 18% tip, 4 people.",
+      "a": "Tip 11.25, total 73.75, each 18.44."
+     },
+     "subtopic": "tax-tips",
+     "formula_count": 3
+    },
+    {
+     "id": "tt-vat",
+     "title": "VAT or GST: gross and net",
+     "info": "$v$: VAT rate as a decimal (for example 0.075).",
+     "formulas": [
+      {
+       "label": "Gross from net",
+       "tex": "\\text{gross}=\\text{net}(1+v)"
+      },
+      {
+       "label": "Net from gross",
+       "tex": "\\text{net}=\\frac{\\text{gross}}{1+v}"
+      },
+      {
+       "label": "VAT amount",
+       "tex": "\\text{VAT}=\\text{net}\\cdot v=\\frac{\\text{gross}\\cdot v}{1+v}"
+      }
+     ],
+     "example": {
+      "q": "Gross 5375 with 7.5% VAT.",
+      "a": "Net 5000, VAT 375."
+     },
+     "subtopic": "tax-tips",
+     "formula_count": 3
+    },
+    {
+     "id": "tt-combined",
+     "title": "Discount and tax together",
+     "info": "Both are multipliers, so the order does not change the answer.",
+     "formulas": [
+      {
+       "label": "Final price",
+       "tex": "P=L(1-d)(1+r)"
+      }
+     ],
+     "example": {
+      "q": "List 200, 10% off, 8% tax.",
+      "a": "200 × 0.9 × 1.08 = 194.40."
+     },
+     "subtopic": "tax-tips",
+     "formula_count": 1
+    },
+    {
+     "id": "tt-income",
+     "title": "Progressive income tax",
+     "info": "Each band is taxed at its own rate; only the part inside the band counts.",
+     "formulas": [
+      {
+       "label": "Tax",
+       "tex": "T=\\sum_i r_i\\times(\\text{income in band }i)"
+      },
+      {
+       "label": "Effective rate",
+       "tex": "\\frac{T}{\\text{income}}"
+      },
+      {
+       "label": "Marginal rate",
+       "tex": "\\text{rate of the highest band reached}"
+      },
+      {
+       "label": "Take-home",
+       "tex": "\\text{gross}-T-\\text{deductions}"
+      }
+     ],
+     "example": {
+      "q": "First 300 000 at 7%, next 300 000 at 11%. Income 500 000.",
+      "a": "21 000 + 22 000 = 43 000, an effective rate of 8.6%."
+     },
+     "subtopic": "tax-tips",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "speed-distance-time",
+   "title": "Speed, distance and time",
+   "cards": [
+    {
+     "id": "sd-core",
+     "title": "Distance, speed and time",
+     "info": "$d$: distance; $v$: constant speed; $t$: time. Keep units consistent.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=vt"
+      },
+      {
+       "label": "Speed",
+       "tex": "v=\\frac{d}{t}"
+      },
+      {
+       "label": "Time",
+       "tex": "t=\\frac{d}{v}"
+      }
+     ],
+     "example": {
+      "q": "150 km at 60 km/h.",
+      "a": "t = 2.5 h."
+     },
+     "subtopic": "speed-distance-time",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><polygon points=\"120,15 20,150 220,150\" fill=\"none\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"55\" y1=\"90\" x2=\"185\" y2=\"90\" stroke=\"#e6e6e6\"/><line x1=\"120\" y1=\"90\" x2=\"120\" y2=\"150\" stroke=\"#e6e6e6\"/><text x=\"120\" y=\"75\" fill=\"#ef7b7b\" text-anchor=\"middle\">d</text><text x=\"75\" y=\"130\" fill=\"#6cb8f6\" text-anchor=\"middle\">v</text><text x=\"165\" y=\"130\" fill=\"#9a9a9a\" text-anchor=\"middle\">t</text></svg>",
+     "formula_count": 3
+    },
+    {
+     "id": "sd-average",
+     "title": "Average speed",
+     "info": "Divide the total distance by the total time.",
+     "formulas": [
+      {
+       "label": "General",
+       "tex": "v_{\\text{avg}}=\\frac{d_1+d_2+\\cdots}{t_1+t_2+\\cdots}"
+      },
+      {
+       "label": "Equal distances",
+       "tex": "\\frac{2v_1v_2}{v_1+v_2}"
+      },
+      {
+       "label": "Equal times",
+       "tex": "\\frac{v_1+v_2}{2}"
+      }
+     ],
+     "example": {
+      "q": "30 km at 60 km/h, then 30 km at 40 km/h.",
+      "a": "60 / (0.5 + 0.75) = 48 km/h."
+     },
+     "subtopic": "speed-distance-time",
+     "formula_count": 3
+    },
+    {
+     "id": "sd-relative",
+     "title": "Relative speed",
+     "info": "Two objects moving at $v_1$ and $v_2$ with a gap $D$.",
+     "formulas": [
+      {
+       "label": "Opposite directions",
+       "tex": "v_{\\text{rel}}=v_1+v_2"
+      },
+      {
+       "label": "Same direction",
+       "tex": "v_{\\text{rel}}=|v_1-v_2|"
+      },
+      {
+       "label": "Meeting time",
+       "tex": "t=\\frac{D}{v_1+v_2}"
+      },
+      {
+       "label": "Catch-up time",
+       "tex": "t=\\frac{D}{v_1-v_2}"
+      }
+     ],
+     "example": {
+      "q": "A leaves 2 h earlier at 40 km/h. B follows at 60 km/h. When does B catch up?",
+      "a": "Gap 80 km, so t = 80/20 = 4 h."
+     },
+     "subtopic": "speed-distance-time",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"60\" x2=\"300\" y2=\"60\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><line x1=\"40\" y1=\"40\" x2=\"130\" y2=\"40\" stroke=\"#ef7b7b\" stroke-width=\"3\"/><polygon points=\"130,34 142,40 130,46\" fill=\"#ef7b7b\"/><line x1=\"280\" y1=\"80\" x2=\"190\" y2=\"80\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><polygon points=\"190,74 178,80 190,86\" fill=\"#6cb8f6\"/><text x=\"85\" y=\"28\" fill=\"#ef7b7b\" text-anchor=\"middle\">v₁</text><text x=\"235\" y=\"104\" fill=\"#6cb8f6\" text-anchor=\"middle\">v₂</text><text x=\"160\" y=\"60\" fill=\"#e6e6e6\" text-anchor=\"middle\">D</text></svg>",
+     "formula_count": 4
+    },
+    {
+     "id": "sd-trains",
+     "title": "Trains and crossing",
+     "info": "$L$: train length; $P$: platform or bridge length.",
+     "formulas": [
+      {
+       "label": "Passing a pole",
+       "tex": "d=L"
+      },
+      {
+       "label": "Passing a platform",
+       "tex": "d=L+P"
+      },
+      {
+       "label": "Two trains, opposite",
+       "tex": "t=\\frac{L_1+L_2}{v_1+v_2}"
+      },
+      {
+       "label": "Two trains, same direction",
+       "tex": "t=\\frac{L_1+L_2}{|v_1-v_2|}"
+      }
+     ],
+     "notes": [
+      "Convert km/h to m/s first when lengths are in metres."
+     ],
+     "example": {
+      "q": "A 200 m train at 72 km/h crosses a 400 m bridge.",
+      "a": "72 km/h = 20 m/s, so t = 600/20 = 30 s."
+     },
+     "subtopic": "speed-distance-time",
+     "formula_count": 4
+    },
+    {
+     "id": "sd-stream",
+     "title": "Boats, streams and wind",
+     "info": "$u$: speed in still water; $s$: speed of the stream (or wind).",
+     "formulas": [
+      {
+       "label": "Downstream",
+       "tex": "v_D=u+s"
+      },
+      {
+       "label": "Upstream",
+       "tex": "v_U=u-s"
+      },
+      {
+       "label": "Still water",
+       "tex": "u=\\frac{v_D+v_U}{2}"
+      },
+      {
+       "label": "Stream",
+       "tex": "s=\\frac{v_D-v_U}{2}"
+      }
+     ],
+     "example": {
+      "q": "Downstream 15 km/h, upstream 9 km/h.",
+      "a": "u = 12 km/h and s = 3 km/h."
+     },
+     "subtopic": "speed-distance-time",
+     "formula_count": 4
+    },
+    {
+     "id": "sd-pace",
+     "title": "Pace and unit changes",
+     "info": "Pace is the time taken per unit distance.",
+     "formulas": [
+      {
+       "label": "Pace",
+       "tex": "\\text{pace (min/km)}=\\frac{60}{v\\ (\\text{km/h})}"
+      },
+      {
+       "label": "km/h and m/s",
+       "tex": "1\\ \\text{m/s}=3.6\\ \\text{km/h}"
+      },
+      {
+       "label": "Hours to minutes",
+       "tex": "\\text{minutes}=60\\times\\text{hours}"
+      }
+     ],
+     "example": {
+      "q": "12 km/h as a pace.",
+      "a": "5 min/km."
+     },
+     "subtopic": "speed-distance-time",
+     "formula_count": 3
+    },
+    {
+     "id": "sd-early",
+     "title": "Arriving early or late",
+     "info": "The same distance $d$ at two speeds $v_1<v_2$ with time difference $\\Delta t$.",
+     "formulas": [
+      {
+       "label": "Time difference",
+       "tex": "\\frac{d}{v_1}-\\frac{d}{v_2}=\\Delta t"
+      },
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{\\Delta t\\,v_1v_2}{v_2-v_1}"
+      }
+     ],
+     "example": {
+      "q": "Walking at 4 km/h or 6 km/h arrives 30 min earlier.",
+      "a": "d = 0.5 · 24 / 2 = 6 km."
+     },
+     "subtopic": "speed-distance-time",
+     "formula_count": 2
+    },
+    {
+     "id": "sd-circular",
+     "title": "Circular track",
+     "info": "$L$: length of one lap.",
+     "formulas": [
+      {
+       "label": "Opposite directions",
+       "tex": "t=\\frac{L}{v_1+v_2}"
+      },
+      {
+       "label": "Same direction",
+       "tex": "t=\\frac{L}{|v_1-v_2|}"
+      },
+      {
+       "label": "Laps completed",
+       "tex": "\\frac{vt}{L}"
+      }
+     ],
+     "example": {
+      "q": "Track 400 m, speeds 5 and 3 m/s, same direction.",
+      "a": "400 / 2 = 200 s."
+     },
+     "subtopic": "speed-distance-time",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "mixtures",
+   "title": "Mixtures",
+   "cards": [
+    {
+     "id": "mx-price",
+     "title": "Mean price of a mixture",
+     "info": "$q_i$: quantities; $p_i$: unit prices.",
+     "formulas": [
+      {
+       "label": "Mean price",
+       "tex": "m=\\frac{q_1p_1+q_2p_2+\\cdots}{q_1+q_2+\\cdots}"
+      },
+      {
+       "label": "Total cost",
+       "tex": "\\sum q_ip_i"
+      }
+     ],
+     "example": {
+      "q": "3 kg at 40 and 2 kg at 60.",
+      "a": "(120 + 120)/5 = 48 per kg."
+     },
+     "subtopic": "mixtures",
+     "formula_count": 2
+    },
+    {
+     "id": "mx-alligation",
+     "title": "Alligation",
+     "info": "Cheaper price $p_1$, dearer price $p_2$, wanted mean $m$ with $p_1<m<p_2$.",
+     "formulas": [
+      {
+       "label": "Ratio of quantities",
+       "tex": "\\frac{q_1}{q_2}=\\frac{p_2-m}{m-p_1}"
+      }
+     ],
+     "notes": [
+      "Cheaper : dearer = (dearer − mean) : (mean − cheaper)."
+     ],
+     "example": {
+      "q": "Mix 40 and 60 to make 48.",
+      "a": "12 : 8 = 3 : 2."
+     },
+     "subtopic": "mixtures",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><text x=\"60\" y=\"40\" fill=\"#ef7b7b\" text-anchor=\"middle\">p₁</text><text x=\"260\" y=\"40\" fill=\"#6cb8f6\" text-anchor=\"middle\">p₂</text><text x=\"160\" y=\"100\" fill=\"#e6e6e6\" text-anchor=\"middle\">m</text><text x=\"60\" y=\"170\" fill=\"#6cb8f6\" text-anchor=\"middle\">p₂ − m</text><text x=\"260\" y=\"170\" fill=\"#ef7b7b\" text-anchor=\"middle\">m − p₁</text><line x1=\"85\" y1=\"48\" x2=\"235\" y2=\"150\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><line x1=\"235\" y1=\"48\" x2=\"85\" y2=\"150\" stroke=\"#6cb8f6\" stroke-width=\"2\"/></svg>",
+     "formula_count": 1
+    },
+    {
+     "id": "mx-conc",
+     "title": "Concentration of mixtures",
+     "info": "$V_i$: volumes; $C_i$: concentrations in percent.",
+     "formulas": [
+      {
+       "label": "Concentration",
+       "tex": "C=\\frac{\\text{solute}}{\\text{solution}}\\times100"
+      },
+      {
+       "label": "Mixing",
+       "tex": "C=\\frac{V_1C_1+V_2C_2}{V_1+V_2}"
+      },
+      {
+       "label": "Fraction of the first",
+       "tex": "\\frac{V_1}{V_1+V_2}=\\frac{C-C_2}{C_1-C_2}"
+      }
+     ],
+     "example": {
+      "q": "2 L of 10% with 3 L of 20%.",
+      "a": "(0.2 + 0.6)/5 = 16%."
+     },
+     "subtopic": "mixtures",
+     "formula_count": 3
+    },
+    {
+     "id": "mx-dilution",
+     "title": "Dilution",
+     "info": "Solute is conserved when only solvent is added.",
+     "formulas": [
+      {
+       "label": "Dilution",
+       "tex": "C_1V_1=C_2V_2"
+      },
+      {
+       "label": "Water to add",
+       "tex": "x=V_1\\left(\\frac{C_1}{C_2}-1\\right)"
+      },
+      {
+       "label": "Pure solute to add",
+       "tex": "y=\\frac{V_1(C_2-C_1)}{100-C_2}"
+      }
+     ],
+     "notes": [
+      "Percent concentrations in the last formula."
+     ],
+     "example": {
+      "q": "Dilute 5 L of 40% to 25%.",
+      "a": "x = 5(1.6 − 1) = 3 L of water."
+     },
+     "subtopic": "mixtures",
+     "formula_count": 3
+    },
+    {
+     "id": "mx-replace",
+     "title": "Repeated replacement",
+     "info": "From a container of volume $V$, $x$ units are removed and replaced $n$ times.",
+     "formulas": [
+      {
+       "label": "Original liquid left",
+       "tex": "V\\left(1-\\frac{x}{V}\\right)^{n}"
+      },
+      {
+       "label": "Fraction left",
+       "tex": "\\left(1-\\frac{x}{V}\\right)^{n}"
+      }
+     ],
+     "example": {
+      "q": "40 L of milk, remove 4 L and add water, twice.",
+      "a": "40 × 0.9² = 32.4 L of milk."
+     },
+     "subtopic": "mixtures",
+     "formula_count": 2
+    },
+    {
+     "id": "mx-density",
+     "title": "Mixing densities",
+     "info": "Volumes are assumed to add.",
+     "formulas": [
+      {
+       "label": "Mixture density",
+       "tex": "\\rho=\\frac{m_1+m_2}{\\dfrac{m_1}{\\rho_1}+\\dfrac{m_2}{\\rho_2}}"
+      },
+      {
+       "label": "By volume",
+       "tex": "\\rho=\\frac{V_1\\rho_1+V_2\\rho_2}{V_1+V_2}"
+      }
+     ],
+     "example": {
+      "q": "Equal masses of densities 2 and 3.",
+      "a": "2 / (1/2 + 1/3) = 2.4."
+     },
+     "subtopic": "mixtures",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "work-time",
+   "title": "Work and time problems",
+   "cards": [
+    {
+     "id": "wt-rate",
+     "title": "Rate of work",
+     "info": "$T$: time to finish the whole job alone.",
+     "formulas": [
+      {
+       "label": "Rate",
+       "tex": "\\text{rate}=\\frac{1}{T}\\ \\text{job per unit time}"
+      },
+      {
+       "label": "Work done",
+       "tex": "W=\\text{rate}\\times t"
+      },
+      {
+       "label": "Time",
+       "tex": "t=\\frac{W}{\\text{rate}}"
+      }
+     ],
+     "example": {
+      "q": "A finishes in 12 days. Work in 5 days?",
+      "a": "5/12 of the job."
+     },
+     "subtopic": "work-time",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><rect x=\"20\" y=\"25\" width=\"280\" height=\"36\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><rect x=\"20\" y=\"25\" width=\"117\" height=\"36\" fill=\"#6cb8f6\" fill-opacity=\".35\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><text x=\"78\" y=\"49\" fill=\"#6cb8f6\" text-anchor=\"middle\">5/12</text><text x=\"160\" y=\"90\" fill=\"#e6e6e6\" text-anchor=\"middle\">rate = 1/12 per day × 5 days</text></svg>",
+     "formula_count": 3
+    },
+    {
+     "id": "wt-combined",
+     "title": "Working together",
+     "info": "Rates add when workers help each other.",
+     "formulas": [
+      {
+       "label": "Combined time",
+       "tex": "\\frac1T=\\frac1{T_1}+\\frac1{T_2}+\\cdots"
+      },
+      {
+       "label": "Two workers",
+       "tex": "T=\\frac{T_1T_2}{T_1+T_2}"
+      },
+      {
+       "label": "Missing worker",
+       "tex": "T_2=\\frac{T_1T}{T_1-T}"
+      }
+     ],
+     "example": {
+      "q": "6 days and 12 days.",
+      "a": "6·12/18 = 4 days."
+     },
+     "subtopic": "work-time",
+     "formula_count": 3
+    },
+    {
+     "id": "wt-pipes",
+     "title": "Pipes and leaks",
+     "info": "Inlets add to the work, outlets subtract.",
+     "formulas": [
+      {
+       "label": "Net rate",
+       "tex": "\\frac1T=\\frac1{T_{\\text{in}}}-\\frac1{T_{\\text{out}}}"
+      },
+      {
+       "label": "Leak only",
+       "tex": "T_{\\text{leak}}=\\frac{T_1T}{T_1-T}"
+      }
+     ],
+     "example": {
+      "q": "Inlet fills in 6 h, outlet empties in 9 h.",
+      "a": "1/6 − 1/9 = 1/18, so 18 h."
+     },
+     "subtopic": "work-time",
+     "formula_count": 2
+    },
+    {
+     "id": "wt-partial",
+     "title": "Partial work and leaving",
+     "info": "Add the parts of the job done in each stage; the total is 1.",
+     "formulas": [
+      {
+       "label": "Together then one alone",
+       "tex": "x\\left(\\frac1a+\\frac1b\\right)+\\frac{y}{a}=1"
+      },
+      {
+       "label": "Worker leaves after $x$ days",
+       "tex": "\\frac{x}{a}+\\frac{T}{b}=1"
+      }
+     ],
+     "example": {
+      "q": "A 10 days, B 15 days. Together 4 days, then A alone.",
+      "a": "4/6 = 2/3 done, so A needs (1/3)/(1/10) = 3⅓ more days."
+     },
+     "subtopic": "work-time",
+     "formula_count": 2
+    },
+    {
+     "id": "wt-mandays",
+     "title": "Man-days",
+     "info": "$M$: workers; $D$: days; $H$: hours a day; $W$: work.",
+     "formulas": [
+      {
+       "label": "Man-days rule",
+       "tex": "\\frac{M_1D_1H_1}{W_1}=\\frac{M_2D_2H_2}{W_2}"
+      },
+      {
+       "label": "Same job",
+       "tex": "M_1D_1=M_2D_2"
+      }
+     ],
+     "example": {
+      "q": "8 men build a wall in 12 days. With 6 men?",
+      "a": "8 × 12 / 6 = 16 days."
+     },
+     "subtopic": "work-time",
+     "formula_count": 2
+    },
+    {
+     "id": "wt-wages",
+     "title": "Efficiency and wages",
+     "info": "Efficiency is the inverse of time taken.",
+     "formulas": [
+      {
+       "label": "Efficiency ratio",
+       "tex": "\\text{eff}_A:\\text{eff}_B=T_B:T_A"
+      },
+      {
+       "label": "$k$ times as fast",
+       "tex": "T_A=\\frac{T_B}{k}"
+      },
+      {
+       "label": "Wage share",
+       "tex": "\\text{wage}_A:\\text{wage}_B=\\text{work}_A:\\text{work}_B"
+      }
+     ],
+     "example": {
+      "q": "A twice as fast as B; together 8 days. Each alone?",
+      "a": "A 12 days, B 24 days. Wages 900 for A (10 d) and B (15 d): 3 : 2, so 540 and 360."
+     },
+     "subtopic": "work-time",
+     "formula_count": 3
+    },
+    {
+     "id": "wt-alternate",
+     "title": "Alternating work",
+     "info": "Two workers take turns day by day.",
+     "formulas": [
+      {
+       "label": "Work in two days",
+       "tex": "\\frac1a+\\frac1b"
+      },
+      {
+       "label": "Full cycles",
+       "tex": "c=\\left\\lfloor\\frac{1}{1/a+1/b}\\right\\rfloor"
+      }
+     ],
+     "notes": [
+      "Finish the remainder with the worker whose turn comes next."
+     ],
+     "example": {
+      "q": "A 12 d, B 18 d, alternating from A.",
+      "a": "Each 2-day cycle does 5/36. After 7 cycles 35/36 is done; A finishes the last 1/36 in 1/3 day, total 14⅓ days."
+     },
+     "subtopic": "work-time",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "number-bases",
+   "title": "Number bases",
+   "cards": [
+    {
+     "id": "nb-place",
+     "title": "Place value in base $b$",
+     "info": "Digits run from 0 to $b-1$; $d_i$ is the digit in place $i$.",
+     "formulas": [
+      {
+       "label": "Expanded form",
+       "tex": "(d_kd_{k-1}\\ldots d_1d_0)_b=\\sum_{i=0}^{k}d_i\\,b^{\\,i}"
+      },
+      {
+       "label": "With fractions",
+       "tex": "(d_k\\ldots d_0.f_1f_2\\ldots)_b=\\sum d_ib^{i}+\\sum f_jb^{-j}"
+      }
+     ],
+     "notes": [
+      "Hexadecimal digits: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."
+     ],
+     "example": {
+      "q": "(1011)₂ and (2F)₁₆ in decimal.",
+      "a": "8 + 2 + 1 = 11. 2·16 + 15 = 47."
+     },
+     "subtopic": "number-bases",
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><rect x=\"30\" y=\"20\" width=\"55\" height=\"40\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><text x=\"57\" y=\"48\" fill=\"#e6e6e6\" text-anchor=\"middle\">1</text><text x=\"57\" y=\"84\" fill=\"#9a9a9a\" text-anchor=\"middle\">b³</text><rect x=\"95\" y=\"20\" width=\"55\" height=\"40\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><text x=\"122\" y=\"48\" fill=\"#e6e6e6\" text-anchor=\"middle\">0</text><text x=\"122\" y=\"84\" fill=\"#9a9a9a\" text-anchor=\"middle\">b²</text><rect x=\"160\" y=\"20\" width=\"55\" height=\"40\" fill=\"none\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><text x=\"187\" y=\"48\" fill=\"#e6e6e6\" text-anchor=\"middle\">1</text><text x=\"187\" y=\"84\" fill=\"#9a9a9a\" text-anchor=\"middle\">b¹</text><rect x=\"225\" y=\"20\" width=\"55\" height=\"40\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><text x=\"252\" y=\"48\" fill=\"#e6e6e6\" text-anchor=\"middle\">1</text><text x=\"252\" y=\"84\" fill=\"#9a9a9a\" text-anchor=\"middle\">b⁰</text></svg>",
+     "formula_count": 2
+    },
+    {
+     "id": "nb-convert",
+     "title": "Decimal to another base",
+     "info": "Divide repeatedly by $b$; read the remainders from the last to the first.",
+     "formulas": [
+      {
+       "label": "Integer part",
+       "tex": "N=bq_0+r_0,\\;q_0=bq_1+r_1,\\;\\ldots"
+      },
+      {
+       "label": "Digits",
+       "tex": "(r_k\\,r_{k-1}\\ldots r_1r_0)_b"
+      },
+      {
+       "label": "Fraction part",
+       "tex": "\\text{multiply by }b\\text{ repeatedly; the integer parts are the digits}"
+      }
+     ],
+     "example": {
+      "q": "156 in binary, octal and hex. 0.625 in binary.",
+      "a": "10011100₂, 234₈, 9C₁₆. 0.625 = 0.101₂."
+     },
+     "subtopic": "number-bases",
+     "formula_count": 3
+    },
+    {
+     "id": "nb-group",
+     "title": "Binary, octal and hexadecimal",
+     "info": "Powers of 2 make the conversions direct.",
+     "formulas": [
+      {
+       "label": "Binary to octal",
+       "tex": "\\text{group bits in threes}"
+      },
+      {
+       "label": "Binary to hex",
+       "tex": "\\text{group bits in fours}"
+      },
+      {
+       "label": "Hex digit",
+       "tex": "(1101)_2=D,\\;(1111)_2=F"
+      }
+     ],
+     "example": {
+      "q": "11010110₂ in hex and octal.",
+      "a": "1101 0110 = D6₁₆. 011 010 110 = 326₈. Both are 214."
+     },
+     "subtopic": "number-bases",
+     "formula_count": 3
+    },
+    {
+     "id": "nb-arith",
+     "title": "Arithmetic in base $b$",
+     "info": "Carry when a column reaches $b$.",
+     "formulas": [
+      {
+       "label": "Addition",
+       "tex": "\\text{digit}=s\\bmod b,\\quad \\text{carry}=\\lfloor s/b\\rfloor"
+      },
+      {
+       "label": "Subtraction",
+       "tex": "\\text{borrow adds }b\\text{ to the digit}"
+      },
+      {
+       "label": "Binary sums",
+       "tex": "1+1=10_2,\\;1+1+1=11_2"
+      }
+     ],
+     "example": {
+      "q": "1011₂ + 110₂.",
+      "a": "10001₂ (11 + 6 = 17)."
+     },
+     "subtopic": "number-bases",
+     "formula_count": 3
+    },
+    {
+     "id": "nb-range",
+     "title": "Digits and range",
+     "info": "$n$ digits in base $b$.",
+     "formulas": [
+      {
+       "label": "Largest value",
+       "tex": "b^{n}-1"
+      },
+      {
+       "label": "Number of values",
+       "tex": "b^{n}"
+      },
+      {
+       "label": "Digits of $N$",
+       "tex": "\\lfloor\\log_bN\\rfloor+1"
+      },
+      {
+       "label": "Bits for $N$",
+       "tex": "\\lceil\\log_2(N+1)\\rceil"
+      },
+      {
+       "label": "Change of base",
+       "tex": "\\log_bx=\\frac{\\ln x}{\\ln b}"
+      }
+     ],
+     "example": {
+      "q": "Largest 8-bit number? Binary digits of 1000?",
+      "a": "255. ⌊9.97⌋ + 1 = 10."
+     },
+     "subtopic": "number-bases",
+     "formula_count": 5
+    },
+    {
+     "id": "nb-unknown",
+     "title": "Finding an unknown base",
+     "info": "Write the number in expanded form and solve.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "(d_2d_1d_0)_b=d_2b^2+d_1b+d_0=N"
+      },
+      {
+       "label": "Condition",
+       "tex": "b>\\max(\\text{digits})"
+      }
+     ],
+     "example": {
+      "q": "(123)_b = 38.",
+      "a": "b² + 2b + 3 = 38, so b = 5."
+     },
+     "subtopic": "number-bases",
+     "formula_count": 2
+    },
+    {
+     "id": "nb-twos",
+     "title": "Two's complement",
+     "info": "Signed binary numbers with $n$ bits.",
+     "formulas": [
+      {
+       "label": "Range",
+       "tex": "-2^{n-1}\\le x\\le2^{n-1}-1"
+      },
+      {
+       "label": "Negative number",
+       "tex": "x<0\\;\\mapsto\\;2^{n}-|x|"
+      },
+      {
+       "label": "Shortcut",
+       "tex": "\\text{invert all bits, then add }1"
+      }
+     ],
+     "example": {
+      "q": "−5 in 8 bits.",
+      "a": "256 − 5 = 251 = 11111011₂."
+     },
+     "subtopic": "number-bases",
+     "formula_count": 3
+    }
+   ]
+  }
+ ]
+}

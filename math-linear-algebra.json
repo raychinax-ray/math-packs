@@ -1,0 +1,1603 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "linear-algebra",
+  "title": "Linear algebra"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 13,
+  "cards": 52,
+  "formulas": 260
+ },
+ "subtopics": [
+  {
+   "id": "linear-independence",
+   "title": "Linear independence",
+   "cards": [
+    {
+     "id": "linear-algebra.linear-independence-core",
+     "title": "Definition",
+     "info": "Vectors $\\mathbf{v}_1,\\dots,\\mathbf{v}_k$ in vector space $V$.",
+     "formulas": [
+      {
+       "label": "Independent definition",
+       "tex": "\\sum_{i=1}^{k}c_i\\mathbf{v}_i=\\mathbf{0}\\implies c_i=0"
+      },
+      {
+       "label": "Dependent definition",
+       "tex": "\\exists\\,c_i\\text{ not all }0:\\ \\sum c_i\\mathbf{v}_i=\\mathbf{0}"
+      },
+      {
+       "label": "Zero vector dependent",
+       "tex": "\\mathbf{v}_1=\\mathbf{0}\\implies\\text{ dependent}"
+      },
+      {
+       "label": "Single vector",
+       "tex": "\\{\\mathbf{v}\\}\\text{ independent}\\iff \\mathbf{v}\\ne\\mathbf{0}"
+      },
+      {
+       "label": "Two vectors",
+       "tex": "\\{\\mathbf{u},\\mathbf{v}\\}\\text{ dependent}\\iff \\mathbf{u}=c\\mathbf{v}"
+      }
+     ],
+     "subtopic": "linear-independence",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.linear-independence-tests",
+     "title": "Tests for independence",
+     "info": "$A$ matrix with columns $\\mathbf{v}_i$. For the determinant tests $A$ is square.",
+     "formulas": [
+      {
+       "label": "Matrix test",
+       "tex": "A\\mathbf{c}=\\mathbf{0}\\implies \\mathbf{c}=\\mathbf{0}"
+      },
+      {
+       "label": "Determinant test",
+       "tex": "\\det A\\ne 0\\implies\\text{ columns independent}"
+      },
+      {
+       "label": "Square determinant",
+       "tex": "\\det A=0\\iff\\text{ columns dependent}"
+      },
+      {
+       "label": "Gram determinant test",
+       "tex": "\\det(A^{\\mathsf T}A)\\ne0\\iff\\text{columns independent}"
+      },
+      {
+       "label": "Rank test",
+       "tex": "\\operatorname{rank}A=k\\implies\\text{ independent}"
+      }
+     ],
+     "subtopic": "linear-independence",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.linear-independence-dimension",
+     "title": "Dimension bounds",
+     "info": "$\\dim V=n$.",
+     "formulas": [
+      {
+       "label": "Too many vectors",
+       "tex": "k>n\\implies\\text{ dependent}"
+      },
+      {
+       "label": "n plus one",
+       "tex": "n+1\\text{ vectors in }\\mathbb{R}^n\\text{ are dependent}"
+      },
+      {
+       "label": "n independent vectors form a basis",
+       "tex": "\\dim V=n,\\ \\{\\mathbf v_i\\}_{i=1}^{n}\\text{ independent}\\implies\\text{basis of }V"
+      },
+      {
+       "label": "Subset independent",
+       "tex": "S\\text{ independent}\\implies T\\subseteq S\\text{ independent}"
+      },
+      {
+       "label": "Supersets of dependent sets",
+       "tex": "S\\text{ dependent},\\ S\\subseteq T\\implies T\\text{ dependent}"
+      }
+     ],
+     "subtopic": "linear-independence",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.linear-independence-wronskian",
+     "title": "Wronskian test",
+     "info": "$f_i$ $C^{n-1}$ on interval $I$.",
+     "formulas": [
+      {
+       "label": "Wronskian",
+       "tex": "W=\\det\\begin{pmatrix}f_1 & \\cdots & f_n\\\\ \\vdots & \\ddots & \\vdots\\\\ f_1^{(n-1)} & \\cdots & f_n^{(n-1)}\\end{pmatrix}"
+      },
+      {
+       "label": "Wronskian nonzero",
+       "tex": "W(x_0)\\ne 0\\implies\\text{ independent}"
+      },
+      {
+       "label": "Zero Wronskian is not sufficient",
+       "tex": "W(x,|x|)\\equiv0\\text{ on }\\mathbb R,\\text{ yet }x,|x|\\text{ independent}"
+      },
+      {
+       "label": "Example Wronskian",
+       "tex": "W(e^{x},e^{2x})=e^{3x}"
+      },
+      {
+       "label": "Wronskian of 1, x, x^2",
+       "tex": "W(1,x,x^{2})=2"
+      }
+     ],
+     "subtopic": "linear-independence",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "basis-and-dimension",
+   "title": "Basis and dimension",
+   "cards": [
+    {
+     "id": "linear-algebra.basis-and-dimension-core",
+     "title": "Span and basis",
+     "info": "$B$ subset of $V$.",
+     "formulas": [
+      {
+       "label": "Span",
+       "tex": "\\operatorname{span}B=\\left\\{\\sum c_i\\mathbf{v}_i\\right\\}"
+      },
+      {
+       "label": "Basis definition",
+       "tex": "B\\text{ spans }V\\text{ and is independent}"
+      },
+      {
+       "label": "Coordinates",
+       "tex": "\\mathbf{v}=\\sum c_i\\mathbf{b}_i"
+      },
+      {
+       "label": "Coordinate vector",
+       "tex": "[\\mathbf{v}]_B=\\begin{pmatrix}c_1\\\\ \\vdots\\\\ c_n\\end{pmatrix}"
+      },
+      {
+       "label": "Standard coordinates",
+       "tex": "\\mathbf v=(v_1,\\dots,v_n)\\implies\\mathbf v=\\sum_{i=1}^{n}v_i\\mathbf e_i"
+      }
+     ],
+     "subtopic": "basis-and-dimension",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.basis-and-dimension-dimensions",
+     "title": "Dimensions of standard spaces",
+     "info": "$P_n$ is the space of polynomials of degree at most $n$; $M_{m\\times n}$ is the space of real $m\\times n$ matrices.",
+     "formulas": [
+      {
+       "label": "Dimension Rn",
+       "tex": "\\dim\\mathbb{R}^n=n"
+      },
+      {
+       "label": "Polynomial dimension",
+       "tex": "\\dim P_n=n+1"
+      },
+      {
+       "label": "Matrix dimension",
+       "tex": "\\dim M_{m\\times n}=mn"
+      },
+      {
+       "label": "Zero space",
+       "tex": "\\dim\\{\\mathbf{0}\\}=0"
+      },
+      {
+       "label": "Dimension definition",
+       "tex": "\\dim V=|B|"
+      }
+     ],
+     "subtopic": "basis-and-dimension",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.basis-and-dimension-extension",
+     "title": "Basis extension and reduction",
+     "info": "$V$ finite dimensional.",
+     "formulas": [
+      {
+       "label": "Spanning reduction",
+       "tex": "\\operatorname{span}S=V\\implies\\exists\\,B\\subseteq S"
+      },
+      {
+       "label": "Independent extension",
+       "tex": "S\\text{ independent}\\implies\\exists\\,B\\supseteq S"
+      },
+      {
+       "label": "Basis size",
+       "tex": "|B_1|=|B_2|"
+      },
+      {
+       "label": "Spanning set of size n",
+       "tex": "\\dim V=n,\\ |S|=n,\\ \\operatorname{span}S=V\\implies S\\text{ basis}"
+      },
+      {
+       "label": "Dimension of span",
+       "tex": "\\dim\\operatorname{span}S\\le |S|"
+      }
+     ],
+     "subtopic": "basis-and-dimension",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.basis-and-dimension-subspace",
+     "title": "Subspace dimension sum",
+     "info": "$U,W$ subspaces of $V$.",
+     "formulas": [
+      {
+       "label": "Sum dimension",
+       "tex": "\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)"
+      },
+      {
+       "label": "Direct sum",
+       "tex": "U\\cap W=\\{\\mathbf{0}\\}\\implies \\dim(U\\oplus W)=\\dim U+\\dim W"
+      },
+      {
+       "label": "Subspace dimension",
+       "tex": "U\\subseteq V\\implies \\dim U\\le\\dim V"
+      },
+      {
+       "label": "Equal dimension",
+       "tex": "\\dim U=\\dim V\\implies U=V"
+      },
+      {
+       "label": "Two planes in R^3",
+       "tex": "\\dim U=\\dim W=2,\\ U\\ne W\\subseteq\\mathbb R^{3}\\implies\\dim(U\\cap W)=1"
+      }
+     ],
+     "subtopic": "basis-and-dimension",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "orthogonality",
+   "title": "Orthogonality",
+   "cards": [
+    {
+     "id": "linear-algebra.orthogonality-core",
+     "title": "Orthogonality",
+     "info": "Dot product in $\\mathbb{R}^n$.",
+     "formulas": [
+      {
+       "label": "Orthogonal",
+       "tex": "\\mathbf{u}\\cdot\\mathbf{v}=0"
+      },
+      {
+       "label": "Orthogonal set",
+       "tex": "\\mathbf{u}_i\\cdot\\mathbf{u}_j=0,\\ i\\ne j"
+      },
+      {
+       "label": "Orthonormal set",
+       "tex": "\\mathbf{q}_i\\cdot\\mathbf{q}_j=\\delta_{ij}"
+      },
+      {
+       "label": "Pythagoras",
+       "tex": "\\mathbf{u}\\perp\\mathbf{v}\\implies \\lVert\\mathbf{u}+\\mathbf{v}\\rVert^2=\\lVert\\mathbf{u}\\rVert^2+\\lVert\\mathbf{v}\\rVert^2"
+      },
+      {
+       "label": "Orthogonal complement",
+       "tex": "W^{\\perp}=\\{\\mathbf{x}:\\mathbf{x}\\cdot\\mathbf{w}=0\\ \\forall\\mathbf{w}\\in W\\}"
+      }
+     ],
+     "subtopic": "orthogonality",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.orthogonality-projection",
+     "title": "Projection",
+     "info": "$\\mathbf{u}\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Projection formula",
+       "tex": "\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v}=\\dfrac{\\mathbf{v}\\cdot\\mathbf{u}}{\\mathbf{u}\\cdot\\mathbf{u}}\\mathbf{u}"
+      },
+      {
+       "label": "Projection matrix onto a line",
+       "tex": "P=\\dfrac{\\mathbf u\\mathbf u^{\\mathsf T}}{\\mathbf u^{\\mathsf T}\\mathbf u}"
+      },
+      {
+       "label": "Orthogonal component",
+       "tex": "\\mathbf{v}-\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v}\\perp\\mathbf{u}"
+      },
+      {
+       "label": "Projection idempotent",
+       "tex": "\\operatorname{proj}_{\\mathbf{u}}(\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v})=\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v}"
+      },
+      {
+       "label": "Distance to a line",
+       "tex": "\\operatorname{dist}(\\mathbf v,\\operatorname{span}\\mathbf u)=\\lVert\\mathbf v-\\operatorname{proj}_{\\mathbf u}\\mathbf v\\rVert"
+      }
+     ],
+     "subtopic": "orthogonality",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.orthogonality-gramschmidt",
+     "title": "Gram-Schmidt",
+     "info": "$\\mathbf a_1,\\dots,\\mathbf a_k$ are independent; $\\mathbf w_i$ are orthogonal and $\\mathbf q_i=\\mathbf w_i/\\lVert\\mathbf w_i\\rVert$ are orthonormal.",
+     "formulas": [
+      {
+       "label": "Gram-Schmidt step",
+       "tex": "\\mathbf w_k=\\mathbf a_k-\\sum_{i<k}\\dfrac{\\mathbf a_k\\cdot\\mathbf w_i}{\\mathbf w_i\\cdot\\mathbf w_i}\\mathbf w_i"
+      },
+      {
+       "label": "Normalization",
+       "tex": "\\mathbf q_k=\\dfrac{\\mathbf w_k}{\\lVert\\mathbf w_k\\rVert}"
+      },
+      {
+       "label": "Orthonormal columns",
+       "tex": "Q^{\\mathsf T}Q=I_k"
+      },
+      {
+       "label": "QR from Gram-Schmidt",
+       "tex": "A=QR"
+      },
+      {
+       "label": "Orthonormal coordinates",
+       "tex": "c_i=\\mathbf{v}\\cdot\\mathbf{q}_i"
+      }
+     ],
+     "subtopic": "orthogonality",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.orthogonality-complement",
+     "title": "Orthogonal complements",
+     "info": "$W$ subspace of $\\mathbb{R}^n$.",
+     "formulas": [
+      {
+       "label": "Complement dimension",
+       "tex": "\\dim W+\\dim W^{\\perp}=n"
+      },
+      {
+       "label": "Double complement",
+       "tex": "(W^{\\perp})^{\\perp}=W"
+      },
+      {
+       "label": "Direct sum complement",
+       "tex": "\\mathbb{R}^n=W\\oplus W^{\\perp}"
+      },
+      {
+       "label": "Orthogonal decomposition",
+       "tex": "\\mathbf{v}=\\operatorname{proj}_W\\mathbf{v}+\\operatorname{proj}_{W^{\\perp}}\\mathbf{v}"
+      },
+      {
+       "label": "Complement intersection",
+       "tex": "W\\cap W^{\\perp}=\\{\\mathbf{0}\\}"
+      }
+     ],
+     "subtopic": "orthogonality",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "diagonalization",
+   "title": "Diagonalization",
+   "cards": [
+    {
+     "id": "linear-algebra.diagonalization-core",
+     "title": "Diagonalization definition",
+     "info": "$A$ $n\\times n$.",
+     "formulas": [
+      {
+       "label": "Diagonalizable",
+       "tex": "A=PDP^{-1}"
+      },
+      {
+       "label": "Diagonal matrix",
+       "tex": "D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)"
+      },
+      {
+       "label": "Eigenvector matrix",
+       "tex": "P=[\\mathbf{v}_1\\ \\cdots\\ \\mathbf{v}_n]"
+      },
+      {
+       "label": "Diagonalization condition",
+       "tex": "A=PDP^{-1}\\iff n\\text{ independent eigenvectors}"
+      },
+      {
+       "label": "Diagonalization equation",
+       "tex": "AP=PD"
+      }
+     ],
+     "subtopic": "diagonalization",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.diagonalization-multiplicity",
+     "title": "Multiplicities",
+     "info": "$\\lambda$ eigenvalue of $A$.",
+     "formulas": [
+      {
+       "label": "Algebraic multiplicity",
+       "tex": "a_{\\lambda}=\\text{ multiplicity in }\\det(A-\\lambda I)"
+      },
+      {
+       "label": "Geometric multiplicity",
+       "tex": "g_{\\lambda}=\\dim\\ker(A-\\lambda I)"
+      },
+      {
+       "label": "Multiplicity inequality",
+       "tex": "1\\le g_{\\lambda}\\le a_{\\lambda}"
+      },
+      {
+       "label": "Diagonalizable criterion",
+       "tex": "\\text{diagonalizable}\\iff g_{\\lambda}=a_{\\lambda}\\ \\forall\\lambda"
+      },
+      {
+       "label": "Distinct eigenvalues",
+       "tex": "\\text{distinct eigenvalues}\\implies\\text{ diagonalizable}"
+      }
+     ],
+     "subtopic": "diagonalization",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.diagonalization-powers",
+     "title": "Powers and invariants",
+     "info": "$A=PDP^{-1}$.",
+     "formulas": [
+      {
+       "label": "Power formula",
+       "tex": "A^{k}=PD^{k}P^{-1}"
+      },
+      {
+       "label": "Diagonal power",
+       "tex": "D^{k}=\\operatorname{diag}(\\lambda_1^{k},\\dots,\\lambda_n^{k})"
+      },
+      {
+       "label": "Determinant eigenvalues",
+       "tex": "\\det A=\\prod_{i=1}^{n}\\lambda_i"
+      },
+      {
+       "label": "Trace eigenvalues",
+       "tex": "\\operatorname{tr}A=\\sum_{i=1}^{n}\\lambda_i"
+      },
+      {
+       "label": "Inverse by diagonalization",
+       "tex": "A^{-1}=PD^{-1}P^{-1}\\quad(\\lambda_i\\ne0)"
+      }
+     ],
+     "subtopic": "diagonalization",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.diagonalization-spectral",
+     "title": "Spectral theorem",
+     "info": "$A$ real symmetric.",
+     "formulas": [
+      {
+       "label": "Spectral theorem",
+       "tex": "A=Q\\Lambda Q^{\\mathsf T}"
+      },
+      {
+       "label": "Spectral decomposition",
+       "tex": "A=\\sum_{i=1}^{n}\\lambda_i\\mathbf q_i\\mathbf q_i^{\\mathsf T}"
+      },
+      {
+       "label": "Symmetric diagonalizable",
+       "tex": "A^{\\mathsf T}=A\\implies\\text{ diagonalizable}"
+      },
+      {
+       "label": "Real eigenvalues",
+       "tex": "A^{\\mathsf T}=A\\implies \\lambda_i\\in\\mathbb{R}"
+      },
+      {
+       "label": "Orthogonal eigenvectors",
+       "tex": "A^{\\mathsf T}=A\\implies\\text{ orthogonal eigenvectors}"
+      }
+     ],
+     "subtopic": "diagonalization",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "least-squares",
+   "title": "Least squares",
+   "cards": [
+    {
+     "id": "linear-algebra.least-squares-core",
+     "title": "Least squares problem",
+     "info": "$A$ $m\\times n$, $\\mathbf{b}\\in\\mathbb{R}^m$.",
+     "formulas": [
+      {
+       "label": "Least squares",
+       "tex": "\\min_{\\mathbf{x}}\\lVert A\\mathbf{x}-\\mathbf{b}\\rVert^2"
+      },
+      {
+       "label": "Normal equations",
+       "tex": "A^{\\mathsf T}A\\hat{\\mathbf{x}}=A^{\\mathsf T}\\mathbf{b}"
+      },
+      {
+       "label": "Projection condition",
+       "tex": "A\\hat{\\mathbf{x}}=\\operatorname{proj}_{\\operatorname{Col}A}\\mathbf{b}"
+      },
+      {
+       "label": "Residual",
+       "tex": "\\mathbf{r}=\\mathbf{b}-A\\hat{\\mathbf{x}}"
+      },
+      {
+       "label": "Residual orthogonal",
+       "tex": "\\mathbf{r}\\perp\\operatorname{Col}A"
+      }
+     ],
+     "subtopic": "least-squares",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.least-squares-unique",
+     "title": "Unique solution",
+     "info": "Columns of $A$ independent.",
+     "formulas": [
+      {
+       "label": "Unique condition",
+       "tex": "\\text{columns independent}\\iff A^{\\mathsf T}A\\text{ invertible}"
+      },
+      {
+       "label": "Unique solution",
+       "tex": "\\hat{\\mathbf{x}}=(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}\\mathbf{b}"
+      },
+      {
+       "label": "Rank condition",
+       "tex": "\\operatorname{rank}A=n\\implies\\text{ unique}"
+      },
+      {
+       "label": "Rank-deficient case",
+       "tex": "\\operatorname{rank}A<n\\implies\\text{infinitely many }\\hat{\\mathbf x}"
+      },
+      {
+       "label": "Least squares consistent",
+       "tex": "\\mathbf{b}\\in\\operatorname{Col}A\\implies A\\hat{\\mathbf{x}}=\\mathbf{b}"
+      }
+     ],
+     "subtopic": "least-squares",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.least-squares-projectionmatrix",
+     "title": "Projection matrix",
+     "info": "Columns independent.",
+     "formulas": [
+      {
+       "label": "Projection matrix",
+       "tex": "P=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}"
+      },
+      {
+       "label": "Projection idempotent",
+       "tex": "P^2=P"
+      },
+      {
+       "label": "Projection symmetric",
+       "tex": "P^{\\mathsf T}=P"
+      },
+      {
+       "label": "Projection image",
+       "tex": "\\operatorname{Col}P=\\operatorname{Col}A"
+      },
+      {
+       "label": "Projection formula",
+       "tex": "\\operatorname{proj}_{\\operatorname{Col}A}\\mathbf{b}=P\\mathbf{b}"
+      }
+     ],
+     "subtopic": "least-squares",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.least-squares-linefit",
+     "title": "Line fit and QR",
+     "info": "Fit $y=a+bx$.",
+     "formulas": [
+      {
+       "label": "Line fit normal",
+       "tex": "\\begin{pmatrix}n & \\sum x_i\\\\ \\sum x_i & \\sum x_i^2\\end{pmatrix}\\begin{pmatrix}a\\\\ b\\end{pmatrix}=\\begin{pmatrix}\\sum y_i\\\\ \\sum x_iy_i\\end{pmatrix}"
+      },
+      {
+       "label": "QR least squares",
+       "tex": "R\\hat{\\mathbf{x}}=Q^{\\mathsf T}\\mathbf{b}"
+      },
+      {
+       "label": "QR projection",
+       "tex": "A\\hat{\\mathbf{x}}=QQ^{\\mathsf T}\\mathbf{b}"
+      },
+      {
+       "label": "Residual norm",
+       "tex": "\\lVert\\mathbf{r}\\rVert^2=\\lVert\\mathbf{b}\\rVert^2-\\lVert P\\mathbf{b}\\rVert^2"
+      },
+      {
+       "label": "Orthogonal residual",
+       "tex": "A^{\\mathsf T}\\mathbf{r}=\\mathbf{0}"
+      }
+     ],
+     "subtopic": "least-squares",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "row-space-and-column-space",
+   "title": "Row space and column space",
+   "cards": [
+    {
+     "id": "linear-algebra.row-space-and-column-space-core",
+     "title": "Row and column spaces",
+     "info": "$A$ $m\\times n$.",
+     "formulas": [
+      {
+       "label": "Column space",
+       "tex": "\\operatorname{Col}A=\\operatorname{span}\\{\\text{columns}\\}"
+      },
+      {
+       "label": "Row space",
+       "tex": "\\operatorname{Row}A=\\operatorname{span}\\{\\text{rows}\\}"
+      },
+      {
+       "label": "Column subset",
+       "tex": "\\operatorname{Col}A\\subseteq\\mathbb{R}^m"
+      },
+      {
+       "label": "Row subset",
+       "tex": "\\operatorname{Row}A\\subseteq\\mathbb{R}^n"
+      },
+      {
+       "label": "Row transpose",
+       "tex": "\\operatorname{Row}A=\\operatorname{Col}A^{\\mathsf T}"
+      }
+     ],
+     "subtopic": "row-space-and-column-space",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.row-space-and-column-space-rank",
+     "title": "Rank equality",
+     "info": "$A$ is $m\\times n$; rank is the common dimension of the row space and the column space.",
+     "formulas": [
+      {
+       "label": "Rank equality",
+       "tex": "\\dim\\operatorname{Col}A=\\dim\\operatorname{Row}A"
+      },
+      {
+       "label": "Row operations keep the row space",
+       "tex": "\\operatorname{Row}(EA)=\\operatorname{Row}A\\quad(E\\text{ invertible})"
+      },
+      {
+       "label": "Column operations keep the column space",
+       "tex": "\\operatorname{Col}(AE)=\\operatorname{Col}A\\quad(E\\text{ invertible})"
+      },
+      {
+       "label": "Rank transpose",
+       "tex": "\\operatorname{rank}A^{\\mathsf T}=\\operatorname{rank}A"
+      },
+      {
+       "label": "Rank bound",
+       "tex": "\\operatorname{rank}A\\le\\min(m,n)"
+      }
+     ],
+     "subtopic": "row-space-and-column-space",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.row-space-and-column-space-basis",
+     "title": "Bases from pivots",
+     "info": "$R$ reduced row echelon form of $A$.",
+     "formulas": [
+      {
+       "label": "Column basis",
+       "tex": "\\{\\mathbf{a}_{j_1},\\dots,\\mathbf{a}_{j_r}\\}\\text{ basis of }\\operatorname{Col}A"
+      },
+      {
+       "label": "Row basis",
+       "tex": "\\{\\mathbf{r}_1,\\dots,\\mathbf{r}_r\\}\\text{ basis of }\\operatorname{Row}A"
+      },
+      {
+       "label": "Pivot count",
+       "tex": "\\text{number of pivots}=\\operatorname{rank}A"
+      },
+      {
+       "label": "Free variables",
+       "tex": "n-\\operatorname{rank}A=\\dim\\operatorname{Null}A"
+      },
+      {
+       "label": "Basis dimension",
+       "tex": "\\dim\\operatorname{Col}A=\\operatorname{rank}A"
+      }
+     ],
+     "subtopic": "row-space-and-column-space",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.row-space-and-column-space-consistency",
+     "title": "Consistency",
+     "info": "$A\\mathbf{x}=\\mathbf{b}$.",
+     "formulas": [
+      {
+       "label": "Consistency",
+       "tex": "A\\mathbf{x}=\\mathbf{b}\\text{ solvable}\\iff \\mathbf{b}\\in\\operatorname{Col}A"
+      },
+      {
+       "label": "Augmented rank",
+       "tex": "\\operatorname{rank}[A\\mid\\mathbf{b}]=\\operatorname{rank}A"
+      },
+      {
+       "label": "Inconsistent",
+       "tex": "\\mathbf{b}\\notin\\operatorname{Col}A\\implies\\text{ no solution}"
+      },
+      {
+       "label": "Unique solution rank",
+       "tex": "\\operatorname{rank}A=n\\implies\\text{ at most one }\\mathbf{x}"
+      },
+      {
+       "label": "Solution set",
+       "tex": "\\mathbf{x}=\\mathbf{x}_p+\\mathbf{x}_h"
+      }
+     ],
+     "subtopic": "row-space-and-column-space",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "null-space",
+   "title": "Null space",
+   "cards": [
+    {
+     "id": "linear-algebra.null-space-core",
+     "title": "Null space definition",
+     "info": "$A$ $m\\times n$.",
+     "formulas": [
+      {
+       "label": "Null space",
+       "tex": "\\operatorname{Null}A=\\{\\mathbf{x}:A\\mathbf{x}=\\mathbf{0}\\}"
+      },
+      {
+       "label": "Null subspace",
+       "tex": "\\operatorname{Null}A\\text{ is a subspace}"
+      },
+      {
+       "label": "Nullity",
+       "tex": "\\operatorname{nullity}A=\\dim\\operatorname{Null}A"
+      },
+      {
+       "label": "Null space of the Gram matrix",
+       "tex": "\\operatorname{Null}(A^{\\mathsf T}A)=\\operatorname{Null}A"
+      },
+      {
+       "label": "Null space of a product",
+       "tex": "\\operatorname{Null}(AB)\\supseteq\\operatorname{Null}B"
+      }
+     ],
+     "subtopic": "null-space",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.null-space-orthogonal",
+     "title": "Orthogonal relations",
+     "info": "$A$ is $m\\times n$ and real; $\\perp$ denotes the orthogonal complement.",
+     "formulas": [
+      {
+       "label": "Null row orthogonal",
+       "tex": "\\operatorname{Null}A=(\\operatorname{Row}A)^{\\perp}"
+      },
+      {
+       "label": "Null transpose",
+       "tex": "\\operatorname{Null}A^{\\mathsf T}=(\\operatorname{Col}A)^{\\perp}"
+      },
+      {
+       "label": "Left null dimension",
+       "tex": "\\dim\\operatorname{Null}A^{\\mathsf T}=m-\\operatorname{rank}A"
+      },
+      {
+       "label": "Null space meets row space trivially",
+       "tex": "\\operatorname{Null}A\\cap\\operatorname{Row}A=\\{\\mathbf 0\\}"
+      },
+      {
+       "label": "Fundamental subspaces",
+       "tex": "\\mathbb{R}^n=\\operatorname{Row}A\\oplus\\operatorname{Null}A"
+      }
+     ],
+     "subtopic": "null-space",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.null-space-solution",
+     "title": "General solution",
+     "info": "$A\\mathbf{x}=\\mathbf{b}$ solvable.",
+     "formulas": [
+      {
+       "label": "General solution",
+       "tex": "\\mathbf{x}=\\mathbf{x}_p+\\mathbf{x}_h,\\quad A\\mathbf{x}_p=\\mathbf{b}"
+      },
+      {
+       "label": "Difference of two solutions",
+       "tex": "A\\mathbf x_1=A\\mathbf x_2=\\mathbf b\\implies\\mathbf x_1-\\mathbf x_2\\in\\operatorname{Null}A"
+      },
+      {
+       "label": "Free variables give many solutions",
+       "tex": "A\\mathbf x=\\mathbf b\\text{ consistent},\\ \\operatorname{rank}A<n\\implies\\text{infinitely many solutions}"
+      },
+      {
+       "label": "Solution uniqueness",
+       "tex": "\\operatorname{Null}A=\\{\\mathbf{0}\\}\\implies\\text{ unique}"
+      },
+      {
+       "label": "Solution set",
+       "tex": "\\{\\mathbf x:A\\mathbf x=\\mathbf b\\}=\\mathbf x_p+\\operatorname{Null}A"
+      }
+     ],
+     "subtopic": "null-space",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.null-space-injective",
+     "title": "Injectivity",
+     "info": "$T(\\mathbf{x})=A\\mathbf{x}$.",
+     "formulas": [
+      {
+       "label": "Injective null",
+       "tex": "T\\text{ injective}\\iff\\operatorname{Null}A=\\{\\mathbf{0}\\}"
+      },
+      {
+       "label": "Injective rank",
+       "tex": "T\\text{ injective}\\iff\\operatorname{rank}A=n"
+      },
+      {
+       "label": "Surjective column",
+       "tex": "T\\text{ surjective}\\iff\\operatorname{Col}A=\\mathbb{R}^m"
+      },
+      {
+       "label": "Surjective rank",
+       "tex": "T\\text{ surjective}\\iff\\operatorname{rank}A=m"
+      },
+      {
+       "label": "Too many inputs",
+       "tex": "T:\\mathbb R^{n}\\to\\mathbb R^{m},\\ n>m\\implies T\\text{ not injective}"
+      }
+     ],
+     "subtopic": "null-space",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "rank-nullity-theorem",
+   "title": "Rank-nullity theorem",
+   "cards": [
+    {
+     "id": "linear-algebra.rank-nullity-theorem-core",
+     "title": "Rank-nullity for matrices",
+     "info": "$A$ $m\\times n$, $n$ columns.",
+     "formulas": [
+      {
+       "label": "Rank-nullity",
+       "tex": "\\operatorname{rank}A+\\operatorname{nullity}A=n"
+      },
+      {
+       "label": "Full column rank",
+       "tex": "\\operatorname{rank}A=n\\iff\\operatorname{nullity}A=0"
+      },
+      {
+       "label": "Nullity definition",
+       "tex": "\\operatorname{nullity}A=\\dim\\{\\mathbf{x}:A\\mathbf{x}=\\mathbf{0}\\}"
+      },
+      {
+       "label": "Wide matrices",
+       "tex": "m<n\\implies\\operatorname{nullity}A\\ge n-m"
+      },
+      {
+       "label": "Example rank nullity",
+       "tex": "3\\times 4,\\ \\operatorname{rank}=2\\implies\\operatorname{nullity}=2"
+      }
+     ],
+     "subtopic": "rank-nullity-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.rank-nullity-theorem-maps",
+     "title": "Rank-nullity for maps",
+     "info": "$T:V\\to W$ linear, $\\dim V$ finite.",
+     "formulas": [
+      {
+       "label": "Map rank-nullity",
+       "tex": "\\dim\\ker T+\\dim\\operatorname{im}T=\\dim V"
+      },
+      {
+       "label": "Kernel",
+       "tex": "\\ker T=\\{\\mathbf{v}:T(\\mathbf{v})=\\mathbf{0}\\}"
+      },
+      {
+       "label": "Image",
+       "tex": "\\operatorname{im}T=\\{T(\\mathbf{v})\\}"
+      },
+      {
+       "label": "Injectivity criterion",
+       "tex": "T\\text{ injective}\\iff\\ker T=\\{\\mathbf 0\\}"
+      },
+      {
+       "label": "Surjectivity criterion",
+       "tex": "T\\text{ surjective}\\iff\\operatorname{rank}T=\\dim W"
+      }
+     ],
+     "subtopic": "rank-nullity-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.rank-nullity-theorem-inequalities",
+     "title": "Rank inequalities",
+     "info": "$A$ $m\\times n$, $B$ $n\\times p$.",
+     "formulas": [
+      {
+       "label": "Product rank",
+       "tex": "\\operatorname{rank}(AB)\\le\\min(\\operatorname{rank}A,\\operatorname{rank}B)"
+      },
+      {
+       "label": "Product nullity",
+       "tex": "\\operatorname{nullity}(AB)\\ge\\operatorname{nullity}B"
+      },
+      {
+       "label": "Sum rank",
+       "tex": "\\operatorname{rank}(A+B)\\le\\operatorname{rank}A+\\operatorname{rank}B"
+      },
+      {
+       "label": "Rank AB bound",
+       "tex": "\\operatorname{rank}(AB)\\ge\\operatorname{rank}A+\\operatorname{rank}B-n"
+      },
+      {
+       "label": "Rank symmetric",
+       "tex": "\\operatorname{rank}(A^{\\mathsf T}A)=\\operatorname{rank}A"
+      }
+     ],
+     "subtopic": "rank-nullity-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.rank-nullity-theorem-invertibility",
+     "title": "Invertibility equivalences",
+     "info": "$A$ $n\\times n$.",
+     "formulas": [
+      {
+       "label": "Invertible rank",
+       "tex": "A\\text{ invertible}\\iff\\operatorname{rank}A=n"
+      },
+      {
+       "label": "Invertible null",
+       "tex": "A\\text{ invertible}\\iff\\operatorname{Null}A=\\{\\mathbf{0}\\}"
+      },
+      {
+       "label": "Invertible columns",
+       "tex": "A\\text{ invertible}\\iff\\operatorname{Col}A=\\mathbb{R}^n"
+      },
+      {
+       "label": "Invertible determinant",
+       "tex": "A\\text{ invertible}\\iff\\det A\\ne 0"
+      },
+      {
+       "label": "Invertible rows",
+       "tex": "A\\text{ invertible}\\iff\\operatorname{Row}A=\\mathbb{R}^n"
+      }
+     ],
+     "subtopic": "rank-nullity-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "eigenvectors",
+   "title": "Eigenvectors",
+   "cards": [
+    {
+     "id": "linear-algebra.eigenvectors-core",
+     "title": "Eigenvalue equation",
+     "info": "$A$ $n\\times n$, $\\mathbf{v}\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Eigen equation",
+       "tex": "A\\mathbf{v}=\\lambda\\mathbf{v}"
+      },
+      {
+       "label": "Eigenvector equation",
+       "tex": "(A-\\lambda I)\\mathbf v=\\mathbf 0,\\quad\\mathbf v\\ne\\mathbf 0"
+      },
+      {
+       "label": "Conjugate eigenpairs",
+       "tex": "A\\in\\mathbb R^{n\\times n},\\ A\\mathbf v=\\lambda\\mathbf v\\implies A\\bar{\\mathbf v}=\\bar\\lambda\\bar{\\mathbf v}"
+      },
+      {
+       "label": "Characteristic equation",
+       "tex": "\\det(A-\\lambda I)=0"
+      },
+      {
+       "label": "Eigenspace",
+       "tex": "E_{\\lambda}=\\ker(A-\\lambda I)"
+      }
+     ],
+     "subtopic": "eigenvectors",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.eigenvectors-properties",
+     "title": "Eigenvector properties",
+     "info": "$A$ is $n\\times n$ with eigenpair $(\\lambda,\\mathbf v)$; $E_\\lambda$ is the eigenspace.",
+     "formulas": [
+      {
+       "label": "Distinct independent",
+       "tex": "\\lambda_i\\ne\\lambda_j\\implies\\{\\mathbf{v}_i\\}\\text{ independent}"
+      },
+      {
+       "label": "Eigenspace subspace",
+       "tex": "E_{\\lambda}\\text{ is a subspace}"
+      },
+      {
+       "label": "Zero eigenvalue",
+       "tex": "0\\text{ eigenvalue}\\iff A\\text{ singular}"
+      },
+      {
+       "label": "Triangular eigenvalues",
+       "tex": "\\text{triangular }A\\implies\\lambda_i=a_{ii}"
+      },
+      {
+       "label": "Diagonal eigenvalues",
+       "tex": "A=\\operatorname{diag}(d_i)\\implies\\lambda_i=d_i"
+      }
+     ],
+     "subtopic": "eigenvectors",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.eigenvectors-transformed",
+     "title": "Eigenvalues of transformed matrices",
+     "info": "$A\\mathbf{v}=\\lambda\\mathbf{v}$.",
+     "formulas": [
+      {
+       "label": "Power eigenvalue",
+       "tex": "A^{k}\\mathbf{v}=\\lambda^{k}\\mathbf{v}"
+      },
+      {
+       "label": "Inverse eigenvalue",
+       "tex": "A^{-1}\\mathbf{v}=\\dfrac{1}{\\lambda}\\mathbf{v}"
+      },
+      {
+       "label": "Shift eigenvalue",
+       "tex": "(A+cI)\\mathbf{v}=(\\lambda+c)\\mathbf{v}"
+      },
+      {
+       "label": "Transpose eigenvalue",
+       "tex": "\\det(A^{\\mathsf T}-\\lambda I)=\\det(A-\\lambda I)"
+      },
+      {
+       "label": "Polynomial eigenvalue",
+       "tex": "p(A)\\mathbf{v}=p(\\lambda)\\mathbf{v}"
+      }
+     ],
+     "subtopic": "eigenvectors",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.eigenvectors-twobytwo",
+     "title": "Two by two and Cayley-Hamilton",
+     "info": "$A$ $2\\times 2$.",
+     "formulas": [
+      {
+       "label": "Two by two characteristic",
+       "tex": "\\lambda^2-\\operatorname{tr}(A)\\lambda+\\det A=0"
+      },
+      {
+       "label": "Trace sum",
+       "tex": "\\lambda_1+\\lambda_2=\\operatorname{tr}A"
+      },
+      {
+       "label": "Determinant product",
+       "tex": "\\lambda_1\\lambda_2=\\det A"
+      },
+      {
+       "label": "Cayley-Hamilton",
+       "tex": "p_A(A)=0"
+      },
+      {
+       "label": "Example eigenvalues",
+       "tex": "A=\\begin{pmatrix}2 & 0\\\\ 0 & 3\\end{pmatrix}\\implies\\lambda=2,3"
+      }
+     ],
+     "subtopic": "eigenvectors",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "singular-value-decomposition",
+   "title": "Singular value decomposition",
+   "cards": [
+    {
+     "id": "linear-algebra.singular-value-decomposition-core",
+     "title": "SVD definition",
+     "info": "$A$ $m\\times n$.",
+     "formulas": [
+      {
+       "label": "SVD",
+       "tex": "A=U\\Sigma V^{\\mathsf T}"
+      },
+      {
+       "label": "Orthogonal U",
+       "tex": "U^{\\mathsf T}U=I"
+      },
+      {
+       "label": "Orthogonal V",
+       "tex": "V^{\\mathsf T}V=I"
+      },
+      {
+       "label": "Sigma diagonal",
+       "tex": "\\Sigma=\\operatorname{diag}(\\sigma_1,\\dots,\\sigma_r)"
+      },
+      {
+       "label": "Singular values",
+       "tex": "\\sigma_1\\ge\\sigma_2\\ge\\cdots\\ge\\sigma_r>0"
+      }
+     ],
+     "subtopic": "singular-value-decomposition",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.singular-value-decomposition-values",
+     "title": "Singular values from Gram",
+     "info": "$A=U\\Sigma V^{\\mathsf T}$ is an SVD with rank $r$; $\\lambda_i(\\cdot)$ denotes the $i$-th eigenvalue.",
+     "formulas": [
+      {
+       "label": "Singular value formula",
+       "tex": "\\sigma_i=\\sqrt{\\lambda_i(A^{\\mathsf T}A)}"
+      },
+      {
+       "label": "Gram decomposition",
+       "tex": "A^{\\mathsf T}A=V\\Sigma^2V^{\\mathsf T}"
+      },
+      {
+       "label": "Gram eigenvalues",
+       "tex": "\\lambda_i(A^{\\mathsf T}A)=\\sigma_i^2"
+      },
+      {
+       "label": "Rank singular",
+       "tex": "\\operatorname{rank}A=\\text{ number of nonzero }\\sigma_i"
+      },
+      {
+       "label": "Example singular",
+       "tex": "A=\\operatorname{diag}(3,2)\\implies\\sigma=3,2"
+      }
+     ],
+     "subtopic": "singular-value-decomposition",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.singular-value-decomposition-norms",
+     "title": "Norms and condition",
+     "info": "$\\sigma_1\\ge\\cdots\\ge\\sigma_r>0$ are the nonzero singular values of $A$.",
+     "formulas": [
+      {
+       "label": "Spectral norm",
+       "tex": "\\lVert A\\rVert_2=\\sigma_1"
+      },
+      {
+       "label": "Frobenius norm",
+       "tex": "\\lVert A\\rVert_F^2=\\sum\\sigma_i^2"
+      },
+      {
+       "label": "Frobenius entries",
+       "tex": "\\lVert A\\rVert_F^2=\\sum_{i,j}a_{ij}^2"
+      },
+      {
+       "label": "Condition number",
+       "tex": "\\kappa(A)=\\dfrac{\\sigma_1}{\\sigma_r}"
+      },
+      {
+       "label": "Rank one expansion",
+       "tex": "A=\\sum_{i=1}^{r}\\sigma_i\\mathbf{u}_i\\mathbf{v}_i^{\\mathsf T}"
+      }
+     ],
+     "subtopic": "singular-value-decomposition",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.singular-value-decomposition-pseudoinverse",
+     "title": "Pseudoinverse and approximation",
+     "info": "$A$ $m\\times n$.",
+     "formulas": [
+      {
+       "label": "Pseudoinverse",
+       "tex": "A^{+}=V\\Sigma^{+}U^{\\mathsf T}"
+      },
+      {
+       "label": "Sigma pseudoinverse",
+       "tex": "\\Sigma^{+}=\\operatorname{diag}(1/\\sigma_1,\\dots,1/\\sigma_r)"
+      },
+      {
+       "label": "Eckart-Young",
+       "tex": "\\min_{\\operatorname{rank}B\\le k}\\lVert A-B\\rVert_F^2=\\sum_{i>k}\\sigma_i^2"
+      },
+      {
+       "label": "Best rank k",
+       "tex": "A_k=\\sum_{i=1}^{k}\\sigma_i\\mathbf{u}_i\\mathbf{v}_i^{\\mathsf T}"
+      },
+      {
+       "label": "Least squares pseudoinverse",
+       "tex": "\\hat{\\mathbf{x}}=A^{+}\\mathbf{b}"
+      }
+     ],
+     "subtopic": "singular-value-decomposition",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inner-product-spaces",
+   "title": "Inner product spaces",
+   "cards": [
+    {
+     "id": "linear-algebra.inner-product-spaces-core",
+     "title": "Inner product axioms",
+     "info": "$\\langle\\cdot,\\cdot\\rangle:V\\times V\\to\\mathbb{R}$.",
+     "formulas": [
+      {
+       "label": "Symmetry",
+       "tex": "\\langle u,v\\rangle=\\langle v,u\\rangle"
+      },
+      {
+       "label": "Linearity first",
+       "tex": "\\langle au+bw,v\\rangle=a\\langle u,v\\rangle+b\\langle w,v\\rangle"
+      },
+      {
+       "label": "Positive definite",
+       "tex": "\\langle v,v\\rangle\\ge 0"
+      },
+      {
+       "label": "Definite zero",
+       "tex": "\\langle v,v\\rangle=0\\iff v=\\mathbf{0}"
+      },
+      {
+       "label": "Norm from inner",
+       "tex": "\\lVert v\\rVert=\\sqrt{\\langle v,v\\rangle}"
+      }
+     ],
+     "subtopic": "inner-product-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.inner-product-spaces-inequalities",
+     "title": "Cauchy-Schwarz and triangle",
+     "info": "$u,v$ lie in a real inner product space with induced norm $\\lVert\\cdot\\rVert$.",
+     "formulas": [
+      {
+       "label": "Cauchy-Schwarz",
+       "tex": "|\\langle u,v\\rangle|\\le\\lVert u\\rVert\\lVert v\\rVert"
+      },
+      {
+       "label": "Triangle inequality",
+       "tex": "\\lVert u+v\\rVert\\le\\lVert u\\rVert+\\lVert v\\rVert"
+      },
+      {
+       "label": "Parallelogram law",
+       "tex": "\\lVert u+v\\rVert^2+\\lVert u-v\\rVert^2=2\\lVert u\\rVert^2+2\\lVert v\\rVert^2"
+      },
+      {
+       "label": "Polarization identity",
+       "tex": "\\langle u,v\\rangle=\\dfrac14\\left(\\lVert u+v\\rVert^{2}-\\lVert u-v\\rVert^{2}\\right)"
+      },
+      {
+       "label": "Homogeneity",
+       "tex": "\\lVert cv\\rVert=|c|\\lVert v\\rVert"
+      }
+     ],
+     "subtopic": "inner-product-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.inner-product-spaces-examples",
+     "title": "Standard inner products",
+     "info": "Real inner products on function spaces and matrices; $w(x)>0$ is a weight function.",
+     "formulas": [
+      {
+       "label": "Function inner",
+       "tex": "\\langle f,g\\rangle=\\int_a^b f(x)g(x)\\,dx"
+      },
+      {
+       "label": "Matrix inner",
+       "tex": "\\langle A,B\\rangle=\\operatorname{tr}(A^{\\mathsf T}B)"
+      },
+      {
+       "label": "Dot inner",
+       "tex": "\\langle\\mathbf{u},\\mathbf{v}\\rangle=\\mathbf{u}\\cdot\\mathbf{v}"
+      },
+      {
+       "label": "Weighted inner",
+       "tex": "\\langle f,g\\rangle=\\int_a^b w(x)f(x)g(x)\\,dx"
+      },
+      {
+       "label": "Angle formula",
+       "tex": "\\cos\\theta=\\dfrac{\\langle u,v\\rangle}{\\lVert u\\rVert\\lVert v\\rVert}"
+      }
+     ],
+     "subtopic": "inner-product-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.inner-product-spaces-projection",
+     "title": "Projection in inner product",
+     "info": "$W$ finite dimensional subspace.",
+     "formulas": [
+      {
+       "label": "Orthogonal projection",
+       "tex": "\\operatorname{proj}_W v=\\sum_{i=1}^{k}\\langle v,\\mathbf{q}_i\\rangle\\mathbf{q}_i"
+      },
+      {
+       "label": "Orthonormal basis projection",
+       "tex": "v=\\sum\\langle v,\\mathbf{q}_i\\rangle\\mathbf{q}_i+\\mathbf{r}"
+      },
+      {
+       "label": "Best approximation",
+       "tex": "\\lVert v-\\operatorname{proj}_W v\\rVert=\\min_{w\\in W}\\lVert v-w\\rVert"
+      },
+      {
+       "label": "Orthogonal residual",
+       "tex": "\\langle v-\\operatorname{proj}_W v,w\\rangle=0"
+      },
+      {
+       "label": "Bessel inequality",
+       "tex": "\\sum_{i=1}^{k}\\langle v,\\mathbf q_i\\rangle^{2}\\le\\lVert v\\rVert^{2}"
+      }
+     ],
+     "subtopic": "inner-product-spaces",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "lu-and-qr-decomposition",
+   "title": "LU and QR decomposition",
+   "cards": [
+    {
+     "id": "linear-algebra.lu-and-qr-decomposition-core",
+     "title": "LU decomposition",
+     "info": "$A$ $n\\times n$, no row exchanges needed.",
+     "formulas": [
+      {
+       "label": "LU form",
+       "tex": "A=LU"
+      },
+      {
+       "label": "L unit lower",
+       "tex": "L_{ii}=1,\\ L_{ij}=0\\ (i<j)"
+      },
+      {
+       "label": "U upper",
+       "tex": "U_{ij}=0\\ (i>j)"
+      },
+      {
+       "label": "Pivoting form",
+       "tex": "PA=LU"
+      },
+      {
+       "label": "Permutation matrix",
+       "tex": "P^{\\mathsf T}P=I"
+      }
+     ],
+     "subtopic": "lu-and-qr-decomposition",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.lu-and-qr-decomposition-determinant",
+     "title": "Determinant and solving",
+     "info": "$PA=LU$.",
+     "formulas": [
+      {
+       "label": "LU determinant",
+       "tex": "\\det A=\\pm\\prod_{i=1}^{n}u_{ii}"
+      },
+      {
+       "label": "Sign from swaps",
+       "tex": "\\text{sign}=(-1)^{\\text{number of swaps}}"
+      },
+      {
+       "label": "Forward substitution",
+       "tex": "L\\mathbf{y}=\\mathbf{b}"
+      },
+      {
+       "label": "Back substitution",
+       "tex": "U\\mathbf{x}=\\mathbf{y}"
+      },
+      {
+       "label": "Solve LU",
+       "tex": "A\\mathbf{x}=\\mathbf{b}\\iff L\\mathbf{y}=\\mathbf{b},\\ U\\mathbf{x}=\\mathbf{y}"
+      }
+     ],
+     "subtopic": "lu-and-qr-decomposition",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.lu-and-qr-decomposition-cholesky",
+     "title": "Cholesky",
+     "info": "$A$ symmetric positive definite.",
+     "formulas": [
+      {
+       "label": "Cholesky form",
+       "tex": "A=LL^{\\mathsf T}"
+      },
+      {
+       "label": "Cholesky diagonal",
+       "tex": "L_{ii}>0"
+      },
+      {
+       "label": "Positive definite",
+       "tex": "\\mathbf{x}^{\\mathsf T}A\\mathbf{x}>0\\ \\forall\\mathbf{x}\\ne\\mathbf{0}"
+      },
+      {
+       "label": "Symmetric condition",
+       "tex": "A^{\\mathsf T}=A"
+      },
+      {
+       "label": "Cholesky solve",
+       "tex": "LL^{\\mathsf T}\\mathbf{x}=\\mathbf{b}"
+      }
+     ],
+     "subtopic": "lu-and-qr-decomposition",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.lu-and-qr-decomposition-qr",
+     "title": "QR decomposition",
+     "info": "$A$ $m\\times n$, columns independent.",
+     "formulas": [
+      {
+       "label": "QR form",
+       "tex": "A=QR,\\quad Q^{\\mathsf T}Q=I"
+      },
+      {
+       "label": "R from Q",
+       "tex": "R=Q^{\\mathsf T}A"
+      },
+      {
+       "label": "R upper",
+       "tex": "R_{ij}=0\\ (i>j)"
+      },
+      {
+       "label": "QR entries",
+       "tex": "r_{ij}=\\mathbf{q}_i\\cdot\\mathbf{a}_j"
+      },
+      {
+       "label": "QR solve",
+       "tex": "R\\mathbf{x}=Q^{\\mathsf T}\\mathbf{b}"
+      }
+     ],
+     "subtopic": "lu-and-qr-decomposition",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "change-of-basis",
+   "title": "Change of basis",
+   "cards": [
+    {
+     "id": "linear-algebra.change-of-basis-core",
+     "title": "Coordinate change",
+     "info": "$B$ basis, $P$ columns are $B$ in standard coordinates.",
+     "formulas": [
+      {
+       "label": "Coordinate relation",
+       "tex": "\\mathbf{x}=P[\\mathbf{x}]_B"
+      },
+      {
+       "label": "Inverse coordinates",
+       "tex": "[\\mathbf{x}]_B=P^{-1}\\mathbf{x}"
+      },
+      {
+       "label": "P columns",
+       "tex": "P=[\\mathbf{b}_1\\ \\cdots\\ \\mathbf{b}_n]"
+      },
+      {
+       "label": "Example coordinates",
+       "tex": "B=\\{(1,1),(1,-1)\\}:\\ [(3,1)]_B=(2,1)"
+      },
+      {
+       "label": "Basis vectors in their own coordinates",
+       "tex": "[\\mathbf b_j]_B=\\mathbf e_j"
+      }
+     ],
+     "subtopic": "change-of-basis",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.change-of-basis-transition",
+     "title": "Transition matrix",
+     "info": "$B,B'$ bases.",
+     "formulas": [
+      {
+       "label": "Transition matrix",
+       "tex": "[\\mathbf{x}]_{B'}=P_{B'\\leftarrow B}[\\mathbf{x}]_B"
+      },
+      {
+       "label": "Transition columns",
+       "tex": "P_{B'\\leftarrow B}=[[\\mathbf{b}_1]_{B'}\\ \\cdots\\ [\\mathbf{b}_n]_{B'}]"
+      },
+      {
+       "label": "Transition inverse",
+       "tex": "P_{B\\leftarrow B'}=P_{B'\\leftarrow B}^{-1}"
+      },
+      {
+       "label": "Change of coordinates",
+       "tex": "[\\mathbf{x}]_B=P_{B\\leftarrow B'}[\\mathbf{x}]_{B'}"
+      },
+      {
+       "label": "Identity transition",
+       "tex": "P_{B\\leftarrow B}=I"
+      }
+     ],
+     "subtopic": "change-of-basis",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.change-of-basis-similarity",
+     "title": "Similarity",
+     "info": "$T:V\\to V$, $A=[T]_{\\text{std}}$, $B$ basis.",
+     "formulas": [
+      {
+       "label": "Matrix in basis",
+       "tex": "[T]_B=P^{-1}AP"
+      },
+      {
+       "label": "Similar matrices",
+       "tex": "B=P^{-1}AP"
+      },
+      {
+       "label": "Similar determinant",
+       "tex": "\\det B=\\det A"
+      },
+      {
+       "label": "Similar trace",
+       "tex": "\\operatorname{tr}B=\\operatorname{tr}A"
+      },
+      {
+       "label": "Similar eigenvalues",
+       "tex": "B\\text{ and }A\\text{ share eigenvalues}"
+      }
+     ],
+     "subtopic": "change-of-basis",
+     "formula_count": 5
+    },
+    {
+     "id": "linear-algebra.change-of-basis-orthonormal",
+     "title": "Orthonormal change of basis",
+     "info": "$P$ orthogonal.",
+     "formulas": [
+      {
+       "label": "Orthonormal inverse",
+       "tex": "P^{-1}=P^{\\mathsf T}"
+      },
+      {
+       "label": "Orthogonal P",
+       "tex": "P^{\\mathsf T}P=I_n"
+      },
+      {
+       "label": "Orthonormal coordinates",
+       "tex": "[\\mathbf{x}]_B=P^{\\mathsf T}\\mathbf{x}"
+      },
+      {
+       "label": "Similar rank",
+       "tex": "\\operatorname{rank}B=\\operatorname{rank}A"
+      },
+      {
+       "label": "Determinant of an orthogonal matrix",
+       "tex": "P^{\\mathsf T}P=I\\implies\\det P=\\pm1"
+      }
+     ],
+     "subtopic": "change-of-basis",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

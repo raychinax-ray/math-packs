@@ -1,0 +1,3105 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "algebra",
+  "title": "Algebra"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 22,
+  "cards": 115,
+  "formulas": 448
+ },
+ "subtopics": [
+  {
+   "id": "exp-rad",
+   "title": "Exponents and radicals",
+   "cards": [
+    {
+     "id": "algebra.er-laws",
+     "title": "Laws of exponents",
+     "info": "$a,b\\ne0$; $m,n$ are real numbers.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "a^{m}a^{n}=a^{m+n}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{a^{m}}{a^{n}}=a^{m-n}"
+      },
+      {
+       "label": "Power of a power",
+       "tex": "(a^{m})^{n}=a^{mn}"
+      },
+      {
+       "label": "Power of a product",
+       "tex": "(ab)^{n}=a^{n}b^{n}"
+      },
+      {
+       "label": "Power of a quotient",
+       "tex": "\\left(\\frac ab\\right)^{n}=\\frac{a^{n}}{b^{n}}"
+      },
+      {
+       "label": "Zero and negative",
+       "tex": "a^{0}=1,\\quad a^{-n}=\\frac1{a^{n}}"
+      },
+      {
+       "label": "Reciprocal fraction",
+       "tex": "\\left(\\frac ab\\right)^{-n}=\\left(\\frac ba\\right)^{n}"
+      }
+     ],
+     "subtopic": "exp-rad",
+     "formula_count": 7
+    },
+    {
+     "id": "algebra.er-rad",
+     "title": "Radicals",
+     "info": "$n$ is a positive integer; $a,b\\ge0$ when $n$ is even.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\sqrt[n]{a}=a^{1/n}"
+      },
+      {
+       "label": "General power",
+       "tex": "a^{m/n}=\\sqrt[n]{a^{m}}=\\left(\\sqrt[n]{a}\\right)^{m}"
+      },
+      {
+       "label": "Product",
+       "tex": "\\sqrt[n]{ab}=\\sqrt[n]{a}\\sqrt[n]{b}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\sqrt[n]{\\frac ab}=\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}}"
+      },
+      {
+       "label": "Root of a root",
+       "tex": "\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[mn]{a}"
+      },
+      {
+       "label": "Even root of a square",
+       "tex": "\\sqrt{a^{2}}=|a|"
+      }
+     ],
+     "subtopic": "exp-rad",
+     "formula_count": 6
+    },
+    {
+     "id": "algebra.er-simplify",
+     "title": "Simplifying and combining radicals",
+     "info": "Take out perfect squares and add like radicals.",
+     "formulas": [
+      {
+       "label": "Take out a factor",
+       "tex": "\\sqrt{a^{2}b}=a\\sqrt b\\;(a\\ge0)"
+      },
+      {
+       "label": "Like radicals",
+       "tex": "p\\sqrt a+q\\sqrt a=(p+q)\\sqrt a"
+      },
+      {
+       "label": "Product of different roots",
+       "tex": "\\sqrt[m]{a}\\cdot\\sqrt[n]{a}=a^{\\frac1m+\\frac1n}"
+      },
+      {
+       "label": "Conjugate product",
+       "tex": "(\\sqrt a+\\sqrt b)(\\sqrt a-\\sqrt b)=a-b"
+      }
+     ],
+     "example": {
+      "q": "√72 + √50",
+      "a": "6√2 + 5√2 = 11√2."
+     },
+     "subtopic": "exp-rad",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.er-rationalize",
+     "title": "Rationalizing denominators",
+     "info": "Remove radicals from the denominator.",
+     "formulas": [
+      {
+       "label": "Single root",
+       "tex": "\\frac{1}{\\sqrt a}=\\frac{\\sqrt a}{a}"
+      },
+      {
+       "label": "Binomial",
+       "tex": "\\frac{1}{a+\\sqrt b}=\\frac{a-\\sqrt b}{a^{2}-b}"
+      },
+      {
+       "label": "Two roots",
+       "tex": "\\frac{1}{\\sqrt a+\\sqrt b}=\\frac{\\sqrt a-\\sqrt b}{a-b}"
+      },
+      {
+       "label": "Cube root",
+       "tex": "\\frac{1}{\\sqrt[3]{a}}=\\frac{\\sqrt[3]{a^{2}}}{a}"
+      }
+     ],
+     "subtopic": "exp-rad",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.er-denest",
+     "title": "Denesting and exponential equations",
+     "info": "Special results.",
+     "formulas": [
+      {
+       "label": "Denest",
+       "tex": "\\sqrt{a\\pm\\sqrt b}=\\sqrt{\\tfrac{a+\\sqrt{a^{2}-b}}{2}}\\pm\\sqrt{\\tfrac{a-\\sqrt{a^{2}-b}}{2}}"
+      },
+      {
+       "label": "Equal bases",
+       "tex": "a^{x}=a^{y}\\iff x=y\\quad(a>0,\\,a\\ne1)"
+      },
+      {
+       "label": "Equal exponents",
+       "tex": "x^{n}=y^{n}\\Rightarrow x=\\pm y\\;(n\\text{ even}),\\;x=y\\;(n\\text{ odd})"
+      }
+     ],
+     "example": {
+      "q": "√(3 + 2√2)",
+      "a": "1 + √2."
+     },
+     "subtopic": "exp-rad",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "title": "Logarithms",
+   "cards": [
+    {
+     "id": "algebra.lg-def",
+     "title": "Definition and special values",
+     "info": "$a>0,\\ a\\ne1$, and $x>0$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\log_a x=y\\iff a^{y}=x"
+      },
+      {
+       "label": "Zero and one",
+       "tex": "\\log_a1=0,\\quad\\log_aa=1"
+      },
+      {
+       "label": "Inverse pair",
+       "tex": "a^{\\log_ax}=x,\\quad\\log_a(a^{x})=x"
+      },
+      {
+       "label": "Common and natural",
+       "tex": "\\log x=\\log_{10}x,\\quad\\ln x=\\log_ex"
+      }
+     ],
+     "subtopic": "logs",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.lg-laws",
+     "title": "Laws of logarithms",
+     "info": "$M,N>0$.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "\\log_a(MN)=\\log_aM+\\log_aN"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\log_a\\frac MN=\\log_aM-\\log_aN"
+      },
+      {
+       "label": "Power",
+       "tex": "\\log_a(M^{k})=k\\log_aM"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\log_a\\frac1M=-\\log_aM"
+      },
+      {
+       "label": "Root",
+       "tex": "\\log_a\\sqrt[n]{M}=\\tfrac1n\\log_aM"
+      }
+     ],
+     "example": {
+      "q": "log 2 + log 5",
+      "a": "log 10 = 1."
+     },
+     "subtopic": "logs",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.lg-base",
+     "title": "Change of base",
+     "info": "Any positive base $\\ne1$.",
+     "formulas": [
+      {
+       "label": "Change of base",
+       "tex": "\\log_ax=\\frac{\\log_bx}{\\log_ba}=\\frac{\\ln x}{\\ln a}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\log_ab=\\frac{1}{\\log_ba}"
+      },
+      {
+       "label": "Chain",
+       "tex": "\\log_ab\\cdot\\log_bc=\\log_ac"
+      },
+      {
+       "label": "Power of the base",
+       "tex": "\\log_{a^{k}}x^{m}=\\frac mk\\log_ax"
+      },
+      {
+       "label": "Swap",
+       "tex": "a^{\\log_bc}=c^{\\log_ba}"
+      }
+     ],
+     "example": {
+      "q": "log₂ 20",
+      "a": "ln 20 / ln 2 ≈ 4.32."
+     },
+     "subtopic": "logs",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.lg-solve",
+     "title": "Solving log and exponential equations",
+     "info": "Check the domain afterwards.",
+     "formulas": [
+      {
+       "label": "Exponential",
+       "tex": "a^{x}=b\\Rightarrow x=\\frac{\\ln b}{\\ln a}"
+      },
+      {
+       "label": "Log equation",
+       "tex": "\\log_ax=c\\Rightarrow x=a^{c}"
+      },
+      {
+       "label": "Equal logs",
+       "tex": "\\log_aM=\\log_aN\\Rightarrow M=N"
+      },
+      {
+       "label": "Sum of logs",
+       "tex": "\\log_aM+\\log_aN=c\\Rightarrow MN=a^{c}"
+      }
+     ],
+     "example": {
+      "q": "2ˣ = 50",
+      "a": "x = ln 50 / ln 2 ≈ 5.64."
+     },
+     "subtopic": "logs",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.lg-inequal",
+     "title": "Log inequalities and scales",
+     "info": "Direction depends on the base.",
+     "formulas": [
+      {
+       "label": "Base > 1",
+       "tex": "\\log_ax>\\log_ay\\iff x>y>0"
+      },
+      {
+       "label": "Base between 0 and 1",
+       "tex": "\\log_ax>\\log_ay\\iff 0<x<y"
+      },
+      {
+       "label": "pH",
+       "tex": "\\text{pH}=-\\log_{10}[\\text{H}^{+}]"
+      },
+      {
+       "label": "Decibels",
+       "tex": "L=10\\log_{10}\\frac{I}{I_0}"
+      },
+      {
+       "label": "Richter",
+       "tex": "M=\\log_{10}\\frac{A}{A_0}"
+      }
+     ],
+     "subtopic": "logs",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "poly",
+   "title": "Polynomials",
+   "cards": [
+    {
+     "id": "algebra.po-basic",
+     "title": "Polynomials",
+     "info": "$P(x)=a_nx^{n}+\\cdots+a_1x+a_0$, $a_n\\ne0$.",
+     "formulas": [
+      {
+       "label": "Degree",
+       "tex": "\\deg P=n"
+      },
+      {
+       "label": "Degree of sum",
+       "tex": "\\deg(P+Q)\\le\\max(\\deg P,\\deg Q)"
+      },
+      {
+       "label": "Degree of product",
+       "tex": "\\deg(PQ)=\\deg P+\\deg Q"
+      },
+      {
+       "label": "Number of roots",
+       "tex": "P\\text{ has exactly }n\\text{ roots in }\\mathbb C\\text{ (with multiplicity)}"
+      }
+     ],
+     "subtopic": "poly",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.po-div",
+     "title": "Division of polynomials",
+     "info": "Divisor $D(x)$, quotient $Q(x)$, remainder $R(x)$ with $\\deg R<\\deg D$.",
+     "formulas": [
+      {
+       "label": "Division algorithm",
+       "tex": "P(x)=D(x)\\,Q(x)+R(x)"
+      },
+      {
+       "label": "Remainder theorem",
+       "tex": "P(x)\\div(x-a)\\text{ leaves remainder }P(a)"
+      },
+      {
+       "label": "Factor theorem",
+       "tex": "(x-a)\\mid P(x)\\iff P(a)=0"
+      }
+     ],
+     "example": {
+      "q": "Remainder of x³ − 2x + 5 divided by x − 2",
+      "a": "P(2) = 8 − 4 + 5 = 9."
+     },
+     "subtopic": "poly",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.po-synth",
+     "title": "Synthetic division",
+     "info": "Divide by $x-a$ using the coefficients only.",
+     "formulas": [
+      {
+       "label": "Step",
+       "tex": "b_{n-1}=a_n,\\quad b_{k-1}=a_k+a\\,b_k"
+      },
+      {
+       "label": "Remainder",
+       "tex": "r=a_0+a\\,b_0"
+      }
+     ],
+     "subtopic": "poly",
+     "formula_count": 2
+    },
+    {
+     "id": "algebra.po-roots",
+     "title": "Rational roots",
+     "info": "Integer coefficients, $a_n\\ne0$, $a_0\\ne0$.",
+     "formulas": [
+      {
+       "label": "Rational root theorem",
+       "tex": "\\frac pq\\text{ root (lowest terms)}\\Rightarrow p\\mid a_0,\\;q\\mid a_n"
+      },
+      {
+       "label": "Complex roots",
+       "tex": "\\text{non-real roots come in conjugate pairs (real coefficients)}"
+      },
+      {
+       "label": "Descartes' rule",
+       "tex": "\\#\\text{positive roots}\\le\\#\\text{sign changes in }P(x)"
+      }
+     ],
+     "subtopic": "poly",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.po-vieta",
+     "title": "Vieta's formulas",
+     "info": "Roots $r_1,\\ldots,r_n$ of $a_nx^n+\\cdots+a_0$.",
+     "formulas": [
+      {
+       "label": "Sum of roots",
+       "tex": "r_1+\\cdots+r_n=-\\frac{a_{n-1}}{a_n}"
+      },
+      {
+       "label": "Product of roots",
+       "tex": "r_1r_2\\cdots r_n=(-1)^{n}\\frac{a_0}{a_n}"
+      },
+      {
+       "label": "Cubic $ax^3+bx^2+cx+d$",
+       "tex": "\\sum r=-\\tfrac ba,\\;\\sum r_ir_j=\\tfrac ca,\\;r_1r_2r_3=-\\tfrac da"
+      },
+      {
+       "label": "Quadratic",
+       "tex": "r_1+r_2=-\\tfrac ba,\\;r_1r_2=\\tfrac ca"
+      }
+     ],
+     "subtopic": "poly",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.po-ops",
+     "title": "Adding and multiplying",
+     "info": "Like terms and distribution.",
+     "formulas": [
+      {
+       "label": "Add",
+       "tex": "\\sum a_kx^{k}+\\sum b_kx^{k}=\\sum(a_k+b_k)x^{k}"
+      },
+      {
+       "label": "Multiply",
+       "tex": "(\\sum a_ix^{i})(\\sum b_jx^{j})=\\sum_k\\Big(\\sum_{i+j=k}a_ib_j\\Big)x^{k}"
+      },
+      {
+       "label": "Evaluate (Horner)",
+       "tex": "P(x)=(\\cdots((a_nx+a_{n-1})x+a_{n-2})x+\\cdots)x+a_0"
+      }
+     ],
+     "subtopic": "poly",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "factoring",
+   "title": "Factoring",
+   "cards": [
+    {
+     "id": "algebra.fa-basic",
+     "title": "Common factors and grouping",
+     "info": "Always take out the greatest common factor first.",
+     "formulas": [
+      {
+       "label": "GCF",
+       "tex": "ab+ac=a(b+c)"
+      },
+      {
+       "label": "Grouping",
+       "tex": "ax+ay+bx+by=(a+b)(x+y)"
+      },
+      {
+       "label": "Negative factor",
+       "tex": "-ab-ac=-a(b+c)"
+      }
+     ],
+     "subtopic": "factoring",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.fa-trinomial",
+     "title": "Trinomials",
+     "info": "Find numbers with the right sum and product.",
+     "formulas": [
+      {
+       "label": "Monic",
+       "tex": "x^{2}+(p+q)x+pq=(x+p)(x+q)"
+      },
+      {
+       "label": "General $ax^2+bx+c$",
+       "tex": "\\text{find }m,n:\\;m+n=b,\\;mn=ac,\\text{ then group}"
+      },
+      {
+       "label": "By roots",
+       "tex": "ax^{2}+bx+c=a(x-r_1)(x-r_2)"
+      }
+     ],
+     "example": {
+      "q": "x² + 7x + 12",
+      "a": "(x + 3)(x + 4)."
+     },
+     "subtopic": "factoring",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.fa-squares",
+     "title": "Squares and cubes",
+     "info": "Recognize the pattern.",
+     "formulas": [
+      {
+       "label": "Difference of squares",
+       "tex": "a^{2}-b^{2}=(a-b)(a+b)"
+      },
+      {
+       "label": "Perfect square",
+       "tex": "a^{2}\\pm2ab+b^{2}=(a\\pm b)^{2}"
+      },
+      {
+       "label": "Sum of cubes",
+       "tex": "a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2})"
+      },
+      {
+       "label": "Difference of cubes",
+       "tex": "a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})"
+      }
+     ],
+     "subtopic": "factoring",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.fa-high",
+     "title": "Higher powers",
+     "info": "Extend the patterns.",
+     "formulas": [
+      {
+       "label": "$a^n-b^n$",
+       "tex": "a^{n}-b^{n}=(a-b)\\left(a^{n-1}+a^{n-2}b+\\cdots+b^{n-1}\\right)"
+      },
+      {
+       "label": "Odd $n$",
+       "tex": "a^{n}+b^{n}=(a+b)\\left(a^{n-1}-a^{n-2}b+\\cdots+b^{n-1}\\right)"
+      },
+      {
+       "label": "Fourth powers",
+       "tex": "a^{4}-b^{4}=(a-b)(a+b)(a^{2}+b^{2})"
+      },
+      {
+       "label": "Sophie Germain",
+       "tex": "a^{4}+4b^{4}=(a^{2}+2b^{2}+2ab)(a^{2}+2b^{2}-2ab)"
+      }
+     ],
+     "subtopic": "factoring",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.fa-special",
+     "title": "Special identities",
+     "info": "Useful factorizations.",
+     "formulas": [
+      {
+       "label": "Three cubes",
+       "tex": "a^{3}+b^{3}+c^{3}-3abc=(a+b+c)(a^{2}+b^{2}+c^{2}-ab-bc-ca)"
+      },
+      {
+       "label": "Simon's trick",
+       "tex": "xy+ax+by+ab=(x+b)(y+a)"
+      },
+      {
+       "label": "Quadratic form",
+       "tex": "x^{4}+bx^{2}+c=(x^{2}+p)(x^{2}+q)\\;(p+q=b,\\,pq=c)"
+      }
+     ],
+     "subtopic": "factoring",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.fa-method",
+     "title": "Order of attack",
+     "info": "A reliable method.",
+     "formulas": [
+      {
+       "label": "1",
+       "tex": "\\text{take out the greatest common factor}"
+      },
+      {
+       "label": "2",
+       "tex": "\\text{count terms: 2, 3 or 4}"
+      },
+      {
+       "label": "3",
+       "tex": "\\text{two terms: squares or cubes}"
+      },
+      {
+       "label": "4",
+       "tex": "\\text{three terms: trinomial or perfect square}"
+      },
+      {
+       "label": "5",
+       "tex": "\\text{four terms: grouping}"
+      },
+      {
+       "label": "6",
+       "tex": "\\text{factor each factor fully}"
+      }
+     ],
+     "subtopic": "factoring",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "seq-series",
+   "title": "Sequences and series",
+   "cards": [
+    {
+     "id": "algebra.sq-notation",
+     "title": "Notation",
+     "info": "A sequence $a_1,a_2,\\ldots$ and its partial sums.",
+     "formulas": [
+      {
+       "label": "General term",
+       "tex": "a_n"
+      },
+      {
+       "label": "Partial sum",
+       "tex": "S_n=\\sum_{k=1}^{n}a_k"
+      },
+      {
+       "label": "Term from sums",
+       "tex": "a_n=S_n-S_{n-1}\\;(n\\ge2),\\quad a_1=S_1"
+      },
+      {
+       "label": "Recursive form",
+       "tex": "a_{n+1}=f(a_n)"
+      }
+     ],
+     "subtopic": "seq-series",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.sq-ap-gp",
+     "title": "Arithmetic and geometric",
+     "info": "Details are in the AP and GP sections.",
+     "formulas": [
+      {
+       "label": "AP term",
+       "tex": "a_n=a_1+(n-1)d"
+      },
+      {
+       "label": "AP sum",
+       "tex": "S_n=\\frac n2\\,(a_1+a_n)"
+      },
+      {
+       "label": "GP term",
+       "tex": "a_n=a_1r^{n-1}"
+      },
+      {
+       "label": "GP sum",
+       "tex": "S_n=a_1\\frac{1-r^{n}}{1-r}\\;(r\\ne1)"
+      },
+      {
+       "label": "Infinite GP",
+       "tex": "S_\\infty=\\frac{a_1}{1-r}\\;(|r|<1)"
+      }
+     ],
+     "subtopic": "seq-series",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.sq-power",
+     "title": "Sums of powers",
+     "info": "Closed forms.",
+     "formulas": [
+      {
+       "label": "$\\sum k$",
+       "tex": "\\frac{n(n+1)}{2}"
+      },
+      {
+       "label": "$\\sum k^2$",
+       "tex": "\\frac{n(n+1)(2n+1)}{6}"
+      },
+      {
+       "label": "$\\sum k^3$",
+       "tex": "\\left[\\frac{n(n+1)}{2}\\right]^{2}"
+      },
+      {
+       "label": "$\\sum k^4$",
+       "tex": "\\frac{n(n+1)(2n+1)(3n^{2}+3n-1)}{30}"
+      },
+      {
+       "label": "Constant",
+       "tex": "\\sum_{k=1}^{n}c=nc"
+      }
+     ],
+     "subtopic": "seq-series",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.sq-sigma",
+     "title": "Rules for sums",
+     "info": "Sigma notation.",
+     "formulas": [
+      {
+       "label": "Constant multiple",
+       "tex": "\\sum ca_k=c\\sum a_k"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\sum(a_k+b_k)=\\sum a_k+\\sum b_k"
+      },
+      {
+       "label": "Shift",
+       "tex": "\\sum_{k=m}^{n}a_k=\\sum_{k=1}^{n}a_k-\\sum_{k=1}^{m-1}a_k"
+      },
+      {
+       "label": "Product notation",
+       "tex": "\\prod_{k=1}^{n}a_k=a_1a_2\\cdots a_n"
+      }
+     ],
+     "subtopic": "seq-series",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.sq-tele",
+     "title": "Telescoping and special series",
+     "info": "Terms that cancel in pairs.",
+     "formulas": [
+      {
+       "label": "Unit fractions",
+       "tex": "\\sum_{k=1}^{n}\\frac{1}{k(k+1)}=1-\\frac1{n+1}=\\frac{n}{n+1}"
+      },
+      {
+       "label": "Two steps",
+       "tex": "\\sum_{k=1}^{n}\\frac{1}{k(k+2)}=\\frac12\\left(\\tfrac32-\\tfrac1{n+1}-\\tfrac1{n+2}\\right)"
+      },
+      {
+       "label": "Product",
+       "tex": "\\prod_{k=2}^{n}\\left(1-\\frac1{k^{2}}\\right)=\\frac{n+1}{2n}"
+      },
+      {
+       "label": "Basel",
+       "tex": "\\sum_{k=1}^{\\infty}\\frac1{k^{2}}=\\frac{\\pi^{2}}{6}"
+      }
+     ],
+     "subtopic": "seq-series",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.sq-special",
+     "title": "Famous sequences",
+     "info": "Definitions and closed forms.",
+     "formulas": [
+      {
+       "label": "Fibonacci",
+       "tex": "F_{n+1}=F_n+F_{n-1},\\;F_1=F_2=1"
+      },
+      {
+       "label": "Binet",
+       "tex": "F_n=\\frac{\\varphi^{n}-\\psi^{n}}{\\sqrt5},\\;\\varphi,\\psi=\\frac{1\\pm\\sqrt5}{2}"
+      },
+      {
+       "label": "Triangular",
+       "tex": "T_n=\\frac{n(n+1)}{2}"
+      },
+      {
+       "label": "Harmonic series",
+       "tex": "H_n=\\sum_{k=1}^{n}\\frac1k\\approx\\ln n+0.5772"
+      },
+      {
+       "label": "Arithmetic-geometric",
+       "tex": "\\sum_{k=1}^{n}kr^{k}=\\frac{r-(n+1)r^{n+1}+nr^{n+2}}{(1-r)^{2}}"
+      }
+     ],
+     "subtopic": "seq-series",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inequal",
+   "title": "Inequalities",
+   "cards": [
+    {
+     "id": "algebra.in-rules",
+     "title": "Rules for inequalities",
+     "info": "$a,b,c$ are real numbers.",
+     "formulas": [
+      {
+       "label": "Add",
+       "tex": "a<b\\Rightarrow a+c<b+c"
+      },
+      {
+       "label": "Multiply by positive",
+       "tex": "a<b,\\;c>0\\Rightarrow ac<bc"
+      },
+      {
+       "label": "Multiply by negative",
+       "tex": "a<b,\\;c<0\\Rightarrow ac>bc"
+      },
+      {
+       "label": "Transitive",
+       "tex": "a<b,\\;b<c\\Rightarrow a<c"
+      },
+      {
+       "label": "Reciprocals",
+       "tex": "0<a<b\\Rightarrow\\frac1a>\\frac1b"
+      },
+      {
+       "label": "Add inequalities",
+       "tex": "a<b,\\;c<d\\Rightarrow a+c<b+d"
+      }
+     ],
+     "subtopic": "inequal",
+     "formula_count": 6
+    },
+    {
+     "id": "algebra.in-linear",
+     "title": "Linear and compound inequalities",
+     "info": "Solve like an equation; flip the sign when dividing by a negative.",
+     "formulas": [
+      {
+       "label": "Linear",
+       "tex": "ax+b<c\\Rightarrow x<\\frac{c-b}{a}\\;(a>0)"
+      },
+      {
+       "label": "Compound",
+       "tex": "a<x<b"
+      },
+      {
+       "label": "Or",
+       "tex": "x<a\\ \\text{or}\\ x>b"
+      },
+      {
+       "label": "Interval",
+       "tex": "(a,b)\\text{ open},\\;[a,b]\\text{ closed}"
+      }
+     ],
+     "subtopic": "inequal",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.in-quad",
+     "title": "Quadratic inequalities",
+     "info": "Roots $r_1<r_2$ of $ax^2+bx+c$ with $a>0$.",
+     "formulas": [
+      {
+       "label": "Below zero",
+       "tex": "ax^{2}+bx+c<0\\iff r_1<x<r_2"
+      },
+      {
+       "label": "Above zero",
+       "tex": "ax^{2}+bx+c>0\\iff x<r_1\\ \\text{or}\\ x>r_2"
+      },
+      {
+       "label": "No real roots",
+       "tex": "D<0\\Rightarrow ax^{2}+bx+c>0\\ \\forall x\\quad(a>0)"
+      }
+     ],
+     "example": {
+      "q": "x² − 5x + 6 < 0",
+      "a": "(x − 2)(x − 3) < 0, so 2 < x < 3."
+     },
+     "subtopic": "inequal",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.in-abs",
+     "title": "Absolute value inequalities",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Less than",
+       "tex": "|x|<a\\iff-a<x<a"
+      },
+      {
+       "label": "Greater than",
+       "tex": "|x|>a\\iff x<-a\\ \\text{or}\\ x>a"
+      },
+      {
+       "label": "Shifted",
+       "tex": "|x-c|<a\\iff c-a<x<c+a"
+      },
+      {
+       "label": "Triangle inequality",
+       "tex": "|x+y|\\le|x|+|y|"
+      }
+     ],
+     "subtopic": "inequal",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.in-classic",
+     "title": "Classic inequalities",
+     "info": "Positive reals unless stated.",
+     "formulas": [
+      {
+       "label": "AM–GM (two)",
+       "tex": "\\frac{a+b}{2}\\ge\\sqrt{ab}"
+      },
+      {
+       "label": "AM–GM ($n$)",
+       "tex": "\\frac{a_1+\\cdots+a_n}{n}\\ge\\sqrt[n]{a_1\\cdots a_n}"
+      },
+      {
+       "label": "Cauchy–Schwarz",
+       "tex": "\\left(\\sum a_ib_i\\right)^{2}\\le\\left(\\sum a_i^{2}\\right)\\left(\\sum b_i^{2}\\right)"
+      },
+      {
+       "label": "Square",
+       "tex": "a^{2}+b^{2}\\ge2ab"
+      },
+      {
+       "label": "Reciprocal sum",
+       "tex": "a+\\frac1a\\ge2"
+      },
+      {
+       "label": "Bernoulli",
+       "tex": "(1+x)^{n}\\ge1+nx\\;(x\\ge-1,\\,n\\ge1)"
+      }
+     ],
+     "subtopic": "inequal",
+     "formula_count": 6
+    },
+    {
+     "id": "algebra.in-rational",
+     "title": "Rational inequalities and sign charts",
+     "info": "Never multiply by an expression of unknown sign.",
+     "formulas": [
+      {
+       "label": "Method",
+       "tex": "\\frac{P(x)}{Q(x)}>0:\\ \\text{mark zeros of }P\\text{ and }Q,\\text{ test each interval}"
+      },
+      {
+       "label": "Move everything to one side",
+       "tex": "\\frac{a}{x}>b\\Rightarrow\\frac{a-bx}{x}>0"
+      },
+      {
+       "label": "Excluded points",
+       "tex": "Q(x)=0\\ \\text{is never in the solution}"
+      }
+     ],
+     "subtopic": "inequal",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "binomial",
+   "title": "Binomial theorem",
+   "cards": [
+    {
+     "id": "algebra.bt-main",
+     "title": "The theorem",
+     "info": "$n$ is a nonnegative integer.",
+     "formulas": [
+      {
+       "label": "Expansion",
+       "tex": "(a+b)^{n}=\\sum_{k=0}^{n}\\binom nk a^{\\,n-k}b^{k}"
+      },
+      {
+       "label": "Difference",
+       "tex": "(a-b)^{n}=\\sum_{k=0}^{n}\\binom nk(-1)^{k}a^{n-k}b^{k}"
+      },
+      {
+       "label": "Binomial coefficient",
+       "tex": "\\binom nk=\\frac{n!}{k!\\,(n-k)!}"
+      },
+      {
+       "label": "Number of terms",
+       "tex": "n+1"
+      }
+     ],
+     "subtopic": "binomial",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.bt-term",
+     "title": "General and special terms",
+     "info": "Terms counted from the left.",
+     "formulas": [
+      {
+       "label": "General term",
+       "tex": "T_{k+1}=\\binom nk a^{n-k}b^{k}"
+      },
+      {
+       "label": "Middle term, $n$ even",
+       "tex": "T_{n/2+1}=\\binom{n}{n/2}a^{n/2}b^{n/2}"
+      },
+      {
+       "label": "Middle terms, $n$ odd",
+       "tex": "T_{\\frac{n+1}{2}},\\;T_{\\frac{n+3}{2}}"
+      },
+      {
+       "label": "Term ratio",
+       "tex": "\\frac{T_{k+2}}{T_{k+1}}=\\frac{n-k}{k+1}\\cdot\\frac ba"
+      },
+      {
+       "label": "Coefficient of $x^r$ in $(x+c)^n$",
+       "tex": "\\binom nr c^{\\,n-r}"
+      }
+     ],
+     "subtopic": "binomial",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.bt-sums",
+     "title": "Sums of coefficients",
+     "info": "Put numbers in for $a$ and $b$.",
+     "formulas": [
+      {
+       "label": "All coefficients",
+       "tex": "\\sum_{k=0}^{n}\\binom nk=2^{n}"
+      },
+      {
+       "label": "Alternating",
+       "tex": "\\sum_{k=0}^{n}(-1)^{k}\\binom nk=0"
+      },
+      {
+       "label": "Even and odd",
+       "tex": "\\sum\\binom n{2k}=\\sum\\binom n{2k+1}=2^{n-1}"
+      },
+      {
+       "label": "Weighted",
+       "tex": "\\sum_{k}k\\binom nk=n2^{n-1}"
+      }
+     ],
+     "example": {
+      "q": "Sum of coefficients of (2x − 1)⁵",
+      "a": "Put x = 1: 1⁵ = 1."
+     },
+     "subtopic": "binomial",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.bt-series",
+     "title": "Binomial series",
+     "info": "Any real exponent $\\alpha$.",
+     "formulas": [
+      {
+       "label": "Series",
+       "tex": "(1+x)^{\\alpha}=\\sum_{k=0}^{\\infty}\\binom\\alpha kx^{k},\\;|x|<1"
+      },
+      {
+       "label": "Generalized coefficient",
+       "tex": "\\binom\\alpha k=\\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-k+1)}{k!}"
+      },
+      {
+       "label": "First terms",
+       "tex": "(1+x)^{\\alpha}\\approx1+\\alpha x+\\tfrac{\\alpha(\\alpha-1)}2x^{2}"
+      }
+     ],
+     "example": {
+      "q": "√1.02",
+      "a": "≈ 1 + 0.01 − 0.00005 = 1.00995."
+     },
+     "subtopic": "binomial",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.bt-expand",
+     "title": "Expansions to know",
+     "info": "Small powers.",
+     "formulas": [
+      {
+       "label": "Square",
+       "tex": "(a+b)^{2}=a^{2}+2ab+b^{2}"
+      },
+      {
+       "label": "Cube",
+       "tex": "(a+b)^{3}=a^{3}+3a^{2}b+3ab^{2}+b^{3}"
+      },
+      {
+       "label": "Fourth",
+       "tex": "(a+b)^{4}=a^{4}+4a^{3}b+6a^{2}b^{2}+4ab^{3}+b^{4}"
+      },
+      {
+       "label": "Fifth",
+       "tex": "(a+b)^{5}=a^{5}+5a^{4}b+10a^{3}b^{2}+10a^{2}b^{3}+5ab^{4}+b^{5}"
+      }
+     ],
+     "subtopic": "binomial",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "complex",
+   "title": "Complex numbers",
+   "cards": [
+    {
+     "id": "algebra.cx-basic",
+     "title": "Basics",
+     "info": "$z=a+bi$ with $i^{2}=-1$.",
+     "formulas": [
+      {
+       "label": "Real and imaginary parts",
+       "tex": "\\operatorname{Re}z=a,\\;\\operatorname{Im}z=b"
+      },
+      {
+       "label": "Powers of $i$",
+       "tex": "i^{2}=-1,\\;i^{3}=-i,\\;i^{4}=1,\\;i^{n}=i^{\\,n\\bmod4}"
+      },
+      {
+       "label": "Conjugate",
+       "tex": "\\bar z=a-bi"
+      },
+      {
+       "label": "Modulus",
+       "tex": "|z|=\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Product with conjugate",
+       "tex": "z\\bar z=|z|^{2}"
+      }
+     ],
+     "subtopic": "complex",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.cx-ops",
+     "title": "Arithmetic",
+     "info": "$z_1=a+bi$, $z_2=c+di$.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "z_1+z_2=(a+c)+(b+d)i"
+      },
+      {
+       "label": "Product",
+       "tex": "z_1z_2=(ac-bd)+(ad+bc)i"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{z_1}{z_2}=\\frac{z_1\\bar z_2}{|z_2|^{2}}=\\frac{(ac+bd)+(bc-ad)i}{c^{2}+d^{2}}"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\frac1z=\\frac{\\bar z}{|z|^{2}}"
+      }
+     ],
+     "example": {
+      "q": "(2 + 3i)(1 − 4i)",
+      "a": "2 − 8i + 3i + 12 = 14 − 5i."
+     },
+     "subtopic": "complex",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.cx-polar",
+     "title": "Polar form",
+     "info": "$r=|z|$ and $\\theta=\\arg z$.",
+     "formulas": [
+      {
+       "label": "Polar",
+       "tex": "z=r(\\cos\\theta+i\\sin\\theta)"
+      },
+      {
+       "label": "Euler",
+       "tex": "e^{i\\theta}=\\cos\\theta+i\\sin\\theta,\\quad z=re^{i\\theta}"
+      },
+      {
+       "label": "Argument",
+       "tex": "\\theta=\\operatorname{atan2}(b,a)"
+      },
+      {
+       "label": "Product",
+       "tex": "z_1z_2=r_1r_2\\,e^{i(\\theta_1+\\theta_2)}"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\frac{z_1}{z_2}=\\frac{r_1}{r_2}e^{i(\\theta_1-\\theta_2)}"
+      },
+      {
+       "label": "Moduli",
+       "tex": "|z_1z_2|=|z_1||z_2|"
+      }
+     ],
+     "subtopic": "complex",
+     "formula_count": 6
+    },
+    {
+     "id": "algebra.cx-demoivre",
+     "title": "De Moivre and roots",
+     "info": "Powers and roots in polar form.",
+     "formulas": [
+      {
+       "label": "De Moivre",
+       "tex": "z^{n}=r^{n}(\\cos n\\theta+i\\sin n\\theta)"
+      },
+      {
+       "label": "$n$th roots",
+       "tex": "z^{1/n}=r^{1/n}\\left[\\cos\\tfrac{\\theta+2\\pi k}{n}+i\\sin\\tfrac{\\theta+2\\pi k}{n}\\right],\\;k=0..n-1"
+      },
+      {
+       "label": "Roots of unity",
+       "tex": "\\omega_k=e^{2\\pi ik/n}"
+      },
+      {
+       "label": "Sum of roots of unity",
+       "tex": "\\sum_{k=0}^{n-1}\\omega_k=0\\;(n>1)"
+      }
+     ],
+     "subtopic": "complex",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.cx-quad",
+     "title": "Quadratic equations",
+     "info": "$ax^2+bx+c=0$ with $D=b^2-4ac<0$.",
+     "formulas": [
+      {
+       "label": "Complex roots",
+       "tex": "x=\\frac{-b\\pm i\\sqrt{4ac-b^{2}}}{2a}"
+      },
+      {
+       "label": "Conjugate pair",
+       "tex": "x_2=\\bar x_1"
+      },
+      {
+       "label": "Square root of $-n$",
+       "tex": "\\sqrt{-n}=i\\sqrt n\\;(n>0)"
+      }
+     ],
+     "subtopic": "complex",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.cx-geo",
+     "title": "Geometry of complex numbers",
+     "info": "Points in the plane.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "|z_1-z_2|"
+      },
+      {
+       "label": "Circle",
+       "tex": "|z-c|=r"
+      },
+      {
+       "label": "Rotation by $\\varphi$",
+       "tex": "z\\to e^{i\\varphi}z"
+      },
+      {
+       "label": "Triangle inequality",
+       "tex": "|z_1+z_2|\\le|z_1|+|z_2|"
+      }
+     ],
+     "subtopic": "complex",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "partial",
+   "title": "Partial fractions",
+   "cards": [
+    {
+     "id": "algebra.pf-forms",
+     "title": "Forms of the decomposition",
+     "info": "Denominator factored fully; degree of numerator less than degree of denominator.",
+     "formulas": [
+      {
+       "label": "Distinct linear",
+       "tex": "\\frac{N(x)}{(x-a)(x-b)}=\\frac{A}{x-a}+\\frac{B}{x-b}"
+      },
+      {
+       "label": "Repeated linear",
+       "tex": "\\frac{N(x)}{(x-a)^{2}}=\\frac{A}{x-a}+\\frac{B}{(x-a)^{2}}"
+      },
+      {
+       "label": "Irreducible quadratic",
+       "tex": "\\frac{N(x)}{(x-a)(x^{2}+bx+c)}=\\frac{A}{x-a}+\\frac{Bx+C}{x^{2}+bx+c}"
+      },
+      {
+       "label": "General repeated",
+       "tex": "\\frac{N}{(x-a)^{m}}=\\sum_{j=1}^{m}\\frac{A_j}{(x-a)^{j}}"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.pf-cover",
+     "title": "Cover-up method",
+     "info": "For distinct linear factors.",
+     "formulas": [
+      {
+       "label": "Coefficient",
+       "tex": "A=\\left.\\frac{N(x)}{Q(x)/(x-a)}\\right|_{x=a}"
+      },
+      {
+       "label": "Two factors",
+       "tex": "\\frac{px+q}{(x-a)(x-b)}:\\;A=\\frac{pa+q}{a-b},\\;B=\\frac{pb+q}{b-a}"
+      }
+     ],
+     "example": {
+      "q": "(3x + 5)/((x − 1)(x + 3))",
+      "a": "A = 8/4 = 2, B = −4/−4 = 1, so 2/(x−1) + 1/(x+3)."
+     },
+     "subtopic": "partial",
+     "formula_count": 2
+    },
+    {
+     "id": "algebra.pf-improper",
+     "title": "Improper fractions",
+     "info": "Divide first.",
+     "formulas": [
+      {
+       "label": "Division",
+       "tex": "\\frac{P(x)}{Q(x)}=S(x)+\\frac{R(x)}{Q(x)},\\;\\deg R<\\deg Q"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 1
+    },
+    {
+     "id": "algebra.pf-special",
+     "title": "Common results",
+     "info": "Used often.",
+     "formulas": [
+      {
+       "label": "Telescoping",
+       "tex": "\\frac{1}{x(x+1)}=\\frac1x-\\frac1{x+1}"
+      },
+      {
+       "label": "General",
+       "tex": "\\frac{1}{(x-a)(x-b)}=\\frac{1}{a-b}\\left(\\frac1{x-a}-\\frac1{x-b}\\right)"
+      },
+      {
+       "label": "Difference of squares",
+       "tex": "\\frac{1}{x^{2}-a^{2}}=\\frac{1}{2a}\\left(\\frac1{x-a}-\\frac1{x+a}\\right)"
+      }
+     ],
+     "subtopic": "partial",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "rational",
+   "title": "Rational expressions",
+   "cards": [
+    {
+     "id": "algebra.rx-simplify",
+     "title": "Simplifying",
+     "info": "Factor, then cancel common factors.",
+     "formulas": [
+      {
+       "label": "Cancel",
+       "tex": "\\frac{ac}{bc}=\\frac ab\\;(c\\ne0)"
+      },
+      {
+       "label": "Domain",
+       "tex": "\\frac{P}{Q}\\text{ is defined when }Q\\ne0"
+      },
+      {
+       "label": "Opposites",
+       "tex": "\\frac{a-b}{b-a}=-1"
+      }
+     ],
+     "example": {
+      "q": "(x² − 9)/(x² + 6x + 9)",
+      "a": "(x − 3)/(x + 3), x ≠ −3."
+     },
+     "subtopic": "rational",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.rx-ops",
+     "title": "Operations",
+     "info": "Common denominators for sums.",
+     "formulas": [
+      {
+       "label": "Add / subtract",
+       "tex": "\\frac ab\\pm\\frac cd=\\frac{ad\\pm bc}{bd}"
+      },
+      {
+       "label": "Multiply",
+       "tex": "\\frac ab\\cdot\\frac cd=\\frac{ac}{bd}"
+      },
+      {
+       "label": "Divide",
+       "tex": "\\frac ab\\div\\frac cd=\\frac{ad}{bc}"
+      },
+      {
+       "label": "LCD",
+       "tex": "\\operatorname{lcm}\\text{ of the denominators}"
+      }
+     ],
+     "subtopic": "rational",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.rx-complex",
+     "title": "Complex fractions",
+     "info": "Multiply top and bottom by the LCD.",
+     "formulas": [
+      {
+       "label": "Basic",
+       "tex": "\\frac{\\frac ab}{\\frac cd}=\\frac{ad}{bc}"
+      },
+      {
+       "label": "Sum of reciprocals",
+       "tex": "\\frac{1}{\\frac1x+\\frac1y}=\\frac{xy}{x+y}"
+      },
+      {
+       "label": "Parallel resistors",
+       "tex": "\\frac1R=\\frac1{R_1}+\\frac1{R_2}"
+      }
+     ],
+     "subtopic": "rational",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.rx-eq",
+     "title": "Rational equations and asymptotes",
+     "info": "Check for extraneous solutions.",
+     "formulas": [
+      {
+       "label": "Cross-multiply",
+       "tex": "\\frac{A}{B}=\\frac{C}{D}\\iff AD=BC\\;(B,D\\ne0)"
+      },
+      {
+       "label": "Vertical asymptote",
+       "tex": "x=a\\text{ where }Q(a)=0,\\;P(a)\\ne0"
+      },
+      {
+       "label": "Horizontal asymptote",
+       "tex": "y=\\frac{a_n}{b_n}\\;(\\deg P=\\deg Q),\\quad y=0\\;(\\deg P<\\deg Q)"
+      }
+     ],
+     "subtopic": "rational",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "abs-val",
+   "title": "Absolute value",
+   "cards": [
+    {
+     "id": "algebra.av-def",
+     "title": "Definition and meaning",
+     "info": "Distance from zero.",
+     "formulas": [
+      {
+       "label": "Piecewise",
+       "tex": "|x|=\\begin{cases}x,&x\\ge0\\\\-x,&x<0\\end{cases}"
+      },
+      {
+       "label": "Square root link",
+       "tex": "|x|=\\sqrt{x^{2}}"
+      },
+      {
+       "label": "Distance",
+       "tex": "|a-b|=\\text{distance between }a\\text{ and }b"
+      },
+      {
+       "label": "Nonnegative",
+       "tex": "|x|\\ge0,\\quad|x|=0\\iff x=0"
+      }
+     ],
+     "subtopic": "abs-val",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.av-props",
+     "title": "Properties",
+     "info": "For real $a,b$.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "|ab|=|a||b|"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\left|\\frac ab\\right|=\\frac{|a|}{|b|}\\;(b\\ne0)"
+      },
+      {
+       "label": "Power",
+       "tex": "|a^{n}|=|a|^{n}"
+      },
+      {
+       "label": "Triangle inequality",
+       "tex": "|a+b|\\le|a|+|b|"
+      },
+      {
+       "label": "Reverse triangle",
+       "tex": "\\big||a|-|b|\\big|\\le|a-b|"
+      }
+     ],
+     "subtopic": "abs-val",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.av-eq",
+     "title": "Equations",
+     "info": "Split into cases.",
+     "formulas": [
+      {
+       "label": "Basic",
+       "tex": "|x|=a\\;(a\\ge0)\\iff x=\\pm a"
+      },
+      {
+       "label": "Two absolute values",
+       "tex": "|x|=|y|\\iff x=\\pm y"
+      },
+      {
+       "label": "Shifted",
+       "tex": "|x-c|=a\\iff x=c\\pm a"
+      },
+      {
+       "label": "General",
+       "tex": "|P|=Q\\iff Q\\ge0\\text{ and }P=\\pm Q"
+      }
+     ],
+     "example": {
+      "q": "|2x − 3| = 7",
+      "a": "2x − 3 = 7 or −7, so x = 5 or x = −2."
+     },
+     "subtopic": "abs-val",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.av-ineq",
+     "title": "Inequalities and graphs",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Less than",
+       "tex": "|x-c|<a\\iff c-a<x<c+a"
+      },
+      {
+       "label": "Greater than",
+       "tex": "|x-c|>a\\iff x<c-a\\ \\text{or}\\ x>c+a"
+      },
+      {
+       "label": "Graph of $y=|x-h|+k$",
+       "tex": "\\text{V shape with vertex }(h,k)"
+      },
+      {
+       "label": "Slopes",
+       "tex": "y=a|x-h|+k:\\ \\pm a\\text{ on the two arms}"
+      }
+     ],
+     "subtopic": "abs-val",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions and relations",
+   "cards": [
+    {
+     "id": "algebra.fn-basic",
+     "title": "Basics",
+     "info": "A function assigns exactly one output to each input.",
+     "formulas": [
+      {
+       "label": "Notation",
+       "tex": "y=f(x)"
+      },
+      {
+       "label": "Domain and range",
+       "tex": "D=\\{x\\},\\quad R=\\{f(x)\\}"
+      },
+      {
+       "label": "Vertical line test",
+       "tex": "\\text{every vertical line meets the graph at most once}"
+      },
+      {
+       "label": "Difference quotient",
+       "tex": "\\frac{f(x+h)-f(x)}{h}"
+      }
+     ],
+     "subtopic": "functions",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.fn-comp",
+     "title": "Composition and inverse",
+     "info": "$f$ must be one-to-one to have an inverse.",
+     "formulas": [
+      {
+       "label": "Composition",
+       "tex": "(f\\circ g)(x)=f(g(x))"
+      },
+      {
+       "label": "Inverse",
+       "tex": "f(f^{-1}(x))=x,\\;f^{-1}(f(x))=x"
+      },
+      {
+       "label": "Finding the inverse",
+       "tex": "y=f(x)\\to\\text{swap }x,y\\to\\text{solve for }y"
+      },
+      {
+       "label": "Inverse of a composition",
+       "tex": "(f\\circ g)^{-1}=g^{-1}\\circ f^{-1}"
+      },
+      {
+       "label": "Graph",
+       "tex": "\\text{the graph of }f^{-1}\\text{ is the reflection of }f\\text{ in }y=x"
+      }
+     ],
+     "example": {
+      "q": "f(x) = 2x + 3",
+      "a": "f⁻¹(x) = (x − 3)/2."
+     },
+     "subtopic": "functions",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.fn-sym",
+     "title": "Even and odd",
+     "info": "Symmetry.",
+     "formulas": [
+      {
+       "label": "Even",
+       "tex": "f(-x)=f(x)\\;(\\text{symmetric about the }y\\text{-axis})"
+      },
+      {
+       "label": "Odd",
+       "tex": "f(-x)=-f(x)\\;(\\text{symmetric about the origin})"
+      },
+      {
+       "label": "Products",
+       "tex": "\\text{even}\\cdot\\text{even}=\\text{even},\\;\\text{odd}\\cdot\\text{odd}=\\text{even},\\;\\text{even}\\cdot\\text{odd}=\\text{odd}"
+      }
+     ],
+     "subtopic": "functions",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.fn-trans",
+     "title": "Transformations",
+     "info": "From $y=f(x)$.",
+     "formulas": [
+      {
+       "label": "General",
+       "tex": "y=a\\,f\\big(b(x-h)\\big)+k"
+      },
+      {
+       "label": "Shift",
+       "tex": "f(x-h)+k:\\ h\\text{ right},\\;k\\text{ up}"
+      },
+      {
+       "label": "Stretch",
+       "tex": "a\\,f(x):\\ \\text{vertical};\\ f(bx):\\ \\text{horizontal by }1/b"
+      },
+      {
+       "label": "Reflect",
+       "tex": "-f(x):\\ x\\text{-axis};\\ f(-x):\\ y\\text{-axis}"
+      }
+     ],
+     "subtopic": "functions",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.fn-ops",
+     "title": "Combining functions",
+     "info": "Domain is the overlap.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "(f+g)(x)=f(x)+g(x)"
+      },
+      {
+       "label": "Product",
+       "tex": "(fg)(x)=f(x)g(x)"
+      },
+      {
+       "label": "Quotient",
+       "tex": "\\left(\\frac fg\\right)(x)=\\frac{f(x)}{g(x)},\\;g(x)\\ne0"
+      }
+     ],
+     "subtopic": "functions",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.fn-types",
+     "title": "Common function families",
+     "info": "Quick reference.",
+     "formulas": [
+      {
+       "label": "Linear",
+       "tex": "f(x)=mx+b"
+      },
+      {
+       "label": "Quadratic",
+       "tex": "f(x)=ax^{2}+bx+c"
+      },
+      {
+       "label": "Power",
+       "tex": "f(x)=x^{n}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "f(x)=a^{x}"
+      },
+      {
+       "label": "Logarithmic",
+       "tex": "f(x)=\\log_ax"
+      },
+      {
+       "label": "Floor",
+       "tex": "f(x)=\\lfloor x\\rfloor"
+      }
+     ],
+     "subtopic": "functions",
+     "formula_count": 6
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "title": "Word problems",
+   "cards": [
+    {
+     "id": "algebra.wp-translate",
+     "title": "Translating words",
+     "info": "Define a variable first.",
+     "formulas": [
+      {
+       "label": "More than",
+       "tex": "x\\text{ more than }y\\to y+x"
+      },
+      {
+       "label": "Less than",
+       "tex": "x\\text{ less than }y\\to y-x"
+      },
+      {
+       "label": "Times / of",
+       "tex": "\\text{twice }x\\to2x,\\;\\tfrac13\\text{ of }x\\to\\tfrac x3"
+      },
+      {
+       "label": "Is",
+       "tex": "\\text{is, equals, gives}\\to="
+      },
+      {
+       "label": "Percent of",
+       "tex": "p\\%\\text{ of }x\\to\\tfrac p{100}x"
+      }
+     ],
+     "subtopic": "word",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.wp-consec",
+     "title": "Consecutive numbers",
+     "info": "Let $n$ be the first.",
+     "formulas": [
+      {
+       "label": "Integers",
+       "tex": "n,\\;n+1,\\;n+2"
+      },
+      {
+       "label": "Even or odd",
+       "tex": "n,\\;n+2,\\;n+4"
+      },
+      {
+       "label": "Sum of $k$ consecutive",
+       "tex": "kn+\\frac{k(k-1)}{2}"
+      },
+      {
+       "label": "Middle term",
+       "tex": "\\text{sum}=k\\times\\text{middle}\\;(k\\text{ odd})"
+      }
+     ],
+     "example": {
+      "q": "Three consecutive integers sum to 72",
+      "a": "n + (n+1) + (n+2) = 72, so 23, 24, 25."
+     },
+     "subtopic": "word",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.wp-digits",
+     "title": "Digit problems",
+     "info": "Two-digit number with tens digit $t$ and units digit $u$.",
+     "formulas": [
+      {
+       "label": "Number",
+       "tex": "10t+u"
+      },
+      {
+       "label": "Reversed",
+       "tex": "10u+t"
+      },
+      {
+       "label": "Difference",
+       "tex": "(10t+u)-(10u+t)=9(t-u)"
+      },
+      {
+       "label": "Sum",
+       "tex": "(10t+u)+(10u+t)=11(t+u)"
+      }
+     ],
+     "subtopic": "word",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.wp-age",
+     "title": "Age problems",
+     "info": "Everyone ages by the same amount.",
+     "formulas": [
+      {
+       "label": "In $k$ years",
+       "tex": "\\text{age}+k"
+      },
+      {
+       "label": "$k$ years ago",
+       "tex": "\\text{age}-k"
+      },
+      {
+       "label": "Difference stays",
+       "tex": "A-B=\\text{constant}"
+      },
+      {
+       "label": "Ratio now and later",
+       "tex": "\\frac{A+k}{B+k}=\\frac pq"
+      }
+     ],
+     "subtopic": "word",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.wp-coin",
+     "title": "Coins, tickets and mixtures",
+     "info": "Value = number × price.",
+     "formulas": [
+      {
+       "label": "Total value",
+       "tex": "\\sum n_iv_i"
+      },
+      {
+       "label": "Two kinds",
+       "tex": "x+y=N,\\quad ax+by=V"
+      },
+      {
+       "label": "Solve",
+       "tex": "y=\\frac{V-aN}{b-a}"
+      }
+     ],
+     "example": {
+      "q": "20 coins worth 3.50 in 10c and 25c",
+      "a": "x + y = 20, 10x + 25y = 350: y = 10, x = 10."
+     },
+     "subtopic": "word",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.wp-motion",
+     "title": "Motion, work and money",
+     "info": "Common models.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=vt"
+      },
+      {
+       "label": "Work together",
+       "tex": "\\frac1T=\\frac1{T_1}+\\frac1{T_2}"
+      },
+      {
+       "label": "Interest",
+       "tex": "I=Prt"
+      },
+      {
+       "label": "Break-even",
+       "tex": "\\text{revenue}=\\text{cost}"
+      },
+      {
+       "label": "Rectangle with perimeter $P$",
+       "tex": "w=\\frac P2-l"
+      }
+     ],
+     "subtopic": "word",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special products",
+   "cards": [
+    {
+     "id": "algebra.sp-squares",
+     "title": "Squares",
+     "info": "Expand quickly.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "(a+b)^{2}=a^{2}+2ab+b^{2}"
+      },
+      {
+       "label": "Difference",
+       "tex": "(a-b)^{2}=a^{2}-2ab+b^{2}"
+      },
+      {
+       "label": "Three terms",
+       "tex": "(a+b+c)^{2}=a^{2}+b^{2}+c^{2}+2ab+2bc+2ca"
+      },
+      {
+       "label": "Product of sum and difference",
+       "tex": "(a+b)(a-b)=a^{2}-b^{2}"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.sp-cubes",
+     "title": "Cubes",
+     "info": "Expansions and factors.",
+     "formulas": [
+      {
+       "label": "Cube of a sum",
+       "tex": "(a+b)^{3}=a^{3}+3a^{2}b+3ab^{2}+b^{3}"
+      },
+      {
+       "label": "Cube of a difference",
+       "tex": "(a-b)^{3}=a^{3}-3a^{2}b+3ab^{2}-b^{3}"
+      },
+      {
+       "label": "Sum of cubes",
+       "tex": "(a+b)(a^{2}-ab+b^{2})=a^{3}+b^{3}"
+      },
+      {
+       "label": "Difference of cubes",
+       "tex": "(a-b)(a^{2}+ab+b^{2})=a^{3}-b^{3}"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.sp-binom",
+     "title": "Two binomials",
+     "info": "Linear binomials.",
+     "formulas": [
+      {
+       "label": "Monic",
+       "tex": "(x+a)(x+b)=x^{2}+(a+b)x+ab"
+      },
+      {
+       "label": "General",
+       "tex": "(ax+b)(cx+d)=acx^{2}+(ad+bc)x+bd"
+      },
+      {
+       "label": "FOIL",
+       "tex": "(a+b)(c+d)=ac+ad+bc+bd"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.sp-rel",
+     "title": "Handy relations",
+     "info": "Move between sums and products.",
+     "formulas": [
+      {
+       "label": "Sum of squares",
+       "tex": "a^{2}+b^{2}=(a+b)^{2}-2ab=(a-b)^{2}+2ab"
+      },
+      {
+       "label": "Sum of cubes",
+       "tex": "a^{3}+b^{3}=(a+b)^{3}-3ab(a+b)"
+      },
+      {
+       "label": "Sum and difference",
+       "tex": "(a+b)^{2}-(a-b)^{2}=4ab"
+      },
+      {
+       "label": "Parallelogram",
+       "tex": "(a+b)^{2}+(a-b)^{2}=2(a^{2}+b^{2})"
+      },
+      {
+       "label": "Reciprocals",
+       "tex": "x^{2}+\\frac1{x^{2}}=\\left(x+\\frac1x\\right)^{2}-2"
+      }
+     ],
+     "example": {
+      "q": "a + b = 7, ab = 10. Find a² + b²",
+      "a": "49 − 20 = 29."
+     },
+     "subtopic": "special",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.sp-id",
+     "title": "Famous identities",
+     "info": "Number-theory classics.",
+     "formulas": [
+      {
+       "label": "Brahmagupta–Fibonacci",
+       "tex": "(a^{2}+b^{2})(c^{2}+d^{2})=(ac-bd)^{2}+(ad+bc)^{2}"
+      },
+      {
+       "label": "Lagrange",
+       "tex": "(a^{2}+b^{2})(c^{2}+d^{2})=(ac+bd)^{2}+(ad-bc)^{2}"
+      },
+      {
+       "label": "Euler four-square",
+       "tex": "\\text{the product of two sums of four squares is a sum of four squares}"
+      }
+     ],
+     "subtopic": "special",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "linear-fn",
+   "title": "Linear functions",
+   "cards": [
+    {
+     "id": "algebra.lf-forms",
+     "title": "Forms of a line",
+     "info": "$m$: slope; $b$: $y$-intercept.",
+     "formulas": [
+      {
+       "label": "Slope",
+       "tex": "m=\\frac{y_2-y_1}{x_2-x_1}=\\frac{\\Delta y}{\\Delta x}"
+      },
+      {
+       "label": "Slope-intercept",
+       "tex": "y=mx+b"
+      },
+      {
+       "label": "Point-slope",
+       "tex": "y-y_1=m(x-x_1)"
+      },
+      {
+       "label": "Standard",
+       "tex": "Ax+By=C"
+      },
+      {
+       "label": "Intercepts",
+       "tex": "x\\text{-int }\\tfrac CA,\\;y\\text{-int }\\tfrac CB"
+      }
+     ],
+     "subtopic": "linear-fn",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.lf-rel",
+     "title": "Parallel and perpendicular",
+     "info": "Compare slopes.",
+     "formulas": [
+      {
+       "label": "Parallel",
+       "tex": "m_1=m_2"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "m_1m_2=-1"
+      },
+      {
+       "label": "Slope of $Ax+By=C$",
+       "tex": "m=-\\frac AB"
+      }
+     ],
+     "subtopic": "linear-fn",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.lf-solve",
+     "title": "Solving linear equations",
+     "info": "Isolate the variable.",
+     "formulas": [
+      {
+       "label": "One variable",
+       "tex": "ax+b=c\\Rightarrow x=\\frac{c-b}{a}\\;(a\\ne0)"
+      },
+      {
+       "label": "No solution",
+       "tex": "0\\cdot x=k\\ne0"
+      },
+      {
+       "label": "Infinite solutions",
+       "tex": "0\\cdot x=0"
+      }
+     ],
+     "subtopic": "linear-fn",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.lf-system",
+     "title": "Systems of two equations",
+     "info": "$a_1x+b_1y=c_1,\\ a_2x+b_2y=c_2$.",
+     "formulas": [
+      {
+       "label": "Determinant",
+       "tex": "D=a_1b_2-a_2b_1"
+      },
+      {
+       "label": "Cramer's rule",
+       "tex": "x=\\frac{c_1b_2-c_2b_1}{D},\\quad y=\\frac{a_1c_2-a_2c_1}{D}"
+      },
+      {
+       "label": "Unique solution",
+       "tex": "D\\ne0"
+      },
+      {
+       "label": "Parallel lines",
+       "tex": "D=0\\text{ and inconsistent}"
+      },
+      {
+       "label": "Same line",
+       "tex": "D=0\\text{ and proportional}"
+      }
+     ],
+     "example": {
+      "q": "x + y = 10, x − y = 4",
+      "a": "x = 7, y = 3."
+     },
+     "subtopic": "linear-fn",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.lf-interp",
+     "title": "Interpolation and rates",
+     "info": "Between two known points.",
+     "formulas": [
+      {
+       "label": "Linear interpolation",
+       "tex": "y=y_1+\\frac{(x-x_1)(y_2-y_1)}{x_2-x_1}"
+      },
+      {
+       "label": "Rate of change",
+       "tex": "\\frac{\\Delta y}{\\Delta x}"
+      },
+      {
+       "label": "Break-even",
+       "tex": "m_1x+b_1=m_2x+b_2\\Rightarrow x=\\frac{b_2-b_1}{m_1-m_2}"
+      }
+     ],
+     "subtopic": "linear-fn",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.lf-ineq",
+     "title": "Linear inequalities in two variables",
+     "info": "Shade a half-plane.",
+     "formulas": [
+      {
+       "label": "Form",
+       "tex": "Ax+By<C"
+      },
+      {
+       "label": "Test point",
+       "tex": "\\text{test }(0,0)\\text{ if it is not on the line}"
+      },
+      {
+       "label": "Boundary",
+       "tex": "\\le,\\ge:\\text{ solid};\\ <,>:\\text{ dashed}"
+      }
+     ],
+     "subtopic": "linear-fn",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "quad-expr",
+   "title": "Quadratic expressions",
+   "cards": [
+    {
+     "id": "algebra.qe-forms",
+     "title": "Forms of a quadratic",
+     "info": "$a\\ne0$.",
+     "formulas": [
+      {
+       "label": "Standard",
+       "tex": "f(x)=ax^{2}+bx+c"
+      },
+      {
+       "label": "Factored",
+       "tex": "f(x)=a(x-r_1)(x-r_2)"
+      },
+      {
+       "label": "Vertex form",
+       "tex": "f(x)=a(x-h)^{2}+k"
+      },
+      {
+       "label": "Vertex",
+       "tex": "h=-\\frac b{2a},\\quad k=c-\\frac{b^{2}}{4a}"
+      }
+     ],
+     "subtopic": "quad-expr",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.qe-formula",
+     "title": "Quadratic formula",
+     "info": "Solutions of $ax^2+bx+c=0$.",
+     "formulas": [
+      {
+       "label": "Formula",
+       "tex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}"
+      },
+      {
+       "label": "Discriminant",
+       "tex": "D=b^{2}-4ac"
+      },
+      {
+       "label": "$D>0$",
+       "tex": "\\text{two distinct real roots}"
+      },
+      {
+       "label": "$D=0$",
+       "tex": "\\text{one repeated root }x=-\\tfrac b{2a}"
+      },
+      {
+       "label": "$D<0$",
+       "tex": "\\text{two complex conjugate roots}"
+      }
+     ],
+     "example": {
+      "q": "2x² − 3x − 5 = 0",
+      "a": "D = 49, x = (3 ± 7)/4 = 5/2 or −1."
+     },
+     "subtopic": "quad-expr",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.qe-roots",
+     "title": "Roots and coefficients",
+     "info": "Vieta.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "r_1+r_2=-\\frac ba"
+      },
+      {
+       "label": "Product",
+       "tex": "r_1r_2=\\frac ca"
+      },
+      {
+       "label": "Equation from roots",
+       "tex": "x^{2}-(r_1+r_2)x+r_1r_2=0"
+      },
+      {
+       "label": "Difference",
+       "tex": "|r_1-r_2|=\\frac{\\sqrt D}{|a|}"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "r_1^{2}+r_2^{2}=(r_1+r_2)^{2}-2r_1r_2"
+      }
+     ],
+     "subtopic": "quad-expr",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.qe-graph",
+     "title": "Graph features",
+     "info": "Parabola $y=ax^2+bx+c$.",
+     "formulas": [
+      {
+       "label": "Axis",
+       "tex": "x=-\\frac b{2a}"
+      },
+      {
+       "label": "Opens",
+       "tex": "a>0\\text{ up (minimum)},\\;a<0\\text{ down (maximum)}"
+      },
+      {
+       "label": "Extreme value",
+       "tex": "f_{\\text{ext}}=c-\\frac{b^{2}}{4a}"
+      },
+      {
+       "label": "$y$-intercept",
+       "tex": "(0,c)"
+      },
+      {
+       "label": "Focal width",
+       "tex": "\\frac1{|a|}"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 220\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"190\" x2=\"260\" y2=\"190\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"200\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><path d=\"M50 40 Q140 340 230 40\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"190\" r=\"0\" fill=\"#ef7b7b\"/><text x=\"150\" y=\"120\" fill=\"#ef7b7b\" text-anchor=\"start\">x = −b/2a</text><text x=\"60\" y=\"32\" fill=\"#e6e6e6\" text-anchor=\"start\">a > 0</text></svg>",
+     "subtopic": "quad-expr",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.qe-sign",
+     "title": "Sign and real roots",
+     "info": "Conditions on the discriminant.",
+     "formulas": [
+      {
+       "label": "Always positive",
+       "tex": "a>0,\\ D<0"
+      },
+      {
+       "label": "Always negative",
+       "tex": "a<0,\\ D<0"
+      },
+      {
+       "label": "Roots of equal sign",
+       "tex": "D\\ge0,\\ \\tfrac ca>0"
+      },
+      {
+       "label": "Roots of opposite sign",
+       "tex": "\\tfrac ca<0"
+      }
+     ],
+     "subtopic": "quad-expr",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.qe-special",
+     "title": "Special quadratic situations",
+     "info": "Common applications.",
+     "formulas": [
+      {
+       "label": "Height of a projectile",
+       "tex": "h(t)=h_0+v_0t-\\tfrac12gt^{2}"
+      },
+      {
+       "label": "Time to the top",
+       "tex": "t=\\frac{v_0}{g}"
+      },
+      {
+       "label": "Rectangle with perimeter $P$",
+       "tex": "A=x\\left(\\tfrac P2-x\\right),\\;x=\\tfrac P4\\text{ gives the maximum}"
+      }
+     ],
+     "subtopic": "quad-expr",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "complete-sq",
+   "title": "Completing the square",
+   "cards": [
+    {
+     "id": "algebra.cs-method",
+     "title": "The method",
+     "info": "Add and subtract half the middle coefficient squared.",
+     "formulas": [
+      {
+       "label": "Monic",
+       "tex": "x^{2}+bx=\\left(x+\\tfrac b2\\right)^{2}-\\tfrac{b^{2}}{4}"
+      },
+      {
+       "label": "General",
+       "tex": "ax^{2}+bx+c=a\\left(x+\\tfrac b{2a}\\right)^{2}+c-\\tfrac{b^{2}}{4a}"
+      },
+      {
+       "label": "Square a binomial",
+       "tex": "(x+p)^{2}=x^{2}+2px+p^{2}"
+      }
+     ],
+     "example": {
+      "q": "x² + 6x + 1",
+      "a": "(x + 3)² − 8."
+     },
+     "subtopic": "complete-sq",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.cs-solve",
+     "title": "Solving by completing the square",
+     "info": "Take square roots.",
+     "formulas": [
+      {
+       "label": "Steps",
+       "tex": "x^{2}+bx=-c\\Rightarrow\\left(x+\\tfrac b2\\right)^{2}=\\tfrac{b^{2}}4-c"
+      },
+      {
+       "label": "Solution",
+       "tex": "x=-\\tfrac b2\\pm\\sqrt{\\tfrac{b^{2}}4-c}"
+      }
+     ],
+     "example": {
+      "q": "x² − 4x − 5 = 0",
+      "a": "(x − 2)² = 9, so x = 5 or −1."
+     },
+     "subtopic": "complete-sq",
+     "formula_count": 2
+    },
+    {
+     "id": "algebra.cs-derive",
+     "title": "Deriving the quadratic formula",
+     "info": "Complete the square on the general equation.",
+     "formulas": [
+      {
+       "label": "Start",
+       "tex": "ax^{2}+bx+c=0"
+      },
+      {
+       "label": "Divide by $a$",
+       "tex": "x^{2}+\\tfrac bax=-\\tfrac ca"
+      },
+      {
+       "label": "Complete",
+       "tex": "\\left(x+\\tfrac b{2a}\\right)^{2}=\\frac{b^{2}-4ac}{4a^{2}}"
+      },
+      {
+       "label": "Result",
+       "tex": "x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}"
+      }
+     ],
+     "subtopic": "complete-sq",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.cs-circle",
+     "title": "Circles and extremes",
+     "info": "Used beyond equations.",
+     "formulas": [
+      {
+       "label": "Circle center",
+       "tex": "x^{2}+y^{2}+Dx+Ey+F=0\\Rightarrow\\left(-\\tfrac D2,-\\tfrac E2\\right)"
+      },
+      {
+       "label": "Radius",
+       "tex": "r=\\sqrt{\\tfrac{D^{2}+E^{2}}{4}-F}"
+      },
+      {
+       "label": "Minimum of $a(x-h)^2+k$",
+       "tex": "k\\text{ at }x=h\\;(a>0)"
+      }
+     ],
+     "example": {
+      "q": "x² + y² − 6x + 4y − 12 = 0",
+      "a": "Center (3, −2), radius 5."
+     },
+     "subtopic": "complete-sq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "diff-sq",
+   "title": "Difference of squares",
+   "cards": [
+    {
+     "id": "algebra.ds-main",
+     "title": "The identity",
+     "info": "Valid for any expressions $a$ and $b$.",
+     "formulas": [
+      {
+       "label": "Identity",
+       "tex": "a^{2}-b^{2}=(a-b)(a+b)"
+      },
+      {
+       "label": "Fourth powers",
+       "tex": "a^{4}-b^{4}=(a^{2}+b^{2})(a-b)(a+b)"
+      },
+      {
+       "label": "Even powers",
+       "tex": "a^{2n}-b^{2n}=(a^{n}-b^{n})(a^{n}+b^{n})"
+      },
+      {
+       "label": "Not factorable",
+       "tex": "a^{2}+b^{2}\\text{ has no real linear factors}"
+      }
+     ],
+     "example": {
+      "q": "x² − 49 and 16x² − 9y²",
+      "a": "(x − 7)(x + 7) and (4x − 3y)(4x + 3y)."
+     },
+     "subtopic": "diff-sq",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.ds-mental",
+     "title": "Quick calculation",
+     "info": "Pairs of numbers around a middle value.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "(m-d)(m+d)=m^{2}-d^{2}"
+      },
+      {
+       "label": "Difference of squares",
+       "tex": "a^{2}-b^{2}=(a-b)(a+b)"
+      },
+      {
+       "label": "Consecutive squares",
+       "tex": "n^{2}-(n-1)^{2}=2n-1"
+      }
+     ],
+     "example": {
+      "q": "67² − 33²",
+      "a": "34 × 100 = 3400."
+     },
+     "subtopic": "diff-sq",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.ds-nested",
+     "title": "With expressions",
+     "info": "Treat a group as one term.",
+     "formulas": [
+      {
+       "label": "Group",
+       "tex": "(x+y)^{2}-z^{2}=(x+y-z)(x+y+z)"
+      },
+      {
+       "label": "Square minus square",
+       "tex": "(a+b)^{2}-(a-b)^{2}=4ab"
+      },
+      {
+       "label": "Linear factors",
+       "tex": "x^{2}-y^{2}-2y-1=x^{2}-(y+1)^{2}=(x-y-1)(x+y+1)"
+      }
+     ],
+     "subtopic": "diff-sq",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.ds-radical",
+     "title": "Radicals and complex numbers",
+     "info": "Conjugates.",
+     "formulas": [
+      {
+       "label": "Rationalizing",
+       "tex": "(\\sqrt a-\\sqrt b)(\\sqrt a+\\sqrt b)=a-b"
+      },
+      {
+       "label": "Complex",
+       "tex": "(a+bi)(a-bi)=a^{2}+b^{2}"
+      },
+      {
+       "label": "Sum of squares over $\\mathbb{C}$",
+       "tex": "a^{2}+b^{2}=(a+bi)(a-bi)"
+      }
+     ],
+     "subtopic": "diff-sq",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "exp-growth",
+   "title": "Exponential growth and decay",
+   "cards": [
+    {
+     "id": "algebra.eg-model",
+     "title": "Models",
+     "info": "$N_0$: initial amount; $t$: time.",
+     "formulas": [
+      {
+       "label": "Growth factor",
+       "tex": "N(t)=N_0\\,b^{t}"
+      },
+      {
+       "label": "Percent rate",
+       "tex": "N(t)=N_0\\left(1+\\tfrac r{100}\\right)^{t}"
+      },
+      {
+       "label": "Continuous",
+       "tex": "N(t)=N_0e^{kt}"
+      },
+      {
+       "label": "Relation",
+       "tex": "b=e^{k},\\quad k=\\ln b"
+      },
+      {
+       "label": "Decay",
+       "tex": "N(t)=N_0e^{-\\lambda t}"
+      }
+     ],
+     "subtopic": "exp-growth",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.eg-times",
+     "title": "Doubling time and half-life",
+     "info": "Rates and time constants.",
+     "formulas": [
+      {
+       "label": "Doubling",
+       "tex": "t_2=\\frac{\\ln2}{k}"
+      },
+      {
+       "label": "Half-life",
+       "tex": "T_{1/2}=\\frac{\\ln2}{\\lambda}"
+      },
+      {
+       "label": "Decay constant",
+       "tex": "\\lambda=\\frac{\\ln2}{T_{1/2}}"
+      },
+      {
+       "label": "Half-life form",
+       "tex": "N(t)=N_0\\left(\\tfrac12\\right)^{t/T_{1/2}}"
+      },
+      {
+       "label": "Mean life",
+       "tex": "\\tau=\\frac1\\lambda"
+      }
+     ],
+     "subtopic": "exp-growth",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.eg-solve",
+     "title": "Solving for time or rate",
+     "info": "Take logarithms.",
+     "formulas": [
+      {
+       "label": "Time",
+       "tex": "t=\\frac{\\ln(N/N_0)}{\\ln b}=\\frac{1}{k}\\ln\\frac N{N_0}"
+      },
+      {
+       "label": "Growth rate",
+       "tex": "b=\\left(\\frac N{N_0}\\right)^{1/t}"
+      },
+      {
+       "label": "Carbon dating",
+       "tex": "t=\\frac{T_{1/2}}{\\ln2}\\ln\\frac{N_0}{N}"
+      }
+     ],
+     "example": {
+      "q": "A culture triples every 4 h. Time to reach 100×?",
+      "a": "t = 4 ln 100 / ln 3 ≈ 16.8 h."
+     },
+     "subtopic": "exp-growth",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.eg-logistic",
+     "title": "Logistic and cooling",
+     "info": "Growth that levels off.",
+     "formulas": [
+      {
+       "label": "Logistic",
+       "tex": "P(t)=\\frac{K}{1+\\frac{K-P_0}{P_0}e^{-rt}}"
+      },
+      {
+       "label": "Newton's cooling",
+       "tex": "T(t)=T_s+(T_0-T_s)e^{-kt}"
+      },
+      {
+       "label": "Capacity",
+       "tex": "P(t)\\to K\\text{ as }t\\to\\infty"
+      }
+     ],
+     "subtopic": "exp-growth",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.eg-compound",
+     "title": "Compound growth link",
+     "info": "Finance and population.",
+     "formulas": [
+      {
+       "label": "Compound",
+       "tex": "A=P\\left(1+\\tfrac rn\\right)^{nt}"
+      },
+      {
+       "label": "Continuous",
+       "tex": "A=Pe^{rt}"
+      },
+      {
+       "label": "Doubling by the rule of 72",
+       "tex": "t_2\\approx\\frac{72}{r\\%}"
+      }
+     ],
+     "subtopic": "exp-growth",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "ap",
+   "title": "Arithmetic progression",
+   "cards": [
+    {
+     "id": "algebra.ap-terms",
+     "title": "Terms",
+     "info": "First term $a$, common difference $d$.",
+     "formulas": [
+      {
+       "label": "$n$th term",
+       "tex": "a_n=a+(n-1)d"
+      },
+      {
+       "label": "Difference",
+       "tex": "d=a_{n+1}-a_n"
+      },
+      {
+       "label": "Between terms",
+       "tex": "a_m-a_n=(m-n)d"
+      },
+      {
+       "label": "Number of terms",
+       "tex": "n=\\frac{a_n-a}{d}+1"
+      },
+      {
+       "label": "Middle term",
+       "tex": "a_k=\\frac{a_{k-1}+a_{k+1}}{2}"
+      }
+     ],
+     "example": {
+      "q": "5, 9, 13, …",
+      "a": "a₂₀ = 5 + 19·4 = 81."
+     },
+     "subtopic": "ap",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.ap-sum",
+     "title": "Sum of $n$ terms",
+     "info": "Gauss pairing.",
+     "formulas": [
+      {
+       "label": "With the last term",
+       "tex": "S_n=\\frac n2(a+l)"
+      },
+      {
+       "label": "With $d$",
+       "tex": "S_n=\\frac n2\\left[2a+(n-1)d\\right]"
+      },
+      {
+       "label": "Quadratic in $n$",
+       "tex": "S_n=\\frac d2n^{2}+\\left(a-\\frac d2\\right)n"
+      },
+      {
+       "label": "Term from sums",
+       "tex": "a_n=S_n-S_{n-1}"
+      }
+     ],
+     "example": {
+      "q": "Sum of 5, 9, … to 20 terms",
+      "a": "S = 10(10 + 76) = 860."
+     },
+     "subtopic": "ap",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.ap-three",
+     "title": "Choosing convenient terms",
+     "info": "Symmetric choices.",
+     "formulas": [
+      {
+       "label": "Three terms",
+       "tex": "a-d,\\;a,\\;a+d"
+      },
+      {
+       "label": "Four terms",
+       "tex": "a-3d,\\;a-d,\\;a+d,\\;a+3d"
+      },
+      {
+       "label": "Sum of three",
+       "tex": "3a"
+      }
+     ],
+     "subtopic": "ap",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.ap-mean",
+     "title": "Arithmetic means",
+     "info": "Insert $m$ means between $a$ and $b$.",
+     "formulas": [
+      {
+       "label": "Common difference",
+       "tex": "d=\\frac{b-a}{m+1}"
+      },
+      {
+       "label": "Single mean",
+       "tex": "A=\\frac{a+b}{2}"
+      },
+      {
+       "label": "Sum of the means",
+       "tex": "m\\cdot\\frac{a+b}{2}"
+      }
+     ],
+     "example": {
+      "q": "Insert 4 means between 3 and 23",
+      "a": "d = 4: 7, 11, 15, 19."
+     },
+     "subtopic": "ap",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.ap-prop",
+     "title": "Properties",
+     "info": "Useful facts.",
+     "formulas": [
+      {
+       "label": "Equidistant terms",
+       "tex": "a_i+a_j=a_p+a_q\\;(i+j=p+q)"
+      },
+      {
+       "label": "Subsequence",
+       "tex": "\\text{every }k\\text{th term is an AP with difference }kd"
+      },
+      {
+       "label": "Sum of terms $m$ to $n$",
+       "tex": "\\frac{(n-m+1)(a_m+a_n)}{2}"
+      }
+     ],
+     "subtopic": "ap",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "gp",
+   "title": "Geometric progression",
+   "cards": [
+    {
+     "id": "algebra.gp-terms",
+     "title": "Terms",
+     "info": "First term $a$, common ratio $r$.",
+     "formulas": [
+      {
+       "label": "$n$th term",
+       "tex": "a_n=ar^{n-1}"
+      },
+      {
+       "label": "Ratio",
+       "tex": "r=\\frac{a_{n+1}}{a_n}"
+      },
+      {
+       "label": "Between terms",
+       "tex": "\\frac{a_m}{a_n}=r^{m-n}"
+      },
+      {
+       "label": "Number of terms",
+       "tex": "n=\\log_r\\frac{a_n}{a}+1"
+      },
+      {
+       "label": "Middle term",
+       "tex": "a_k^{2}=a_{k-1}a_{k+1}"
+      }
+     ],
+     "example": {
+      "q": "2, 6, 18, …",
+      "a": "a₆ = 2·3⁵ = 486."
+     },
+     "subtopic": "gp",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.gp-sum",
+     "title": "Sum of $n$ terms",
+     "info": "$r\\ne1$.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "S_n=a\\,\\frac{r^{n}-1}{r-1}=a\\,\\frac{1-r^{n}}{1-r}"
+      },
+      {
+       "label": "If $r=1$",
+       "tex": "S_n=na"
+      },
+      {
+       "label": "Term from sums",
+       "tex": "a_n=S_n-S_{n-1}"
+      }
+     ],
+     "example": {
+      "q": "2 + 6 + 18 + … (6 terms)",
+      "a": "S = 2(3⁶ − 1)/2 = 728."
+     },
+     "subtopic": "gp",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.gp-inf",
+     "title": "Infinite series",
+     "info": "Converges only for $|r|<1$.",
+     "formulas": [
+      {
+       "label": "Sum to infinity",
+       "tex": "S_\\infty=\\frac{a}{1-r}"
+      },
+      {
+       "label": "Condition",
+       "tex": "|r|<1"
+      },
+      {
+       "label": "Repeating decimal",
+       "tex": "0.\\overline{d}=\\frac d9,\\quad 0.\\overline{pq}=\\frac{pq}{99}"
+      }
+     ],
+     "example": {
+      "q": "1 + 1/2 + 1/4 + …",
+      "a": "S = 1 / (1 − ½) = 2."
+     },
+     "subtopic": "gp",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.gp-three",
+     "title": "Choosing convenient terms",
+     "info": "Symmetric choices.",
+     "formulas": [
+      {
+       "label": "Three terms",
+       "tex": "\\frac ar,\\;a,\\;ar"
+      },
+      {
+       "label": "Product of three",
+       "tex": "a^{3}"
+      },
+      {
+       "label": "Product of $n$ terms",
+       "tex": "P_n=a^{n}r^{\\,n(n-1)/2}"
+      }
+     ],
+     "subtopic": "gp",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.gp-mean",
+     "title": "Geometric means",
+     "info": "Insert means between $a$ and $b$.",
+     "formulas": [
+      {
+       "label": "Single mean",
+       "tex": "G=\\sqrt{ab}"
+      },
+      {
+       "label": "Ratio for $m$ means",
+       "tex": "r=\\left(\\frac ba\\right)^{\\frac1{m+1}}"
+      },
+      {
+       "label": "Squares of terms",
+       "tex": "a_n^{2}\\text{ form a GP with ratio }r^{2}"
+      }
+     ],
+     "subtopic": "gp",
+     "formula_count": 3
+    },
+    {
+     "id": "algebra.gp-apps",
+     "title": "Applications",
+     "info": "Finance and growth.",
+     "formulas": [
+      {
+       "label": "Compound growth",
+       "tex": "A_n=P(1+i)^{n}"
+      },
+      {
+       "label": "Bouncing ball total distance",
+       "tex": "d=h\\,\\frac{1+q}{1-q}"
+      },
+      {
+       "label": "Annuity",
+       "tex": "FV=\\text{PMT}\\frac{(1+i)^{N}-1}{i}"
+      }
+     ],
+     "subtopic": "gp",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "pascal",
+   "title": "Pascal and binomial coefficients",
+   "cards": [
+    {
+     "id": "algebra.pa-triangle",
+     "title": "Pascal's triangle",
+     "info": "Each entry is the sum of the two above it.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "\\binom nk=\\binom{n-1}{k-1}+\\binom{n-1}{k}"
+      },
+      {
+       "label": "Edges",
+       "tex": "\\binom n0=\\binom nn=1"
+      },
+      {
+       "label": "Row sums",
+       "tex": "\\sum_{k}\\binom nk=2^{n}"
+      },
+      {
+       "label": "Rows 0–5",
+       "tex": "1;\\ 1,1;\\ 1,2,1;\\ 1,3,3,1;\\ 1,4,6,4,1;\\ 1,5,10,10,5,1"
+      }
+     ],
+     "subtopic": "pascal",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.pa-sym",
+     "title": "Symmetry and formulas",
+     "info": "Properties of $\\binom nk$.",
+     "formulas": [
+      {
+       "label": "Definition",
+       "tex": "\\binom nk=\\frac{n!}{k!(n-k)!}"
+      },
+      {
+       "label": "Symmetry",
+       "tex": "\\binom nk=\\binom n{n-k}"
+      },
+      {
+       "label": "Absorption",
+       "tex": "k\\binom nk=n\\binom{n-1}{k-1}"
+      },
+      {
+       "label": "Ratio",
+       "tex": "\\binom n{k+1}=\\binom nk\\frac{n-k}{k+1}"
+      },
+      {
+       "label": "Product form",
+       "tex": "\\binom nk=\\frac{n(n-1)\\cdots(n-k+1)}{k!}"
+      }
+     ],
+     "subtopic": "pascal",
+     "formula_count": 5
+    },
+    {
+     "id": "algebra.pa-id",
+     "title": "Identities",
+     "info": "Sums of coefficients.",
+     "formulas": [
+      {
+       "label": "Hockey stick",
+       "tex": "\\sum_{i=r}^{n}\\binom ir=\\binom{n+1}{r+1}"
+      },
+      {
+       "label": "Vandermonde",
+       "tex": "\\sum_{i}\\binom mi\\binom n{k-i}=\\binom{m+n}{k}"
+      },
+      {
+       "label": "Sum of squares",
+       "tex": "\\sum_{k}\\binom nk^{2}=\\binom{2n}{n}"
+      },
+      {
+       "label": "Alternating",
+       "tex": "\\sum_{k}(-1)^{k}\\binom nk=0"
+      }
+     ],
+     "subtopic": "pascal",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.pa-count",
+     "title": "Counting",
+     "info": "Choosing and arranging.",
+     "formulas": [
+      {
+       "label": "Combinations",
+       "tex": "C(n,k)=\\binom nk"
+      },
+      {
+       "label": "Permutations",
+       "tex": "P(n,k)=\\frac{n!}{(n-k)!}"
+      },
+      {
+       "label": "With repetition",
+       "tex": "\\binom{n+k-1}{k}"
+      },
+      {
+       "label": "Multinomial",
+       "tex": "\\frac{n!}{k_1!k_2!\\cdots k_m!}"
+      }
+     ],
+     "subtopic": "pascal",
+     "formula_count": 4
+    },
+    {
+     "id": "algebra.pa-patterns",
+     "title": "Patterns inside the triangle",
+     "info": "Hidden sequences.",
+     "formulas": [
+      {
+       "label": "Diagonals",
+       "tex": "\\text{ones, naturals, triangular numbers, tetrahedral numbers}"
+      },
+      {
+       "label": "Fibonacci",
+       "tex": "\\sum_{k}\\binom{n-k}{k}=F_{n+1}"
+      },
+      {
+       "label": "Powers of 11",
+       "tex": "11^{n}=\\sum\\binom nk10^{n-k}"
+      },
+      {
+       "label": "Catalan",
+       "tex": "C_n=\\frac1{n+1}\\binom{2n}{n}"
+      }
+     ],
+     "subtopic": "pascal",
+     "formula_count": 4
+    }
+   ]
+  }
+ ]
+}

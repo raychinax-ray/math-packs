@@ -1,0 +1,1357 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "unit-conversion",
+  "title": "Unit conversion"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 14,
+  "cards": 48,
+  "formulas": 192
+ },
+ "subtopics": [
+  {
+   "id": "length",
+   "title": "Length",
+   "cards": [
+    {
+     "id": "unit-conversion.ln-metric",
+     "title": "Metric length",
+     "info": "Within the metric system, move the decimal point by powers of 10.",
+     "formulas": [
+      {
+       "label": "Kilometres to metres",
+       "tex": "1\\text{ km}=1000\\text{ m}"
+      },
+      {
+       "label": "Metres to centimetres",
+       "tex": "1\\text{ m}=100\\text{ cm}"
+      },
+      {
+       "label": "Centimetres to millimetres",
+       "tex": "1\\text{ cm}=10\\text{ mm}"
+      },
+      {
+       "label": "Metres to millimetres",
+       "tex": "1\\text{ m}=1000\\text{ mm}"
+      }
+     ],
+     "subtopic": "length",
+     "formula_count": 4,
+     "example": {
+      "q": "2.5 km in metres?",
+      "a": "$2.5\\times 1000=2500\\text{ m}$."
+     }
+    },
+    {
+     "id": "unit-conversion.ln-imperial",
+     "title": "Imperial length",
+     "info": "Imperial units are defined exactly in terms of metric units.",
+     "formulas": [
+      {
+       "label": "Inch to centimetres",
+       "tex": "1\\text{ in}=2.54\\text{ cm}"
+      },
+      {
+       "label": "Foot to metres",
+       "tex": "1\\text{ ft}=0.3048\\text{ m}"
+      },
+      {
+       "label": "Yard to metres",
+       "tex": "1\\text{ yd}=0.9144\\text{ m}"
+      },
+      {
+       "label": "Mile to kilometres",
+       "tex": "1\\text{ mi}=1.60934\\text{ km}"
+      }
+     ],
+     "subtopic": "length",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ln-nautical",
+     "title": "Nautical and survey length",
+     "info": "A nautical mile is defined from the Earth's circumference.",
+     "formulas": [
+      {
+       "label": "Nautical mile",
+       "tex": "1\\text{ nmi}=1852\\text{ m}"
+      },
+      {
+       "label": "Chain",
+       "tex": "1\\text{ chain}=20.117\\text{ m}"
+      },
+      {
+       "label": "Furlong",
+       "tex": "1\\text{ furlong}=201.168\\text{ m}"
+      },
+      {
+       "label": "Hand",
+       "tex": "1\\text{ hand}=4\\text{ in}"
+      }
+     ],
+     "subtopic": "length",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ln-small-astronomical",
+     "title": "Very small and very large lengths",
+     "info": "Use scientific notation for atomic and astronomical scales.",
+     "formulas": [
+      {
+       "label": "Micrometre",
+       "tex": "1\\mu\\text{m}=10^{-6}\\text{ m}"
+      },
+      {
+       "label": "Nanometre",
+       "tex": "1\\text{ nm}=10^{-9}\\text{ m}"
+      },
+      {
+       "label": "Astronomical unit",
+       "tex": "1\\text{ AU}\\approx1.496\\times10^{11}\\text{ m}"
+      },
+      {
+       "label": "Light-year",
+       "tex": "1\\text{ ly}\\approx9.461\\times10^{15}\\text{ m}"
+      }
+     ],
+     "subtopic": "length",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ln-convert",
+     "title": "Converting any length",
+     "info": "Multiply by the factor, then check the unit cancels.",
+     "formulas": [
+      {
+       "label": "General rule",
+       "tex": "\\text{new value}=\\text{old value}\\times\\text{factor}"
+      },
+      {
+       "label": "Inches from centimetres",
+       "tex": "\\text{in}=\\text{cm}\\div2.54"
+      },
+      {
+       "label": "Miles from kilometres",
+       "tex": "\\text{mi}=\\text{km}\\div1.60934"
+      },
+      {
+       "label": "Feet from metres",
+       "tex": "\\text{ft}=\\text{m}\\div0.3048"
+      }
+     ],
+     "subtopic": "length",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "mass",
+   "title": "Mass and weight",
+   "cards": [
+    {
+     "id": "unit-conversion.ma-metric",
+     "title": "Metric mass",
+     "info": "1 tonne is 1000 kilograms.",
+     "formulas": [
+      {
+       "label": "Kilogram to gram",
+       "tex": "1\\text{ kg}=1000\\text{ g}"
+      },
+      {
+       "label": "Gram to milligram",
+       "tex": "1\\text{ g}=1000\\text{ mg}"
+      },
+      {
+       "label": "Tonne",
+       "tex": "1\\text{ t}=1000\\text{ kg}"
+      },
+      {
+       "label": "Quintal",
+       "tex": "1\\text{ q}=100\\text{ kg}"
+      }
+     ],
+     "subtopic": "mass",
+     "formula_count": 4,
+     "example": {
+      "q": "3 kg in grams?",
+      "a": "$3\\times1000=3000\\text{ g}$."
+     }
+    },
+    {
+     "id": "unit-conversion.ma-imperial",
+     "title": "Imperial mass",
+     "info": "A pound is defined as exactly 0.45359237 kg.",
+     "formulas": [
+      {
+       "label": "Pound to kilogram",
+       "tex": "1\\text{ lb}=0.453592\\text{ kg}"
+      },
+      {
+       "label": "Ounce to gram",
+       "tex": "1\\text{ oz}=28.3495\\text{ g}"
+      },
+      {
+       "label": "Stone",
+       "tex": "1\\text{ st}=6.35029\\text{ kg}"
+      },
+      {
+       "label": "US short ton",
+       "tex": "1\\text{ short ton}=907.185\\text{ kg}"
+      }
+     ],
+     "subtopic": "mass",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ma-precious",
+     "title": "Precious and small masses",
+     "info": "Jewellery and lab work use their own small units.",
+     "formulas": [
+      {
+       "label": "Carat",
+       "tex": "1\\text{ ct}=0.2\\text{ g}"
+      },
+      {
+       "label": "Troy ounce",
+       "tex": "1\\text{ oz t}=31.1035\\text{ g}"
+      },
+      {
+       "label": "Grain",
+       "tex": "1\\text{ gr}=64.79891\\text{ mg}"
+      },
+      {
+       "label": "Atomic mass unit",
+       "tex": "1\\text{ u}=1.6605\\times10^{-27}\\text{ kg}"
+      }
+     ],
+     "subtopic": "mass",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ma-convert",
+     "title": "Converting any mass",
+     "info": "Keep the same factor in both directions, one as multiply, one as divide.",
+     "formulas": [
+      {
+       "label": "Kilograms from pounds",
+       "tex": "\\text{kg}=\\text{lb}\\times0.453592"
+      },
+      {
+       "label": "Pounds from kilograms",
+       "tex": "\\text{lb}=\\text{kg}\\times2.20462"
+      },
+      {
+       "label": "Grams from ounces",
+       "tex": "\\text{g}=\\text{oz}\\times28.3495"
+      },
+      {
+       "label": "Ounces from grams",
+       "tex": "\\text{oz}=\\text{g}\\div28.3495"
+      }
+     ],
+     "subtopic": "mass",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "title": "Time",
+   "cards": [
+    {
+     "id": "unit-conversion.ti-basic",
+     "title": "Seconds, minutes, hours",
+     "info": "Time uses 60 and 24, not powers of 10.",
+     "formulas": [
+      {
+       "label": "Minute",
+       "tex": "1\\text{ min}=60\\text{ s}"
+      },
+      {
+       "label": "Hour",
+       "tex": "1\\text{ h}=60\\text{ min}"
+      },
+      {
+       "label": "Hour to seconds",
+       "tex": "1\\text{ h}=3600\\text{ s}"
+      },
+      {
+       "label": "Day",
+       "tex": "1\\text{ day}=24\\text{ h}"
+      }
+     ],
+     "subtopic": "time",
+     "formula_count": 4,
+     "example": {
+      "q": "2 hours in seconds?",
+      "a": "$2\\times3600=7200\\text{ s}$."
+     }
+    },
+    {
+     "id": "unit-conversion.ti-calendar",
+     "title": "Calendar units",
+     "info": "A Gregorian year averages 365.2425 days.",
+     "formulas": [
+      {
+       "label": "Week",
+       "tex": "1\\text{ week}=7\\text{ days}"
+      },
+      {
+       "label": "Fortnight",
+       "tex": "1\\text{ fortnight}=14\\text{ days}"
+      },
+      {
+       "label": "Julian year",
+       "tex": "1\\text{ Julian year}=365.25\\text{ days}"
+      },
+      {
+       "label": "Gregorian year",
+       "tex": "1\\text{ Gregorian year}=365.2425\\text{ days}"
+      }
+     ],
+     "subtopic": "time",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ti-small",
+     "title": "Small time units",
+     "info": "Each step down divides by 1000.",
+     "formulas": [
+      {
+       "label": "Millisecond",
+       "tex": "1\\text{ ms}=10^{-3}\\text{ s}"
+      },
+      {
+       "label": "Microsecond",
+       "tex": "1\\mu\\text{s}=10^{-6}\\text{ s}"
+      },
+      {
+       "label": "Nanosecond",
+       "tex": "1\\text{ ns}=10^{-9}\\text{ s}"
+      },
+      {
+       "label": "Picosecond",
+       "tex": "1\\text{ ps}=10^{-12}\\text{ s}"
+      }
+     ],
+     "subtopic": "time",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ti-astronomical",
+     "title": "Astronomical time",
+     "info": "A sidereal day is slightly shorter than a solar day.",
+     "formulas": [
+      {
+       "label": "Sidereal day",
+       "tex": "23\\text{ h }56\\text{ m }4\\text{ s}"
+      },
+      {
+       "label": "Solar day",
+       "tex": "24\\text{ h}"
+      },
+      {
+       "label": "Lunar month",
+       "tex": "\\approx29.53\\text{ days}"
+      },
+      {
+       "label": "Leap-year rule",
+       "tex": "\\text{every 4 years, except centuries not divisible by 400}"
+      }
+     ],
+     "subtopic": "time",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "temperature",
+   "title": "Temperature",
+   "cards": [
+    {
+     "id": "unit-conversion.te-formulas",
+     "title": "Temperature formulas",
+     "info": "Convert with a formula, not a single factor, because the scales have different zeros.",
+     "formulas": [
+      {
+       "label": "Celsius to Fahrenheit",
+       "tex": "F=\\frac{9}{5}C+32"
+      },
+      {
+       "label": "Fahrenheit to Celsius",
+       "tex": "C=\\frac{5}{9}(F-32)"
+      },
+      {
+       "label": "Celsius to kelvin",
+       "tex": "K=C+273.15"
+      },
+      {
+       "label": "Kelvin to Celsius",
+       "tex": "C=K-273.15"
+      }
+     ],
+     "subtopic": "temperature",
+     "formula_count": 4,
+     "example": {
+      "q": "20 degrees Celsius in Fahrenheit?",
+      "a": "$\\frac{9}{5}\\times20+32=68^\\circ\\text{F}$."
+     }
+    },
+    {
+     "id": "unit-conversion.te-reference",
+     "title": "Reference temperatures",
+     "info": "Water freezes and boils at fixed points on every scale.",
+     "formulas": [
+      {
+       "label": "Water freezes",
+       "tex": "0^\\circ\\text{C}=32^\\circ\\text{F}=273.15\\text{ K}"
+      },
+      {
+       "label": "Water boils",
+       "tex": "100^\\circ\\text{C}=212^\\circ\\text{F}=373.15\\text{ K}"
+      },
+      {
+       "label": "Absolute zero",
+       "tex": "0\\text{ K}=-273.15^\\circ\\text{C}"
+      },
+      {
+       "label": "Body temperature",
+       "tex": "37^\\circ\\text{C}=98.6^\\circ\\text{F}"
+      }
+     ],
+     "subtopic": "temperature",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.te-intervals",
+     "title": "Temperature intervals",
+     "info": "An interval is different from a reading: only the size matters.",
+     "formulas": [
+      {
+       "label": "Celsius interval",
+       "tex": "\\Delta1^\\circ\\text{C}=\\Delta1.8^\\circ\\text{F}"
+      },
+      {
+       "label": "Fahrenheit interval",
+       "tex": "\\Delta1^\\circ\\text{F}=\\Delta\\frac{5}{9}^\\circ\\text{C}"
+      },
+      {
+       "label": "Kelvin interval",
+       "tex": "\\Delta1\\text{ K}=\\Delta1^\\circ\\text{C}"
+      },
+      {
+       "label": "Rankine",
+       "tex": "R=F+459.67"
+      }
+     ],
+     "subtopic": "temperature",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.te-everyday",
+     "title": "Everyday temperatures",
+     "info": "These are rounded everyday values.",
+     "formulas": [
+      {
+       "label": "Room temperature",
+       "tex": "\\approx20^\\circ\\text{C}=68^\\circ\\text{F}"
+      },
+      {
+       "label": "Freezer",
+       "tex": "-18^\\circ\\text{C}=0^\\circ\\text{F}"
+      },
+      {
+       "label": "Oven 180",
+       "tex": "180^\\circ\\text{C}=356^\\circ\\text{F}"
+      },
+      {
+       "label": "Oven 200",
+       "tex": "200^\\circ\\text{C}=392^\\circ\\text{F}"
+      }
+     ],
+     "subtopic": "temperature",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "title": "Area",
+   "cards": [
+    {
+     "id": "unit-conversion.ar-metric",
+     "title": "Metric area",
+     "info": "Area factors are squared length factors.",
+     "formulas": [
+      {
+       "label": "Square metre to square centimetres",
+       "tex": "1\\text{ m}^2=10^4\\text{ cm}^2"
+      },
+      {
+       "label": "Square kilometre",
+       "tex": "1\\text{ km}^2=10^6\\text{ m}^2"
+      },
+      {
+       "label": "Hectare",
+       "tex": "1\\text{ ha}=10^4\\text{ m}^2"
+      },
+      {
+       "label": "Are",
+       "tex": "1\\text{ a}=100\\text{ m}^2"
+      }
+     ],
+     "subtopic": "area",
+     "formula_count": 4,
+     "example": {
+      "q": "2 hectares in square metres?",
+      "a": "$2\\times10^4=20000\\text{ m}^2$."
+     }
+    },
+    {
+     "id": "unit-conversion.ar-imperial",
+     "title": "Imperial area",
+     "info": "An acre was historically a strip one chain by one furlong.",
+     "formulas": [
+      {
+       "label": "Acre",
+       "tex": "1\\text{ acre}=4046.86\\text{ m}^2"
+      },
+      {
+       "label": "Square foot",
+       "tex": "1\\text{ ft}^2=0.092903\\text{ m}^2"
+      },
+      {
+       "label": "Square inch",
+       "tex": "1\\text{ in}^2=6.4516\\text{ cm}^2"
+      },
+      {
+       "label": "Square mile",
+       "tex": "1\\text{ mi}^2=2.58999\\text{ km}^2"
+      }
+     ],
+     "subtopic": "area",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.ar-convert",
+     "title": "Converting area",
+     "info": "Convert the length factor, then square it.",
+     "formulas": [
+      {
+       "label": "Hectares to acres",
+       "tex": "1\\text{ ha}\\approx2.471\\text{ acres}"
+      },
+      {
+       "label": "Acres to hectares",
+       "tex": "1\\text{ acre}\\approx0.4047\\text{ ha}"
+      },
+      {
+       "label": "Square metres to square feet",
+       "tex": "1\\text{ m}^2\\approx10.764\\text{ ft}^2"
+      },
+      {
+       "label": "Square yards to square metres",
+       "tex": "1\\text{ yd}^2=0.836127\\text{ m}^2"
+      }
+     ],
+     "subtopic": "area",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "volume",
+   "title": "Volume and capacity",
+   "cards": [
+    {
+     "id": "unit-conversion.vo-metric",
+     "title": "Metric volume",
+     "info": "1 cubic centimetre is exactly 1 millilitre.",
+     "formulas": [
+      {
+       "label": "Litre to millilitres",
+       "tex": "1\\text{ L}=1000\\text{ mL}"
+      },
+      {
+       "label": "Cubic metre to litres",
+       "tex": "1\\text{ m}^3=1000\\text{ L}"
+      },
+      {
+       "label": "Cubic centimetre",
+       "tex": "1\\text{ cm}^3=1\\text{ mL}"
+      },
+      {
+       "label": "Cubic metre to cubic centimetres",
+       "tex": "1\\text{ m}^3=10^6\\text{ cm}^3"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4,
+     "example": {
+      "q": "0.5 cubic metres in litres?",
+      "a": "$0.5\\times1000=500\\text{ L}$."
+     }
+    },
+    {
+     "id": "unit-conversion.vo-imperial",
+     "title": "Imperial capacity",
+     "info": "US and UK gallons are different: check which one a recipe or pump uses.",
+     "formulas": [
+      {
+       "label": "US gallon",
+       "tex": "1\\text{ gal (US)}=3.78541\\text{ L}"
+      },
+      {
+       "label": "UK gallon",
+       "tex": "1\\text{ gal (UK)}=4.54609\\text{ L}"
+      },
+      {
+       "label": "US pint",
+       "tex": "1\\text{ pt (US)}=473.176\\text{ mL}"
+      },
+      {
+       "label": "UK pint",
+       "tex": "1\\text{ pt (UK)}=568.261\\text{ mL}"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.vo-small",
+     "title": "Small capacity units",
+     "info": "Kitchen measures are approximate.",
+     "formulas": [
+      {
+       "label": "US fluid ounce",
+       "tex": "1\\text{ fl oz}=29.5735\\text{ mL}"
+      },
+      {
+       "label": "UK fluid ounce",
+       "tex": "1\\text{ fl oz}=28.4131\\text{ mL}"
+      },
+      {
+       "label": "US cup",
+       "tex": "1\\text{ cup}=236.588\\text{ mL}"
+      },
+      {
+       "label": "Tablespoon",
+       "tex": "1\\text{ tbsp}\\approx15\\text{ mL}"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.vo-large",
+     "title": "Large volume units",
+     "info": "Oil and water use large, specialised units.",
+     "formulas": [
+      {
+       "label": "Oil barrel",
+       "tex": "1\\text{ bbl}=158.987\\text{ L}"
+      },
+      {
+       "label": "Cubic foot",
+       "tex": "1\\text{ ft}^3=28.3168\\text{ L}"
+      },
+      {
+       "label": "Cubic inch",
+       "tex": "1\\text{ in}^3=16.3871\\text{ cm}^3"
+      },
+      {
+       "label": "Acre-foot",
+       "tex": "1\\text{ acre-ft}=1233.48\\text{ m}^3"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "title": "Speed",
+   "cards": [
+    {
+     "id": "unit-conversion.sp-basic",
+     "title": "Speed conversions",
+     "info": "Multiply or divide by 3.6 between metres per second and kilometres per hour.",
+     "formulas": [
+      {
+       "label": "Metres per second to kilometres per hour",
+       "tex": "\\text{km/h}=\\text{m/s}\\times3.6"
+      },
+      {
+       "label": "Kilometres per hour to metres per second",
+       "tex": "\\text{m/s}=\\text{km/h}\\div3.6"
+      },
+      {
+       "label": "Miles per hour to kilometres per hour",
+       "tex": "1\\text{ mph}=1.60934\\text{ km/h}"
+      },
+      {
+       "label": "Knot",
+       "tex": "1\\text{ kn}=1.852\\text{ km/h}"
+      }
+     ],
+     "subtopic": "speed",
+     "formula_count": 4,
+     "example": {
+      "q": "10 m/s in km/h?",
+      "a": "$10\\times3.6=36\\text{ km/h}$."
+     }
+    },
+    {
+     "id": "unit-conversion.sp-other",
+     "title": "Other speed units",
+     "info": "A knot is one nautical mile per hour.",
+     "formulas": [
+      {
+       "label": "Miles per hour to metres per second",
+       "tex": "1\\text{ mph}=0.44704\\text{ m/s}"
+      },
+      {
+       "label": "Feet per second to metres per second",
+       "tex": "1\\text{ ft/s}=0.3048\\text{ m/s}"
+      },
+      {
+       "label": "Knot to miles per hour",
+       "tex": "1\\text{ kn}=1.15078\\text{ mph}"
+      },
+      {
+       "label": "Kilometres per hour to miles per hour",
+       "tex": "\\text{mph}=\\text{km/h}\\div1.60934"
+      }
+     ],
+     "subtopic": "speed",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.sp-rotation",
+     "title": "Rotation speed",
+     "info": "One revolution is 2 pi radians.",
+     "formulas": [
+      {
+       "label": "Revolutions per minute to radians per second",
+       "tex": "\\omega=2\\pi\\times\\text{rpm}\\div60"
+      },
+      {
+       "label": "Radians per second to revolutions per minute",
+       "tex": "\\text{rpm}=\\omega\\times60\\div(2\\pi)"
+      },
+      {
+       "label": "One revolution",
+       "tex": "1\\text{ rev}=2\\pi\\text{ rad}"
+      },
+      {
+       "label": "Pace from speed",
+       "tex": "\\text{pace (min/km)}=60\\div\\text{speed (km/h)}"
+      }
+     ],
+     "subtopic": "speed",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "title": "Energy and power",
+   "cards": [
+    {
+     "id": "unit-conversion.en-energy",
+     "title": "Energy",
+     "info": "A joule is one newton-metre.",
+     "formulas": [
+      {
+       "label": "Calorie",
+       "tex": "1\\text{ cal}=4.184\\text{ J}"
+      },
+      {
+       "label": "Kilocalorie",
+       "tex": "1\\text{ kcal}=4.184\\text{ kJ}"
+      },
+      {
+       "label": "Kilowatt-hour",
+       "tex": "1\\text{ kWh}=3.6\\text{ MJ}"
+      },
+      {
+       "label": "British thermal unit",
+       "tex": "1\\text{ BTU}\\approx1055\\text{ J}"
+      }
+     ],
+     "subtopic": "energy",
+     "formula_count": 4,
+     "example": {
+      "q": "2 kWh in megajoules?",
+      "a": "$2\\times3.6=7.2\\text{ MJ}$."
+     }
+    },
+    {
+     "id": "unit-conversion.en-power",
+     "title": "Power",
+     "info": "Power is energy per unit time.",
+     "formulas": [
+      {
+       "label": "Watt",
+       "tex": "1\\text{ W}=1\\text{ J/s}"
+      },
+      {
+       "label": "Horsepower",
+       "tex": "1\\text{ hp}=745.7\\text{ W}"
+      },
+      {
+       "label": "Metric horsepower",
+       "tex": "1\\text{ PS}=735.5\\text{ W}"
+      },
+      {
+       "label": "Power from work",
+       "tex": "P=W\\div t"
+      }
+     ],
+     "subtopic": "energy",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.en-mechanical",
+     "title": "Mechanical energy",
+     "info": "Kinetic and potential energy both use joules.",
+     "formulas": [
+      {
+       "label": "Kinetic energy",
+       "tex": "KE=\\frac12mv^2"
+      },
+      {
+       "label": "Potential energy",
+       "tex": "PE=mgh"
+      },
+      {
+       "label": "Efficiency",
+       "tex": "\\eta=W_{out}\\div W_{in}"
+      },
+      {
+       "label": "Electronvolt",
+       "tex": "1\\text{ eV}=1.602\\times10^{-19}\\text{ J}"
+      }
+     ],
+     "subtopic": "energy",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "title": "Pressure",
+   "cards": [
+    {
+     "id": "unit-conversion.pr-basic",
+     "title": "Pressure units",
+     "info": "One pascal is one newton per square metre.",
+     "formulas": [
+      {
+       "label": "Kilopascal",
+       "tex": "1\\text{ kPa}=1000\\text{ Pa}"
+      },
+      {
+       "label": "Bar",
+       "tex": "1\\text{ bar}=10^5\\text{ Pa}"
+      },
+      {
+       "label": "Atmosphere",
+       "tex": "1\\text{ atm}=101325\\text{ Pa}"
+      },
+      {
+       "label": "Pounds per square inch",
+       "tex": "1\\text{ psi}=6894.76\\text{ Pa}"
+      }
+     ],
+     "subtopic": "pressure",
+     "formula_count": 4,
+     "example": {
+      "q": "2 bar in pascals?",
+      "a": "$2\\times10^5=200000\\text{ Pa}$."
+     }
+    },
+    {
+     "id": "unit-conversion.pr-mercury",
+     "title": "Mercury and weather pressure",
+     "info": "Weather pressure is often given in hectopascals or millibars.",
+     "formulas": [
+      {
+       "label": "Millimetre of mercury",
+       "tex": "1\\text{ mmHg}=133.322\\text{ Pa}"
+      },
+      {
+       "label": "Torr",
+       "tex": "1\\text{ Torr}=133.322\\text{ Pa}"
+      },
+      {
+       "label": "Inch of mercury",
+       "tex": "1\\text{ inHg}=3386.39\\text{ Pa}"
+      },
+      {
+       "label": "Hectopascal",
+       "tex": "1\\text{ hPa}=100\\text{ Pa}"
+      }
+     ],
+     "subtopic": "pressure",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.pr-convert",
+     "title": "Converting pressure",
+     "info": "Divide by the factor to go the other way.",
+     "formulas": [
+      {
+       "label": "Pascals to psi",
+       "tex": "\\text{psi}=\\text{Pa}\\div6894.76"
+      },
+      {
+       "label": "Psi to bar",
+       "tex": "\\text{bar}=\\text{psi}\\times0.0689476"
+      },
+      {
+       "label": "Kilopascals to psi",
+       "tex": "\\text{psi}=\\text{kPa}\\times0.145038"
+      },
+      {
+       "label": "Hydrostatic pressure",
+       "tex": "P=\\rho gh"
+      }
+     ],
+     "subtopic": "pressure",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Data and frequency",
+   "cards": [
+    {
+     "id": "unit-conversion.da-bytes",
+     "title": "Bytes and bits",
+     "info": "Decimal prefixes use 1000, binary prefixes use 1024.",
+     "formulas": [
+      {
+       "label": "Byte",
+       "tex": "1\\text{ byte}=8\\text{ bits}"
+      },
+      {
+       "label": "Kilobyte, decimal",
+       "tex": "1\\text{ KB}=1000\\text{ bytes}"
+      },
+      {
+       "label": "Kibibyte",
+       "tex": "1\\text{ KiB}=1024\\text{ bytes}"
+      },
+      {
+       "label": "Megabyte, decimal",
+       "tex": "1\\text{ MB}=10^6\\text{ bytes}"
+      }
+     ],
+     "subtopic": "data",
+     "formula_count": 4,
+     "example": {
+      "q": "2 MB (decimal) in bytes?",
+      "a": "$2\\times10^6=2000000\\text{ bytes}$."
+     }
+    },
+    {
+     "id": "unit-conversion.da-large",
+     "title": "Larger data units",
+     "info": "Storage makers usually use decimal, operating systems often show binary.",
+     "formulas": [
+      {
+       "label": "Mebibyte",
+       "tex": "1\\text{ MiB}=1024^2\\text{ bytes}"
+      },
+      {
+       "label": "Gigabyte, decimal",
+       "tex": "1\\text{ GB}=10^9\\text{ bytes}"
+      },
+      {
+       "label": "Gibibyte",
+       "tex": "1\\text{ GiB}=1024^3\\text{ bytes}"
+      },
+      {
+       "label": "Terabyte, decimal",
+       "tex": "1\\text{ TB}=10^{12}\\text{ bytes}"
+      }
+     ],
+     "subtopic": "data",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.da-speed-freq",
+     "title": "Data speed and frequency",
+     "info": "Download time is size divided by speed, in matching units.",
+     "formulas": [
+      {
+       "label": "Megabit per second",
+       "tex": "1\\text{ Mbps}=10^6\\text{ bits/s}"
+      },
+      {
+       "label": "Megabytes per second to megabits per second",
+       "tex": "\\text{Mbps}=\\text{MB/s}\\times8"
+      },
+      {
+       "label": "Download time",
+       "tex": "t=\\text{size}\\div\\text{speed}"
+      },
+      {
+       "label": "Hertz",
+       "tex": "1\\text{ Hz}=1\\text{ cycle/s}"
+      }
+     ],
+     "subtopic": "data",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "angle",
+   "title": "Angles",
+   "cards": [
+    {
+     "id": "unit-conversion.an-deg-rad",
+     "title": "Degrees and radians",
+     "info": "Pi radians is 180 degrees.",
+     "formulas": [
+      {
+       "label": "Degrees to radians",
+       "tex": "\\text{rad}=\\text{deg}\\times\\pi\\div180"
+      },
+      {
+       "label": "Radians to degrees",
+       "tex": "\\text{deg}=\\text{rad}\\times180\\div\\pi"
+      },
+      {
+       "label": "Full circle",
+       "tex": "360^\\circ=2\\pi\\text{ rad}"
+      },
+      {
+       "label": "Right angle",
+       "tex": "90^\\circ=\\pi\\div2\\text{ rad}"
+      }
+     ],
+     "subtopic": "angle",
+     "formula_count": 4,
+     "example": {
+      "q": "180 degrees in radians?",
+      "a": "$180\\times\\pi\\div180=\\pi\\text{ rad}$."
+     }
+    },
+    {
+     "id": "unit-conversion.an-common",
+     "title": "Common angles",
+     "info": "Learn these exact pairs rather than converting each time.",
+     "formulas": [
+      {
+       "label": "Thirty degrees",
+       "tex": "30^\\circ=\\pi\\div6"
+      },
+      {
+       "label": "Forty-five degrees",
+       "tex": "45^\\circ=\\pi\\div4"
+      },
+      {
+       "label": "Sixty degrees",
+       "tex": "60^\\circ=\\pi\\div3"
+      },
+      {
+       "label": "One radian",
+       "tex": "1\\text{ rad}\\approx57.2958^\\circ"
+      }
+     ],
+     "subtopic": "angle",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.an-subdiv",
+     "title": "Subdivisions",
+     "info": "A degree splits into minutes, a minute into seconds.",
+     "formulas": [
+      {
+       "label": "Arcminute",
+       "tex": "1^\\circ=60'"
+      },
+      {
+       "label": "Arcsecond",
+       "tex": "1'=60''"
+      },
+      {
+       "label": "Gradian",
+       "tex": "1\\text{ gon}=0.9^\\circ"
+      },
+      {
+       "label": "Turn",
+       "tex": "1\\text{ turn}=360^\\circ"
+      }
+     ],
+     "subtopic": "angle",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "cooking",
+   "title": "Cooking measures",
+   "cards": [
+    {
+     "id": "unit-conversion.co-mass",
+     "title": "Cooking by mass",
+     "info": "Mass is more reliable than cups because cups depend on packing.",
+     "formulas": [
+      {
+       "label": "Cup of flour",
+       "tex": "1\\text{ cup flour}\\approx120\\text{ g}"
+      },
+      {
+       "label": "Cup of sugar",
+       "tex": "1\\text{ cup sugar}\\approx200\\text{ g}"
+      },
+      {
+       "label": "Cup of butter",
+       "tex": "1\\text{ cup butter}\\approx227\\text{ g}"
+      },
+      {
+       "label": "Cup of milk",
+       "tex": "1\\text{ cup milk}\\approx245\\text{ g}"
+      }
+     ],
+     "subtopic": "cooking",
+     "formula_count": 4,
+     "example": {
+      "q": "2 cups of flour in grams?",
+      "a": "$2\\times120=240\\text{ g}$."
+     }
+    },
+    {
+     "id": "unit-conversion.co-small",
+     "title": "Small cooking measures",
+     "info": "These are approximate kitchen values.",
+     "formulas": [
+      {
+       "label": "Cup of rice",
+       "tex": "1\\text{ cup rice}\\approx185\\text{ g}"
+      },
+      {
+       "label": "Cup of oats",
+       "tex": "1\\text{ cup oats}\\approx90\\text{ g}"
+      },
+      {
+       "label": "Tablespoon of butter",
+       "tex": "1\\text{ tbsp butter}\\approx14\\text{ g}"
+      },
+      {
+       "label": "Teaspoon of salt",
+       "tex": "1\\text{ tsp salt}\\approx6\\text{ g}"
+      }
+     ],
+     "subtopic": "cooking",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.co-temp",
+     "title": "Oven temperatures",
+     "info": "Convert Fahrenheit to Celsius before setting an oven.",
+     "formulas": [
+      {
+       "label": "Fahrenheit to Celsius, oven",
+       "tex": "C=(F-32)\\times5\\div9"
+      },
+      {
+       "label": "Gas mark 4",
+       "tex": "180^\\circ\\text{C}"
+      },
+      {
+       "label": "Gas mark 5",
+       "tex": "190^\\circ\\text{C}"
+      },
+      {
+       "label": "Gas mark 6",
+       "tex": "200^\\circ\\text{C}"
+      }
+     ],
+     "subtopic": "cooking",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "currency",
+   "title": "Currency and money",
+   "cards": [
+    {
+     "id": "unit-conversion.cu-convert",
+     "title": "Converting currency",
+     "info": "Rates change daily, so always check the rate and its date.",
+     "formulas": [
+      {
+       "label": "Convert",
+       "tex": "\\text{target}=\\text{amount}\\times\\text{rate}"
+      },
+      {
+       "label": "Inverse",
+       "tex": "\\text{amount}=\\text{target}\\div\\text{rate}"
+      },
+      {
+       "label": "Cross rate",
+       "tex": "\\text{A/B}=\\text{A/USD}\\div\\text{B/USD}"
+      },
+      {
+       "label": "Fee",
+       "tex": "\\text{fee}=\\text{amount}\\times p\\div100"
+      }
+     ],
+     "subtopic": "currency",
+     "formula_count": 4,
+     "example": {
+      "q": "50 USD at 1500 NGN per USD?",
+      "a": "$50\\times1500=75000\\text{ NGN}$."
+     }
+    },
+    {
+     "id": "unit-conversion.cu-minor",
+     "title": "Minor units",
+     "info": "Most currencies split into 100 minor units.",
+     "formulas": [
+      {
+       "label": "US dollar",
+       "tex": "1\\text{ USD}=100\\text{ cents}"
+      },
+      {
+       "label": "Euro",
+       "tex": "1\\text{ EUR}=100\\text{ cents}"
+      },
+      {
+       "label": "Pound sterling",
+       "tex": "1\\text{ GBP}=100\\text{ pence}"
+      },
+      {
+       "label": "Naira",
+       "tex": "1\\text{ NGN}=100\\text{ kobo}"
+      }
+     ],
+     "subtopic": "currency",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.cu-crypto",
+     "title": "Crypto units",
+     "info": "Crypto units are exact powers of ten, not approximate.",
+     "formulas": [
+      {
+       "label": "Satoshi",
+       "tex": "1\\text{ BTC}=10^8\\text{ sat}"
+      },
+      {
+       "label": "Wei",
+       "tex": "1\\text{ ETH}=10^{18}\\text{ wei}"
+      },
+      {
+       "label": "Gwei",
+       "tex": "1\\text{ gwei}=10^9\\text{ wei}"
+      },
+      {
+       "label": "Bid-ask spread",
+       "tex": "\\text{spread}=\\text{ask}-\\text{bid}"
+      }
+     ],
+     "subtopic": "currency",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "fuel",
+   "title": "Fuel economy",
+   "cards": [
+    {
+     "id": "unit-conversion.fu-convert",
+     "title": "Fuel-economy conversions",
+     "info": "Litres per 100 km goes down when miles per gallon goes up, so the conversion is a division.",
+     "formulas": [
+      {
+       "label": "US mpg to litres per 100 km",
+       "tex": "\\text{L/100km}=235.215\\div\\text{mpg (US)}"
+      },
+      {
+       "label": "UK mpg to litres per 100 km",
+       "tex": "\\text{L/100km}=282.481\\div\\text{mpg (UK)}"
+      },
+      {
+       "label": "Litres per 100 km to US mpg",
+       "tex": "\\text{mpg}=235.215\\div\\text{L/100km}"
+      },
+      {
+       "label": "Kilometres per litre",
+       "tex": "\\text{km/L}=100\\div\\text{L/100km}"
+      }
+     ],
+     "subtopic": "fuel",
+     "formula_count": 4,
+     "example": {
+      "q": "7 L/100 km in US mpg?",
+      "a": "$235.215\\div7\\approx33.6\\text{ mpg}$."
+     }
+    },
+    {
+     "id": "unit-conversion.fu-use",
+     "title": "Fuel used and cost",
+     "info": "Use the same distance unit in distance and in the rate.",
+     "formulas": [
+      {
+       "label": "Fuel used",
+       "tex": "\\text{fuel}=\\text{distance}\\times\\text{rate}\\div100"
+      },
+      {
+       "label": "Cost",
+       "tex": "\\text{cost}=\\text{fuel}\\times\\text{price/L}"
+      },
+      {
+       "label": "Range",
+       "tex": "\\text{range}=\\text{tank}\\times100\\div\\text{rate}"
+      },
+      {
+       "label": "Petrol carbon dioxide",
+       "tex": "\\approx2.31\\text{ kg CO}_2\\text{/L}"
+      }
+     ],
+     "subtopic": "fuel",
+     "formula_count": 4
+    },
+    {
+     "id": "unit-conversion.fu-ev",
+     "title": "Electric vehicles",
+     "info": "Electric consumption is usually given per 100 km, not per litre.",
+     "formulas": [
+      {
+       "label": "EV consumption",
+       "tex": "\\text{kWh/100km}"
+      },
+      {
+       "label": "MPGe equivalence",
+       "tex": "33.7\\text{ kWh}=1\\text{ gal equiv}"
+      },
+      {
+       "label": "Range from battery",
+       "tex": "\\text{range}=\\text{battery (kWh)}\\times100\\div\\text{use (kWh/100km)}"
+      },
+      {
+       "label": "Diesel carbon dioxide",
+       "tex": "\\approx2.68\\text{ kg CO}_2\\text{/L}"
+      }
+     ],
+     "subtopic": "fuel",
+     "formula_count": 4
+    }
+   ]
+  }
+ ]
+}

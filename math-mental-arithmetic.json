@@ -1,0 +1,1899 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "mental",
+  "title": "Mental arithmetic"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 16,
+  "cards": 77,
+  "formulas": 208
+ },
+ "subtopics": [
+  {
+   "id": "add-sub",
+   "title": "Addition and subtraction",
+   "cards": [
+    {
+     "id": "mental.as-split",
+     "title": "Split by place value",
+     "info": "Break the second number into tens and units and add in steps.",
+     "formulas": [
+      {
+       "label": "Split",
+       "tex": "a+b=a+b_{\\text{tens}}+b_{\\text{units}}"
+      },
+      {
+       "label": "Left to right",
+       "tex": "\\overline{a_1a_0}+\\overline{b_1b_0}=(a_1+b_1)\\cdot10+(a_0+b_0)"
+      }
+     ],
+     "example": {
+      "q": "47 + 38",
+      "a": "47 + 30 = 77, then + 8 = 85."
+     },
+     "subtopic": "add-sub",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.as-round",
+     "title": "Round and adjust",
+     "info": "Move to a round number, then correct the difference.",
+     "formulas": [
+      {
+       "label": "Add",
+       "tex": "a+b=a+(b+k)-k"
+      },
+      {
+       "label": "Subtract",
+       "tex": "a-b=a-(b+k)+k"
+      },
+      {
+       "label": "Near 100",
+       "tex": "a+99=a+100-1,\\quad a-98=a-100+2"
+      }
+     ],
+     "example": {
+      "q": "83 − 47 and 356 + 198",
+      "a": "83 − 50 + 3 = 36. 356 + 200 − 2 = 554."
+     },
+     "subtopic": "add-sub",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.as-comp",
+     "title": "Compensation",
+     "info": "Change both numbers by the same amount in subtraction, or by opposite amounts in addition.",
+     "formulas": [
+      {
+       "label": "Subtraction",
+       "tex": "a-b=(a+k)-(b+k)"
+      },
+      {
+       "label": "Addition",
+       "tex": "a+b=(a+k)+(b-k)"
+      },
+      {
+       "label": "Equal shift",
+       "tex": "\\text{the difference does not change when both terms shift equally}"
+      }
+     ],
+     "example": {
+      "q": "1002 − 467",
+      "a": "1002 − 467 = 1035 − 500 = 535."
+     },
+     "subtopic": "add-sub",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.as-nines",
+     "title": "Subtracting from a power of ten",
+     "info": "Subtract every digit from 9 and the last digit from 10.",
+     "formulas": [
+      {
+       "label": "Complement",
+       "tex": "10^{n}-a=(10^{n}-1-a)+1"
+      },
+      {
+       "label": "Rule",
+       "tex": "\\text{digits}\\to9-d\\ (\\text{last digit}\\to10-d)"
+      }
+     ],
+     "example": {
+      "q": "1000 − 367",
+      "a": "9−3 = 6, 9−6 = 3, 10−7 = 3, so 633."
+     },
+     "subtopic": "add-sub",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.as-pairs",
+     "title": "Pairs, groups and averages",
+     "info": "Group numbers that make round totals, or use the average of an evenly spaced list.",
+     "formulas": [
+      {
+       "label": "Pairs to 10 / 100",
+       "tex": "a+(10-a)=10,\\quad a+(100-a)=100"
+      },
+      {
+       "label": "Evenly spaced list",
+       "tex": "\\text{sum}=n\\times\\text{mean}=n\\cdot\\frac{\\text{first}+\\text{last}}{2}"
+      },
+      {
+       "label": "Counting up",
+       "tex": "b-a=\\text{steps from }a\\text{ up to }b"
+      }
+     ],
+     "example": {
+      "q": "Add 18 + 25 + 32 + 39 + 46",
+      "a": "Five numbers, mean 32, so 160."
+     },
+     "subtopic": "add-sub",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "mult",
+   "title": "Multiplication",
+   "cards": [
+    {
+     "id": "mental.mu-split",
+     "title": "Distributive split",
+     "info": "Split one factor into friendly parts.",
+     "formulas": [
+      {
+       "label": "Two parts",
+       "tex": "a(b+c)=ab+ac"
+      },
+      {
+       "label": "Subtract",
+       "tex": "a(b-c)=ab-ac"
+      },
+      {
+       "label": "Tens and units",
+       "tex": "a\\cdot\\overline{b_1b_0}=10\\,a\\,b_1+a\\,b_0"
+      }
+     ],
+     "example": {
+      "q": "14 × 23",
+      "a": "14 × 20 + 14 × 3 = 280 + 42 = 322."
+     },
+     "subtopic": "mult",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.mu-special",
+     "title": "Special multipliers",
+     "info": "Shortcuts for numbers made from 10, 100 and halves.",
+     "formulas": [
+      {
+       "label": "× 4 and × 8",
+       "tex": "4n=2(2n),\\quad 8n=2(2(2n))"
+      },
+      {
+       "label": "× 5",
+       "tex": "5n=\\frac{10n}{2}"
+      },
+      {
+       "label": "× 25",
+       "tex": "25n=\\frac{100n}{4}"
+      },
+      {
+       "label": "× 50",
+       "tex": "50n=\\frac{100n}{2}"
+      },
+      {
+       "label": "× 125",
+       "tex": "125n=\\frac{1000n}{8}"
+      },
+      {
+       "label": "× 15",
+       "tex": "15n=10n+5n"
+      },
+      {
+       "label": "× 9 and × 99",
+       "tex": "9n=10n-n,\\quad 99n=100n-n"
+      },
+      {
+       "label": "× 101",
+       "tex": "101n=100n+n"
+      }
+     ],
+     "example": {
+      "q": "36 × 25 and 17 × 99",
+      "a": "3600/4 = 900. 1700 − 17 = 1683."
+     },
+     "subtopic": "mult",
+     "formula_count": 8
+    },
+    {
+     "id": "mental.mu-factor",
+     "title": "Factor swapping",
+     "info": "Move a factor from one number to the other.",
+     "formulas": [
+      {
+       "label": "Halve and double",
+       "tex": "ab=\\frac{a}{k}\\cdot(kb)"
+      },
+      {
+       "label": "Regroup",
+       "tex": "a\\cdot(bc)=(ab)\\cdot c"
+      }
+     ],
+     "example": {
+      "q": "24 × 15",
+      "a": "12 × 30 = 360."
+     },
+     "subtopic": "mult",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.mu-near",
+     "title": "Numbers equally near a middle",
+     "info": "Two factors at equal distance $d$ from a round number $m$.",
+     "formulas": [
+      {
+       "label": "Difference of squares",
+       "tex": "(m-d)(m+d)=m^{2}-d^{2}"
+      }
+     ],
+     "example": {
+      "q": "52 × 48 and 47 × 53",
+      "a": "50² − 2² = 2496. 50² − 3² = 2491."
+     },
+     "subtopic": "mult",
+     "formula_count": 1
+    },
+    {
+     "id": "mental.mu-base",
+     "title": "Near a base",
+     "info": "Both factors close to a power of ten.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "(B+x)(B+y)=B(B+x+y)+xy"
+      },
+      {
+       "label": "Below the base",
+       "tex": "(B-x)(B-y)=B(B-x-y)+xy"
+      }
+     ],
+     "example": {
+      "q": "103 × 107",
+      "a": "100 × 110 + 21 = 11 021."
+     },
+     "subtopic": "mult",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.mu-decimal",
+     "title": "Decimals and powers of ten",
+     "info": "Multiply as whole numbers and put the point back.",
+     "formulas": [
+      {
+       "label": "Point count",
+       "tex": "\\text{places in the answer}=p+q"
+      },
+      {
+       "label": "× 10ᵏ",
+       "tex": "n\\times10^{k}:\\;\\text{move the point }k\\text{ places right}"
+      },
+      {
+       "label": "÷ 10ᵏ",
+       "tex": "n\\div10^{k}:\\;\\text{move the point }k\\text{ places left}"
+      }
+     ],
+     "example": {
+      "q": "0.12 × 0.5",
+      "a": "12 × 5 = 60 with 3 places, so 0.060 = 0.06."
+     },
+     "subtopic": "mult",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "div",
+   "title": "Division",
+   "cards": [
+    {
+     "id": "mental.dv-special",
+     "title": "Dividing by 5, 25, 50, 125",
+     "info": "Multiply by a power of ten, then divide by a simple number, or the reverse.",
+     "formulas": [
+      {
+       "label": "÷ 5",
+       "tex": "\\frac{n}{5}=\\frac{2n}{10}"
+      },
+      {
+       "label": "÷ 25",
+       "tex": "\\frac{n}{25}=\\frac{4n}{100}"
+      },
+      {
+       "label": "÷ 50",
+       "tex": "\\frac{n}{50}=\\frac{2n}{100}"
+      },
+      {
+       "label": "÷ 125",
+       "tex": "\\frac{n}{125}=\\frac{8n}{1000}"
+      }
+     ],
+     "example": {
+      "q": "340 ÷ 25",
+      "a": "340 × 4 = 1360, so 13.6."
+     },
+     "subtopic": "div",
+     "formula_count": 4
+    },
+    {
+     "id": "mental.dv-split",
+     "title": "Splitting the dividend",
+     "info": "Break the dividend into parts that divide easily.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "\\frac{a+b}{c}=\\frac{a}{c}+\\frac{b}{c}"
+      },
+      {
+       "label": "Difference",
+       "tex": "\\frac{a-b}{c}=\\frac{a}{c}-\\frac{b}{c}"
+      }
+     ],
+     "example": {
+      "q": "252 ÷ 6",
+      "a": "(240 + 12)/6 = 40 + 2 = 42."
+     },
+     "subtopic": "div",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.dv-chain",
+     "title": "Dividing in steps",
+     "info": "Divide by the factors of the divisor one at a time.",
+     "formulas": [
+      {
+       "label": "Chain",
+       "tex": "\\frac{n}{ab}=\\frac{n/a}{b}"
+      },
+      {
+       "label": "Halve both",
+       "tex": "\\frac{a}{b}=\\frac{a/2}{b/2}"
+      }
+     ],
+     "example": {
+      "q": "432 ÷ 12",
+      "a": "432 ÷ 3 = 144, ÷ 4 = 36."
+     },
+     "subtopic": "div",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.dv-recip",
+     "title": "Reciprocals to remember",
+     "info": "Turn a division into a multiplication by a known decimal.",
+     "formulas": [
+      {
+       "label": "Halves to eighths",
+       "tex": "\\tfrac12=0.5,\\;\\tfrac14=0.25,\\;\\tfrac18=0.125,\\;\\tfrac1{16}=0.0625"
+      },
+      {
+       "label": "Thirds and sixths",
+       "tex": "\\tfrac13=0.\\overline3,\\;\\tfrac16=0.1\\overline6"
+      },
+      {
+       "label": "Sevenths",
+       "tex": "\\tfrac17=0.\\overline{142857}"
+      },
+      {
+       "label": "Ninths and elevenths",
+       "tex": "\\tfrac19=0.\\overline1,\\;\\tfrac1{11}=0.\\overline{09}"
+      },
+      {
+       "label": "Fifths and tenths",
+       "tex": "\\tfrac15=0.2,\\;\\tfrac1{10}=0.1"
+      }
+     ],
+     "subtopic": "div",
+     "formula_count": 5
+    },
+    {
+     "id": "mental.dv-check",
+     "title": "Checking a division",
+     "info": "$a$: dividend; $b$: divisor; $q$: quotient; $r$: remainder.",
+     "formulas": [
+      {
+       "label": "Check",
+       "tex": "a=bq+r,\\quad 0\\le r<b"
+      },
+      {
+       "label": "Remainder",
+       "tex": "r=a-bq"
+      }
+     ],
+     "example": {
+      "q": "1000 ÷ 7",
+      "a": "q = 142, r = 6, since 7 × 142 + 6 = 1000."
+     },
+     "subtopic": "div",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "sq-root",
+   "title": "Squares and roots",
+   "cards": [
+    {
+     "id": "mental.sr-forms",
+     "title": "Square identities",
+     "info": "Use a nearby easy number $n$ and a small gap $d$.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "(a+b)^2=a^2+2ab+b^2"
+      },
+      {
+       "label": "Difference",
+       "tex": "(a-b)^2=a^2-2ab+b^2"
+      },
+      {
+       "label": "Near a number",
+       "tex": "x^{2}=(x-d)(x+d)+d^{2}"
+      },
+      {
+       "label": "Near 100",
+       "tex": "(100\\pm d)^2=100(100\\pm2d)+d^2"
+      },
+      {
+       "label": "Near 50",
+       "tex": "(50\\pm d)^2=2500\\pm100d+d^2"
+      }
+     ],
+     "example": {
+      "q": "97² and 53²",
+      "a": "100 × 94 + 9 = 9409. 2500 + 300 + 9 = 2809."
+     },
+     "subtopic": "sq-root",
+     "formula_count": 5
+    },
+    {
+     "id": "mental.sr-table",
+     "title": "Squares worth knowing",
+     "info": "Know these without calculating.",
+     "formulas": [
+      {
+       "label": "1 to 10",
+       "tex": "1,4,9,16,25,36,49,64,81,100"
+      },
+      {
+       "label": "11 to 20",
+       "tex": "121,144,169,196,225,256,289,324,361,400"
+      },
+      {
+       "label": "21 to 30",
+       "tex": "441,484,529,576,625,676,729,784,841,900"
+      }
+     ],
+     "subtopic": "sq-root",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.sr-last",
+     "title": "Last digits of squares and roots",
+     "info": "A square ends only in 0, 1, 4, 5, 6 or 9.",
+     "formulas": [
+      {
+       "label": "Digit map",
+       "tex": "\\text{root ends }1,9\\to1;\\;2,8\\to4;\\;3,7\\to9;\\;4,6\\to6;\\;5\\to5;\\;0\\to0"
+      },
+      {
+       "label": "Digit sum",
+       "tex": "\\text{a square has digit root }1,4,7\\text{ or }9"
+      }
+     ],
+     "notes": [
+      "Use it to find the root of a perfect square quickly, then bracket it between two known squares."
+     ],
+     "example": {
+      "q": "√1764",
+      "a": "41² = 1681 and 42² = 1764. The number ends in 4, so the root ends in 2 or 8: 42."
+     },
+     "subtopic": "sq-root",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.sr-estimate",
+     "title": "Estimating square roots",
+     "info": "$a$ is a nearby number whose square is known.",
+     "formulas": [
+      {
+       "label": "Linear estimate",
+       "tex": "\\sqrt n\\approx a+\\frac{n-a^{2}}{2a}"
+      },
+      {
+       "label": "Babylonian step",
+       "tex": "\\sqrt n\\approx\\frac12\\left(a+\\frac{n}{a}\\right)"
+      }
+     ],
+     "example": {
+      "q": "√1000",
+      "a": "a = 31: 31 + 39/62 ≈ 31.63 (exact 31.62)."
+     },
+     "subtopic": "sq-root",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.sr-cubes",
+     "title": "Cubes and cube roots",
+     "info": "A cube keeps a distinct last digit.",
+     "formulas": [
+      {
+       "label": "Cubes 1 to 10",
+       "tex": "1,8,27,64,125,216,343,512,729,1000"
+      },
+      {
+       "label": "Last digit of the root",
+       "tex": "\\text{cube ends }1,8,7,4,5,6,3,2,9,0\\to\\text{root ends }1,2,3,4,5,6,7,8,9,0"
+      },
+      {
+       "label": "Leading digits",
+       "tex": "\\text{compare the leading digits with the cubes above}"
+      }
+     ],
+     "example": {
+      "q": "∛2744",
+      "a": "14³ = 2744 (leading 2 → 1, ends in 4 → 4)."
+     },
+     "subtopic": "sq-root",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "estimation",
+   "title": "Estimation",
+   "cards": [
+    {
+     "id": "mental.es-round",
+     "title": "Rounding for estimates",
+     "info": "Round each number to one or two significant figures first.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "ab\\approx\\operatorname{round}(a)\\cdot\\operatorname{round}(b)"
+      },
+      {
+       "label": "Relative error",
+       "tex": "\\delta(ab)\\approx\\delta a+\\delta b"
+      },
+      {
+       "label": "Sum",
+       "tex": "\\text{error of a sum}\\le\\text{sum of the errors}"
+      }
+     ],
+     "example": {
+      "q": "4.87 × 21.3",
+      "a": "5 × 20 = 100 (actual 103.7)."
+     },
+     "subtopic": "estimation",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.es-small",
+     "title": "Small-change approximations",
+     "info": "Valid when $x$ is small (about $|x|<0.1$).",
+     "formulas": [
+      {
+       "label": "Power",
+       "tex": "(1+x)^n\\approx1+nx"
+      },
+      {
+       "label": "Reciprocal",
+       "tex": "\\frac{1}{1+x}\\approx1-x"
+      },
+      {
+       "label": "Square root",
+       "tex": "\\sqrt{1+x}\\approx1+\\frac{x}{2}"
+      },
+      {
+       "label": "Exponential",
+       "tex": "e^{x}\\approx1+x"
+      }
+     ],
+     "example": {
+      "q": "1.03⁵",
+      "a": "1 + 5 × 0.03 = 1.15 (actual 1.159)."
+     },
+     "subtopic": "estimation",
+     "formula_count": 4
+    },
+    {
+     "id": "mental.es-log",
+     "title": "Logarithms to remember",
+     "info": "Digits and orders of magnitude from $\\log_{10}$.",
+     "formulas": [
+      {
+       "label": "Values",
+       "tex": "\\log2\\approx0.301,\\;\\log3\\approx0.477,\\;\\log5\\approx0.699,\\;\\log7\\approx0.845"
+      },
+      {
+       "label": "Product",
+       "tex": "\\log(ab)=\\log a+\\log b"
+      },
+      {
+       "label": "Digits",
+       "tex": "\\lfloor\\log N\\rfloor+1"
+      }
+     ],
+     "example": {
+      "q": "Digits of 6²⁰",
+      "a": "20 × (0.301 + 0.477) = 15.56, so 16 digits."
+     },
+     "subtopic": "estimation",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.es-fermi",
+     "title": "Fermi estimates",
+     "info": "Break a quantity into factors you can guess.",
+     "formulas": [
+      {
+       "label": "Model",
+       "tex": "N\\approx f_1\\times f_2\\times\\cdots\\times f_k"
+      },
+      {
+       "label": "Order of magnitude",
+       "tex": "10^{\\lfloor\\log N\\rfloor}"
+      }
+     ],
+     "notes": [
+      "Errors in the factors tend to cancel, so aim for the right power of ten."
+     ],
+     "subtopic": "estimation",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.es-compat",
+     "title": "Compatible numbers",
+     "info": "Replace numbers by nearby ones that divide neatly.",
+     "formulas": [
+      {
+       "label": "Division",
+       "tex": "\\frac{a}{b}\\approx\\frac{a'}{b'}\\;\\text{with }a',b'\\text{ friendly}"
+      },
+      {
+       "label": "Percent",
+       "tex": "p\\%\\text{ of }N\\approx\\frac{p}{100}N'"
+      }
+     ],
+     "example": {
+      "q": "487 ÷ 24",
+      "a": "480 ÷ 24 = 20, so about 20.3."
+     },
+     "subtopic": "estimation",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "pct-head",
+   "title": "Percentages in your head",
+   "cards": [
+    {
+     "id": "mental.ph-blocks",
+     "title": "Building blocks",
+     "info": "Find 10% and 1%, then combine.",
+     "formulas": [
+      {
+       "label": "10%",
+       "tex": "10\\%\\text{ of }N=\\frac{N}{10}"
+      },
+      {
+       "label": "1%",
+       "tex": "1\\%\\text{ of }N=\\frac{N}{100}"
+      },
+      {
+       "label": "5%",
+       "tex": "5\\%=\\frac12\\cdot10\\%"
+      },
+      {
+       "label": "15%",
+       "tex": "15\\%=10\\%+5\\%"
+      },
+      {
+       "label": "20% and 30%",
+       "tex": "20\\%=2\\cdot10\\%,\\quad 30\\%=3\\cdot10\\%"
+      },
+      {
+       "label": "25%, 50%, 75%",
+       "tex": "\\tfrac{N}{4},\\;\\tfrac{N}{2},\\;\\tfrac{3N}{4}"
+      }
+     ],
+     "example": {
+      "q": "15% of 80",
+      "a": "8 + 4 = 12."
+     },
+     "subtopic": "pct-head",
+     "formula_count": 6
+    },
+    {
+     "id": "mental.ph-swap",
+     "title": "Swapping the numbers",
+     "info": "The easier one of the two is the one to compute.",
+     "formulas": [
+      {
+       "label": "Swap",
+       "tex": "p\\%\\text{ of }y=y\\%\\text{ of }p"
+      }
+     ],
+     "example": {
+      "q": "4% of 75",
+      "a": "75% of 4 = 3."
+     },
+     "subtopic": "pct-head",
+     "formula_count": 1
+    },
+    {
+     "id": "mental.ph-frac",
+     "title": "Percent and fractions",
+     "info": "Learn these fractions.",
+     "formulas": [
+      {
+       "label": "Common",
+       "tex": "12.5\\%=\\tfrac18,\\;16\\tfrac23\\%=\\tfrac16,\\;33\\tfrac13\\%=\\tfrac13,\\;37.5\\%=\\tfrac38"
+      },
+      {
+       "label": "More",
+       "tex": "62.5\\%=\\tfrac58,\\;66\\tfrac23\\%=\\tfrac23,\\;87.5\\%=\\tfrac78,\\;125\\%=\\tfrac54"
+      }
+     ],
+     "subtopic": "pct-head",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.ph-change",
+     "title": "Quick increase and decrease",
+     "info": "Multiply by a simple factor.",
+     "formulas": [
+      {
+       "label": "+10%",
+       "tex": "N+\\frac{N}{10}=1.1N"
+      },
+      {
+       "label": "−10%",
+       "tex": "N-\\frac{N}{10}=0.9N"
+      },
+      {
+       "label": "+20%",
+       "tex": "N+\\frac{N}{5}=1.2N"
+      },
+      {
+       "label": "−25%",
+       "tex": "N-\\frac{N}{4}=0.75N"
+      },
+      {
+       "label": "+50%",
+       "tex": "N+\\frac{N}{2}=1.5N"
+      }
+     ],
+     "example": {
+      "q": "Add 20% to 150",
+      "a": "150 + 30 = 180."
+     },
+     "subtopic": "pct-head",
+     "formula_count": 5
+    },
+    {
+     "id": "mental.ph-tip",
+     "title": "Tips, tax and discounts",
+     "info": "Use the blocks above.",
+     "formulas": [
+      {
+       "label": "15% tip",
+       "tex": "10\\%+\\tfrac12\\cdot10\\%"
+      },
+      {
+       "label": "18% tip",
+       "tex": "20\\%-\\tfrac{1}{10}\\cdot20\\%"
+      },
+      {
+       "label": "Tax of 7.5%",
+       "tex": "5\\%+2.5\\%"
+      },
+      {
+       "label": "Sale of 35% off",
+       "tex": "\\text{price}\\times0.65"
+      }
+     ],
+     "example": {
+      "q": "Tip of 15% on 64",
+      "a": "6.4 + 3.2 = 9.6."
+     },
+     "subtopic": "pct-head",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "frac-dec",
+   "title": "Fractions and decimals",
+   "cards": [
+    {
+     "id": "mental.fd-table",
+     "title": "Fraction to decimal table",
+     "info": "Memorize these pairs.",
+     "formulas": [
+      {
+       "label": "Eighths",
+       "tex": "\\tfrac18=0.125,\\;\\tfrac38=0.375,\\;\\tfrac58=0.625,\\;\\tfrac78=0.875"
+      },
+      {
+       "label": "Sixths",
+       "tex": "\\tfrac16=0.1\\overline6,\\;\\tfrac56=0.8\\overline3"
+      },
+      {
+       "label": "Ninths",
+       "tex": "\\tfrac19=0.\\overline1,\\;\\tfrac29=0.\\overline2,\\;\\tfrac49=0.\\overline4"
+      },
+      {
+       "label": "Twelfths",
+       "tex": "\\tfrac1{12}=0.08\\overline3,\\;\\tfrac5{12}=0.41\\overline6"
+      },
+      {
+       "label": "Fifths",
+       "tex": "\\tfrac15=0.2,\\;\\tfrac25=0.4,\\;\\tfrac35=0.6,\\;\\tfrac45=0.8"
+      }
+     ],
+     "subtopic": "frac-dec",
+     "formula_count": 5
+    },
+    {
+     "id": "mental.fd-frac-of",
+     "title": "Fraction of a number",
+     "info": "Divide first, then multiply.",
+     "formulas": [
+      {
+       "label": "Fraction of $N$",
+       "tex": "\\frac{a}{b}N=\\frac{N}{b}\\cdot a"
+      },
+      {
+       "label": "× 0.75",
+       "tex": "0.75N=N-\\frac N4"
+      },
+      {
+       "label": "× 0.125",
+       "tex": "0.125N=\\frac{N}{8}"
+      }
+     ],
+     "example": {
+      "q": "3/8 of 240",
+      "a": "240/8 = 30, × 3 = 90."
+     },
+     "subtopic": "frac-dec",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.fd-unit",
+     "title": "Unit fractions",
+     "info": "Differences and sums of unit fractions.",
+     "formulas": [
+      {
+       "label": "Telescoping",
+       "tex": "\\frac1n-\\frac1{n+1}=\\frac{1}{n(n+1)}"
+      },
+      {
+       "label": "Sum of reciprocals",
+       "tex": "\\frac1a+\\frac1b=\\frac{a+b}{ab}"
+      },
+      {
+       "label": "Halving a unit fraction",
+       "tex": "\\frac{1}{2n}=\\frac12\\cdot\\frac1n"
+      }
+     ],
+     "subtopic": "frac-dec",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.fd-div-dec",
+     "title": "Dividing by decimals",
+     "info": "Scale both numbers by the same power of ten.",
+     "formulas": [
+      {
+       "label": "Scale",
+       "tex": "\\frac{a}{0.b}=\\frac{10a}{b}"
+      },
+      {
+       "label": "By 0.5",
+       "tex": "\\frac{n}{0.5}=2n"
+      },
+      {
+       "label": "By 0.25",
+       "tex": "\\frac{n}{0.25}=4n"
+      }
+     ],
+     "example": {
+      "q": "36 ÷ 0.25",
+      "a": "36 × 4 = 144."
+     },
+     "subtopic": "frac-dec",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.fd-add",
+     "title": "Adding fractions quickly",
+     "info": "Same top or same bottom make it easy.",
+     "formulas": [
+      {
+       "label": "Same denominator",
+       "tex": "\\frac an+\\frac bn=\\frac{a+b}{n}"
+      },
+      {
+       "label": "Different denominators",
+       "tex": "\\frac ab+\\frac cd=\\frac{ad+bc}{bd}"
+      },
+      {
+       "label": "Mixed numbers",
+       "tex": "3\\tfrac14+2\\tfrac12=(3+2)+(\\tfrac14+\\tfrac12)=5\\tfrac34"
+      }
+     ],
+     "subtopic": "frac-dec",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "nines-elevens",
+   "title": "Tricks with 9 and 11",
+   "cards": [
+    {
+     "id": "mental.ne-nine",
+     "title": "Multiplying by 9",
+     "info": "Use 9 = 10 − 1.",
+     "formulas": [
+      {
+       "label": "× 9",
+       "tex": "9n=10n-n"
+      },
+      {
+       "label": "Single digit",
+       "tex": "9\\times n=\\overline{(n-1)(10-n)},\\;1\\le n\\le10"
+      },
+      {
+       "label": "× 99 and × 999",
+       "tex": "99n=100n-n,\\quad 999n=1000n-n"
+      },
+      {
+       "label": "Digit sum of multiples",
+       "tex": "\\text{digits of }9n\\text{ add up to }9,18,\\ldots"
+      }
+     ],
+     "example": {
+      "q": "7 × 9 and 46 × 99",
+      "a": "6|3 = 63. 4600 − 46 = 4554."
+     },
+     "subtopic": "nines-elevens",
+     "formula_count": 4
+    },
+    {
+     "id": "mental.ne-eleven2",
+     "title": "Multiplying a two-digit number by 11",
+     "info": "Write the digit sum between the digits, carrying if it reaches 10.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "\\overline{ab}\\times11=\\overline{a\\,(a+b)\\,b}"
+      },
+      {
+       "label": "Carry",
+       "tex": "a+b\\ge10\\Rightarrow\\text{carry 1 to the left digit}"
+      }
+     ],
+     "example": {
+      "q": "47 × 11 and 36 × 11",
+      "a": "4|11|7 → 517. 3|9|6 = 396."
+     },
+     "subtopic": "nines-elevens",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.ne-eleven3",
+     "title": "Multiplying longer numbers by 11",
+     "info": "Add each digit to its right neighbor.",
+     "formulas": [
+      {
+       "label": "Three digits",
+       "tex": "\\overline{abc}\\times11=\\overline{a\\,(a+b)\\,(b+c)\\,c}"
+      },
+      {
+       "label": "General",
+       "tex": "11n=10n+n"
+      }
+     ],
+     "example": {
+      "q": "327 × 11",
+      "a": "3 | 5 | 9 | 7 = 3597."
+     },
+     "subtopic": "nines-elevens",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.ne-1001",
+     "title": "Repeating-digit products",
+     "info": "Products that repeat a block.",
+     "formulas": [
+      {
+       "label": "× 101",
+       "tex": "\\overline{ab}\\times101=\\overline{abab}"
+      },
+      {
+       "label": "× 1001",
+       "tex": "\\overline{abc}\\times1001=\\overline{abcabc}"
+      },
+      {
+       "label": "× 111",
+       "tex": "n\\times111=100n+10n+n"
+      },
+      {
+       "label": "÷ 9 decimals",
+       "tex": "\\frac a9=0.\\overline a\\;(1\\le a\\le8)"
+      },
+      {
+       "label": "÷ 11 decimals",
+       "tex": "\\frac a{11}=0.\\overline{9a}\\;(\\text{two-digit block, e.g. }\\tfrac4{11}=0.\\overline{36})"
+      }
+     ],
+     "example": {
+      "q": "47 × 101",
+      "a": "4747."
+     },
+     "subtopic": "nines-elevens",
+     "formula_count": 5
+    },
+    {
+     "id": "mental.ne-test",
+     "title": "Tests for 9 and 11",
+     "info": "Quick divisibility.",
+     "formulas": [
+      {
+       "label": "By 9",
+       "tex": "9\\mid n\\iff 9\\mid\\text{digit sum}"
+      },
+      {
+       "label": "By 11",
+       "tex": "11\\mid n\\iff 11\\mid(d_0-d_1+d_2-\\cdots)"
+      },
+      {
+       "label": "Remainder mod 9",
+       "tex": "n\\equiv\\text{digit sum}\\pmod 9"
+      }
+     ],
+     "example": {
+      "q": "Is 2728 divisible by 11?",
+      "a": "8 − 2 + 7 − 2 = 11, yes (2728 = 11 × 248)."
+     },
+     "subtopic": "nines-elevens",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.ne-div9",
+     "title": "Dividing by 9",
+     "info": "Running sums of the digits give the quotient.",
+     "formulas": [
+      {
+       "label": "Quotient digits",
+       "tex": "q_i=d_1+d_2+\\cdots+d_i"
+      },
+      {
+       "label": "Remainder",
+       "tex": "r=\\text{digit sum of }n\\ (\\text{then reduce by 9s})"
+      }
+     ],
+     "example": {
+      "q": "1234 ÷ 9",
+      "a": "Quotient digits 1, 3, 6 and remainder 6 + 4 = 10, so 137 remainder 1."
+     },
+     "subtopic": "nines-elevens",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "vedic",
+   "title": "Vedic maths methods",
+   "cards": [
+    {
+     "id": "mental.vd-nikhilam",
+     "title": "Nikhilam: near a base",
+     "info": "Both numbers are just below a base $B$ (10, 100, 1000); $x,y$ are the deficits.",
+     "formulas": [
+      {
+       "label": "Below the base",
+       "tex": "(B-x)(B-y)=\\underbrace{(B-x-y)}_{\\text{left part}}\\,B+\\underbrace{xy}_{\\text{right part}}"
+      },
+      {
+       "label": "Above the base",
+       "tex": "(B+x)(B+y)=(B+x+y)\\,B+xy"
+      }
+     ],
+     "notes": [
+      "The right part has as many digits as the base has zeros."
+     ],
+     "example": {
+      "q": "97 × 94",
+      "a": "Deficits 3 and 6. Left 100 − 9 = 91. Right 18. Answer 9118."
+     },
+     "subtopic": "vedic",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.vd-urdhva",
+     "title": "Urdhva-Tiryagbhyam: vertically and crosswise",
+     "info": "Multiply two-digit numbers by crosswise sums.",
+     "formulas": [
+      {
+       "label": "Two digits",
+       "tex": "\\overline{ab}\\cdot\\overline{cd}=ac\\cdot100+(ad+bc)\\cdot10+bd"
+      },
+      {
+       "label": "Three digits",
+       "tex": "\\overline{abc}\\cdot\\overline{def}=ad\\,10^4+(ae+bd)10^3+(af+be+cd)10^2+(bf+ce)10+cf"
+      }
+     ],
+     "example": {
+      "q": "23 × 41",
+      "a": "2·4 = 8; 2·1 + 3·4 = 14; 3·1 = 3. So 800 + 140 + 3 = 943."
+     },
+     "subtopic": "vedic",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.vd-ekadhika",
+     "title": "Ekadhika: squares ending in 5",
+     "info": "Multiply the front digits by the next number, then write 25.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "(10a+5)^2=100\\,a(a+1)+25"
+      }
+     ],
+     "example": {
+      "q": "85²",
+      "a": "8 × 9 = 72, so 7225."
+     },
+     "subtopic": "vedic",
+     "formula_count": 1
+    },
+    {
+     "id": "mental.vd-yavad",
+     "title": "Yavadunam: squares near a base",
+     "info": "Use the deficit or excess $d$ from the base.",
+     "formulas": [
+      {
+       "label": "Square",
+       "tex": "(B\\pm d)^2=B(B\\pm2d)+d^{2}"
+      },
+      {
+       "label": "Via the base",
+       "tex": "x^{2}=(x\\pm d)(x\\mp d)+d^{2}"
+      }
+     ],
+     "example": {
+      "q": "103²",
+      "a": "100 × 106 + 9 = 10 609."
+     },
+     "subtopic": "vedic",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.vd-anurupya",
+     "title": "Anurupya: working base 50 or 200",
+     "info": "Use a half or double base.",
+     "formulas": [
+      {
+       "label": "Base 50",
+       "tex": "(50+x)(50+y)=\\frac{100\\,(50+x+y)}{2}+xy"
+      },
+      {
+       "label": "Base 200",
+       "tex": "(200+x)(200+y)=2\\cdot100\\,(200+x+y)+xy"
+      }
+     ],
+     "example": {
+      "q": "46 × 48",
+      "a": "Deficits 4, 2. 100 × 44 / 2 + 8 = 2208."
+     },
+     "subtopic": "vedic",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.vd-div",
+     "title": "Division by 9 and by a near-base divisor",
+     "info": "Flag method: divide by the base and adjust.",
+     "formulas": [
+      {
+       "label": "By 9",
+       "tex": "\\frac{n}{9}:\\ q_i=d_1+\\cdots+d_i"
+      },
+      {
+       "label": "By 99",
+       "tex": "\\frac{n}{99}\\approx\\frac{n}{100}+\\frac{n}{100^{2}}+\\cdots"
+      },
+      {
+       "label": "By 9 as decimals",
+       "tex": "\\frac{n}{9}=0.\\overline{n}\\;(1\\le n\\le 8)"
+      }
+     ],
+     "subtopic": "vedic",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "dbl-half",
+   "title": "Doubling and halving",
+   "cards": [
+    {
+     "id": "mental.dh-rule",
+     "title": "Double one, halve the other",
+     "info": "The product is unchanged.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "ab=(2a)\\cdot\\frac b2"
+      },
+      {
+       "label": "General",
+       "tex": "ab=(ka)\\cdot\\frac bk"
+      }
+     ],
+     "example": {
+      "q": "16 × 35",
+      "a": "8 × 70 = 560."
+     },
+     "subtopic": "dbl-half",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.dh-mult",
+     "title": "Multiplying and dividing by 4, 8, 16",
+     "info": "Repeat the doubling or halving.",
+     "formulas": [
+      {
+       "label": "× 4, × 8",
+       "tex": "4n=2\\cdot2n,\\;8n=2\\cdot2\\cdot2n"
+      },
+      {
+       "label": "÷ 4, ÷ 8",
+       "tex": "\\frac n4=\\frac{n/2}{2},\\;\\frac n8=\\frac{n/2}{4}"
+      },
+      {
+       "label": "× 16",
+       "tex": "16n=\\text{double four times}"
+      }
+     ],
+     "example": {
+      "q": "38 × 8",
+      "a": "76, 152, 304."
+     },
+     "subtopic": "dbl-half",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.dh-five",
+     "title": "Five, fifty and 25 via ten",
+     "info": "Half and double with powers of ten.",
+     "formulas": [
+      {
+       "label": "× 5",
+       "tex": "5n=\\frac{n}{2}\\cdot10"
+      },
+      {
+       "label": "× 50",
+       "tex": "50n=\\frac{n}{2}\\cdot100"
+      },
+      {
+       "label": "× 25",
+       "tex": "25n=\\frac n4\\cdot100"
+      },
+      {
+       "label": "÷ 5",
+       "tex": "\\frac n5=2n\\cdot\\frac1{10}"
+      }
+     ],
+     "example": {
+      "q": "64 × 25",
+      "a": "64/4 × 100 = 1600."
+     },
+     "subtopic": "dbl-half",
+     "formula_count": 4
+    },
+    {
+     "id": "mental.dh-peasant",
+     "title": "Russian peasant multiplication",
+     "info": "Halve the first number (drop remainders) and double the second; add the doubled values where the halved number is odd.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "a\\times b=\\sum_{a_i\\text{ odd}}b_i"
+      },
+      {
+       "label": "Pairs",
+       "tex": "(a_i,b_i)\\to(\\lfloor a_i/2\\rfloor,\\,2b_i)"
+      }
+     ],
+     "example": {
+      "q": "13 × 18",
+      "a": "13: 18; 6: 36; 3: 72; 1: 144. Odd rows 18 + 72 + 144 = 234."
+     },
+     "subtopic": "dbl-half",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "round-tricks",
+   "title": "Rounding tricks",
+   "cards": [
+    {
+     "id": "mental.rt-near",
+     "title": "Multiplying near a round number",
+     "info": "Round up, multiply, then subtract the excess.",
+     "formulas": [
+      {
+       "label": "× (10ᵏ − c)",
+       "tex": "n(10^{k}-c)=n\\,10^{k}-nc"
+      },
+      {
+       "label": "× 19, × 49, × 98",
+       "tex": "19n=20n-n,\\;49n=50n-n,\\;98n=100n-2n"
+      },
+      {
+       "label": "× 21, × 51",
+       "tex": "21n=20n+n,\\;51n=50n+n"
+      }
+     ],
+     "example": {
+      "q": "19 × 14",
+      "a": "20 × 14 − 14 = 266."
+     },
+     "subtopic": "round-tricks",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.rt-price",
+     "title": "Prices ending in 9",
+     "info": "Treat 3.99 as 4 − 0.01.",
+     "formulas": [
+      {
+       "label": "Price",
+       "tex": "n\\times(p-0.01)=np-0.01n"
+      },
+      {
+       "label": "Total",
+       "tex": "\\sum(p_i-0.01)=\\sum p_i-0.01\\cdot k"
+      }
+     ],
+     "example": {
+      "q": "5 items at 3.99",
+      "a": "5 × 4 − 0.05 = 19.95."
+     },
+     "subtopic": "round-tricks",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.rt-change",
+     "title": "Counting change",
+     "info": "Count up from the price, or use complements.",
+     "formulas": [
+      {
+       "label": "Change",
+       "tex": "\\text{change}=\\text{paid}-\\text{price}"
+      },
+      {
+       "label": "Complement",
+       "tex": "10^{n}-p=(10^{n}-1-p)+1"
+      }
+     ],
+     "example": {
+      "q": "Pay 100 for 63.40",
+      "a": "Add 0.60 to reach 64, then 36: change 36.60."
+     },
+     "subtopic": "round-tricks",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.rt-adjust",
+     "title": "Adjust to the nearest ten",
+     "info": "Round, compute, then correct.",
+     "formulas": [
+      {
+       "label": "Add",
+       "tex": "a+b=(a+b')-(b'-b)"
+      },
+      {
+       "label": "Subtract",
+       "tex": "a-b=(a-b')+(b'-b)"
+      }
+     ],
+     "example": {
+      "q": "267 + 38",
+      "a": "267 + 40 − 2 = 305."
+     },
+     "subtopic": "round-tricks",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "cross-mult",
+   "title": "Cross-multiplication",
+   "cards": [
+    {
+     "id": "mental.cm-compare",
+     "title": "Comparing and combining fractions",
+     "info": "$b,d>0$.",
+     "formulas": [
+      {
+       "label": "Compare",
+       "tex": "\\frac ab<\\frac cd\\iff ad<bc"
+      },
+      {
+       "label": "Add",
+       "tex": "\\frac ab+\\frac cd=\\frac{ad+bc}{bd}"
+      },
+      {
+       "label": "Subtract",
+       "tex": "\\frac ab-\\frac cd=\\frac{ad-bc}{bd}"
+      },
+      {
+       "label": "Equality",
+       "tex": "\\frac ab=\\frac cd\\iff ad=bc"
+      }
+     ],
+     "example": {
+      "q": "5/8 vs 7/11",
+      "a": "55 < 56, so 5/8 < 7/11."
+     },
+     "subtopic": "cross-mult",
+     "formula_count": 4
+    },
+    {
+     "id": "mental.cm-solve",
+     "title": "Solving proportions",
+     "info": "Cross-multiply and divide.",
+     "formulas": [
+      {
+       "label": "Unknown",
+       "tex": "\\frac ab=\\frac cx\\Rightarrow x=\\frac{bc}{a}"
+      },
+      {
+       "label": "Unknown on top",
+       "tex": "\\frac xb=\\frac cd\\Rightarrow x=\\frac{bc}{d}"
+      }
+     ],
+     "example": {
+      "q": "3/5 = 12/x",
+      "a": "x = 60/3 = 20."
+     },
+     "subtopic": "cross-mult",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.cm-two",
+     "title": "Two-digit crosswise product",
+     "info": "Crosswise sum for the middle term.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "(10a+b)(10c+d)=100ac+10(ad+bc)+bd"
+      }
+     ],
+     "example": {
+      "q": "34 × 52",
+      "a": "3·5 = 15; 3·2 + 4·5 = 26; 4·2 = 8. So 1500 + 260 + 8 = 1768."
+     },
+     "subtopic": "cross-mult",
+     "formula_count": 1
+    },
+    {
+     "id": "mental.cm-three",
+     "title": "Three-digit crosswise product",
+     "info": "Five groups of cross products.",
+     "formulas": [
+      {
+       "label": "Terms",
+       "tex": "\\overline{abc}\\cdot\\overline{def}=\\;ad\\,10^{4}+(ae+bd)10^{3}+(af+be+cd)10^{2}+(bf+ce)10+cf"
+      }
+     ],
+     "subtopic": "cross-mult",
+     "formula_count": 1
+    },
+    {
+     "id": "mental.cm-system",
+     "title": "Cross-multiplication for two equations",
+     "info": "$a_1x+b_1y=c_1$ and $a_2x+b_2y=c_2$ with $a_1b_2-a_2b_1\\ne0$.",
+     "formulas": [
+      {
+       "label": "Solution for $x$",
+       "tex": "x=\\frac{c_1b_2-c_2b_1}{a_1b_2-a_2b_1}"
+      },
+      {
+       "label": "Solution for $y$",
+       "tex": "y=\\frac{a_1c_2-a_2c_1}{a_1b_2-a_2b_1}"
+      }
+     ],
+     "example": {
+      "q": "2x + 3y = 12 and 4x − y = 10",
+      "a": "x = −42/−14 = 3, y = −28/−14 = 2."
+     },
+     "subtopic": "cross-mult",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "digit-sums",
+   "title": "Checking with digit sums",
+   "cards": [
+    {
+     "id": "mental.ds-root",
+     "title": "Digit root (casting out nines)",
+     "info": "The digit root is the digit sum repeated until one digit remains.",
+     "formulas": [
+      {
+       "label": "Digit root",
+       "tex": "\\operatorname{dr}(n)=1+\\big((n-1)\\bmod9\\big)\\quad(n>0)"
+      },
+      {
+       "label": "Link to mod 9",
+       "tex": "n\\equiv\\operatorname{dr}(n)\\pmod9"
+      }
+     ],
+     "example": {
+      "q": "Digit root of 8473",
+      "a": "8 + 4 + 7 + 3 = 22, 2 + 2 = 4."
+     },
+     "subtopic": "digit-sums",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.ds-check",
+     "title": "Checking an operation",
+     "info": "Apply the same operation to the digit roots.",
+     "formulas": [
+      {
+       "label": "Addition",
+       "tex": "\\operatorname{dr}(a+b)=\\operatorname{dr}(\\operatorname{dr}a+\\operatorname{dr}b)"
+      },
+      {
+       "label": "Subtraction",
+       "tex": "\\operatorname{dr}(a-b)\\equiv\\operatorname{dr}a-\\operatorname{dr}b\\pmod9"
+      },
+      {
+       "label": "Multiplication",
+       "tex": "\\operatorname{dr}(ab)=\\operatorname{dr}(\\operatorname{dr}a\\cdot\\operatorname{dr}b)"
+      },
+      {
+       "label": "Division",
+       "tex": "a=bq+r\\Rightarrow\\operatorname{dr}a\\equiv\\operatorname{dr}b\\cdot\\operatorname{dr}q+\\operatorname{dr}r"
+      }
+     ],
+     "example": {
+      "q": "Check 1234 × 56 = 69 104",
+      "a": "dr 1 × dr 2 = 2, and dr(69 104) = 2: consistent."
+     },
+     "subtopic": "digit-sums",
+     "formula_count": 4
+    },
+    {
+     "id": "mental.ds-limits",
+     "title": "What the check cannot see",
+     "info": "A matching digit root does not prove the answer.",
+     "formulas": [
+      {
+       "label": "Missed errors",
+       "tex": "\\text{swapped digits, or an error that is a multiple of }9"
+      },
+      {
+       "label": "Second test",
+       "tex": "\\text{also test mod 11: }d_0-d_1+d_2-\\cdots"
+      }
+     ],
+     "subtopic": "digit-sums",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.ds-11",
+     "title": "Checking with 11",
+     "info": "Alternating digit sum.",
+     "formulas": [
+      {
+       "label": "Alternating sum",
+       "tex": "A(n)=d_0-d_1+d_2-d_3+\\cdots"
+      },
+      {
+       "label": "Mod 11",
+       "tex": "n\\equiv A(n)\\pmod{11}"
+      }
+     ],
+     "example": {
+      "q": "Check 23 × 41 = 943",
+      "a": "A(23) = 3 − 2 = 1, A(41) = 1 − 4 = −3 ≡ 8, product 8. A(943) = 3 − 4 + 9 = 8. ✓"
+     },
+     "subtopic": "digit-sums",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "pow-2-10",
+   "title": "Powers of 2 and 10",
+   "cards": [
+    {
+     "id": "mental.pp-two",
+     "title": "Powers of two",
+     "info": "Know up to $2^{16}$.",
+     "formulas": [
+      {
+       "label": "Small",
+       "tex": "2^{0}\\text{ to }2^{8}=1,2,4,8,16,32,64,128,256"
+      },
+      {
+       "label": "Medium",
+       "tex": "2^{9}=512,\\;2^{10}=1024,\\;2^{12}=4096,\\;2^{16}=65\\,536"
+      },
+      {
+       "label": "Large",
+       "tex": "2^{20}=1\\,048\\,576,\\;2^{30}=1\\,073\\,741\\,824,\\;2^{32}=4\\,294\\,967\\,296"
+      }
+     ],
+     "subtopic": "pow-2-10",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.pp-approx",
+     "title": "Powers of two as powers of ten",
+     "info": "$2^{10}\\approx10^{3}$.",
+     "formulas": [
+      {
+       "label": "Approximation",
+       "tex": "2^{10}\\approx10^{3}"
+      },
+      {
+       "label": "General",
+       "tex": "2^{10k}\\approx10^{3k}"
+      },
+      {
+       "label": "Digits",
+       "tex": "2^{n}\\text{ has }\\lfloor0.30103\\,n\\rfloor+1\\text{ digits}"
+      }
+     ],
+     "example": {
+      "q": "2⁵⁰",
+      "a": "2^50 ≈ 10^15 (exact 1.126 × 10^15)."
+     },
+     "subtopic": "pow-2-10",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.pp-sum",
+     "title": "Sums of powers of two",
+     "info": "Each doubling adds as much as everything before.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "1+2+4+\\cdots+2^{n-1}=2^{n}-1"
+      },
+      {
+       "label": "Doubling",
+       "tex": "2^{n+1}=2\\cdot2^{n}"
+      },
+      {
+       "label": "Binary place value",
+       "tex": "\\text{bit }i\\text{ is worth }2^{i}"
+      }
+     ],
+     "subtopic": "pow-2-10",
+     "formula_count": 3
+    },
+    {
+     "id": "mental.pp-ten",
+     "title": "Powers of ten",
+     "info": "Moving the decimal point.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "10^a\\cdot10^b=10^{a+b},\\quad \\frac{10^a}{10^b}=10^{a-b}"
+      },
+      {
+       "label": "Zeros",
+       "tex": "10^{n}=1\\text{ followed by }n\\text{ zeros}"
+      },
+      {
+       "label": "Binary bytes",
+       "tex": "1\\text{ KiB}=2^{10},\\;1\\text{ MiB}=2^{20},\\;1\\text{ GiB}=2^{30}"
+      }
+     ],
+     "subtopic": "pow-2-10",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "sq-end-5",
+   "title": "Squaring numbers ending in 5",
+   "cards": [
+    {
+     "id": "mental.s5-main",
+     "title": "Squares ending in 5",
+     "info": "$a$ is the number formed by the digits before the final 5.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "(10a+5)^2=100\\,a(a+1)+25"
+      },
+      {
+       "label": "Writing it",
+       "tex": "\\overline{a(a+1)}\\,\\big|\\,25"
+      }
+     ],
+     "example": {
+      "q": "75² and 125²",
+      "a": "7 × 8 = 56 → 5625. 12 × 13 = 156 → 15 625."
+     },
+     "subtopic": "sq-end-5",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.s5-decimals",
+     "title": "Halves and decimals",
+     "info": "The same idea works with ½ and 0.5.",
+     "formulas": [
+      {
+       "label": "Half numbers",
+       "tex": "\\left(n+\\tfrac12\\right)^2=n(n+1)+\\tfrac14"
+      },
+      {
+       "label": "Decimals",
+       "tex": "2.5^2=6.25,\\;3.5^2=12.25,\\;4.5^2=20.25"
+      }
+     ],
+     "example": {
+      "q": "8.5²",
+      "a": "8 × 9 + 0.25 = 72.25."
+     },
+     "subtopic": "sq-end-5",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.s5-units10",
+     "title": "Units adding to ten",
+     "info": "Same tens part, and the units add to 10.",
+     "formulas": [
+      {
+       "label": "Product",
+       "tex": "(10a+b)(10a+c)=100\\,a(a+1)+bc\\;\\;(b+c=10)"
+      }
+     ],
+     "example": {
+      "q": "47 × 43",
+      "a": "4 × 5 = 20, 7 × 3 = 21 → 2021."
+     },
+     "subtopic": "sq-end-5",
+     "formula_count": 1
+    },
+    {
+     "id": "mental.s5-near",
+     "title": "Squares near a number ending in 5",
+     "info": "Step off by one from a square you know.",
+     "formulas": [
+      {
+       "label": "Next square",
+       "tex": "(n+1)^2=n^2+2n+1"
+      },
+      {
+       "label": "Previous square",
+       "tex": "(n-1)^2=n^2-2n+1"
+      }
+     ],
+     "example": {
+      "q": "76²",
+      "a": "75² + 2·75 + 1 = 5625 + 151 = 5776."
+     },
+     "subtopic": "sq-end-5",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "mult-11-12",
+   "title": "Multiplying by 11 and 12",
+   "cards": [
+    {
+     "id": "mental.m1-eleven",
+     "title": "Multiplying by 11",
+     "info": "Add a number to its shifted copy.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "11n=10n+n"
+      },
+      {
+       "label": "Two digits",
+       "tex": "\\overline{ab}\\times11=\\overline{a\\,(a+b)\\,b}"
+      }
+     ],
+     "example": {
+      "q": "63 × 11",
+      "a": "6 | 9 | 3 = 693."
+     },
+     "subtopic": "mult-11-12",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.m1-twelve",
+     "title": "Multiplying by 12",
+     "info": "Add double the number to ten times the number.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "12n=10n+2n"
+      },
+      {
+       "label": "Table",
+       "tex": "12\\times(1\\text{ to }12)=12,24,36,48,60,72,84,96,108,120,132,144"
+      }
+     ],
+     "example": {
+      "q": "12 × 37",
+      "a": "370 + 74 = 444."
+     },
+     "subtopic": "mult-11-12",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.m1-teens",
+     "title": "Multiplying by 13 to 19",
+     "info": "General teen multiplier.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "(10+k)n=10n+kn"
+      },
+      {
+       "label": "Teens",
+       "tex": "13n=10n+3n,\\;15n=10n+5n,\\;17n=20n-3n"
+      }
+     ],
+     "example": {
+      "q": "15 × 18",
+      "a": "180 + 90 = 270."
+     },
+     "subtopic": "mult-11-12",
+     "formula_count": 2
+    },
+    {
+     "id": "mental.m1-powers",
+     "title": "Powers of 11",
+     "info": "The rows of Pascal's triangle.",
+     "formulas": [
+      {
+       "label": "Powers",
+       "tex": "11^2=121,\\;11^3=1331,\\;11^4=14641"
+      },
+      {
+       "label": "Pattern",
+       "tex": "11^{n}=\\sum\\binom nk10^{n-k}\\;(\\text{carry for }n\\ge5)"
+      }
+     ],
+     "subtopic": "mult-11-12",
+     "formula_count": 2
+    }
+   ]
+  }
+ ]
+}

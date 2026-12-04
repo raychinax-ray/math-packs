@@ -1,0 +1,3006 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "geometry",
+  "title": "Geometry"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 21,
+  "cards": 114,
+  "formulas": 436
+ },
+ "subtopics": [
+  {
+   "id": "angles-lines",
+   "title": "Angles and lines",
+   "cards": [
+    {
+     "id": "geometry.al-types",
+     "title": "Types of angles",
+     "info": "$\\theta$ is the angle measure in degrees.",
+     "formulas": [
+      {
+       "label": "Acute",
+       "tex": "0^\\circ<\\theta<90^\\circ"
+      },
+      {
+       "label": "Right",
+       "tex": "\\theta=90^\\circ"
+      },
+      {
+       "label": "Obtuse",
+       "tex": "90^\\circ<\\theta<180^\\circ"
+      },
+      {
+       "label": "Straight",
+       "tex": "\\theta=180^\\circ"
+      },
+      {
+       "label": "Reflex",
+       "tex": "180^\\circ<\\theta<360^\\circ"
+      },
+      {
+       "label": "Full turn",
+       "tex": "\\theta=360^\\circ"
+      }
+     ],
+     "subtopic": "angles-lines",
+     "formula_count": 6
+    },
+    {
+     "id": "geometry.al-pairs",
+     "title": "Angle pairs",
+     "info": "Two angles $\\alpha,\\beta$ that share a vertex or a line.",
+     "formulas": [
+      {
+       "label": "Complementary",
+       "tex": "\\alpha+\\beta=90^\\circ"
+      },
+      {
+       "label": "Supplementary (linear pair)",
+       "tex": "\\alpha+\\beta=180^\\circ"
+      },
+      {
+       "label": "Around a point",
+       "tex": "\\alpha_1+\\alpha_2+\\cdots=360^\\circ"
+      },
+      {
+       "label": "Vertical angles",
+       "tex": "\\alpha=\\beta"
+      },
+      {
+       "label": "Bisector",
+       "tex": "\\angle AOC=\\angle COB=\\tfrac12\\angle AOB"
+      }
+     ],
+     "example": {
+      "q": "The complement of 35° and the supplement of 112°",
+      "a": "55° and 68°."
+     },
+     "subtopic": "angles-lines",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.al-units",
+     "title": "Angle units",
+     "info": "Degrees, radians and gradians.",
+     "formulas": [
+      {
+       "label": "Degrees to radians",
+       "tex": "\\theta_{\\text{rad}}=\\theta^\\circ\\cdot\\frac{\\pi}{180}"
+      },
+      {
+       "label": "Radians to degrees",
+       "tex": "\\theta^\\circ=\\theta_{\\text{rad}}\\cdot\\frac{180}{\\pi}"
+      },
+      {
+       "label": "Gradians",
+       "tex": "360^\\circ=2\\pi\\text{ rad}=400\\text{ grad}"
+      },
+      {
+       "label": "Minutes and seconds",
+       "tex": "1^\\circ=60',\\;1'=60''"
+      }
+     ],
+     "example": {
+      "q": "135° in radians",
+      "a": "135 × π/180 = 3π/4."
+     },
+     "subtopic": "angles-lines",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.al-clock",
+     "title": "Angle between clock hands",
+     "info": "$h$: hours (0–11), $m$: minutes.",
+     "formulas": [
+      {
+       "label": "Hour hand",
+       "tex": "\\theta_h=30h+0.5m"
+      },
+      {
+       "label": "Minute hand",
+       "tex": "\\theta_m=6m"
+      },
+      {
+       "label": "Angle between",
+       "tex": "\\theta=|30h-5.5m|\\ (\\text{take }360^\\circ-\\theta\\text{ if above }180^\\circ)"
+      }
+     ],
+     "example": {
+      "q": "3:40",
+      "a": "|90 − 220| = 130°."
+     },
+     "subtopic": "angles-lines",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.al-line",
+     "title": "Lines and segments",
+     "info": "A segment has two endpoints; a ray has one; a line has none.",
+     "formulas": [
+      {
+       "label": "Midpoint",
+       "tex": "M=\\frac{A+B}{2}"
+      },
+      {
+       "label": "Segment addition",
+       "tex": "AB=AC+CB\\;(C\\text{ between }A\\text{ and }B)"
+      },
+      {
+       "label": "Perpendicular bisector",
+       "tex": "PA=PB\\iff P\\text{ lies on it}"
+      }
+     ],
+     "subtopic": "angles-lines",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "triangles",
+   "title": "Triangles",
+   "cards": [
+    {
+     "id": "geometry.tr-basic",
+     "title": "Angles and sides",
+     "info": "$a,b,c$ are the sides opposite angles $A,B,C$.",
+     "formulas": [
+      {
+       "label": "Angle sum",
+       "tex": "A+B+C=180^\\circ"
+      },
+      {
+       "label": "Exterior angle",
+       "tex": "\\text{exterior angle}=\\text{sum of the two remote interior angles}"
+      },
+      {
+       "label": "Triangle inequality",
+       "tex": "|a-b|<c<a+b"
+      },
+      {
+       "label": "Larger angle",
+       "tex": "A>B\\iff a>b"
+      }
+     ],
+     "subtopic": "triangles",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.tr-types",
+     "title": "Classification",
+     "info": "By sides and by angles.",
+     "formulas": [
+      {
+       "label": "Equilateral",
+       "tex": "a=b=c,\\quad A=B=C=60^\\circ"
+      },
+      {
+       "label": "Isosceles",
+       "tex": "a=b\\iff A=B"
+      },
+      {
+       "label": "Scalene",
+       "tex": "a\\ne b\\ne c"
+      },
+      {
+       "label": "Right",
+       "tex": "C=90^\\circ\\iff a^2+b^2=c^2"
+      },
+      {
+       "label": "Acute / obtuse",
+       "tex": "c^2<a^2+b^2\\text{ (acute)},\\;c^2>a^2+b^2\\text{ (obtuse)}"
+      }
+     ],
+     "subtopic": "triangles",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.tr-area",
+     "title": "Area",
+     "info": "$h_a$ is the altitude to side $a$; $s=\\frac{a+b+c}{2}$.",
+     "formulas": [
+      {
+       "label": "Base and height",
+       "tex": "A=\\tfrac12\\,b\\,h"
+      },
+      {
+       "label": "Two sides and the angle between",
+       "tex": "A=\\tfrac12\\,ab\\sin C"
+      },
+      {
+       "label": "Heron",
+       "tex": "A=\\sqrt{s(s-a)(s-b)(s-c)}"
+      },
+      {
+       "label": "With the radii",
+       "tex": "A=rs=\\frac{abc}{4R}"
+      },
+      {
+       "label": "Coordinates",
+       "tex": "A=\\tfrac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|"
+      }
+     ],
+     "example": {
+      "q": "Base 12, height 7",
+      "a": "A = 42."
+     },
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><polygon points=\"40,170 240,170 140,40\" fill=\"none\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><line x1=\"140\" y1=\"40\" x2=\"140\" y2=\"170\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><text x=\"160\" y=\"110\" fill=\"#ef7b7b\" text-anchor=\"start\">h</text><text x=\"140\" y=\"194\" fill=\"#6cb8f6\" text-anchor=\"middle\">b</text></svg>",
+     "subtopic": "triangles",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.tr-right",
+     "title": "Right and special triangles",
+     "info": "Legs $a,b$ and hypotenuse $c$.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12ab"
+      },
+      {
+       "label": "Altitude to the hypotenuse",
+       "tex": "h=\\frac{ab}{c}"
+      },
+      {
+       "label": "30-60-90",
+       "tex": "1:\\sqrt3:2"
+      },
+      {
+       "label": "45-45-90",
+       "tex": "1:1:\\sqrt2"
+      },
+      {
+       "label": "Circumradius",
+       "tex": "R=\\frac c2"
+      },
+      {
+       "label": "Inradius",
+       "tex": "r=\\frac{a+b-c}{2}"
+      }
+     ],
+     "subtopic": "triangles",
+     "formula_count": 6
+    },
+    {
+     "id": "geometry.tr-equi",
+     "title": "Equilateral and isosceles",
+     "info": "$a$: side of an equilateral triangle.",
+     "formulas": [
+      {
+       "label": "Height",
+       "tex": "h=\\frac{\\sqrt3}{2}a"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\frac{\\sqrt3}{4}a^{2}"
+      },
+      {
+       "label": "Inradius",
+       "tex": "r=\\frac{a}{2\\sqrt3}=\\frac h3"
+      },
+      {
+       "label": "Circumradius",
+       "tex": "R=\\frac{a}{\\sqrt3}=\\frac{2h}{3}"
+      },
+      {
+       "label": "Isosceles height",
+       "tex": "h=\\sqrt{a^{2}-\\tfrac{b^{2}}{4}}\\;(\\text{legs }a,\\text{ base }b)"
+      }
+     ],
+     "subtopic": "triangles",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.tr-centers",
+     "title": "Medians and centers",
+     "info": "$m_a$ is the median to side $a$.",
+     "formulas": [
+      {
+       "label": "Median length",
+       "tex": "m_a=\\tfrac12\\sqrt{2b^2+2c^2-a^2}"
+      },
+      {
+       "label": "Centroid",
+       "tex": "G=\\frac{A+B+C}{3},\\quad AG:GM=2:1"
+      },
+      {
+       "label": "Angle bisector theorem",
+       "tex": "\\frac{BD}{DC}=\\frac{AB}{AC}"
+      },
+      {
+       "label": "Midsegment",
+       "tex": "MN\\parallel BC,\\quad MN=\\tfrac12BC"
+      },
+      {
+       "label": "Inradius",
+       "tex": "r=\\frac{A}{s}"
+      },
+      {
+       "label": "Circumradius",
+       "tex": "R=\\frac{abc}{4A}"
+      },
+      {
+       "label": "Exradius",
+       "tex": "r_a=\\frac{A}{s-a}"
+      }
+     ],
+     "subtopic": "triangles",
+     "formula_count": 7
+    },
+    {
+     "id": "geometry.tr-euler",
+     "title": "Euler line and distances",
+     "info": "$O$: circumcenter, $G$: centroid, $H$: orthocenter, $I$: incenter.",
+     "formulas": [
+      {
+       "label": "Euler line",
+       "tex": "O,\\,G,\\,H\\text{ are collinear},\\quad OG:GH=1:2"
+      },
+      {
+       "label": "Euler's formula",
+       "tex": "OI^2=R(R-2r)"
+      },
+      {
+       "label": "Inequality",
+       "tex": "R\\ge2r"
+      },
+      {
+       "label": "Sum of medians squared",
+       "tex": "m_a^2+m_b^2+m_c^2=\\tfrac34(a^2+b^2+c^2)"
+      }
+     ],
+     "subtopic": "triangles",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "quads",
+   "title": "Quadrilaterals",
+   "cards": [
+    {
+     "id": "geometry.qd-basic",
+     "title": "Basic facts",
+     "info": "A convex quadrilateral $ABCD$.",
+     "formulas": [
+      {
+       "label": "Angle sum",
+       "tex": "A+B+C+D=360^\\circ"
+      },
+      {
+       "label": "Diagonals",
+       "tex": "\\text{a convex quadrilateral has 2 diagonals}"
+      },
+      {
+       "label": "Area from diagonals",
+       "tex": "K=\\tfrac12d_1d_2\\sin\\varphi"
+      },
+      {
+       "label": "Perimeter",
+       "tex": "P=a+b+c+d"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.qd-rect",
+     "title": "Rectangle and square",
+     "info": "$l,w$: sides of a rectangle; $a$: side of a square.",
+     "formulas": [
+      {
+       "label": "Rectangle area",
+       "tex": "A=lw"
+      },
+      {
+       "label": "Rectangle perimeter",
+       "tex": "P=2(l+w)"
+      },
+      {
+       "label": "Rectangle diagonal",
+       "tex": "d=\\sqrt{l^2+w^2}"
+      },
+      {
+       "label": "Square area",
+       "tex": "A=a^{2}=\\tfrac12d^{2}"
+      },
+      {
+       "label": "Square diagonal",
+       "tex": "d=a\\sqrt2"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.qd-para",
+     "title": "Parallelogram and rhombus",
+     "info": "$b$: base; $h$: height; $a$: side; $d_1,d_2$: diagonals.",
+     "formulas": [
+      {
+       "label": "Parallelogram area",
+       "tex": "A=bh=ab\\sin\\theta"
+      },
+      {
+       "label": "Parallelogram law",
+       "tex": "d_1^{2}+d_2^{2}=2(a^{2}+b^{2})"
+      },
+      {
+       "label": "Rhombus area",
+       "tex": "A=\\tfrac12d_1d_2=a^{2}\\sin\\theta"
+      },
+      {
+       "label": "Rhombus side",
+       "tex": "a=\\tfrac12\\sqrt{d_1^{2}+d_2^{2}}"
+      },
+      {
+       "label": "Rhombus perimeter",
+       "tex": "P=4a"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.qd-trap",
+     "title": "Trapezoid",
+     "info": "Parallel sides $a,b$ and height $h$; legs $c,d$.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\frac{(a+b)}{2}h"
+      },
+      {
+       "label": "Midline",
+       "tex": "m=\\frac{a+b}{2}"
+      },
+      {
+       "label": "Perimeter",
+       "tex": "P=a+b+c+d"
+      },
+      {
+       "label": "Isosceles trapezoid diagonal",
+       "tex": "d=\\sqrt{c^{2}+ab}"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.qd-kite",
+     "title": "Kite",
+     "info": "Two pairs of adjacent equal sides $a,b$.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12d_1d_2"
+      },
+      {
+       "label": "Perimeter",
+       "tex": "P=2(a+b)"
+      },
+      {
+       "label": "Diagonals",
+       "tex": "d_1\\perp d_2"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.qd-cyclic",
+     "title": "Cyclic quadrilateral",
+     "info": "All four vertices lie on a circle; $s=\\frac{a+b+c+d}{2}$.",
+     "formulas": [
+      {
+       "label": "Opposite angles",
+       "tex": "A+C=180^\\circ,\\quad B+D=180^\\circ"
+      },
+      {
+       "label": "Brahmagupta's area",
+       "tex": "K=\\sqrt{(s-a)(s-b)(s-c)(s-d)}"
+      },
+      {
+       "label": "Ptolemy",
+       "tex": "d_1d_2=ac+bd"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.qd-general",
+     "title": "General quadrilateral area",
+     "info": "Any quadrilateral.",
+     "formulas": [
+      {
+       "label": "Diagonals and angle",
+       "tex": "K=\\tfrac12d_1d_2\\sin\\varphi"
+      },
+      {
+       "label": "Coordinates (shoelace)",
+       "tex": "K=\\tfrac12\\left|\\sum(x_iy_{i+1}-x_{i+1}y_i)\\right|"
+      },
+      {
+       "label": "Two triangles",
+       "tex": "K=\\tfrac12ab\\sin\\alpha+\\tfrac12cd\\sin\\gamma"
+      }
+     ],
+     "subtopic": "quads",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "circles",
+   "title": "Circles",
+   "cards": [
+    {
+     "id": "geometry.ci-basic",
+     "title": "Circle basics",
+     "info": "$r$: radius; $d$: diameter.",
+     "formulas": [
+      {
+       "label": "Diameter",
+       "tex": "d=2r"
+      },
+      {
+       "label": "Circumference",
+       "tex": "C=2\\pi r=\\pi d"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\pi r^{2}=\\frac{\\pi d^{2}}{4}"
+      },
+      {
+       "label": "Annulus",
+       "tex": "A=\\pi(R^{2}-r^{2})"
+      },
+      {
+       "label": "Equation",
+       "tex": "(x-h)^{2}+(y-k)^{2}=r^{2}"
+      }
+     ],
+     "example": {
+      "q": "r = 7",
+      "a": "C ≈ 43.98, A ≈ 153.94."
+     },
+     "subtopic": "circles",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.ci-arc",
+     "title": "Arc and sector",
+     "info": "$\\theta$ is the central angle in radians; $\\theta^\\circ$ in degrees.",
+     "formulas": [
+      {
+       "label": "Arc length",
+       "tex": "\\ell=r\\theta=\\frac{\\theta^\\circ}{360^\\circ}\\,2\\pi r"
+      },
+      {
+       "label": "Sector area",
+       "tex": "A=\\tfrac12r^{2}\\theta=\\frac{\\theta^\\circ}{360^\\circ}\\pi r^{2}"
+      },
+      {
+       "label": "Sector from arc",
+       "tex": "A=\\tfrac12r\\ell"
+      },
+      {
+       "label": "Sector perimeter",
+       "tex": "P=2r+\\ell"
+      }
+     ],
+     "example": {
+      "q": "r = 6, θ = 60°",
+      "a": "ℓ = 2π ≈ 6.28, A = 6π ≈ 18.85."
+     },
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 220\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><circle cx=\"130\" cy=\"110\" r=\"85\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><path d=\"M130 110 L215 110 A85 85 0 0 0 190 50 Z\" fill=\"#6cb8f6\" fill-opacity=\".3\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><text x=\"168\" y=\"100\" fill=\"#e6e6e6\" text-anchor=\"middle\">θ</text><text x=\"172\" y=\"128\" fill=\"#ef7b7b\" text-anchor=\"middle\">r</text><text x=\"222\" y=\"60\" fill=\"#6cb8f6\" text-anchor=\"middle\">ℓ</text></svg>",
+     "subtopic": "circles",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ci-segment",
+     "title": "Chord and segment",
+     "info": "$c$ is the chord, $d$ the distance from the center, $\\theta$ the central angle.",
+     "formulas": [
+      {
+       "label": "Chord length",
+       "tex": "c=2r\\sin\\tfrac\\theta2=2\\sqrt{r^{2}-d^{2}}"
+      },
+      {
+       "label": "Distance to the chord",
+       "tex": "d=\\sqrt{r^{2}-\\tfrac{c^{2}}{4}}=r\\cos\\tfrac\\theta2"
+      },
+      {
+       "label": "Sagitta",
+       "tex": "s=r-d"
+      },
+      {
+       "label": "Segment area",
+       "tex": "A=\\tfrac12r^{2}(\\theta-\\sin\\theta)"
+      }
+     ],
+     "subtopic": "circles",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ci-tangent",
+     "title": "Tangents",
+     "info": "$P$ is a point at distance $d$ from the center.",
+     "formulas": [
+      {
+       "label": "Tangent length",
+       "tex": "t=\\sqrt{d^{2}-r^{2}}"
+      },
+      {
+       "label": "Two tangents",
+       "tex": "PA=PB"
+      },
+      {
+       "label": "Radius and tangent",
+       "tex": "OT\\perp PT"
+      },
+      {
+       "label": "External common tangent",
+       "tex": "\\ell=\\sqrt{D^{2}-(r_1-r_2)^{2}}"
+      },
+      {
+       "label": "Internal common tangent",
+       "tex": "\\ell=\\sqrt{D^{2}-(r_1+r_2)^{2}}"
+      }
+     ],
+     "subtopic": "circles",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.ci-power",
+     "title": "Power of a point",
+     "info": "Segments from a point to a circle.",
+     "formulas": [
+      {
+       "label": "Chords",
+       "tex": "AP\\cdot PB=CP\\cdot PD"
+      },
+      {
+       "label": "Secants",
+       "tex": "PA\\cdot PB=PC\\cdot PD"
+      },
+      {
+       "label": "Tangent and secant",
+       "tex": "PT^{2}=PA\\cdot PB"
+      },
+      {
+       "label": "Power",
+       "tex": "\\text{pow}(P)=d^{2}-r^{2}"
+      }
+     ],
+     "subtopic": "circles",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ci-ellipse",
+     "title": "Ellipse (related)",
+     "info": "$a,b$: semi-axes; $e$: eccentricity.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\pi ab"
+      },
+      {
+       "label": "Perimeter (Ramanujan)",
+       "tex": "P\\approx\\pi\\left[3(a+b)-\\sqrt{(3a+b)(a+3b)}\\right]"
+      },
+      {
+       "label": "Eccentricity",
+       "tex": "e=\\sqrt{1-\\frac{b^{2}}{a^{2}}}"
+      }
+     ],
+     "subtopic": "circles",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "polygons",
+   "title": "Polygons",
+   "cards": [
+    {
+     "id": "geometry.po-angles",
+     "title": "Angles of an $n$-gon",
+     "info": "$n$ is the number of sides.",
+     "formulas": [
+      {
+       "label": "Interior angle sum",
+       "tex": "(n-2)\\cdot180^\\circ"
+      },
+      {
+       "label": "Exterior angle sum",
+       "tex": "360^\\circ"
+      },
+      {
+       "label": "Regular interior angle",
+       "tex": "\\frac{(n-2)\\cdot180^\\circ}{n}"
+      },
+      {
+       "label": "Regular exterior angle",
+       "tex": "\\frac{360^\\circ}{n}"
+      },
+      {
+       "label": "Sides from exterior angle",
+       "tex": "n=\\frac{360^\\circ}{\\text{exterior angle}}"
+      }
+     ],
+     "example": {
+      "q": "Interior angle of a regular hexagon",
+      "a": "(4 × 180)/6 = 120°."
+     },
+     "subtopic": "polygons",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.po-count",
+     "title": "Counting parts",
+     "info": "Diagonals and triangulation.",
+     "formulas": [
+      {
+       "label": "Diagonals",
+       "tex": "\\frac{n(n-3)}{2}"
+      },
+      {
+       "label": "Triangles from one vertex",
+       "tex": "n-2"
+      },
+      {
+       "label": "Diagonals from one vertex",
+       "tex": "n-3"
+      }
+     ],
+     "example": {
+      "q": "Diagonals of an octagon",
+      "a": "8 × 5/2 = 20."
+     },
+     "subtopic": "polygons",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.po-area",
+     "title": "Area of a regular polygon",
+     "info": "$s$: side; $a$: apothem; $R$: circumradius; $P=ns$.",
+     "formulas": [
+      {
+       "label": "Using the apothem",
+       "tex": "A=\\tfrac12\\,P\\,a"
+      },
+      {
+       "label": "Using the side",
+       "tex": "A=\\frac{n s^{2}}{4\\tan(\\pi/n)}"
+      },
+      {
+       "label": "Using the circumradius",
+       "tex": "A=\\tfrac12nR^{2}\\sin\\frac{2\\pi}{n}"
+      }
+     ],
+     "subtopic": "polygons",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.po-measures",
+     "title": "Apothem and radius",
+     "info": "Regular $n$-gon with side $s$.",
+     "formulas": [
+      {
+       "label": "Apothem",
+       "tex": "a=\\frac{s}{2\\tan(\\pi/n)}"
+      },
+      {
+       "label": "Circumradius",
+       "tex": "R=\\frac{s}{2\\sin(\\pi/n)}"
+      },
+      {
+       "label": "Side from $R$",
+       "tex": "s=2R\\sin\\frac\\pi n"
+      },
+      {
+       "label": "Right triangle link",
+       "tex": "R^{2}=a^{2}+\\tfrac{s^{2}}{4}"
+      }
+     ],
+     "subtopic": "polygons",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.po-names",
+     "title": "Names and common regular polygons",
+     "info": "Reference values.",
+     "formulas": [
+      {
+       "label": "Names",
+       "tex": "3\\text{ triangle},\\;4\\text{ quadrilateral},\\;5\\text{ pentagon},\\;6\\text{ hexagon},\\;8\\text{ octagon},\\;10\\text{ decagon}"
+      },
+      {
+       "label": "Interior angles",
+       "tex": "60^\\circ,\\,90^\\circ,\\,108^\\circ,\\,120^\\circ,\\,135^\\circ,\\,144^\\circ"
+      },
+      {
+       "label": "Hexagon area",
+       "tex": "A=\\frac{3\\sqrt3}{2}s^{2}"
+      }
+     ],
+     "subtopic": "polygons",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "solids",
+   "title": "Solids (3D)",
+   "cards": [
+    {
+     "id": "geometry.so-types",
+     "title": "Common solids",
+     "info": "Basic definitions and parts.",
+     "formulas": [
+      {
+       "label": "Prism",
+       "tex": "\\text{two parallel congruent bases and parallelogram faces}"
+      },
+      {
+       "label": "Pyramid",
+       "tex": "\\text{a base and triangular faces meeting at an apex}"
+      },
+      {
+       "label": "Cylinder, cone, sphere",
+       "tex": "\\text{curved solids with circular cross-sections}"
+      }
+     ],
+     "subtopic": "solids",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.so-euler",
+     "title": "Euler's formula",
+     "info": "$V$ vertices, $E$ edges, $F$ faces of a convex polyhedron.",
+     "formulas": [
+      {
+       "label": "Euler",
+       "tex": "V-E+F=2"
+      },
+      {
+       "label": "Edges",
+       "tex": "2E=\\sum(\\text{face sides})=\\sum(\\text{vertex degrees})"
+      }
+     ],
+     "example": {
+      "q": "Cube",
+      "a": "8 − 12 + 6 = 2."
+     },
+     "subtopic": "solids",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.so-platonic",
+     "title": "Regular polyhedra",
+     "info": "The five Platonic solids.",
+     "formulas": [
+      {
+       "label": "Tetrahedron",
+       "tex": "V=4,\\;E=6,\\;F=4"
+      },
+      {
+       "label": "Cube",
+       "tex": "V=8,\\;E=12,\\;F=6"
+      },
+      {
+       "label": "Octahedron",
+       "tex": "V=6,\\;E=12,\\;F=8"
+      },
+      {
+       "label": "Dodecahedron",
+       "tex": "V=20,\\;E=30,\\;F=12"
+      },
+      {
+       "label": "Icosahedron",
+       "tex": "V=12,\\;E=30,\\;F=20"
+      }
+     ],
+     "subtopic": "solids",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.so-diag",
+     "title": "Diagonals of boxes",
+     "info": "Space diagonal of a cuboid $l\\times w\\times h$.",
+     "formulas": [
+      {
+       "label": "Cuboid",
+       "tex": "d=\\sqrt{l^{2}+w^{2}+h^{2}}"
+      },
+      {
+       "label": "Cube",
+       "tex": "d=a\\sqrt3"
+      },
+      {
+       "label": "Face diagonal",
+       "tex": "\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Slant height of a cone",
+       "tex": "\\ell=\\sqrt{r^{2}+h^{2}}"
+      }
+     ],
+     "example": {
+      "q": "3 × 4 × 12",
+      "a": "d = 13."
+     },
+     "subtopic": "solids",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.so-scale",
+     "title": "Similar solids",
+     "info": "Scale factor $k$.",
+     "formulas": [
+      {
+       "label": "Lengths",
+       "tex": "k"
+      },
+      {
+       "label": "Areas",
+       "tex": "k^{2}"
+      },
+      {
+       "label": "Volumes",
+       "tex": "k^{3}"
+      },
+      {
+       "label": "Volume from area ratio",
+       "tex": "\\frac{V_1}{V_2}=\\left(\\frac{A_1}{A_2}\\right)^{3/2}"
+      }
+     ],
+     "example": {
+      "q": "Scale factor 3",
+      "a": "Areas ×9, volumes ×27."
+     },
+     "subtopic": "solids",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.so-cavalieri",
+     "title": "Cavalieri and cross-sections",
+     "info": "Slices of equal area give equal volume.",
+     "formulas": [
+      {
+       "label": "Cavalieri",
+       "tex": "A_1(z)=A_2(z)\\ \\forall z\\Rightarrow V_1=V_2"
+      },
+      {
+       "label": "Volume by slices",
+       "tex": "V=\\int_a^bA(z)\\,dz"
+      },
+      {
+       "label": "Cone slice at height $z$",
+       "tex": "r(z)=r\\left(1-\\frac zh\\right)"
+      }
+     ],
+     "subtopic": "solids",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "area-perimeter",
+   "title": "Area and perimeter",
+   "cards": [
+    {
+     "id": "geometry.ap-poly",
+     "title": "Polygons",
+     "info": "$b$: base, $h$: height.",
+     "formulas": [
+      {
+       "label": "Square",
+       "tex": "A=a^{2},\\;P=4a"
+      },
+      {
+       "label": "Rectangle",
+       "tex": "A=lw,\\;P=2(l+w)"
+      },
+      {
+       "label": "Triangle",
+       "tex": "A=\\tfrac12bh"
+      },
+      {
+       "label": "Parallelogram",
+       "tex": "A=bh"
+      },
+      {
+       "label": "Trapezoid",
+       "tex": "A=\\tfrac{a+b}{2}h"
+      },
+      {
+       "label": "Rhombus and kite",
+       "tex": "A=\\tfrac12d_1d_2"
+      }
+     ],
+     "subtopic": "area-perimeter",
+     "formula_count": 6
+    },
+    {
+     "id": "geometry.ap-circle",
+     "title": "Circle and parts",
+     "info": "$r$ is the radius.",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "A=\\pi r^{2},\\;C=2\\pi r"
+      },
+      {
+       "label": "Semicircle",
+       "tex": "A=\\tfrac12\\pi r^{2},\\;P=\\pi r+2r"
+      },
+      {
+       "label": "Quarter circle",
+       "tex": "A=\\tfrac14\\pi r^{2},\\;P=\\tfrac\\pi2r+2r"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "A=\\pi ab"
+      }
+     ],
+     "subtopic": "area-perimeter",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ap-composite",
+     "title": "Composite shapes",
+     "info": "Split into simple shapes, or subtract a hole.",
+     "formulas": [
+      {
+       "label": "Sum",
+       "tex": "A=\\sum A_i"
+      },
+      {
+       "label": "Hole",
+       "tex": "A=A_{\\text{outer}}-A_{\\text{hole}}"
+      },
+      {
+       "label": "Perimeter",
+       "tex": "P=\\text{sum of the outer edges only}"
+      }
+     ],
+     "subtopic": "area-perimeter",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.ap-units",
+     "title": "Area units",
+     "info": "Square the length factor.",
+     "formulas": [
+      {
+       "label": "Metric",
+       "tex": "1\\text{ m}^2=10^{4}\\text{ cm}^2=10^{6}\\text{ mm}^2"
+      },
+      {
+       "label": "Land",
+       "tex": "1\\text{ ha}=10^{4}\\text{ m}^2,\\;1\\text{ km}^2=100\\text{ ha}"
+      },
+      {
+       "label": "Imperial",
+       "tex": "1\\text{ ft}^2=144\\text{ in}^2,\\;1\\text{ acre}=43\\,560\\text{ ft}^2"
+      }
+     ],
+     "subtopic": "area-perimeter",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.ap-regular",
+     "title": "Regular polygons",
+     "info": "Side $s$, number of sides $n$, apothem $a$.",
+     "formulas": [
+      {
+       "label": "Perimeter",
+       "tex": "P=ns"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12Pa"
+      },
+      {
+       "label": "Hexagon",
+       "tex": "A=\\tfrac{3\\sqrt3}2s^{2}"
+      },
+      {
+       "label": "Octagon",
+       "tex": "A=2(1+\\sqrt2)s^{2}"
+      }
+     ],
+     "subtopic": "area-perimeter",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ap-compare",
+     "title": "Same perimeter, largest area",
+     "info": "Isoperimetric facts.",
+     "formulas": [
+      {
+       "label": "Rectangle of perimeter $P$",
+       "tex": "A_{\\max}=\\frac{P^{2}}{16}\\ (\\text{a square})"
+      },
+      {
+       "label": "Isoperimetric inequality",
+       "tex": "4\\pi A\\le P^{2}"
+      },
+      {
+       "label": "Fence along a wall",
+       "tex": "A=x(P-2x)\\Rightarrow x=\\tfrac P4"
+      }
+     ],
+     "subtopic": "area-perimeter",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "coord-geo",
+   "title": "Coordinate geometry",
+   "cards": [
+    {
+     "id": "geometry.cg-basic",
+     "title": "Distance, midpoint and division",
+     "info": "Points $A(x_1,y_1)$, $B(x_2,y_2)$.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}"
+      },
+      {
+       "label": "Midpoint",
+       "tex": "M=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2}\\right)"
+      },
+      {
+       "label": "Dividing $m:n$ internally",
+       "tex": "P=\\left(\\frac{mx_2+nx_1}{m+n},\\frac{my_2+ny_1}{m+n}\\right)"
+      },
+      {
+       "label": "Dividing $m:n$ externally",
+       "tex": "P=\\left(\\frac{mx_2-nx_1}{m-n},\\frac{my_2-ny_1}{m-n}\\right)"
+      },
+      {
+       "label": "3D distance",
+       "tex": "\\sqrt{\\Delta x^{2}+\\Delta y^{2}+\\Delta z^{2}}"
+      }
+     ],
+     "example": {
+      "q": "(1, 2) and (7, 10)",
+      "a": "Distance 10, midpoint (4, 6)."
+     },
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 220\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"30\" y1=\"190\" x2=\"260\" y2=\"190\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"30\" y1=\"190\" x2=\"30\" y2=\"20\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><circle cx=\"70\" cy=\"150\" r=\"4\" fill=\"#ef7b7b\"/><circle cx=\"220\" cy=\"60\" r=\"4\" fill=\"#6cb8f6\"/><line x1=\"70\" y1=\"150\" x2=\"220\" y2=\"60\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><text x=\"62\" y=\"168\" fill=\"#ef7b7b\" text-anchor=\"middle\">A</text><text x=\"228\" y=\"52\" fill=\"#6cb8f6\" text-anchor=\"middle\">B</text><text x=\"150\" y=\"90\" fill=\"#e6e6e6\" text-anchor=\"middle\">d</text><line x1=\"70\" y1=\"150\" x2=\"220\" y2=\"150\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"220\" y1=\"150\" x2=\"220\" y2=\"60\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><text x=\"145\" y=\"168\" fill=\"#9a9a9a\" text-anchor=\"middle\">Δx</text><text x=\"244\" y=\"110\" fill=\"#9a9a9a\" text-anchor=\"middle\">Δy</text></svg>",
+     "subtopic": "coord-geo",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.cg-lines",
+     "title": "Equations of a line",
+     "info": "$m$: slope; $b$: $y$-intercept.",
+     "formulas": [
+      {
+       "label": "Slope",
+       "tex": "m=\\frac{y_2-y_1}{x_2-x_1}"
+      },
+      {
+       "label": "Slope-intercept",
+       "tex": "y=mx+b"
+      },
+      {
+       "label": "Point-slope",
+       "tex": "y-y_1=m(x-x_1)"
+      },
+      {
+       "label": "Two points",
+       "tex": "\\frac{y-y_1}{y_2-y_1}=\\frac{x-x_1}{x_2-x_1}"
+      },
+      {
+       "label": "Intercept form",
+       "tex": "\\frac xa+\\frac yb=1"
+      },
+      {
+       "label": "General",
+       "tex": "Ax+By+C=0,\\;m=-\\frac AB"
+      }
+     ],
+     "subtopic": "coord-geo",
+     "formula_count": 6
+    },
+    {
+     "id": "geometry.cg-rel",
+     "title": "Parallel, perpendicular and angle",
+     "info": "Slopes $m_1,m_2$.",
+     "formulas": [
+      {
+       "label": "Parallel",
+       "tex": "m_1=m_2"
+      },
+      {
+       "label": "Perpendicular",
+       "tex": "m_1m_2=-1"
+      },
+      {
+       "label": "Angle between lines",
+       "tex": "\\tan\\theta=\\left|\\frac{m_1-m_2}{1+m_1m_2}\\right|"
+      },
+      {
+       "label": "Angle of inclination",
+       "tex": "m=\\tan\\alpha"
+      }
+     ],
+     "subtopic": "coord-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.cg-dist",
+     "title": "Distances to lines",
+     "info": "Line $Ax+By+C=0$, point $(x_0,y_0)$.",
+     "formulas": [
+      {
+       "label": "Point to line",
+       "tex": "d=\\frac{|Ax_0+By_0+C|}{\\sqrt{A^{2}+B^{2}}}"
+      },
+      {
+       "label": "Between parallel lines",
+       "tex": "d=\\frac{|C_1-C_2|}{\\sqrt{A^{2}+B^{2}}}"
+      },
+      {
+       "label": "Perpendicular bisector",
+       "tex": "(x-x_1)^2+(y-y_1)^2=(x-x_2)^2+(y-y_2)^2"
+      }
+     ],
+     "subtopic": "coord-geo",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.cg-tri",
+     "title": "Triangles and polygons",
+     "info": "Vertices $(x_i,y_i)$.",
+     "formulas": [
+      {
+       "label": "Triangle area",
+       "tex": "A=\\tfrac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|"
+      },
+      {
+       "label": "Centroid",
+       "tex": "G=\\left(\\frac{x_1+x_2+x_3}{3},\\frac{y_1+y_2+y_3}{3}\\right)"
+      },
+      {
+       "label": "Collinear points",
+       "tex": "x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)=0"
+      },
+      {
+       "label": "Shoelace",
+       "tex": "A=\\tfrac12\\left|\\sum_{i=1}^{n}(x_iy_{i+1}-x_{i+1}y_i)\\right|"
+      }
+     ],
+     "subtopic": "coord-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.cg-circle",
+     "title": "Circle in the plane",
+     "info": "Center $(h,k)$, radius $r$.",
+     "formulas": [
+      {
+       "label": "Standard form",
+       "tex": "(x-h)^2+(y-k)^2=r^2"
+      },
+      {
+       "label": "General form",
+       "tex": "x^2+y^2+Dx+Ey+F=0"
+      },
+      {
+       "label": "Center and radius",
+       "tex": "\\left(-\\tfrac D2,-\\tfrac E2\\right),\\;r=\\sqrt{\\tfrac{D^{2}+E^{2}}{4}-F}"
+      },
+      {
+       "label": "Tangent at $(x_1,y_1)$",
+       "tex": "(x_1-h)(x-h)+(y_1-k)(y-k)=r^{2}"
+      }
+     ],
+     "subtopic": "coord-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.cg-conics",
+     "title": "Conic sections",
+     "info": "Centered at the origin.",
+     "formulas": [
+      {
+       "label": "Parabola",
+       "tex": "y^{2}=4ax,\\;\\text{focus }(a,0)"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1"
+      },
+      {
+       "label": "Focus distance",
+       "tex": "c^{2}=a^{2}-b^{2}\\;(\\text{ellipse}),\\;c^{2}=a^{2}+b^{2}\\;(\\text{hyperbola})"
+      }
+     ],
+     "subtopic": "coord-geo",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "transforms",
+   "title": "Geometric transformations",
+   "cards": [
+    {
+     "id": "geometry.gt-trans",
+     "title": "Translation",
+     "info": "Shift by the vector $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Rule",
+       "tex": "(x,y)\\to(x+a,\\;y+b)"
+      },
+      {
+       "label": "Composition",
+       "tex": "T_{(a,b)}\\circ T_{(c,d)}=T_{(a+c,\\,b+d)}"
+      }
+     ],
+     "example": {
+      "q": "(2, 3) translated by (4, −1)",
+      "a": "(6, 2)."
+     },
+     "subtopic": "transforms",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.gt-refl",
+     "title": "Reflection",
+     "info": "Mirror line in brackets.",
+     "formulas": [
+      {
+       "label": "In the $x$-axis",
+       "tex": "(x,y)\\to(x,-y)"
+      },
+      {
+       "label": "In the $y$-axis",
+       "tex": "(x,y)\\to(-x,y)"
+      },
+      {
+       "label": "In $y=x$",
+       "tex": "(x,y)\\to(y,x)"
+      },
+      {
+       "label": "In $y=-x$",
+       "tex": "(x,y)\\to(-y,-x)"
+      },
+      {
+       "label": "In $x=a$",
+       "tex": "(x,y)\\to(2a-x,\\,y)"
+      },
+      {
+       "label": "In $y=b$",
+       "tex": "(x,y)\\to(x,\\,2b-y)"
+      },
+      {
+       "label": "In $Ax+By+C=0$",
+       "tex": "P'=P-\\frac{2(Ax+By+C)}{A^{2}+B^{2}}(A,B)"
+      }
+     ],
+     "subtopic": "transforms",
+     "formula_count": 7
+    },
+    {
+     "id": "geometry.gt-rot",
+     "title": "Rotation about the origin",
+     "info": "Counter-clockwise by $\\theta$.",
+     "formulas": [
+      {
+       "label": "General",
+       "tex": "x'=x\\cos\\theta-y\\sin\\theta,\\quad y'=x\\sin\\theta+y\\cos\\theta"
+      },
+      {
+       "label": "90°",
+       "tex": "(x,y)\\to(-y,x)"
+      },
+      {
+       "label": "180°",
+       "tex": "(x,y)\\to(-x,-y)"
+      },
+      {
+       "label": "270°",
+       "tex": "(x,y)\\to(y,-x)"
+      },
+      {
+       "label": "About $(h,k)$",
+       "tex": "P'=(h,k)+R_\\theta\\,(P-(h,k))"
+      }
+     ],
+     "subtopic": "transforms",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.gt-dil",
+     "title": "Dilation",
+     "info": "Scale factor $k$ from a center.",
+     "formulas": [
+      {
+       "label": "From the origin",
+       "tex": "(x,y)\\to(kx,ky)"
+      },
+      {
+       "label": "From $(h,k_0)$",
+       "tex": "(x,y)\\to\\big(h+k(x-h),\\,k_0+k(y-k_0)\\big)"
+      },
+      {
+       "label": "Lengths and areas",
+       "tex": "\\ell'=|k|\\ell,\\quad A'=k^{2}A"
+      },
+      {
+       "label": "Negative $k$",
+       "tex": "k<0\\Rightarrow\\text{the image is also turned by }180^\\circ"
+      }
+     ],
+     "subtopic": "transforms",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.gt-matrix",
+     "title": "Matrix form",
+     "info": "Linear maps of the plane.",
+     "formulas": [
+      {
+       "label": "Reflection in $x$-axis",
+       "tex": "\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}"
+      },
+      {
+       "label": "Rotation",
+       "tex": "\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}"
+      },
+      {
+       "label": "Dilation",
+       "tex": "\\begin{pmatrix}k&0\\\\0&k\\end{pmatrix}"
+      },
+      {
+       "label": "Area scaling",
+       "tex": "A'=|\\det M|\\,A"
+      },
+      {
+       "label": "Shear",
+       "tex": "\\begin{pmatrix}1&s\\\\0&1\\end{pmatrix}"
+      }
+     ],
+     "subtopic": "transforms",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.gt-iso",
+     "title": "Isometries and composition",
+     "info": "Rigid motions preserve length, angles and area.",
+     "formulas": [
+      {
+       "label": "Isometries",
+       "tex": "\\text{translation, reflection, rotation, glide reflection}"
+      },
+      {
+       "label": "Two reflections, parallel mirrors",
+       "tex": "\\text{a translation by }2d"
+      },
+      {
+       "label": "Two reflections in lines meeting at angle $\\varphi$",
+       "tex": "\\text{a rotation by }2\\varphi"
+      },
+      {
+       "label": "Order of composition",
+       "tex": "(S\\circ T)(P)=S(T(P))"
+      }
+     ],
+     "subtopic": "transforms",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "sim-cong",
+   "title": "Similarity and congruence",
+   "cards": [
+    {
+     "id": "geometry.sc-cong",
+     "title": "Congruence tests",
+     "info": "Triangles $ABC$ and $DEF$.",
+     "formulas": [
+      {
+       "label": "SSS",
+       "tex": "\\text{three pairs of equal sides}"
+      },
+      {
+       "label": "SAS",
+       "tex": "\\text{two sides and the included angle}"
+      },
+      {
+       "label": "ASA",
+       "tex": "\\text{two angles and the included side}"
+      },
+      {
+       "label": "AAS",
+       "tex": "\\text{two angles and a non-included side}"
+      },
+      {
+       "label": "RHS",
+       "tex": "\\text{right angle, hypotenuse and one side}"
+      }
+     ],
+     "notes": [
+      "SSA is not a congruence test in general."
+     ],
+     "subtopic": "sim-cong",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.sc-sim",
+     "title": "Similarity tests",
+     "info": "Triangles $ABC\\sim DEF$ with ratio $k$.",
+     "formulas": [
+      {
+       "label": "AA",
+       "tex": "\\text{two pairs of equal angles}"
+      },
+      {
+       "label": "SSS",
+       "tex": "\\frac{AB}{DE}=\\frac{BC}{EF}=\\frac{CA}{FD}=k"
+      },
+      {
+       "label": "SAS",
+       "tex": "\\frac{AB}{DE}=\\frac{AC}{DF},\\;\\angle A=\\angle D"
+      }
+     ],
+     "subtopic": "sim-cong",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.sc-ratio",
+     "title": "Ratios in similar figures",
+     "info": "Scale factor $k$ from one figure to the other.",
+     "formulas": [
+      {
+       "label": "Lengths and perimeters",
+       "tex": "k"
+      },
+      {
+       "label": "Areas",
+       "tex": "k^{2}"
+      },
+      {
+       "label": "Volumes",
+       "tex": "k^{3}"
+      },
+      {
+       "label": "Medians, altitudes, radii",
+       "tex": "k"
+      }
+     ],
+     "example": {
+      "q": "Triangles with side ratio 2 : 3",
+      "a": "Areas 4 : 9."
+     },
+     "subtopic": "sim-cong",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.sc-thales",
+     "title": "Thales (basic proportionality)",
+     "info": "$DE\\parallel BC$ with $D$ on $AB$, $E$ on $AC$.",
+     "formulas": [
+      {
+       "label": "Segments",
+       "tex": "\\frac{AD}{DB}=\\frac{AE}{EC}"
+      },
+      {
+       "label": "Whole sides",
+       "tex": "\\frac{AD}{AB}=\\frac{AE}{AC}=\\frac{DE}{BC}"
+      }
+     ],
+     "subtopic": "sim-cong",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.sc-rt",
+     "title": "Similar triangles in a right triangle",
+     "info": "Altitude $h$ to the hypotenuse splits it into $p$ and $q$; $c=p+q$.",
+     "formulas": [
+      {
+       "label": "Altitude",
+       "tex": "h^{2}=pq"
+      },
+      {
+       "label": "Legs",
+       "tex": "a^{2}=pc,\\quad b^{2}=qc"
+      },
+      {
+       "label": "Pythagoras",
+       "tex": "a^{2}+b^{2}=c^{2}"
+      }
+     ],
+     "example": {
+      "q": "p = 4, q = 9",
+      "a": "h = 6, c = 13, a = √52, b = √117."
+     },
+     "subtopic": "sim-cong",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "pyth",
+   "title": "Pythagorean theorem",
+   "cards": [
+    {
+     "id": "geometry.py-main",
+     "title": "The theorem",
+     "info": "Right triangle with legs $a,b$ and hypotenuse $c$.",
+     "formulas": [
+      {
+       "label": "Theorem",
+       "tex": "a^{2}+b^{2}=c^{2}"
+      },
+      {
+       "label": "Hypotenuse",
+       "tex": "c=\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "A leg",
+       "tex": "a=\\sqrt{c^{2}-b^{2}}"
+      }
+     ],
+     "example": {
+      "q": "Legs 9 and 12",
+      "a": "c = 15."
+     },
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><polygon points=\"40,170 240,170 240,40\" fill=\"none\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><rect x=\"222\" y=\"152\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#9a9a9a\"/><text x=\"140\" y=\"194\" fill=\"#6cb8f6\" text-anchor=\"middle\">a</text><text x=\"258\" y=\"110\" fill=\"#ef7b7b\" text-anchor=\"middle\">b</text><text x=\"125\" y=\"92\" fill=\"#e6e6e6\" text-anchor=\"middle\">c</text></svg>",
+     "subtopic": "pyth",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.py-converse",
+     "title": "Converse and type of triangle",
+     "info": "Largest side $c$.",
+     "formulas": [
+      {
+       "label": "Right",
+       "tex": "a^{2}+b^{2}=c^{2}"
+      },
+      {
+       "label": "Acute",
+       "tex": "a^{2}+b^{2}>c^{2}"
+      },
+      {
+       "label": "Obtuse",
+       "tex": "a^{2}+b^{2}<c^{2}"
+      }
+     ],
+     "subtopic": "pyth",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.py-triples",
+     "title": "Pythagorean triples",
+     "info": "Positive integers $(a,b,c)$.",
+     "formulas": [
+      {
+       "label": "Common",
+       "tex": "(3,4,5),\\;(5,12,13),\\;(8,15,17),\\;(7,24,25),\\;(20,21,29),\\;(9,40,41)"
+      },
+      {
+       "label": "Euclid's formula",
+       "tex": "(m^{2}-n^{2},\\;2mn,\\;m^{2}+n^{2}),\\;m>n>0"
+      },
+      {
+       "label": "Scaling",
+       "tex": "(ka,kb,kc)\\text{ is also a triple}"
+      }
+     ],
+     "subtopic": "pyth",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.py-uses",
+     "title": "Uses in shapes",
+     "info": "Distances and heights.",
+     "formulas": [
+      {
+       "label": "Square diagonal",
+       "tex": "d=a\\sqrt2"
+      },
+      {
+       "label": "Rectangle diagonal",
+       "tex": "d=\\sqrt{l^{2}+w^{2}}"
+      },
+      {
+       "label": "Equilateral height",
+       "tex": "h=\\tfrac{\\sqrt3}2a"
+      },
+      {
+       "label": "Ladder",
+       "tex": "h=\\sqrt{L^{2}-x^{2}}"
+      },
+      {
+       "label": "3D distance",
+       "tex": "d=\\sqrt{\\Delta x^{2}+\\Delta y^{2}+\\Delta z^{2}}"
+      }
+     ],
+     "example": {
+      "q": "A 5 m ladder with its foot 3 m from the wall",
+      "a": "It reaches 4 m."
+     },
+     "subtopic": "pyth",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.py-gen",
+     "title": "Related results",
+     "info": "Generalizations.",
+     "formulas": [
+      {
+       "label": "Law of cosines",
+       "tex": "c^{2}=a^{2}+b^{2}-2ab\\cos C"
+      },
+      {
+       "label": "Semicircles on the sides",
+       "tex": "A_a+A_b=A_c"
+      },
+      {
+       "label": "Pythagorean identity",
+       "tex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1"
+      }
+     ],
+     "subtopic": "pyth",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "constructions",
+   "title": "Constructions",
+   "cards": [
+    {
+     "id": "geometry.cn-lengths",
+     "title": "Constructing lengths",
+     "info": "Compass and straightedge can make sums, differences, products, quotients and square roots.",
+     "formulas": [
+      {
+       "label": "Geometric mean",
+       "tex": "h=\\sqrt{pq}\\;(\\text{altitude to a diameter split into }p,q)"
+      },
+      {
+       "label": "$\\sqrt n$",
+       "tex": "\\sqrt n=\\sqrt{1\\cdot n}"
+      },
+      {
+       "label": "Dividing a segment",
+       "tex": "AP:PB=m:n"
+      }
+     ],
+     "subtopic": "constructions",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.cn-inscribed",
+     "title": "Regular polygons in a circle",
+     "info": "$r$ is the circle radius.",
+     "formulas": [
+      {
+       "label": "Triangle side",
+       "tex": "s_3=r\\sqrt3"
+      },
+      {
+       "label": "Square side",
+       "tex": "s_4=r\\sqrt2"
+      },
+      {
+       "label": "Pentagon side",
+       "tex": "s_5=2r\\sin36^\\circ=\\tfrac r2\\sqrt{10-2\\sqrt5}"
+      },
+      {
+       "label": "Hexagon side",
+       "tex": "s_6=r"
+      },
+      {
+       "label": "General",
+       "tex": "s_n=2r\\sin\\frac{\\pi}{n}"
+      }
+     ],
+     "subtopic": "constructions",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.cn-angles",
+     "title": "Angles that can be constructed",
+     "info": "Bisecting and adding angles.",
+     "formulas": [
+      {
+       "label": "Easy",
+       "tex": "90^\\circ,\\,60^\\circ,\\,45^\\circ,\\,30^\\circ,\\,15^\\circ,\\,75^\\circ,\\,120^\\circ"
+      },
+      {
+       "label": "Bisector",
+       "tex": "\\theta\\to\\tfrac\\theta2"
+      },
+      {
+       "label": "Not possible",
+       "tex": "\\text{trisecting an arbitrary angle}"
+      }
+     ],
+     "subtopic": "constructions",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.cn-polygons",
+     "title": "Which regular polygons are constructible",
+     "info": "Gauss–Wantzel.",
+     "formulas": [
+      {
+       "label": "Condition",
+       "tex": "n=2^{k}p_1p_2\\cdots p_m,\\;p_i\\text{ distinct Fermat primes}"
+      },
+      {
+       "label": "Fermat primes",
+       "tex": "3,\\,5,\\,17,\\,257,\\,65537"
+      },
+      {
+       "label": "Constructible $n$",
+       "tex": "3,4,5,6,8,10,12,15,16,17,20,\\ldots"
+      }
+     ],
+     "subtopic": "constructions",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.cn-golden",
+     "title": "Golden ratio",
+     "info": "A segment divided so that the whole is to the larger part as the larger is to the smaller.",
+     "formulas": [
+      {
+       "label": "Ratio",
+       "tex": "\\varphi=\\frac{1+\\sqrt5}{2}\\approx1.618"
+      },
+      {
+       "label": "Equation",
+       "tex": "\\varphi^{2}=\\varphi+1"
+      },
+      {
+       "label": "Pentagon",
+       "tex": "\\frac{\\text{diagonal}}{\\text{side}}=\\varphi"
+      }
+     ],
+     "subtopic": "constructions",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "symmetry",
+   "title": "Symmetry and tessellations",
+   "cards": [
+    {
+     "id": "geometry.sy-lines",
+     "title": "Line and rotational symmetry",
+     "info": "A regular $n$-gon.",
+     "formulas": [
+      {
+       "label": "Lines of symmetry",
+       "tex": "n"
+      },
+      {
+       "label": "Order of rotation",
+       "tex": "n"
+      },
+      {
+       "label": "Smallest rotation",
+       "tex": "\\frac{360^\\circ}{n}"
+      },
+      {
+       "label": "Point symmetry",
+       "tex": "n\\text{ even}\\iff\\text{symmetric about the center}"
+      }
+     ],
+     "subtopic": "symmetry",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.sy-shapes",
+     "title": "Symmetry of common shapes",
+     "info": "Lines of symmetry and rotation order.",
+     "formulas": [
+      {
+       "label": "Isosceles triangle",
+       "tex": "1,\\ 1"
+      },
+      {
+       "label": "Rectangle",
+       "tex": "2,\\ 2"
+      },
+      {
+       "label": "Rhombus",
+       "tex": "2,\\ 2"
+      },
+      {
+       "label": "Parallelogram",
+       "tex": "0,\\ 2"
+      },
+      {
+       "label": "Circle",
+       "tex": "\\infty,\\ \\infty"
+      }
+     ],
+     "subtopic": "symmetry",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.sy-tess",
+     "title": "Regular tessellations",
+     "info": "The interior angles around a point must add to $360^\\circ$.",
+     "formulas": [
+      {
+       "label": "Condition",
+       "tex": "k\\cdot\\frac{(n-2)180^\\circ}{n}=360^\\circ"
+      },
+      {
+       "label": "Possible regular polygons",
+       "tex": "n=3,\\,4,\\,6"
+      },
+      {
+       "label": "Vertex sum",
+       "tex": "\\sum\\text{interior angles at a vertex}=360^\\circ"
+      }
+     ],
+     "subtopic": "symmetry",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.sy-groups",
+     "title": "Pattern groups",
+     "info": "Counts of distinct symmetry types.",
+     "formulas": [
+      {
+       "label": "Frieze groups",
+       "tex": "7"
+      },
+      {
+       "label": "Wallpaper groups",
+       "tex": "17"
+      },
+      {
+       "label": "Semi-regular tilings",
+       "tex": "8\\text{ (using two or more regular polygons)}"
+      }
+     ],
+     "subtopic": "symmetry",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "perimeter-shapes",
+   "title": "Perimeter of shapes",
+   "cards": [
+    {
+     "id": "geometry.ps-poly",
+     "title": "Polygons",
+     "info": "Add the sides.",
+     "formulas": [
+      {
+       "label": "Triangle",
+       "tex": "P=a+b+c"
+      },
+      {
+       "label": "Rectangle",
+       "tex": "P=2(l+w)"
+      },
+      {
+       "label": "Square and rhombus",
+       "tex": "P=4a"
+      },
+      {
+       "label": "Parallelogram",
+       "tex": "P=2(a+b)"
+      },
+      {
+       "label": "Trapezoid",
+       "tex": "P=a+b+c+d"
+      },
+      {
+       "label": "Kite",
+       "tex": "P=2(a+b)"
+      },
+      {
+       "label": "Regular $n$-gon",
+       "tex": "P=ns"
+      }
+     ],
+     "subtopic": "perimeter-shapes",
+     "formula_count": 7
+    },
+    {
+     "id": "geometry.ps-circle",
+     "title": "Circular shapes",
+     "info": "$r$ is the radius.",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "C=2\\pi r"
+      },
+      {
+       "label": "Semicircle",
+       "tex": "P=\\pi r+2r"
+      },
+      {
+       "label": "Quarter circle",
+       "tex": "P=\\tfrac\\pi2r+2r"
+      },
+      {
+       "label": "Sector",
+       "tex": "P=2r+r\\theta"
+      },
+      {
+       "label": "Annulus",
+       "tex": "P=2\\pi(R+r)"
+      }
+     ],
+     "subtopic": "perimeter-shapes",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.ps-track",
+     "title": "Tracks and stadiums",
+     "info": "Two straights of length $L$ with a semicircle of radius $r$ at each end.",
+     "formulas": [
+      {
+       "label": "Stadium",
+       "tex": "P=2L+2\\pi r"
+      },
+      {
+       "label": "Lap",
+       "tex": "\\text{laps}=\\frac{\\text{distance}}{P}"
+      },
+      {
+       "label": "Rounded rectangle",
+       "tex": "P=2(l+w)-8r+2\\pi r"
+      }
+     ],
+     "subtopic": "perimeter-shapes",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.ps-composite",
+     "title": "Composite figures",
+     "info": "Only outer edges count.",
+     "formulas": [
+      {
+       "label": "L-shape",
+       "tex": "P=\\text{same as the bounding rectangle}"
+      },
+      {
+       "label": "Rule",
+       "tex": "P=\\sum\\text{outer edge lengths}"
+      },
+      {
+       "label": "Coordinates",
+       "tex": "P=\\sum\\sqrt{(\\Delta x)^{2}+(\\Delta y)^{2}}"
+      }
+     ],
+     "subtopic": "perimeter-shapes",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.ps-ellipse",
+     "title": "Ellipse perimeter",
+     "info": "No exact elementary formula.",
+     "formulas": [
+      {
+       "label": "Ramanujan I",
+       "tex": "P\\approx\\pi\\left[3(a+b)-\\sqrt{(3a+b)(a+3b)}\\right]"
+      },
+      {
+       "label": "Ramanujan II",
+       "tex": "P\\approx\\pi(a+b)\\left(1+\\frac{3h}{10+\\sqrt{4-3h}}\\right),\\;h=\\frac{(a-b)^{2}}{(a+b)^{2}}"
+      },
+      {
+       "label": "Circle case",
+       "tex": "a=b=r\\Rightarrow P=2\\pi r"
+      }
+     ],
+     "subtopic": "perimeter-shapes",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "surface-area",
+   "title": "Surface area",
+   "cards": [
+    {
+     "id": "geometry.sa-prism",
+     "title": "Cube, cuboid and prism",
+     "info": "$B$: base area; $p$: base perimeter; $h$: height.",
+     "formulas": [
+      {
+       "label": "Cube",
+       "tex": "S=6a^{2}"
+      },
+      {
+       "label": "Cuboid",
+       "tex": "S=2(lw+lh+wh)"
+      },
+      {
+       "label": "Prism",
+       "tex": "S=2B+ph"
+      },
+      {
+       "label": "Lateral prism",
+       "tex": "S_L=ph"
+      }
+     ],
+     "subtopic": "surface-area",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.sa-cyl",
+     "title": "Cylinder",
+     "info": "$r$: radius; $h$: height.",
+     "formulas": [
+      {
+       "label": "Lateral",
+       "tex": "S_L=2\\pi rh"
+      },
+      {
+       "label": "Total",
+       "tex": "S=2\\pi r(r+h)"
+      },
+      {
+       "label": "Open cylinder",
+       "tex": "S=2\\pi rh+\\pi r^{2}"
+      }
+     ],
+     "subtopic": "surface-area",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.sa-cone",
+     "title": "Cone and frustum",
+     "info": "$\\ell=\\sqrt{r^{2}+h^{2}}$ is the slant height.",
+     "formulas": [
+      {
+       "label": "Lateral",
+       "tex": "S_L=\\pi r\\ell"
+      },
+      {
+       "label": "Total",
+       "tex": "S=\\pi r(r+\\ell)"
+      },
+      {
+       "label": "Frustum lateral",
+       "tex": "S_L=\\pi(r_1+r_2)\\ell"
+      },
+      {
+       "label": "Frustum total",
+       "tex": "S=\\pi(r_1+r_2)\\ell+\\pi r_1^{2}+\\pi r_2^{2}"
+      }
+     ],
+     "subtopic": "surface-area",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.sa-sphere",
+     "title": "Sphere and parts",
+     "info": "$r$: radius.",
+     "formulas": [
+      {
+       "label": "Sphere",
+       "tex": "S=4\\pi r^{2}"
+      },
+      {
+       "label": "Hemisphere (curved)",
+       "tex": "S=2\\pi r^{2}"
+      },
+      {
+       "label": "Solid hemisphere",
+       "tex": "S=3\\pi r^{2}"
+      },
+      {
+       "label": "Spherical cap (curved)",
+       "tex": "S=2\\pi rh"
+      },
+      {
+       "label": "Zone",
+       "tex": "S=2\\pi rh"
+      }
+     ],
+     "example": {
+      "q": "Sphere with r = 5",
+      "a": "S = 100π ≈ 314.16."
+     },
+     "subtopic": "surface-area",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.sa-pyramid",
+     "title": "Pyramid",
+     "info": "Regular pyramid with base perimeter $p$ and slant height $\\ell$.",
+     "formulas": [
+      {
+       "label": "Lateral",
+       "tex": "S_L=\\tfrac12p\\ell"
+      },
+      {
+       "label": "Total",
+       "tex": "S=B+\\tfrac12p\\ell"
+      },
+      {
+       "label": "Square pyramid",
+       "tex": "S=a^{2}+2a\\ell"
+      }
+     ],
+     "subtopic": "surface-area",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.sa-regular",
+     "title": "Regular polyhedra",
+     "info": "Edge length $a$.",
+     "formulas": [
+      {
+       "label": "Tetrahedron",
+       "tex": "S=\\sqrt3\\,a^{2}"
+      },
+      {
+       "label": "Octahedron",
+       "tex": "S=2\\sqrt3\\,a^{2}"
+      },
+      {
+       "label": "Dodecahedron",
+       "tex": "S=3\\sqrt{25+10\\sqrt5}\\,a^{2}"
+      },
+      {
+       "label": "Icosahedron",
+       "tex": "S=5\\sqrt3\\,a^{2}"
+      },
+      {
+       "label": "Torus",
+       "tex": "S=4\\pi^{2}Rr"
+      }
+     ],
+     "subtopic": "surface-area",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "volume",
+   "title": "Volume formulas",
+   "cards": [
+    {
+     "id": "geometry.vo-prism",
+     "title": "Prisms and cylinders",
+     "info": "$B$: base area; $h$: height.",
+     "formulas": [
+      {
+       "label": "Cube",
+       "tex": "V=a^{3}"
+      },
+      {
+       "label": "Cuboid",
+       "tex": "V=lwh"
+      },
+      {
+       "label": "Prism",
+       "tex": "V=Bh"
+      },
+      {
+       "label": "Cylinder",
+       "tex": "V=\\pi r^{2}h"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.vo-cone",
+     "title": "Cones and pyramids",
+     "info": "One third of the matching prism or cylinder.",
+     "formulas": [
+      {
+       "label": "Pyramid",
+       "tex": "V=\\tfrac13Bh"
+      },
+      {
+       "label": "Cone",
+       "tex": "V=\\tfrac13\\pi r^{2}h"
+      },
+      {
+       "label": "Cone frustum",
+       "tex": "V=\\tfrac{\\pi h}{3}(r_1^{2}+r_1r_2+r_2^{2})"
+      },
+      {
+       "label": "Pyramid frustum",
+       "tex": "V=\\tfrac h3\\left(A_1+A_2+\\sqrt{A_1A_2}\\right)"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.vo-sphere",
+     "title": "Sphere and parts",
+     "info": "$r$: radius.",
+     "formulas": [
+      {
+       "label": "Sphere",
+       "tex": "V=\\tfrac43\\pi r^{3}"
+      },
+      {
+       "label": "Hemisphere",
+       "tex": "V=\\tfrac23\\pi r^{3}"
+      },
+      {
+       "label": "Spherical cap",
+       "tex": "V=\\tfrac{\\pi h^{2}}{3}(3r-h)"
+      },
+      {
+       "label": "Spherical shell",
+       "tex": "V=\\tfrac43\\pi(R^{3}-r^{3})"
+      }
+     ],
+     "example": {
+      "q": "Sphere with r = 3",
+      "a": "V = 36π ≈ 113.10."
+     },
+     "subtopic": "volume",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.vo-other",
+     "title": "Other solids",
+     "info": "More formulas.",
+     "formulas": [
+      {
+       "label": "Ellipsoid",
+       "tex": "V=\\tfrac43\\pi abc"
+      },
+      {
+       "label": "Torus",
+       "tex": "V=2\\pi^{2}Rr^{2}"
+      },
+      {
+       "label": "Prismatoid",
+       "tex": "V=\\tfrac h6\\left(A_1+4A_m+A_2\\right)"
+      },
+      {
+       "label": "Regular tetrahedron",
+       "tex": "V=\\tfrac{a^{3}}{6\\sqrt2}=\\tfrac{\\sqrt2}{12}a^{3}"
+      },
+      {
+       "label": "Regular octahedron",
+       "tex": "V=\\tfrac{\\sqrt2}{3}a^{3}"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.vo-units",
+     "title": "Volume and capacity units",
+     "info": "Cube the length factor.",
+     "formulas": [
+      {
+       "label": "Metric",
+       "tex": "1\\text{ m}^3=10^{6}\\text{ cm}^3"
+      },
+      {
+       "label": "Capacity",
+       "tex": "1\\text{ L}=1000\\text{ cm}^3=1\\text{ dm}^3"
+      },
+      {
+       "label": "Water",
+       "tex": "1\\text{ m}^3=1000\\text{ L}\\approx1\\text{ tonne of water}"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.vo-comp",
+     "title": "Composite and displaced volumes",
+     "info": "Add, subtract or use displacement.",
+     "formulas": [
+      {
+       "label": "Composite",
+       "tex": "V=\\sum V_i"
+      },
+      {
+       "label": "With a hole",
+       "tex": "V=V_{\\text{outer}}-V_{\\text{hole}}"
+      },
+      {
+       "label": "Displacement",
+       "tex": "V_{\\text{object}}=V_{\\text{after}}-V_{\\text{before}}"
+      },
+      {
+       "label": "Rising level",
+       "tex": "\\Delta h=\\frac{V}{A_{\\text{base}}}"
+      }
+     ],
+     "subtopic": "volume",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "angle-sum",
+   "title": "Angle sum rules",
+   "cards": [
+    {
+     "id": "geometry.ang-poly",
+     "title": "Polygons",
+     "info": "$n$ is the number of sides.",
+     "formulas": [
+      {
+       "label": "Triangle",
+       "tex": "180^\\circ"
+      },
+      {
+       "label": "Quadrilateral",
+       "tex": "360^\\circ"
+      },
+      {
+       "label": "$n$-gon interior",
+       "tex": "(n-2)\\,180^\\circ"
+      },
+      {
+       "label": "Exterior angles",
+       "tex": "360^\\circ"
+      }
+     ],
+     "subtopic": "angle-sum",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ang-ext",
+     "title": "Exterior angle theorem",
+     "info": "In triangle $ABC$ extend $BC$ to $D$.",
+     "formulas": [
+      {
+       "label": "Theorem",
+       "tex": "\\angle ACD=\\angle A+\\angle B"
+      },
+      {
+       "label": "Linear pair",
+       "tex": "\\angle ACB+\\angle ACD=180^\\circ"
+      }
+     ],
+     "subtopic": "angle-sum",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.ang-point",
+     "title": "Angles at a point and on a line",
+     "info": "Angles that meet.",
+     "formulas": [
+      {
+       "label": "At a point",
+       "tex": "\\sum\\alpha_i=360^\\circ"
+      },
+      {
+       "label": "On a line",
+       "tex": "\\sum\\alpha_i=180^\\circ"
+      },
+      {
+       "label": "Vertically opposite",
+       "tex": "\\alpha=\\beta"
+      }
+     ],
+     "subtopic": "angle-sum",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.ang-star",
+     "title": "Star polygons",
+     "info": "Pentagram and others.",
+     "formulas": [
+      {
+       "label": "Pentagram tips",
+       "tex": "5\\times36^\\circ=180^\\circ"
+      },
+      {
+       "label": "Star $\\{n/2\\}$ tip angle",
+       "tex": "\\frac{(n-4)\\,180^\\circ}{n}"
+      },
+      {
+       "label": "Sum of tips",
+       "tex": "(n-4)\\,180^\\circ"
+      }
+     ],
+     "subtopic": "angle-sum",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "parallel",
+   "title": "Parallel lines",
+   "cards": [
+    {
+     "id": "geometry.pl-pairs",
+     "title": "A transversal across parallel lines",
+     "info": "Lines $\\ell_1\\parallel\\ell_2$ cut by a transversal.",
+     "formulas": [
+      {
+       "label": "Corresponding",
+       "tex": "\\alpha=\\beta"
+      },
+      {
+       "label": "Alternate interior",
+       "tex": "\\alpha=\\beta"
+      },
+      {
+       "label": "Alternate exterior",
+       "tex": "\\alpha=\\beta"
+      },
+      {
+       "label": "Co-interior (same side)",
+       "tex": "\\alpha+\\beta=180^\\circ"
+      },
+      {
+       "label": "Vertically opposite",
+       "tex": "\\alpha=\\beta"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"60\" x2=\"280\" y2=\"60\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><line x1=\"20\" y1=\"140\" x2=\"280\" y2=\"140\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><line x1=\"90\" y1=\"10\" x2=\"210\" y2=\"190\" stroke=\"#e6e6e6\" stroke-width=\"2\"/><text x=\"120\" y=\"52\" fill=\"#6cb8f6\" text-anchor=\"middle\">α</text><text x=\"172\" y=\"132\" fill=\"#6cb8f6\" text-anchor=\"middle\">α</text><text x=\"194\" y=\"158\" fill=\"#ef7b7b\" text-anchor=\"middle\">β</text><text x=\"70\" y=\"100\" fill=\"#9a9a9a\" text-anchor=\"middle\">∥</text></svg>",
+     "subtopic": "parallel",
+     "formula_count": 5
+    },
+    {
+     "id": "geometry.pl-converse",
+     "title": "Proving lines parallel",
+     "info": "The converses of the above.",
+     "formulas": [
+      {
+       "label": "Any equal corresponding or alternate pair",
+       "tex": "\\Rightarrow\\ \\ell_1\\parallel\\ell_2"
+      },
+      {
+       "label": "Co-interior sum",
+       "tex": "\\alpha+\\beta=180^\\circ\\Rightarrow\\ell_1\\parallel\\ell_2"
+      },
+      {
+       "label": "By slope",
+       "tex": "m_1=m_2"
+      }
+     ],
+     "subtopic": "parallel",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.pl-dist",
+     "title": "Distance between parallel lines",
+     "info": "$Ax+By+C_1=0$ and $Ax+By+C_2=0$.",
+     "formulas": [
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{|C_1-C_2|}{\\sqrt{A^{2}+B^{2}}}"
+      },
+      {
+       "label": "For $y=mx+b_1$ and $y=mx+b_2$",
+       "tex": "d=\\frac{|b_1-b_2|}{\\sqrt{1+m^{2}}}"
+      }
+     ],
+     "subtopic": "parallel",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.pl-prop",
+     "title": "Parallel lines and proportion",
+     "info": "Three parallel lines cutting two transversals.",
+     "formulas": [
+      {
+       "label": "Intercept theorem",
+       "tex": "\\frac{AB}{BC}=\\frac{DE}{EF}"
+      },
+      {
+       "label": "Midline",
+       "tex": "MN\\parallel BC\\Rightarrow MN=\\tfrac12BC"
+      },
+      {
+       "label": "Trapezoid segment",
+       "tex": "\\text{a parallel to the bases cuts the legs proportionally}"
+      }
+     ],
+     "subtopic": "parallel",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "inscribed",
+   "title": "Inscribed angles",
+   "cards": [
+    {
+     "id": "geometry.ia-main",
+     "title": "Inscribed and central angles",
+     "info": "Both subtend the same arc.",
+     "formulas": [
+      {
+       "label": "Inscribed angle",
+       "tex": "\\angle ABC=\\tfrac12\\angle AOC"
+      },
+      {
+       "label": "Same arc",
+       "tex": "\\text{equal inscribed angles on the same arc}"
+      },
+      {
+       "label": "Semicircle",
+       "tex": "\\angle=90^\\circ"
+      },
+      {
+       "label": "Arc measure",
+       "tex": "\\text{arc}=\\text{central angle}"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 230\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><circle cx=\"140\" cy=\"115\" r=\"90\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><line x1=\"140\" y1=\"115\" x2=\"70\" y2=\"52\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><line x1=\"140\" y1=\"115\" x2=\"210\" y2=\"52\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><line x1=\"140\" y1=\"205\" x2=\"70\" y2=\"52\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><line x1=\"140\" y1=\"205\" x2=\"210\" y2=\"52\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><text x=\"140\" y=\"100\" fill=\"#ef7b7b\" text-anchor=\"middle\">2θ</text><text x=\"140\" y=\"185\" fill=\"#6cb8f6\" text-anchor=\"middle\">θ</text></svg>",
+     "subtopic": "inscribed",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.ia-cyclic",
+     "title": "Cyclic quadrilateral angles",
+     "info": "Vertices on a circle.",
+     "formulas": [
+      {
+       "label": "Opposite angles",
+       "tex": "A+C=180^\\circ"
+      },
+      {
+       "label": "Exterior angle",
+       "tex": "\\text{exterior angle}=\\text{opposite interior angle}"
+      }
+     ],
+     "subtopic": "inscribed",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.ia-tan",
+     "title": "Tangent-chord angle",
+     "info": "Between a tangent and a chord at the point of contact.",
+     "formulas": [
+      {
+       "label": "Alternate segment theorem",
+       "tex": "\\angle=\\text{inscribed angle on the opposite arc}"
+      },
+      {
+       "label": "Value",
+       "tex": "\\angle=\\tfrac12\\text{arc}"
+      }
+     ],
+     "subtopic": "inscribed",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.ia-between",
+     "title": "Angles from two chords or secants",
+     "info": "Arcs $\\widehat{a},\\widehat{b}$ cut off.",
+     "formulas": [
+      {
+       "label": "Two chords (inside)",
+       "tex": "\\theta=\\tfrac12(\\widehat a+\\widehat b)"
+      },
+      {
+       "label": "Two secants / tangents (outside)",
+       "tex": "\\theta=\\tfrac12(\\widehat a_{\\text{far}}-\\widehat b_{\\text{near}})"
+      }
+     ],
+     "subtopic": "inscribed",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.ia-poly",
+     "title": "Inscribed polygons",
+     "info": "Regular polygon in a circle of radius $R$.",
+     "formulas": [
+      {
+       "label": "Central angle",
+       "tex": "\\frac{360^\\circ}{n}"
+      },
+      {
+       "label": "Side",
+       "tex": "s=2R\\sin\\frac\\pi n"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac n2R^{2}\\sin\\frac{2\\pi}{n}"
+      }
+     ],
+     "subtopic": "inscribed",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "heron",
+   "title": "Heron formula",
+   "cards": [
+    {
+     "id": "geometry.he-main",
+     "title": "Heron's formula",
+     "info": "$a,b,c$ are the sides; $s$ is the semi-perimeter.",
+     "formulas": [
+      {
+       "label": "Semi-perimeter",
+       "tex": "s=\\frac{a+b+c}{2}"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\sqrt{s(s-a)(s-b)(s-c)}"
+      },
+      {
+       "label": "Expanded",
+       "tex": "A=\\tfrac14\\sqrt{4a^{2}b^{2}-(a^{2}+b^{2}-c^{2})^{2}}"
+      }
+     ],
+     "example": {
+      "q": "13, 14, 15",
+      "a": "s = 21, A = √(21·8·7·6) = 84."
+     },
+     "subtopic": "heron",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.he-uses",
+     "title": "Derived results",
+     "info": "From the area $A$.",
+     "formulas": [
+      {
+       "label": "Height",
+       "tex": "h_a=\\frac{2A}{a}"
+      },
+      {
+       "label": "Inradius",
+       "tex": "r=\\frac As"
+      },
+      {
+       "label": "Circumradius",
+       "tex": "R=\\frac{abc}{4A}"
+      },
+      {
+       "label": "Exradius",
+       "tex": "r_a=\\frac{A}{s-a}"
+      }
+     ],
+     "example": {
+      "q": "13, 14, 15",
+      "a": "r = 4, R = 8.125."
+     },
+     "subtopic": "heron",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.he-quad",
+     "title": "Heron-type formulas for quadrilaterals",
+     "info": "$s$ is the semi-perimeter of the quadrilateral.",
+     "formulas": [
+      {
+       "label": "Brahmagupta (cyclic)",
+       "tex": "K=\\sqrt{(s-a)(s-b)(s-c)(s-d)}"
+      },
+      {
+       "label": "Bretschneider",
+       "tex": "K=\\sqrt{(s-a)(s-b)(s-c)(s-d)-abcd\\cos^{2}\\tfrac{A+C}{2}}"
+      }
+     ],
+     "subtopic": "heron",
+     "formula_count": 2
+    },
+    {
+     "id": "geometry.he-stable",
+     "title": "Numerically stable form",
+     "info": "Sort the sides so that $a\\ge b\\ge c$.",
+     "formulas": [
+      {
+       "label": "Kahan",
+       "tex": "A=\\tfrac14\\sqrt{(a+(b+c))(c-(a-b))(c+(a-b))(a+(b-c))}"
+      },
+      {
+       "label": "Valid triangle",
+       "tex": "c>a-b"
+      }
+     ],
+     "subtopic": "heron",
+     "formula_count": 2
+    }
+   ]
+  },
+  {
+   "id": "trig-geo",
+   "title": "Trigonometry in geometry",
+   "cards": [
+    {
+     "id": "geometry.tg-ratios",
+     "title": "Right-triangle ratios",
+     "info": "$\\theta$ is an acute angle; opposite, adjacent, hypotenuse.",
+     "formulas": [
+      {
+       "label": "Sine",
+       "tex": "\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}=\\frac{\\sin\\theta}{\\cos\\theta}"
+      },
+      {
+       "label": "Identity",
+       "tex": "\\sin^{2}\\theta+\\cos^{2}\\theta=1"
+      }
+     ],
+     "subtopic": "trig-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.tg-special",
+     "title": "Exact values",
+     "info": "Special angles.",
+     "formulas": [
+      {
+       "label": "0°, 30°, 45°",
+       "tex": "\\sin:\\ 0,\\ \\tfrac12,\\ \\tfrac{\\sqrt2}{2}"
+      },
+      {
+       "label": "60°, 90°",
+       "tex": "\\sin:\\ \\tfrac{\\sqrt3}{2},\\ 1"
+      },
+      {
+       "label": "Cosine",
+       "tex": "\\cos30^\\circ=\\tfrac{\\sqrt3}2,\\;\\cos45^\\circ=\\tfrac{\\sqrt2}2,\\;\\cos60^\\circ=\\tfrac12"
+      },
+      {
+       "label": "Tangent",
+       "tex": "\\tan30^\\circ=\\tfrac1{\\sqrt3},\\;\\tan45^\\circ=1,\\;\\tan60^\\circ=\\sqrt3"
+      }
+     ],
+     "subtopic": "trig-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.tg-laws",
+     "title": "Laws for any triangle",
+     "info": "$R$ is the circumradius.",
+     "formulas": [
+      {
+       "label": "Law of sines",
+       "tex": "\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R"
+      },
+      {
+       "label": "Law of cosines",
+       "tex": "c^{2}=a^{2}+b^{2}-2ab\\cos C"
+      },
+      {
+       "label": "Angle from sides",
+       "tex": "\\cos C=\\frac{a^{2}+b^{2}-c^{2}}{2ab}"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12ab\\sin C"
+      }
+     ],
+     "subtopic": "trig-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.tg-height",
+     "title": "Heights and distances",
+     "info": "Angle of elevation $\\theta$ at horizontal distance $d$.",
+     "formulas": [
+      {
+       "label": "Height",
+       "tex": "h=d\\tan\\theta"
+      },
+      {
+       "label": "Distance",
+       "tex": "d=\\frac{h}{\\tan\\theta}"
+      },
+      {
+       "label": "Two observation points",
+       "tex": "h=\\frac{d\\tan\\alpha\\tan\\beta}{\\tan\\beta-\\tan\\alpha}"
+      },
+      {
+       "label": "Slope",
+       "tex": "\\text{gradient}\\ \\%=100\\tan\\theta"
+      }
+     ],
+     "subtopic": "trig-geo",
+     "formula_count": 4
+    },
+    {
+     "id": "geometry.tg-shapes",
+     "title": "Areas with trigonometry",
+     "info": "Using an angle.",
+     "formulas": [
+      {
+       "label": "Parallelogram",
+       "tex": "A=ab\\sin\\theta"
+      },
+      {
+       "label": "Regular polygon",
+       "tex": "A=\\frac{ns^{2}}{4\\tan(\\pi/n)}"
+      },
+      {
+       "label": "Segment of a circle",
+       "tex": "A=\\tfrac12r^{2}(\\theta-\\sin\\theta)"
+      }
+     ],
+     "subtopic": "trig-geo",
+     "formula_count": 3
+    },
+    {
+     "id": "geometry.tg-ambiguous",
+     "title": "Ambiguous case",
+     "info": "Given $a,b$ and angle $A$ (not between them).",
+     "formulas": [
+      {
+       "label": "Height",
+       "tex": "h=b\\sin A"
+      },
+      {
+       "label": "No triangle",
+       "tex": "a<h"
+      },
+      {
+       "label": "One right triangle",
+       "tex": "a=h"
+      },
+      {
+       "label": "Two triangles",
+       "tex": "h<a<b"
+      },
+      {
+       "label": "One triangle",
+       "tex": "a\\ge b"
+      }
+     ],
+     "subtopic": "trig-geo",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

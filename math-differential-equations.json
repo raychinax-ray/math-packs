@@ -1,0 +1,1481 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "differential-equations",
+  "title": "Differential equations"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 12,
+  "cards": 48,
+  "formulas": 240
+ },
+ "subtopics": [
+  {
+   "id": "first-order-equations",
+   "title": "First-order equations",
+   "cards": [
+    {
+     "id": "differential-equations.first-order-equations-core",
+     "title": "General first-order form",
+     "info": "$y$ is unknown, $x$ independent, $f$ given.",
+     "formulas": [
+      {
+       "label": "General form",
+       "tex": "y'=f(x,y)"
+      },
+      {
+       "label": "Explicit solution",
+       "tex": "y=\\phi(x)\\implies \\phi'(x)=f(x,\\phi(x))"
+      },
+      {
+       "label": "Implicit solution",
+       "tex": "F(x,y)=C\\implies \\dfrac{d}{dx}F(x,y)=0"
+      },
+      {
+       "label": "Initial-value problem",
+       "tex": "y'=f(x,y),\\quad y(x_0)=y_0"
+      },
+      {
+       "label": "n-th order ODE",
+       "tex": "F\\left(x,y,y',\\dots,y^{(n)}\\right)=0"
+      }
+     ],
+     "subtopic": "first-order-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.first-order-equations-existence",
+     "title": "Existence and uniqueness",
+     "info": "$f$ and $f_y$ continuous on rectangle containing $(x_0,y_0)$. For the last formula the equation is $y'+P(x)y=Q(x)$ with $y(x_0)=y_0$, $x_0\\in I$.",
+     "formulas": [
+      {
+       "label": "Picard existence",
+       "tex": "f\\in C(R)\\implies \\exists\\,y\\text{ on }I\\ni x_0"
+      },
+      {
+       "label": "Picard uniqueness",
+       "tex": "f_y\\in C(R)\\implies y\\text{ is unique}"
+      },
+      {
+       "label": "Lipschitz condition",
+       "tex": "|f(x,y_1)-f(x,y_2)|\\le L|y_1-y_2|"
+      },
+      {
+       "label": "Picard iteration",
+       "tex": "y_{n+1}(x)=y_0+\\int_{x_0}^{x}f(t,y_n(t))\\,dt"
+      },
+      {
+       "label": "Linear IVP global solution",
+       "tex": "P,Q\\in C(I)\\implies\\exists!\\,y\\text{ on }I"
+      }
+     ],
+     "subtopic": "first-order-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.first-order-equations-methods",
+     "title": "Euler and qualitative methods",
+     "info": "Step $h>0$, $x_{n+1}=x_n+h$.",
+     "formulas": [
+      {
+       "label": "Euler step",
+       "tex": "y_{n+1}=y_n+h\\,f(x_n,y_n)"
+      },
+      {
+       "label": "Improved Euler predictor",
+       "tex": "\\tilde{y}=y_n+h\\,f(x_n,y_n)"
+      },
+      {
+       "label": "Improved Euler corrector",
+       "tex": "y_{n+1}=y_n+\\dfrac{h}{2}\\left[f(x_n,y_n)+f(x_{n+1},\\tilde{y})\\right]"
+      },
+      {
+       "label": "Equilibrium",
+       "tex": "f(x,y_e)=0\\ \\ \\forall x\\implies y\\equiv y_e"
+      },
+      {
+       "label": "Isocline",
+       "tex": "f(x,y)=C"
+      }
+     ],
+     "subtopic": "first-order-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.first-order-equations-applications",
+     "title": "Standard first-order models",
+     "info": "$k>0$ constant, $y_0$ initial value.",
+     "formulas": [
+      {
+       "label": "Exponential growth",
+       "tex": "y'=ky\\implies y=y_0e^{kx}"
+      },
+      {
+       "label": "Exponential decay",
+       "tex": "y'=-ky\\implies y=y_0e^{-kx}"
+      },
+      {
+       "label": "Doubling time",
+       "tex": "T=\\dfrac{\\ln 2}{k}"
+      },
+      {
+       "label": "Half-life",
+       "tex": "T_{1/2}=\\dfrac{\\ln 2}{k}"
+      },
+      {
+       "label": "Time to reach a value",
+       "tex": "y=Y\\implies x=\\dfrac1k\\ln\\dfrac{Y}{y_0}"
+      }
+     ],
+     "subtopic": "first-order-equations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "separable-equations",
+   "title": "Separable equations",
+   "cards": [
+    {
+     "id": "differential-equations.separable-equations-core",
+     "title": "Separable form",
+     "info": "$f$ depends only on $x$, $g$ only on $y$.",
+     "formulas": [
+      {
+       "label": "Separable form",
+       "tex": "g(y)\\,y'=f(x)"
+      },
+      {
+       "label": "Separated differentials",
+       "tex": "\\dfrac{dy}{g(y)}=f(x)\\,dx"
+      },
+      {
+       "label": "Separated integrals",
+       "tex": "\\int\\dfrac{dy}{g(y)}=\\int f(x)\\,dx+C"
+      },
+      {
+       "label": "Product form",
+       "tex": "y'=f(x)g(y)"
+      },
+      {
+       "label": "Antiderivative form",
+       "tex": "G(y)=F(x)+C,\\quad G'=\\dfrac1g,\\ F'=f"
+      }
+     ],
+     "subtopic": "separable-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.separable-equations-lost",
+     "title": "Lost solutions and division",
+     "info": "Check $g(y)=0$ before dividing.",
+     "formulas": [
+      {
+       "label": "Constant solution",
+       "tex": "g(y_0)=0\\implies y\\equiv y_0"
+      },
+      {
+       "label": "Lost solution check",
+       "tex": "y'=y^2\\implies y\\equiv 0"
+      },
+      {
+       "label": "Singular solution",
+       "tex": "y'=\\sqrt{|y|}\\implies y\\equiv 0"
+      },
+      {
+       "label": "Constant absorbed (includes y=0)",
+       "tex": "y'=ky\\implies y=Ae^{kx},\\quad A\\in\\mathbb R"
+      },
+      {
+       "label": "Absolute value",
+       "tex": "\\ln|y|=x+C"
+      }
+     ],
+     "subtopic": "separable-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.separable-equations-logistic",
+     "title": "Logistic and population models",
+     "info": "$K>0$ carrying capacity, $r>0$ rate.",
+     "formulas": [
+      {
+       "label": "Logistic equation",
+       "tex": "y'=ry\\left(1-\\dfrac{y}{K}\\right)"
+      },
+      {
+       "label": "Logistic solution",
+       "tex": "y=\\dfrac{K}{1+Ae^{-rt}}"
+      },
+      {
+       "label": "Logistic constant",
+       "tex": "A=\\dfrac{K-y_0}{y_0}"
+      },
+      {
+       "label": "Logistic inflection",
+       "tex": "y=\\dfrac{K}{2}"
+      },
+      {
+       "label": "Harvest form",
+       "tex": "y'=ry\\left(1-\\dfrac{y}{K}\\right)-h"
+      }
+     ],
+     "subtopic": "separable-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.separable-equations-cooling",
+     "title": "Cooling and decay applications",
+     "info": "$T_a$ ambient temperature, $k>0$.",
+     "formulas": [
+      {
+       "label": "Newton cooling",
+       "tex": "\\dfrac{dT}{dt}=-k(T-T_a)"
+      },
+      {
+       "label": "Cooling solution",
+       "tex": "T=T_a+(T_0-T_a)e^{-kt}"
+      },
+      {
+       "label": "Radioactive decay",
+       "tex": "\\dfrac{dN}{dt}=-kN"
+      },
+      {
+       "label": "Decay solution",
+       "tex": "N=N_0e^{-kt}"
+      },
+      {
+       "label": "Compound interest",
+       "tex": "\\dfrac{dA}{dt}=rA"
+      }
+     ],
+     "subtopic": "separable-equations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "second-order-linear-equations",
+   "title": "Second-order linear equations",
+   "cards": [
+    {
+     "id": "differential-equations.second-order-linear-equations-core",
+     "title": "Second-order linear form",
+     "info": "$p,q,g$ continuous on interval $I$. Here $L[y]=y''+p(x)y'+q(x)y$.",
+     "formulas": [
+      {
+       "label": "Standard form",
+       "tex": "y''+p(x)y'+q(x)y=g(x)"
+      },
+      {
+       "label": "Homogeneous form",
+       "tex": "y''+p(x)y'+q(x)y=0"
+      },
+      {
+       "label": "General solution",
+       "tex": "y=C_1y_1+C_2y_2+y_p,\\quad L[y]=g"
+      },
+      {
+       "label": "Homogeneous solution",
+       "tex": "y_h=C_1y_1+C_2y_2,\\quad L[y_h]=0"
+      },
+      {
+       "label": "Existence and uniqueness",
+       "tex": "p,q,g\\in C(I)\\implies\\exists!\\,y\\text{ on }I:\\ y(x_0)=y_0,\\ y'(x_0)=y_1"
+      }
+     ],
+     "subtopic": "second-order-linear-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.second-order-linear-equations-superposition",
+     "title": "Superposition and Wronskian",
+     "info": "$y_1,y_2$ solutions of homogeneous equation.",
+     "formulas": [
+      {
+       "label": "Superposition",
+       "tex": "L[C_1y_1+C_2y_2]=0"
+      },
+      {
+       "label": "Wronskian",
+       "tex": "W=y_1y_2'-y_1'y_2"
+      },
+      {
+       "label": "Wronskian determinant",
+       "tex": "W=\\det\\begin{pmatrix}y_1 & y_2\\\\ y_1' & y_2'\\end{pmatrix}"
+      },
+      {
+       "label": "Independence test",
+       "tex": "W(x_0)\\ne 0\\implies y_1,y_2\\text{ independent}"
+      },
+      {
+       "label": "Fundamental set",
+       "tex": "W\\ne 0\\text{ on }I"
+      }
+     ],
+     "subtopic": "second-order-linear-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.second-order-linear-equations-abel",
+     "title": "Abel formula",
+     "info": "For $y''+p(x)y'+q(x)y=0$.",
+     "formulas": [
+      {
+       "label": "Abel formula",
+       "tex": "W(x)=Ce^{-\\int p(x)\\,dx}"
+      },
+      {
+       "label": "Abel derivative",
+       "tex": "W'=-p(x)W"
+      },
+      {
+       "label": "Reduction of order",
+       "tex": "y_2=y_1\\int\\dfrac{e^{-\\int p\\,dx}}{y_1^2}\\,dx"
+      },
+      {
+       "label": "Constant Wronskian",
+       "tex": "p=0\\implies W=C"
+      },
+      {
+       "label": "Wronskian zero",
+       "tex": "W\\equiv 0\\implies y_1,y_2\\text{ dependent}"
+      }
+     ],
+     "subtopic": "second-order-linear-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.second-order-linear-equations-examples",
+     "title": "Worked second-order examples",
+     "info": "$C_1,C_2$ arbitrary constants.",
+     "formulas": [
+      {
+       "label": "Example equation",
+       "tex": "y''-3y'+2y=0"
+      },
+      {
+       "label": "Example roots",
+       "tex": "r^2-3r+2=0"
+      },
+      {
+       "label": "Example Wronskian",
+       "tex": "W(e^{x},e^{2x})=e^{3x}"
+      },
+      {
+       "label": "Example solution",
+       "tex": "y=C_1e^{x}+C_2e^{2x}"
+      },
+      {
+       "label": "Example IVP solution",
+       "tex": "y(0)=1,\\ y'(0)=0\\implies y=2e^{x}-e^{2x}"
+      }
+     ],
+     "subtopic": "second-order-linear-equations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "systems-of-odes",
+   "title": "Systems of ODEs",
+   "cards": [
+    {
+     "id": "differential-equations.systems-of-odes-core",
+     "title": "First-order systems",
+     "info": "$\\mathbf{x}$ vector, $A$ constant matrix.",
+     "formulas": [
+      {
+       "label": "System form",
+       "tex": "\\mathbf{x}'=A\\mathbf{x}"
+      },
+      {
+       "label": "Component form",
+       "tex": "\\begin{cases}x_1'=a_{11}x_1+a_{12}x_2\\\\ x_2'=a_{21}x_1+a_{22}x_2\\end{cases}"
+      },
+      {
+       "label": "Nonhomogeneous system",
+       "tex": "\\mathbf{x}'=A\\mathbf{x}+\\mathbf{g}(t)"
+      },
+      {
+       "label": "Initial condition",
+       "tex": "\\mathbf{x}(t_0)=\\mathbf{x}_0"
+      },
+      {
+       "label": "Second-order to system",
+       "tex": "\\mathbf{x}=\\begin{pmatrix}y\\\\ y'\\end{pmatrix}"
+      }
+     ],
+     "subtopic": "systems-of-odes",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.systems-of-odes-eigen",
+     "title": "Eigenvalue solution",
+     "info": "$A\\mathbf{v}=\\lambda\\mathbf{v}$, $\\mathbf{v}\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Eigenpair solution",
+       "tex": "\\mathbf{x}=e^{\\lambda t}\\mathbf{v}"
+      },
+      {
+       "label": "General distinct case",
+       "tex": "\\mathbf{x}=c_1e^{\\lambda_1t}\\mathbf{v}_1+c_2e^{\\lambda_2t}\\mathbf{v}_2"
+      },
+      {
+       "label": "Complex pair",
+       "tex": "\\lambda=\\alpha\\pm i\\beta"
+      },
+      {
+       "label": "Complex real form",
+       "tex": "\\mathbf{x}=e^{\\alpha t}\\left[\\mathbf{a}\\cos\\beta t+\\mathbf{b}\\sin\\beta t\\right]"
+      },
+      {
+       "label": "Matrix exponential",
+       "tex": "\\mathbf{x}=e^{At}\\mathbf{x}_0"
+      }
+     ],
+     "subtopic": "systems-of-odes",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.systems-of-odes-repeated",
+     "title": "Repeated eigenvalue",
+     "info": "Generalized eigenvector $\\mathbf{w}$ with $(A-\\lambda I)\\mathbf{w}=\\mathbf{v}$.",
+     "formulas": [
+      {
+       "label": "Generalized solution",
+       "tex": "\\mathbf{x}=c_1e^{\\lambda t}\\mathbf{v}+c_2e^{\\lambda t}(t\\mathbf{v}+\\mathbf{w})"
+      },
+      {
+       "label": "Defective eigenvalue",
+       "tex": "\\dim\\ker(A-\\lambda I)<m_\\lambda\\quad(m_\\lambda\\text{ alg. multiplicity})"
+      },
+      {
+       "label": "Jordan form",
+       "tex": "A=PJP^{-1}"
+      },
+      {
+       "label": "Matrix exponential series",
+       "tex": "e^{At}=\\sum_{k=0}^{\\infty}\\dfrac{(At)^k}{k!}"
+      },
+      {
+       "label": "Fundamental matrix",
+       "tex": "X' =AX"
+      }
+     ],
+     "subtopic": "systems-of-odes",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.systems-of-odes-stability",
+     "title": "Stability for planar systems",
+     "info": "$A$ $2\\times 2$ with trace $\\tau$ and determinant $\\Delta$.",
+     "formulas": [
+      {
+       "label": "Trace determinant",
+       "tex": "\\tau=\\operatorname{tr}A,\\quad \\Delta=\\det A"
+      },
+      {
+       "label": "Eigenvalues from trace",
+       "tex": "\\lambda^2-\\tau\\lambda+\\Delta=0"
+      },
+      {
+       "label": "Stable node",
+       "tex": "\\Delta>0,\\ \\tau<0,\\ \\tau^2-4\\Delta>0"
+      },
+      {
+       "label": "Stable spiral",
+       "tex": "\\Delta>0,\\ \\tau<0,\\ \\tau^2-4\\Delta<0"
+      },
+      {
+       "label": "Saddle",
+       "tex": "\\Delta<0"
+      }
+     ],
+     "subtopic": "systems-of-odes",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "linear-first-order",
+   "title": "Linear first-order",
+   "cards": [
+    {
+     "id": "differential-equations.linear-first-order-core",
+     "title": "Linear first-order form",
+     "info": "$P,Q$ continuous on interval $I$.",
+     "formulas": [
+      {
+       "label": "Linear form",
+       "tex": "y'+P(x)y=Q(x)"
+      },
+      {
+       "label": "Integrating factor",
+       "tex": "\\mu(x)=e^{\\int P(x)\\,dx}"
+      },
+      {
+       "label": "Factor derivative",
+       "tex": "\\mu'=P(x)\\mu"
+      },
+      {
+       "label": "Exact product",
+       "tex": "\\dfrac{d}{dx}(\\mu y)=\\mu Q"
+      },
+      {
+       "label": "Solution formula",
+       "tex": "y=\\dfrac{1}{\\mu}\\left(\\int\\mu Q\\,dx+C\\right)"
+      }
+     ],
+     "subtopic": "linear-first-order",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.linear-first-order-bernoulli",
+     "title": "Bernoulli equation",
+     "info": "$n\\ne 0,1$; substitution $v=y^{1-n}$.",
+     "formulas": [
+      {
+       "label": "Bernoulli form",
+       "tex": "y'+P(x)y=Q(x)y^{n}"
+      },
+      {
+       "label": "Bernoulli substitution",
+       "tex": "v=y^{1-n}"
+      },
+      {
+       "label": "Bernoulli derivative",
+       "tex": "v'=(1-n)y^{-n}y'"
+      },
+      {
+       "label": "Linearized Bernoulli",
+       "tex": "v'+(1-n)P(x)v=(1-n)Q(x)"
+      },
+      {
+       "label": "Bernoulli n=1",
+       "tex": "n=1\\implies y'+\\big(P(x)-Q(x)\\big)y=0"
+      }
+     ],
+     "subtopic": "linear-first-order",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.linear-first-order-examples",
+     "title": "Worked linear examples",
+     "info": "$C$ arbitrary constant.",
+     "formulas": [
+      {
+       "label": "Example equation",
+       "tex": "y'+2y=0"
+      },
+      {
+       "label": "Example solution",
+       "tex": "y=Ce^{-2x}"
+      },
+      {
+       "label": "Example factor",
+       "tex": "\\mu=e^{\\int 2\\,dx}=e^{2x}"
+      },
+      {
+       "label": "Example nonhomogeneous",
+       "tex": "y'+2y=e^{x}"
+      },
+      {
+       "label": "Example particular",
+       "tex": "y_p=\\dfrac{1}{3}e^{x}"
+      }
+     ],
+     "subtopic": "linear-first-order",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.linear-first-order-applications",
+     "title": "Linear models",
+     "info": "$k>0$, $a$ constant input. Here $L,R,E$ are constants (inductance, resistance, voltage) and $i(t)$ is the current; the mixing equation assumes constant volume $V$.",
+     "formulas": [
+      {
+       "label": "Constant input",
+       "tex": "y'+ky=a\\implies y=\\dfrac{a}{k}+Ce^{-kt}"
+      },
+      {
+       "label": "Steady state",
+       "tex": "y_{\\infty}=\\dfrac{a}{k}"
+      },
+      {
+       "label": "Mixing equation",
+       "tex": "\\dfrac{dQ}{dt}=r_{in}c_{in}-\\dfrac{r_{out}}{V}Q"
+      },
+      {
+       "label": "Linear decay",
+       "tex": "y'+ky=0\\implies y=y_0e^{-kt}"
+      },
+      {
+       "label": "RL circuit",
+       "tex": "L\\,i'+Ri=E\\implies i=\\dfrac ER+Ce^{-Rt/L}"
+      }
+     ],
+     "subtopic": "linear-first-order",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "exact-equations",
+   "title": "Exact equations",
+   "cards": [
+    {
+     "id": "differential-equations.exact-equations-core",
+     "title": "Exact form",
+     "info": "$M,N$ have continuous partials on simply connected $D$.",
+     "formulas": [
+      {
+       "label": "Exact form",
+       "tex": "M\\,dx+N\\,dy=0"
+      },
+      {
+       "label": "Exactness condition",
+       "tex": "M_y=N_x"
+      },
+      {
+       "label": "Potential function",
+       "tex": "F_x=M,\\quad F_y=N"
+      },
+      {
+       "label": "Implicit solution",
+       "tex": "F(x,y)=C"
+      },
+      {
+       "label": "Exact differential",
+       "tex": "dF=M\\,dx+N\\,dy"
+      }
+     ],
+     "subtopic": "exact-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.exact-equations-potential",
+     "title": "Finding the potential",
+     "info": "Integrate $M$ in $x$, then match $N$.",
+     "formulas": [
+      {
+       "label": "Integrate M",
+       "tex": "F(x,y)=\\int M(x,y)\\,dx+h(y)"
+      },
+      {
+       "label": "Match N",
+       "tex": "h'(y)=N(x,y)-\\dfrac{\\partial}{\\partial y}\\int M(x,y)\\,dx"
+      },
+      {
+       "label": "Alternative integration",
+       "tex": "F(x,y)=\\int N(x,y)\\,dy+k(x)"
+      },
+      {
+       "label": "Example exactness",
+       "tex": "(2xy)_y=2x=(x^2)_x"
+      },
+      {
+       "label": "Example potential",
+       "tex": "F=x^2y"
+      }
+     ],
+     "subtopic": "exact-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.exact-equations-factors",
+     "title": "Integrating factors",
+     "info": "Factor depends only on one variable.",
+     "formulas": [
+      {
+       "label": "Factor in x",
+       "tex": "\\dfrac{M_y-N_x}{N}=f(x)\\implies \\mu=e^{\\int f(x)\\,dx}"
+      },
+      {
+       "label": "Factor in y",
+       "tex": "\\dfrac{N_x-M_y}{M}=g(y)\\implies \\mu=e^{\\int g(y)\\,dy}"
+      },
+      {
+       "label": "Multiplied equation",
+       "tex": "\\mu M\\,dx+\\mu N\\,dy=0"
+      },
+      {
+       "label": "Factor condition x",
+       "tex": "(\\mu M)_y=(\\mu N)_x"
+      },
+      {
+       "label": "Integrating factor 1/y^2",
+       "tex": "\\dfrac{y\\,dx-x\\,dy}{y^{2}}=d\\left(\\dfrac xy\\right)"
+      }
+     ],
+     "subtopic": "exact-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.exact-equations-examples",
+     "title": "Worked exact examples",
+     "info": "Check exactness first.",
+     "formulas": [
+      {
+       "label": "Example equation",
+       "tex": "2xy\\,dx+x^2\\,dy=0"
+      },
+      {
+       "label": "Example check",
+       "tex": "\\dfrac{\\partial}{\\partial y}(2xy)=2x=\\dfrac{\\partial}{\\partial x}(x^2)"
+      },
+      {
+       "label": "Example solution",
+       "tex": "x^2y=C"
+      },
+      {
+       "label": "Non-exact example",
+       "tex": "M=y,\\ N=-x:\\ M_y=1\\ne-1=N_x"
+      },
+      {
+       "label": "Exact circle example",
+       "tex": "x\\,dx+y\\,dy=0\\implies x^{2}+y^{2}=C"
+      }
+     ],
+     "subtopic": "exact-equations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "homogeneous-equations",
+   "title": "Homogeneous equations",
+   "cards": [
+    {
+     "id": "differential-equations.homogeneous-equations-core",
+     "title": "Homogeneous degree zero",
+     "info": "$F$ satisfies $F(tx,ty)=F(x,y)$ for $t>0$.",
+     "formulas": [
+      {
+       "label": "Homogeneous ODE",
+       "tex": "y'=F\\left(\\dfrac{y}{x}\\right)"
+      },
+      {
+       "label": "Homogeneous function",
+       "tex": "F(tx,ty)=F(x,y)"
+      },
+      {
+       "label": "Substitution",
+       "tex": "v(x)=\\dfrac{y(x)}{x}"
+      },
+      {
+       "label": "Substituted derivative",
+       "tex": "y'=v+xv'"
+      },
+      {
+       "label": "Transformed equation",
+       "tex": "v+xv'=F(v)"
+      }
+     ],
+     "subtopic": "homogeneous-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.homogeneous-equations-solution",
+     "title": "Solution by separation",
+     "info": "Assume $F(v)\\ne v$.",
+     "formulas": [
+      {
+       "label": "Separated form",
+       "tex": "\\dfrac{dv}{F(v)-v}=\\dfrac{dx}{x}"
+      },
+      {
+       "label": "Integral form",
+       "tex": "\\int\\dfrac{dv}{F(v)-v}=\\ln|x|+C"
+      },
+      {
+       "label": "Back substitution",
+       "tex": "v=\\dfrac{y}{x}"
+      },
+      {
+       "label": "Constant case",
+       "tex": "F(v)=v\\implies v=C"
+      },
+      {
+       "label": "Example linear-fraction case",
+       "tex": "y'=\\dfrac{x+y}{x}\\implies y=x\\big(\\ln|x|+C\\big)"
+      }
+     ],
+     "subtopic": "homogeneous-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.homogeneous-equations-variants",
+     "title": "Homogeneous variants",
+     "info": "$M,N$ homogeneous of same degree.",
+     "formulas": [
+      {
+       "label": "Differential form",
+       "tex": "M(x,y)\\,dx+N(x,y)\\,dy=0"
+      },
+      {
+       "label": "Homogeneous M N",
+       "tex": "M(tx,ty)=t^kM(x,y)"
+      },
+      {
+       "label": "Ratio form",
+       "tex": "\\dfrac{dy}{dx}=-\\dfrac{M(x,y)}{N(x,y)}"
+      },
+      {
+       "label": "Alternative substitution",
+       "tex": "u=\\dfrac{x}{y}"
+      },
+      {
+       "label": "Homogeneous degree",
+       "tex": "f(tx,ty)=t^kf(x,y)"
+      }
+     ],
+     "subtopic": "homogeneous-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.homogeneous-equations-examples",
+     "title": "Worked homogeneous examples",
+     "info": "$C$ arbitrary constant.",
+     "formulas": [
+      {
+       "label": "Example equation",
+       "tex": "y'=\\dfrac{x^2+y^2}{xy}"
+      },
+      {
+       "label": "Example F",
+       "tex": "F(v)=v+\\dfrac{1}{v}"
+      },
+      {
+       "label": "Example integral",
+       "tex": "\\int v\\,dv=\\ln|x|+C"
+      },
+      {
+       "label": "Example solution",
+       "tex": "y^2=2x^2\\ln|x|+Cx^2"
+      },
+      {
+       "label": "Example arsinh solution",
+       "tex": "y'=\\dfrac{y+\\sqrt{x^2+y^2}}{x},\\ x>0\\implies\\operatorname{arsinh}\\dfrac yx=\\ln x+C"
+      }
+     ],
+     "subtopic": "homogeneous-equations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "characteristic-equation",
+   "title": "Characteristic equation",
+   "cards": [
+    {
+     "id": "differential-equations.characteristic-equation-core",
+     "title": "Characteristic equation",
+     "info": "$a\\ne 0$, $a,b,c$ constants.",
+     "formulas": [
+      {
+       "label": "Constant coefficient ODE",
+       "tex": "ay''+by'+cy=0"
+      },
+      {
+       "label": "Characteristic polynomial",
+       "tex": "ar^2+br+c=0"
+      },
+      {
+       "label": "Discriminant",
+       "tex": "\\Delta=b^2-4ac"
+      },
+      {
+       "label": "Root formula",
+       "tex": "r=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}"
+      },
+      {
+       "label": "Trial solution",
+       "tex": "y=e^{rx}"
+      }
+     ],
+     "subtopic": "characteristic-equation",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.characteristic-equation-cases",
+     "title": "Three cases",
+     "info": "Depends on sign of $\\Delta$.",
+     "formulas": [
+      {
+       "label": "Distinct real",
+       "tex": "\\Delta>0\\implies y=C_1e^{r_1x}+C_2e^{r_2x}"
+      },
+      {
+       "label": "Repeated root",
+       "tex": "\\Delta=0\\implies y=(C_1+C_2x)e^{rx}"
+      },
+      {
+       "label": "Complex roots",
+       "tex": "\\Delta<0\\implies r=\\alpha\\pm i\\beta"
+      },
+      {
+       "label": "Complex solution",
+       "tex": "y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)"
+      },
+      {
+       "label": "Euler formula",
+       "tex": "e^{i\\beta x}=\\cos\\beta x+i\\sin\\beta x"
+      }
+     ],
+     "subtopic": "characteristic-equation",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.characteristic-equation-higher",
+     "title": "Higher order",
+     "info": "Characteristic polynomial degree $n$.",
+     "formulas": [
+      {
+       "label": "Higher order form",
+       "tex": "a_ny^{(n)}+\\cdots+a_0y=0"
+      },
+      {
+       "label": "Higher characteristic",
+       "tex": "a_nr^n+\\cdots+a_0=0"
+      },
+      {
+       "label": "Repeated root multiplicity",
+       "tex": "r\\text{ mult. }m\\implies (C_1+\\cdots+C_mx^{m-1})e^{rx}"
+      },
+      {
+       "label": "Complex pair multiplicity",
+       "tex": "e^{\\alpha x}(P_{m-1}\\cos\\beta x+Q_{m-1}\\sin\\beta x)"
+      },
+      {
+       "label": "Distinct roots",
+       "tex": "y=\\sum_{i=1}^{n}C_ie^{r_ix}"
+      }
+     ],
+     "subtopic": "characteristic-equation",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.characteristic-equation-damping",
+     "title": "Damping and oscillation",
+     "info": "$m,c,k>0$ for $my''+cy'+ky=0$.",
+     "formulas": [
+      {
+       "label": "Undamped frequency",
+       "tex": "\\omega_0=\\sqrt{\\dfrac{k}{m}}"
+      },
+      {
+       "label": "Damping ratio",
+       "tex": "\\zeta=\\dfrac{c}{2\\sqrt{mk}}"
+      },
+      {
+       "label": "Overdamped",
+       "tex": "\\zeta>1\\implies \\Delta>0"
+      },
+      {
+       "label": "Critically damped",
+       "tex": "\\zeta=1\\implies \\Delta=0"
+      },
+      {
+       "label": "Underdamped",
+       "tex": "\\zeta<1\\implies \\Delta<0"
+      }
+     ],
+     "subtopic": "characteristic-equation",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "undetermined-coefficients",
+   "title": "Undetermined coefficients",
+   "cards": [
+    {
+     "id": "differential-equations.undetermined-coefficients-core",
+     "title": "Method setup",
+     "info": "$ay''+by'+cy=g(x)$, $a\\ne 0$ constants.",
+     "formulas": [
+      {
+       "label": "Homogeneous plus particular",
+       "tex": "y=y_h+y_p,\\quad y_h=C_1y_1+C_2y_2"
+      },
+      {
+       "label": "Polynomial guess",
+       "tex": "g=x^n\\implies y_p=A_nx^n+\\cdots+A_0"
+      },
+      {
+       "label": "Exponential guess",
+       "tex": "g=e^{kx}\\implies y_p=Ae^{kx}"
+      },
+      {
+       "label": "Sine cosine guess",
+       "tex": "g=\\sin kx\\implies y_p=A\\cos kx+B\\sin kx"
+      },
+      {
+       "label": "Product guess",
+       "tex": "g=x^ne^{kx}\\implies y_p=P_n(x)e^{kx}"
+      }
+     ],
+     "subtopic": "undetermined-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.undetermined-coefficients-resonance",
+     "title": "Resonance rule",
+     "info": "$s$ = multiplicity of matching root.",
+     "formulas": [
+      {
+       "label": "Resonance rule",
+       "tex": "y_p=x^{s}\\times\\text{ guess}"
+      },
+      {
+       "label": "Exponential with resonance",
+       "tex": "g=e^{kx}\\implies y_p=Ax^{s}e^{kx}"
+      },
+      {
+       "label": "Trig with resonance",
+       "tex": "g=\\sin kx\\text{ or }\\cos kx\\implies y_p=x^{s}(A\\cos kx+B\\sin kx)"
+      },
+      {
+       "label": "Polynomial with resonance",
+       "tex": "g=P_n(x)\\implies y_p=x^{s}Q_n(x),\\quad\\deg Q_n=n"
+      },
+      {
+       "label": "Resonance example",
+       "tex": "y''+y=\\sin x\\implies y_p=x(A\\cos x+B\\sin x)"
+      }
+     ],
+     "subtopic": "undetermined-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.undetermined-coefficients-superposition",
+     "title": "Superposition for sums",
+     "info": "Solve each piece separately. Here $D=d/dx$ and $m\\ge1$.",
+     "formulas": [
+      {
+       "label": "Sum RHS",
+       "tex": "g=g_1+g_2\\implies y_p=y_{p1}+y_{p2}"
+      },
+      {
+       "label": "Polynomial plus exponential",
+       "tex": "g=x+e^{x}\\implies y_p=P(x)+Ae^{x}"
+      },
+      {
+       "label": "Exponential times sine",
+       "tex": "g=e^{kx}\\sin mx\\implies y_p=e^{kx}(A\\cos mx+B\\sin mx)"
+      },
+      {
+       "label": "Annihilator of x^(m-1) e^(kx)",
+       "tex": "(D-k)^{m}\\left[x^{m-1}e^{kx}\\right]=0"
+      },
+      {
+       "label": "Annihilator of sin kx",
+       "tex": "(D^{2}+k^{2})[\\sin kx]=0"
+      }
+     ],
+     "subtopic": "undetermined-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.undetermined-coefficients-examples",
+     "title": "Worked examples",
+     "info": "Find $y_p$ by matching coefficients.",
+     "formulas": [
+      {
+       "label": "Example ODE",
+       "tex": "y''-3y'+2y=e^{x}"
+      },
+      {
+       "label": "Example resonance",
+       "tex": "r=1\\text{ is a root}"
+      },
+      {
+       "label": "Example guess",
+       "tex": "y_p=Axe^{x}"
+      },
+      {
+       "label": "Example coefficient",
+       "tex": "A=-1"
+      },
+      {
+       "label": "Example particular",
+       "tex": "y_p=-xe^{x}"
+      }
+     ],
+     "subtopic": "undetermined-coefficients",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "variation-of-parameters",
+   "title": "Variation of parameters",
+   "cards": [
+    {
+     "id": "differential-equations.variation-of-parameters-core",
+     "title": "Variation of parameters",
+     "info": "$y''+p(x)y'+q(x)y=g(x)$, leading coefficient $1$.",
+     "formulas": [
+      {
+       "label": "Standard form required",
+       "tex": "y''+p(x)y'+q(x)y=g(x),\\quad a=1"
+      },
+      {
+       "label": "Homogeneous basis",
+       "tex": "y_h=C_1y_1+C_2y_2"
+      },
+      {
+       "label": "Particular ansatz",
+       "tex": "y_p=u_1y_1+u_2y_2"
+      },
+      {
+       "label": "Constraint",
+       "tex": "u_1'y_1+u_2'y_2=0"
+      },
+      {
+       "label": "Second equation",
+       "tex": "u_1'y_1'+u_2'y_2'=g"
+      }
+     ],
+     "subtopic": "variation-of-parameters",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.variation-of-parameters-formulas",
+     "title": "Parameter formulas",
+     "info": "$W=y_1y_2'-y_1'y_2\\ne 0$.",
+     "formulas": [
+      {
+       "label": "First parameter derivative",
+       "tex": "u_1'=-\\dfrac{y_2g}{W}"
+      },
+      {
+       "label": "Second parameter derivative",
+       "tex": "u_2'=\\dfrac{y_1g}{W}"
+      },
+      {
+       "label": "First parameter",
+       "tex": "u_1=-\\int\\dfrac{y_2g}{W}\\,dx"
+      },
+      {
+       "label": "Second parameter",
+       "tex": "u_2=\\int\\dfrac{y_1g}{W}\\,dx"
+      },
+      {
+       "label": "Particular solution",
+       "tex": "y_p=u_1(x)y_1+u_2(x)y_2"
+      }
+     ],
+     "subtopic": "variation-of-parameters",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.variation-of-parameters-firstorder",
+     "title": "First-order version",
+     "info": "$y'+p(x)y=g(x)$.",
+     "formulas": [
+      {
+       "label": "First-order factor",
+       "tex": "\\mu=e^{\\int p\\,dx}"
+      },
+      {
+       "label": "First-order particular",
+       "tex": "y_p=\\dfrac{1}{\\mu}\\int\\mu g\\,dx"
+      },
+      {
+       "label": "First-order general",
+       "tex": "y=\\dfrac{C}{\\mu}+y_p"
+      },
+      {
+       "label": "Homogeneous solution",
+       "tex": "y_1=e^{-\\int p\\,dx}"
+      },
+      {
+       "label": "Parameter equation",
+       "tex": "u'=\\dfrac{g}{y_1}"
+      }
+     ],
+     "subtopic": "variation-of-parameters",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.variation-of-parameters-examples",
+     "title": "Worked examples",
+     "info": "Use $W$ from homogeneous solutions.",
+     "formulas": [
+      {
+       "label": "Example basis",
+       "tex": "y_1=e^{x},\\quad y_2=e^{2x}"
+      },
+      {
+       "label": "Example Wronskian",
+       "tex": "W=e^{3x}"
+      },
+      {
+       "label": "Example u1",
+       "tex": "u_1'=-\\dfrac{e^{2x}g}{e^{3x}}"
+      },
+      {
+       "label": "Example u2",
+       "tex": "u_2'=\\dfrac{e^{x}g}{e^{3x}}"
+      },
+      {
+       "label": "Example particular via parameters",
+       "tex": "g=e^{x}:\\ u_1=-x,\\ u_2=-e^{-x}\\implies y_p=-xe^{x}-e^{x}"
+      }
+     ],
+     "subtopic": "variation-of-parameters",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "laplace-method-for-odes",
+   "title": "Laplace method for ODEs",
+   "cards": [
+    {
+     "id": "differential-equations.laplace-method-for-odes-core",
+     "title": "Laplace transform definition",
+     "info": "$f$ piecewise continuous, exponential order.",
+     "formulas": [
+      {
+       "label": "Laplace definition",
+       "tex": "\\mathcal{L}\\{f\\}(s)=\\int_0^{\\infty}e^{-st}f(t)\\,dt"
+      },
+      {
+       "label": "Transform of derivative",
+       "tex": "\\mathcal{L}\\{y'\\}=sY-y(0)"
+      },
+      {
+       "label": "Second derivative",
+       "tex": "\\mathcal{L}\\{y''\\}=s^2Y-sy(0)-y'(0)"
+      },
+      {
+       "label": "Algebraic equation",
+       "tex": "y''+ay'+by=f\\implies(s^{2}+as+b)Y=F+(s+a)y(0)+y'(0)"
+      },
+      {
+       "label": "Inverse transform",
+       "tex": "y=\\mathcal{L}^{-1}\\{Y\\}"
+      }
+     ],
+     "subtopic": "laplace-method-for-odes",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.laplace-method-for-odes-pairs",
+     "title": "Standard transform pairs",
+     "info": "$a,k>0$, $n=0,1,2,\\dots$.",
+     "formulas": [
+      {
+       "label": "Constant pair",
+       "tex": "\\mathcal{L}\\{1\\}=\\dfrac{1}{s}"
+      },
+      {
+       "label": "Power pair",
+       "tex": "\\mathcal{L}\\{t^n\\}=\\dfrac{n!}{s^{n+1}}"
+      },
+      {
+       "label": "Exponential pair",
+       "tex": "\\mathcal{L}\\{e^{at}\\}=\\dfrac{1}{s-a}"
+      },
+      {
+       "label": "Sine pair",
+       "tex": "\\mathcal{L}\\{\\sin kt\\}=\\dfrac{k}{s^2+k^2}"
+      },
+      {
+       "label": "Cosine pair",
+       "tex": "\\mathcal{L}\\{\\cos kt\\}=\\dfrac{s}{s^2+k^2}"
+      }
+     ],
+     "subtopic": "laplace-method-for-odes",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.laplace-method-for-odes-shifts",
+     "title": "Shifts and multiplication",
+     "info": "$F(s)=\\mathcal{L}\\{f\\}(s)$.",
+     "formulas": [
+      {
+       "label": "First shifting",
+       "tex": "\\mathcal{L}\\{e^{at}f\\}=F(s-a)"
+      },
+      {
+       "label": "Second shifting",
+       "tex": "\\mathcal{L}\\{u(t-a)f(t-a)\\}=e^{-as}F(s)"
+      },
+      {
+       "label": "Multiply by t",
+       "tex": "\\mathcal{L}\\{tf\\}=-F'(s)"
+      },
+      {
+       "label": "Hyperbolic sine",
+       "tex": "\\mathcal{L}\\{\\sinh kt\\}=\\dfrac{k}{s^2-k^2}"
+      },
+      {
+       "label": "Hyperbolic cosine",
+       "tex": "\\mathcal{L}\\{\\cosh kt\\}=\\dfrac{s}{s^2-k^2}"
+      }
+     ],
+     "subtopic": "laplace-method-for-odes",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.laplace-method-for-odes-convolution",
+     "title": "Convolution and delta",
+     "info": "$u$ Heaviside step, $\\delta$ Dirac delta.",
+     "formulas": [
+      {
+       "label": "Convolution",
+       "tex": "(f*g)(t)=\\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau"
+      },
+      {
+       "label": "Convolution theorem",
+       "tex": "\\mathcal{L}\\{f*g\\}=F(s)G(s)"
+      },
+      {
+       "label": "Delta transform",
+       "tex": "\\mathcal{L}\\{\\delta(t-a)\\}=e^{-as}"
+      },
+      {
+       "label": "Delta at zero",
+       "tex": "\\mathcal{L}\\{\\delta(t)\\}=1"
+      },
+      {
+       "label": "Step transform",
+       "tex": "\\mathcal{L}\\{u(t-a)\\}=\\dfrac{e^{-as}}{s}"
+      }
+     ],
+     "subtopic": "laplace-method-for-odes",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "euler-equations",
+   "title": "Euler equations",
+   "cards": [
+    {
+     "id": "differential-equations.euler-equations-core",
+     "title": "Euler Cauchy form",
+     "info": "$x>0$, $a,b$ constants.",
+     "formulas": [
+      {
+       "label": "Euler form",
+       "tex": "x^2y''+axy'+by=0"
+      },
+      {
+       "label": "Trial solution",
+       "tex": "y=x^{r}"
+      },
+      {
+       "label": "Indicial equation",
+       "tex": "r(r-1)+ar+b=0"
+      },
+      {
+       "label": "Nonhomogeneous Euler substitution",
+       "tex": "x^{2}y''+axy'+by=g(x)\\implies\\dfrac{d^{2}y}{dt^{2}}+(a-1)\\dfrac{dy}{dt}+by=g(e^{t})"
+      },
+      {
+       "label": "Indicial equation expanded",
+       "tex": "r^{2}+(a-1)r+b=0"
+      }
+     ],
+     "subtopic": "euler-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.euler-equations-cases",
+     "title": "Three root cases",
+     "info": "Roots $r_1,r_2$ of indicial equation.",
+     "formulas": [
+      {
+       "label": "Distinct real",
+       "tex": "y=C_1x^{r_1}+C_2x^{r_2}"
+      },
+      {
+       "label": "Repeated root",
+       "tex": "y=(C_1+C_2\\ln x)x^{r}"
+      },
+      {
+       "label": "Complex roots",
+       "tex": "r=\\alpha\\pm i\\beta"
+      },
+      {
+       "label": "Complex solution",
+       "tex": "y=x^{\\alpha}\\left[C_1\\cos(\\beta\\ln x)+C_2\\sin(\\beta\\ln x)\\right]"
+      },
+      {
+       "label": "Log from repetition",
+       "tex": "y_2=x^{r}\\ln x"
+      }
+     ],
+     "subtopic": "euler-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.euler-equations-substitution",
+     "title": "Substitution to constant coefficients",
+     "info": "Let $x=e^t$, $t=\\ln x$.",
+     "formulas": [
+      {
+       "label": "Substitution",
+       "tex": "x=e^{t}"
+      },
+      {
+       "label": "First derivative transform",
+       "tex": "x\\dfrac{dy}{dx}=\\dfrac{dy}{dt}"
+      },
+      {
+       "label": "Second derivative transform",
+       "tex": "x^2\\dfrac{d^2y}{dx^2}=\\dfrac{d^2y}{dt^2}-\\dfrac{dy}{dt}"
+      },
+      {
+       "label": "Transformed equation",
+       "tex": "\\dfrac{d^2y}{dt^2}+(a-1)\\dfrac{dy}{dt}+by=0"
+      },
+      {
+       "label": "Indicial roots",
+       "tex": "r=\\dfrac{1-a\\pm\\sqrt{(a-1)^{2}-4b}}{2}"
+      }
+     ],
+     "subtopic": "euler-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "differential-equations.euler-equations-examples",
+     "title": "Worked Euler examples",
+     "info": "$C_1,C_2$ constants.",
+     "formulas": [
+      {
+       "label": "Example equation",
+       "tex": "x^2y''-2xy'+2y=0"
+      },
+      {
+       "label": "Example indicial",
+       "tex": "r(r-1)-2r+2=0"
+      },
+      {
+       "label": "Example roots",
+       "tex": "r=1,\\quad r=2"
+      },
+      {
+       "label": "Example solution",
+       "tex": "y=C_1x+C_2x^2"
+      },
+      {
+       "label": "Example Wronskian",
+       "tex": "W(x,x^{2})=x^{2}"
+      }
+     ],
+     "subtopic": "euler-equations",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

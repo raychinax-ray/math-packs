@@ -1,0 +1,1359 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "mathematical-analysis",
+  "title": "Mathematical analysis"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 11,
+  "cards": 44,
+  "formulas": 220
+ },
+ "subtopics": [
+  {
+   "id": "sequences",
+   "title": "Sequences",
+   "cards": [
+    {
+     "id": "mathematical-analysis.sequences-definitions",
+     "title": "Sequences and limits",
+     "info": "$x_n$ is a real sequence; $L$ is its limit; $N$ is a natural number.",
+     "formulas": [
+      {
+       "label": "Limit definition",
+       "tex": "\\lim_{n\\to\\infty}x_n=L\\iff\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ |x_n-L|<\\varepsilon"
+      },
+      {
+       "label": "Uniqueness of limit",
+       "tex": "\\lim_{n\\to\\infty}x_n=L\\ \\land\\ \\lim_{n\\to\\infty}x_n=M\\implies L=M"
+      },
+      {
+       "label": "Convergent implies bounded",
+       "tex": "\\lim_{n\\to\\infty}x_n=L\\implies\\exists M\\ \\forall n\\ |x_n|\\le M"
+      },
+      {
+       "label": "Constant sequence",
+       "tex": "\\forall n\\ x_n=c\\implies\\lim_{n\\to\\infty}x_n=c"
+      },
+      {
+       "label": "Zero times bounded",
+       "tex": "\\lim_{n\\to\\infty}a_n=0\\ \\land\\ \\exists M\\ \\forall n\\ |b_n|\\le M\\implies\\lim_{n\\to\\infty}a_nb_n=0"
+      }
+     ],
+     "subtopic": "sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.sequences-theorems",
+     "title": "Core convergence theorems",
+     "info": "$x_n$ is real; monotone means nondecreasing or nonincreasing; bounded means bounded above and below.",
+     "formulas": [
+      {
+       "label": "Monotone convergence",
+       "tex": "x_n\\ \\text{monotone}\\ \\land\\ x_n\\ \\text{bounded}\\implies\\exists L\\ \\lim_{n\\to\\infty}x_n=L"
+      },
+      {
+       "label": "Bolzano-Weierstrass",
+       "tex": "x_n\\ \\text{bounded}\\implies\\exists\\ n_k\\ \\exists L\\ \\lim_{k\\to\\infty}x_{n_k}=L"
+      },
+      {
+       "label": "Subsequence of convergent",
+       "tex": "\\lim_{n\\to\\infty}x_n=L\\implies\\forall\\ n_k\\ \\lim_{k\\to\\infty}x_{n_k}=L"
+      },
+      {
+       "label": "Nested intervals",
+       "tex": "[a_{n+1},b_{n+1}]\\subseteq[a_n,b_n]\\ \\land\\ b_n-a_n\\to0\\implies\\bigcap_{n=1}^{\\infty}[a_n,b_n]=\\{x\\}"
+      },
+      {
+       "label": "Squeeze for sequences",
+       "tex": "a_n\\le x_n\\le b_n\\ \\land\\ \\lim a_n=\\lim b_n=L\\implies\\lim x_n=L"
+      }
+     ],
+     "subtopic": "sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.sequences-special-cases",
+     "title": "Suprema and recursive sequences",
+     "info": "$\\sup$ is least upper bound; $\\inf$ is greatest lower bound; $f$ is continuous.",
+     "formulas": [
+      {
+       "label": "Least upper bound",
+       "tex": "S\\ne\\emptyset\\ \\land\\ S\\ \\text{bounded above}\\implies\\exists\\sup S\\in\\mathbb{R}"
+      },
+      {
+       "label": "Supremum approximation",
+       "tex": "s=\\sup S\\implies\\forall\\varepsilon>0\\ \\exists x\\in S\\ s-\\varepsilon<x\\le s"
+      },
+      {
+       "label": "Fixed point of recursion",
+       "tex": "x_{n+1}=f(x_n)\\ \\land\\ \\lim x_n=L\\ \\land\\ f\\ \\text{continuous}\\implies L=f(L)"
+      },
+      {
+       "label": "Geometric sequence",
+       "tex": "|r|<1\\implies\\lim_{n\\to\\infty}r^n=0"
+      },
+      {
+       "label": "Root of n",
+       "tex": "\\lim_{n\\to\\infty}n^{1/n}=1"
+      }
+     ],
+     "subtopic": "sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.sequences-examples",
+     "title": "Standard limits with answers",
+     "info": "All limits are as $n\\to\\infty$; $p>0$ is fixed.",
+     "formulas": [
+      {
+       "label": "Reciprocal limit",
+       "tex": "\\lim_{n\\to\\infty}\\dfrac{1}{n}=0"
+      },
+      {
+       "label": "Power over n",
+       "tex": "p>0\\implies\\lim_{n\\to\\infty}\\dfrac{1}{n^p}=0"
+      },
+      {
+       "label": "Alternating reciprocal",
+       "tex": "\\lim_{n\\to\\infty}\\dfrac{(-1)^n}{n}=0"
+      },
+      {
+       "label": "Rational limit",
+       "tex": "\\lim_{n\\to\\infty}\\dfrac{2n+1}{3n+5}=\\dfrac{2}{3}"
+      },
+      {
+       "label": "Nested radical limit",
+       "tex": "x_1=1\\ \\land\\ x_{n+1}=\\sqrt{1+x_n}\\implies\\lim_{n\\to\\infty}x_n=\\dfrac{1+\\sqrt{5}}{2}"
+      }
+     ],
+     "subtopic": "sequences",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "series",
+   "title": "Series",
+   "cards": [
+    {
+     "id": "mathematical-analysis.series-definitions",
+     "title": "Partial sums and convergence",
+     "info": "$S_N=\\sum_{n=1}^{N}a_n$ is the $N$th partial sum.",
+     "formulas": [
+      {
+       "label": "Series convergence",
+       "tex": "\\sum_{n=1}^{\\infty}a_n=L\\iff\\lim_{N\\to\\infty}S_N=L"
+      },
+      {
+       "label": "Telescoping sum",
+       "tex": "\\sum_{n=1}^{N}(b_n-b_{n+1})=b_1-b_{N+1}"
+      },
+      {
+       "label": "Telescoping series",
+       "tex": "\\lim_{N\\to\\infty}b_N=L\\implies\\sum_{n=1}^{\\infty}(b_n-b_{n+1})=b_1-L"
+      },
+      {
+       "label": "Divergence test",
+       "tex": "\\sum_{n=1}^{\\infty}a_n\\ \\text{converges}\\implies\\lim_{n\\to\\infty}a_n=0"
+      },
+      {
+       "label": "Linearity of series",
+       "tex": "\\sum a_n=A\\ \\land\\ \\sum b_n=B\\implies\\sum(a_n+b_n)=A+B"
+      }
+     ],
+     "subtopic": "series",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.series-theorems",
+     "title": "Cauchy criterion and absolute convergence",
+     "info": "Absolute convergence means $\\sum|a_n|$ converges.",
+     "formulas": [
+      {
+       "label": "Cauchy criterion for series",
+       "tex": "\\sum a_n\\ \\text{converges}\\iff\\forall\\varepsilon>0\\ \\exists N\\ \\forall m>n\\ge N\\ \\left|\\sum_{k=n+1}^{m}a_k\\right|<\\varepsilon"
+      },
+      {
+       "label": "Absolute implies convergent",
+       "tex": "\\sum|a_n|\\ \\text{converges}\\implies\\sum a_n\\ \\text{converges}"
+      },
+      {
+       "label": "Rearrangement of absolute",
+       "tex": "\\sum|a_n|\\ \\text{converges}\\implies\\sum a_{\\sigma(n)}=\\sum a_n"
+      },
+      {
+       "label": "Riemann rearrangement",
+       "tex": "\\sum a_n\\ \\text{conditionally convergent}\\implies\\forall L\\in\\mathbb{R}\\ \\exists\\sigma\\ \\sum a_{\\sigma(n)}=L"
+      },
+      {
+       "label": "Cauchy product Mertens",
+       "tex": "\\sum a_n=A\\ \\land\\ \\sum b_n=B\\ \\land\\ \\sum|a_n|<\\infty\\implies\\sum_{n=0}^{\\infty}\\sum_{k=0}^{n}a_kb_{n-k}=AB"
+      }
+     ],
+     "subtopic": "series",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.series-variants",
+     "title": "Abel summation and zeta values",
+     "info": "$\\zeta$ is the Riemann zeta function; $A_n=\\sum_{k=1}^{n}a_k$.",
+     "formulas": [
+      {
+       "label": "Abel summation",
+       "tex": "\\sum_{n=1}^{N}a_nb_n=A_Nb_{N+1}+\\sum_{n=1}^{N}A_n(b_n-b_{n+1})"
+      },
+      {
+       "label": "Basel problem",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{1}{n^2}=\\dfrac{\\pi^2}{6}"
+      },
+      {
+       "label": "Zeta of four",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{1}{n^4}=\\dfrac{\\pi^4}{90}"
+      },
+      {
+       "label": "Geometric series",
+       "tex": "|r|<1\\implies\\sum_{n=0}^{\\infty}r^n=\\dfrac{1}{1-r}"
+      },
+      {
+       "label": "Harmonic divergence",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{1}{n}=+\\infty"
+      }
+     ],
+     "subtopic": "series",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.series-examples",
+     "title": "Worked series evaluations",
+     "info": "All sums start at $n=1$ unless stated.",
+     "formulas": [
+      {
+       "label": "Telescoping example",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{1}{n(n+1)}=1"
+      },
+      {
+       "label": "Geometric example",
+       "tex": "\\sum_{n=0}^{\\infty}\\left(\\dfrac{1}{2}\\right)^n=2"
+      },
+      {
+       "label": "Alternating harmonic",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n}=\\ln 2"
+      },
+      {
+       "label": "Exponential series",
+       "tex": "\\sum_{n=0}^{\\infty}\\dfrac{1}{n!}=e"
+      },
+      {
+       "label": "Alternating Basel",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n^2}=\\dfrac{\\pi^2}{12}"
+      }
+     ],
+     "subtopic": "series",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "uniform-convergence",
+   "title": "Uniform convergence",
+   "cards": [
+    {
+     "id": "mathematical-analysis.uniform-convergence-definitions",
+     "title": "Pointwise versus uniform convergence",
+     "info": "$f_n,f$ are functions on $D$; $\\sup$ is over $D$.",
+     "formulas": [
+      {
+       "label": "Uniform convergence",
+       "tex": "f_n\\to f\\ \\text{uniformly}\\iff\\lim_{n\\to\\infty}\\sup_{x\\in D}|f_n(x)-f(x)|=0"
+      },
+      {
+       "label": "Uniform implies pointwise",
+       "tex": "f_n\\to f\\ \\text{uniformly}\\implies\\forall x\\in D\\ \\lim_{n\\to\\infty}f_n(x)=f(x)"
+      },
+      {
+       "label": "Cauchy criterion uniform",
+       "tex": "f_n\\ \\text{uniformly Cauchy}\\iff\\forall\\varepsilon>0\\ \\exists N\\ \\forall m,n\\ge N\\ \\sup_{x}|f_n(x)-f_m(x)|<\\varepsilon"
+      },
+      {
+       "label": "Uniform Cauchy implies uniform",
+       "tex": "f_n\\ \\text{uniformly Cauchy}\\implies\\exists f\\ f_n\\to f\\ \\text{uniformly}"
+      },
+      {
+       "label": "Sup norm",
+       "tex": "\\lVert f_n-f\\rVert_{\\infty}=\\sup_{x\\in D}|f_n(x)-f(x)|"
+      }
+     ],
+     "subtopic": "uniform-convergence",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.uniform-convergence-theorems",
+     "title": "Preservation theorems",
+     "info": "$[a,b]$ is compact; $f_n$ are continuous.",
+     "formulas": [
+      {
+       "label": "Uniform limit continuous",
+       "tex": "f_n\\ \\text{continuous}\\ \\land\\ f_n\\to f\\ \\text{uniformly}\\implies f\\ \\text{continuous}"
+      },
+      {
+       "label": "Weierstrass M-test",
+       "tex": "|f_n(x)|\\le M_n\\ \\land\\ \\sum M_n<\\infty\\implies\\sum f_n\\ \\text{converges uniformly}"
+      },
+      {
+       "label": "Interchange integral",
+       "tex": "f_n\\to f\\ \\text{uniformly on}\\ [a,b]\\implies\\lim_{n\\to\\infty}\\int_a^b f_n=\\int_a^b f"
+      },
+      {
+       "label": "Interchange derivative",
+       "tex": "f_n'\\to g\\ \\text{uniformly}\\ \\land\\ \\exists x_0\\ f_n(x_0)\\ \\text{converges}\\implies\\exists f\\ f_n\\to f\\ \\text{uniformly}\\ \\land\\ f'=g"
+      },
+      {
+       "label": "Dini theorem",
+       "tex": "K\\ \\text{compact}\\ \\land\\ f_n\\downarrow f\\ \\land\\ f_n,f\\ \\text{continuous}\\implies f_n\\to f\\ \\text{uniformly}"
+      }
+     ],
+     "subtopic": "uniform-convergence",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.uniform-convergence-special-cases",
+     "title": "Non-uniform examples and variants",
+     "info": "$f_n(x)=x^n$ on $[0,1]$; pointwise limit is $0$ for $x<1$ and $1$ at $x=1$.",
+     "formulas": [
+      {
+       "label": "Power functions not uniform",
+       "tex": "\\sup_{x\\in[0,1]}|x^n-f(x)|=1"
+      },
+      {
+       "label": "Limit discontinuous",
+       "tex": "\\lim_{n\\to\\infty}x^n=\\begin{cases}0&x\\in[0,1)\\\\1&x=1\\end{cases}"
+      },
+      {
+       "label": "Uniform on compact subinterval",
+       "tex": "0<a<1\\implies x^n\\to0\\ \\text{uniformly on}\\ [0,a]"
+      },
+      {
+       "label": "Reciprocal not uniform",
+       "tex": "\\sup_{x\\in(0,1]}\\left|\\dfrac{1}{nx}-\\dfrac{1}{x}\\right|=+\\infty"
+      },
+      {
+       "label": "Uniform sum continuous",
+       "tex": "\\sum f_n\\ \\text{uniformly convergent}\\ \\land\\ f_n\\ \\text{continuous}\\implies\\sum f_n\\ \\text{continuous}"
+      }
+     ],
+     "subtopic": "uniform-convergence",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.uniform-convergence-examples",
+     "title": "Concrete uniform convergence checks",
+     "info": "Suprema are over the stated interval.",
+     "formulas": [
+      {
+       "label": "Sup of x over n",
+       "tex": "\\sup_{x\\in[0,1]}\\left|\\dfrac{x}{n}-0\\right|=\\dfrac{1}{n}"
+      },
+      {
+       "label": "Uniform x over n",
+       "tex": "\\lim_{n\\to\\infty}\\sup_{x\\in[0,1]}\\dfrac{x}{n}=0"
+      },
+      {
+       "label": "Sup of sin over n",
+       "tex": "\\sup_{x\\in\\mathbb{R}}\\left|\\dfrac{\\sin(nx)}{n}-0\\right|=\\dfrac{1}{n}"
+      },
+      {
+       "label": "Nonuniform sup",
+       "tex": "\\sup_{x\\in[0,1]}|x^n|=1"
+      },
+      {
+       "label": "M-test example",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{\\cos(nx)}{n^2}\\ \\text{converges uniformly on}\\ \\mathbb{R}"
+      }
+     ],
+     "subtopic": "uniform-convergence",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "metric-spaces",
+   "title": "Metric spaces",
+   "cards": [
+    {
+     "id": "mathematical-analysis.metric-spaces-definitions",
+     "title": "Metric axioms and balls",
+     "info": "$d$ is a metric on $X$; $B$ is an open ball.",
+     "formulas": [
+      {
+       "label": "Metric axioms",
+       "tex": "d(x,y)\\ge0\\ \\land\\ d(x,y)=0\\iff x=y\\ \\land\\ d(x,y)=d(y,x)\\ \\land\\ d(x,z)\\le d(x,y)+d(y,z)"
+      },
+      {
+       "label": "Open ball",
+       "tex": "B(x,r)=\\{y\\in X:d(x,y)<r\\}"
+      },
+      {
+       "label": "Reverse triangle",
+       "tex": "|d(x,z)-d(y,z)|\\le d(x,y)"
+      },
+      {
+       "label": "Discrete metric",
+       "tex": "d(x,y)=\\begin{cases}0&x=y\\\\1&x\\ne y\\end{cases}"
+      },
+      {
+       "label": "Sup metric",
+       "tex": "d_{\\infty}(f,g)=\\sup_{x\\in[a,b]}|f(x)-g(x)|"
+      }
+     ],
+     "subtopic": "metric-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.metric-spaces-theorems",
+     "title": "Open sets and continuity",
+     "info": "Open means a union of open balls; $f:X\\to Y$ is a map.",
+     "formulas": [
+      {
+       "label": "Open ball open",
+       "tex": "B(x,r)\\in\\{U\\subseteq X:U\\ \\text{is open}\\}"
+      },
+      {
+       "label": "Continuity via preimages",
+       "tex": "f\\ \\text{continuous}\\iff\\forall U\\subseteq Y\\ \\text{open}\\ f^{-1}(U)\\ \\text{open}"
+      },
+      {
+       "label": "Closed complement",
+       "tex": "F\\ \\text{closed}\\iff X\\setminus F\\ \\text{open}"
+      },
+      {
+       "label": "Closure membership",
+       "tex": "x\\in\\overline{A}\\iff\\forall r>0\\ B(x,r)\\cap A\\ne\\emptyset"
+      },
+      {
+       "label": "Interior membership",
+       "tex": "x\\in\\operatorname{int}(A)\\iff\\exists r>0\\ B(x,r)\\subseteq A"
+      }
+     ],
+     "subtopic": "metric-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.metric-spaces-special-cases",
+     "title": "Metrics on R^n",
+     "info": "$d_1,d_2,d_{\\infty}$ are the usual norms on $\\mathbb{R}^n$.",
+     "formulas": [
+      {
+       "label": "Norm comparison",
+       "tex": "d_{\\infty}(x,y)\\le d_2(x,y)\\le d_1(x,y)\\le n\\,d_{\\infty}(x,y)"
+      },
+      {
+       "label": "Euclidean metric",
+       "tex": "d_2(x,y)=\\sqrt{\\sum_{i=1}^{n}(x_i-y_i)^2}"
+      },
+      {
+       "label": "Manhattan metric",
+       "tex": "d_1(x,y)=\\sum_{i=1}^{n}|x_i-y_i|"
+      },
+      {
+       "label": "Max metric",
+       "tex": "d_{\\infty}(x,y)=\\max_{1\\le i\\le n}|x_i-y_i|"
+      },
+      {
+       "label": "Equivalent metrics",
+       "tex": "d_{\\infty}\\le d_2\\le d_1\\le n\\,d_{\\infty}\\implies d_1,d_2,d_{\\infty}\\ \\text{equivalent}"
+      }
+     ],
+     "subtopic": "metric-spaces",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.metric-spaces-examples",
+     "title": "Completeness and fixed points",
+     "info": "$(X,d)$ is complete if every Cauchy sequence converges in $X$; $0\\le q<1$.",
+     "formulas": [
+      {
+       "label": "Banach fixed point",
+       "tex": "X\\ \\text{complete}\\ \\land\\ d(Tx,Ty)\\le q\\,d(x,y)\\implies\\exists!\\,x^*\\ Tx^*=x^*"
+      },
+      {
+       "label": "Banach error bound",
+       "tex": "d(x_n,x^*)\\le\\dfrac{q^n}{1-q}d(x_1,x_0)"
+      },
+      {
+       "label": "Real line complete",
+       "tex": "\\mathbb{R}\\ \\text{complete}\\iff\\forall\\ \\text{Cauchy}\\ x_n\\ \\exists L\\ \\lim x_n=L"
+      },
+      {
+       "label": "Open interval incomplete",
+       "tex": "(0,1)\\ \\text{incomplete}\\iff\\exists\\ \\text{Cauchy}\\ x_n\\ \\nexists L\\in(0,1)\\ \\lim x_n=L"
+      },
+      {
+       "label": "Cosine iteration",
+       "tex": "x_{n+1}=\\cos x_n\\implies\\lim_{n\\to\\infty}x_n\\ \\text{exists}"
+      }
+     ],
+     "subtopic": "metric-spaces",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "limits-of-sequences",
+   "title": "Limits of sequences",
+   "cards": [
+    {
+     "id": "mathematical-analysis.limits-of-sequences-definitions",
+     "title": "Liminf and limsup",
+     "info": "$\\liminf$ is the smallest subsequential limit; $\\limsup$ is the largest.",
+     "formulas": [
+      {
+       "label": "Liminf definition",
+       "tex": "\\liminf_{n\\to\\infty}a_n=\\lim_{n\\to\\infty}\\inf_{k\\ge n}a_k"
+      },
+      {
+       "label": "Limsup definition",
+       "tex": "\\limsup_{n\\to\\infty}a_n=\\lim_{n\\to\\infty}\\sup_{k\\ge n}a_k"
+      },
+      {
+       "label": "Liminf le limsup",
+       "tex": "\\liminf a_n\\le\\limsup a_n"
+      },
+      {
+       "label": "Convergence criterion",
+       "tex": "\\lim a_n=L\\iff\\liminf a_n=\\limsup a_n=L"
+      },
+      {
+       "label": "Order limit",
+       "tex": "a_n\\le b_n\\ \\forall n\\implies\\liminf a_n\\le\\liminf b_n\\ \\land\\ \\limsup a_n\\le\\limsup b_n"
+      }
+     ],
+     "subtopic": "limits-of-sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.limits-of-sequences-theorems",
+     "title": "Cesaro and Stolz-Cesaro",
+     "info": "$b_n$ is strictly monotone and unbounded in Stolz-Cesaro.",
+     "formulas": [
+      {
+       "label": "Cesaro mean",
+       "tex": "\\lim a_n=L\\implies\\lim_{n\\to\\infty}\\dfrac{a_1+\\cdots+a_n}{n}=L"
+      },
+      {
+       "label": "Stolz-Cesaro",
+       "tex": "b_n\\ \\text{strictly monotone}\\ \\land\\ b_n\\to\\infty\\ \\land\\ \\lim\\dfrac{a_{n+1}-a_n}{b_{n+1}-b_n}=L\\implies\\lim\\dfrac{a_n}{b_n}=L"
+      },
+      {
+       "label": "Ratio to root",
+       "tex": "a_n>0\\ \\land\\ \\lim\\dfrac{a_{n+1}}{a_n}=L\\implies\\lim a_n^{1/n}=L"
+      },
+      {
+       "label": "Limsup of sum",
+       "tex": "\\limsup(a_n+b_n)\\le\\limsup a_n+\\limsup b_n"
+      },
+      {
+       "label": "Liminf of sum",
+       "tex": "\\liminf(a_n+b_n)\\ge\\liminf a_n+\\liminf b_n"
+      }
+     ],
+     "subtopic": "limits-of-sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.limits-of-sequences-special-cases",
+     "title": "Inequalities for liminf and limsup",
+     "info": "Sequences are bounded.",
+     "formulas": [
+      {
+       "label": "Limsup negation",
+       "tex": "\\limsup(-a_n)=-\\liminf a_n"
+      },
+      {
+       "label": "Liminf negation",
+       "tex": "\\liminf(-a_n)=-\\limsup a_n"
+      },
+      {
+       "label": "Product limsup",
+       "tex": "a_n\\ge0\\ \\land\\ b_n\\ge0\\implies\\limsup(a_nb_n)\\le(\\limsup a_n)(\\limsup b_n)"
+      },
+      {
+       "label": "Squeeze sequences",
+       "tex": "a_n\\le b_n\\le c_n\\ \\land\\ \\lim a_n=\\lim c_n=L\\implies\\lim b_n=L"
+      },
+      {
+       "label": "Absolute limit",
+       "tex": "\\lim|a_n|=0\\iff\\lim a_n=0"
+      }
+     ],
+     "subtopic": "limits-of-sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.limits-of-sequences-examples",
+     "title": "Computed liminf and limsup",
+     "info": "Limits are as $n\\to\\infty$.",
+     "formulas": [
+      {
+       "label": "Limsup alternating",
+       "tex": "\\limsup_{n\\to\\infty}(-1)^n=1"
+      },
+      {
+       "label": "Liminf alternating",
+       "tex": "\\liminf_{n\\to\\infty}(-1)^n=-1"
+      },
+      {
+       "label": "Cesaro example",
+       "tex": "\\lim_{n\\to\\infty}\\dfrac{1+2+\\cdots+n}{n^2}=\\dfrac{1}{2}"
+      },
+      {
+       "label": "Euler number limit",
+       "tex": "\\lim_{n\\to\\infty}\\left(\\dfrac{n+1}{n}\\right)^n=e"
+      },
+      {
+       "label": "Harmonic number growth",
+       "tex": "\\lim_{n\\to\\infty}\\dfrac{1+\\frac12+\\cdots+\\frac1n}{\\ln n}=1"
+      }
+     ],
+     "subtopic": "limits-of-sequences",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "cauchy-sequences",
+   "title": "Cauchy sequences",
+   "cards": [
+    {
+     "id": "mathematical-analysis.cauchy-sequences-definitions",
+     "title": "Cauchy definition",
+     "info": "A sequence is Cauchy if its terms get arbitrarily close.",
+     "formulas": [
+      {
+       "label": "Cauchy definition",
+       "tex": "x_n\\ \\text{Cauchy}\\iff\\forall\\varepsilon>0\\ \\exists N\\ \\forall m,n\\ge N\\ |x_m-x_n|<\\varepsilon"
+      },
+      {
+       "label": "Convergent implies Cauchy",
+       "tex": "\\lim x_n=L\\implies x_n\\ \\text{Cauchy}"
+      },
+      {
+       "label": "Cauchy bounded",
+       "tex": "x_n\\ \\text{Cauchy}\\implies\\exists M\\ \\forall n\\ |x_n|\\le M"
+      },
+      {
+       "label": "Cauchy subsequence",
+       "tex": "x_n\\ \\text{Cauchy}\\ \\land\\ x_{n_k}\\to L\\implies x_n\\to L"
+      },
+      {
+       "label": "Cauchy in R",
+       "tex": "x_n\\ \\text{Cauchy in}\\ \\mathbb{R}\\implies\\exists L\\ \\lim x_n=L"
+      }
+     ],
+     "subtopic": "cauchy-sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.cauchy-sequences-theorems",
+     "title": "Completeness",
+     "info": "$\\mathbb{Q}$ is the rationals; $\\mathbb{R}$ is the reals.",
+     "formulas": [
+      {
+       "label": "Cantor intersection",
+       "tex": "I_{n+1}\\subseteq I_n\\ \\land\\ I_n\\ \\text{closed bounded intervals}\\implies\\bigcap_{n=1}^{\\infty}I_n\\ne\\emptyset"
+      },
+      {
+       "label": "Q not complete",
+       "tex": "\\mathbb{Q}\\ \\text{incomplete}\\iff\\exists\\ \\text{Cauchy}\\ x_n\\ \\nexists L\\in\\mathbb{Q}\\ \\lim x_n=L"
+      },
+      {
+       "label": "Closed subset complete",
+       "tex": "X\\ \\text{complete}\\ \\land\\ F\\subseteq X\\ \\text{closed}\\implies F\\ \\text{complete}"
+      },
+      {
+       "label": "Cauchy in complete",
+       "tex": "X\\ \\text{complete}\\implies x_n\\ \\text{Cauchy}\\iff x_n\\ \\text{converges}"
+      },
+      {
+       "label": "Contractive Cauchy",
+       "tex": "|x_{n+2}-x_{n+1}|\\le c|x_{n+1}-x_n|\\ \\land\\ c<1\\implies x_n\\ \\text{Cauchy}"
+      }
+     ],
+     "subtopic": "cauchy-sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.cauchy-sequences-special-cases",
+     "title": "Contractive error estimates",
+     "info": "$0\\le c<1$; $L$ is the limit of $x_n$.",
+     "formulas": [
+      {
+       "label": "Contractive error",
+       "tex": "|x_n-L|\\le\\dfrac{c}{1-c}|x_n-x_{n-1}|"
+      },
+      {
+       "label": "Geometric contraction",
+       "tex": "|x_{n+1}-x_n|\\le c^n|x_1-x_0|"
+      },
+      {
+       "label": "Tail bound",
+       "tex": "|x_m-x_n|\\le\\dfrac{c^n}{1-c}|x_1-x_0|"
+      },
+      {
+       "label": "Small steps not Cauchy",
+       "tex": "|x_{n+1}-x_n|\\to0\\ \\nRightarrow\\ x_n\\ \\text{Cauchy}"
+      },
+      {
+       "label": "Harmonic partial Cauchy",
+       "tex": "S_N=\\sum_{n=1}^{N}\\dfrac{1}{n}\\ \\text{is not Cauchy}"
+      }
+     ],
+     "subtopic": "cauchy-sequences",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.cauchy-sequences-examples",
+     "title": "Examples of Cauchy and non-Cauchy",
+     "info": "All sequences are real.",
+     "formulas": [
+      {
+       "label": "Reciprocal Cauchy",
+       "tex": "x_n=\\dfrac{1}{n}\\ \\text{is Cauchy}"
+      },
+      {
+       "label": "Harmonic not Cauchy",
+       "tex": "x_n=\\sum_{k=1}^{n}\\dfrac{1}{k}\\ \\text{is not Cauchy}"
+      },
+      {
+       "label": "Rational sqrt two",
+       "tex": "x_n\\in\\mathbb{Q}\\ \\land\\ x_n\\to\\sqrt{2}\\implies x_n\\ \\text{Cauchy in}\\ \\mathbb{Q}"
+      },
+      {
+       "label": "Cosine contractive",
+       "tex": "x_{n+1}=\\cos x_n\\implies x_n\\ \\text{Cauchy}"
+      },
+      {
+       "label": "Square root iteration",
+       "tex": "x_0>0\\ \\land\\ x_{n+1}=\\dfrac12\\left(x_n+\\dfrac{2}{x_n}\\right)\\implies\\lim x_n=\\sqrt{2}"
+      }
+     ],
+     "subtopic": "cauchy-sequences",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "continuity-and-compactness",
+   "title": "Continuity and compactness",
+   "cards": [
+    {
+     "id": "mathematical-analysis.continuity-and-compactness-definitions",
+     "title": "Continuity definitions",
+     "info": "$f$ maps $\\mathbb{R}$ to $\\mathbb{R}$ unless stated.",
+     "formulas": [
+      {
+       "label": "Epsilon delta continuity",
+       "tex": "f\\ \\text{continuous at}\\ a\\iff\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\ |x-a|<\\delta\\implies|f(x)-f(a)|<\\varepsilon"
+      },
+      {
+       "label": "Sequential continuity",
+       "tex": "f\\ \\text{continuous at}\\ a\\iff\\forall x_n\\to a\\ f(x_n)\\to f(a)"
+      },
+      {
+       "label": "Uniform continuity",
+       "tex": "f\\ \\text{uniformly continuous}\\iff\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x,y\\ |x-y|<\\delta\\implies|f(x)-f(y)|<\\varepsilon"
+      },
+      {
+       "label": "Lipschitz definition",
+       "tex": "\\exists L\\ \\forall x,y\\ |f(x)-f(y)|\\le L|x-y|"
+      },
+      {
+       "label": "Compact definition",
+       "tex": "K\\ \\text{compact}\\iff\\forall\\ \\text{open}\\ \\{U_i\\}\\ K\\subseteq\\bigcup_iU_i\\implies\\exists\\ J\\ \\text{finite}\\ K\\subseteq\\bigcup_{i\\in J}U_i"
+      }
+     ],
+     "subtopic": "continuity-and-compactness",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.continuity-and-compactness-theorems",
+     "title": "Compactness theorems",
+     "info": "$K$ is compact; $f$ is continuous.",
+     "formulas": [
+      {
+       "label": "Heine-Borel",
+       "tex": "K\\subseteq\\mathbb{R}^n\\ \\text{compact}\\iff K\\ \\text{closed}\\ \\land\\ K\\ \\text{bounded}"
+      },
+      {
+       "label": "Continuous image compact",
+       "tex": "K\\ \\text{compact}\\ \\land\\ f\\ \\text{continuous}\\implies f(K)\\ \\text{compact}"
+      },
+      {
+       "label": "Extreme value",
+       "tex": "K\\ \\text{compact}\\ \\land\\ f\\ \\text{continuous}\\implies\\exists x_{\\max}\\ f(x_{\\max})=\\max_K f"
+      },
+      {
+       "label": "Heine-Cantor",
+       "tex": "K\\ \\text{compact}\\ \\land\\ f\\ \\text{continuous on}\\ K\\implies f\\ \\text{uniformly continuous}"
+      },
+      {
+       "label": "Closed subset compact",
+       "tex": "K\\ \\text{compact}\\ \\land\\ F\\subseteq K\\ \\text{closed}\\implies F\\ \\text{compact}"
+      }
+     ],
+     "subtopic": "continuity-and-compactness",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.continuity-and-compactness-special-cases",
+     "title": "Intermediate value and Lipschitz",
+     "info": "$f$ is continuous on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Intermediate value",
+       "tex": "f(a)<y<f(b)\\implies\\exists c\\in(a,b)\\ f(c)=y"
+      },
+      {
+       "label": "Lipschitz uniform",
+       "tex": "f\\ \\text{Lipschitz}\\implies f\\ \\text{uniformly continuous}"
+      },
+      {
+       "label": "Uniform not Lipschitz",
+       "tex": "f(x)=\\sqrt{x}\\ \\text{on}\\ [0,1]\\ \\text{uniformly continuous}\\ \\land\\ f\\ \\text{not Lipschitz}"
+      },
+      {
+       "label": "Continuous not uniform",
+       "tex": "f(x)=\\dfrac{1}{x}\\ \\text{on}\\ (0,1]\\ \\text{continuous}\\ \\land\\ f\\ \\text{not uniformly continuous}"
+      },
+      {
+       "label": "Compact interval",
+       "tex": "[a,b]\\ \\text{compact}\\iff[a,b]\\ \\text{closed}\\ \\land\\ [a,b]\\ \\text{bounded}"
+      }
+     ],
+     "subtopic": "continuity-and-compactness",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.continuity-and-compactness-examples",
+     "title": "Concrete compactness checks",
+     "info": "All sets are in $\\mathbb{R}$.",
+     "formulas": [
+      {
+       "label": "Unit interval compact",
+       "tex": "[0,1]\\ \\text{compact}\\iff[0,1]\\ \\text{closed}\\ \\land\\ [0,1]\\ \\text{bounded}"
+      },
+      {
+       "label": "Open interval not compact",
+       "tex": "(0,1)\\ \\text{not compact}\\iff(0,1)\\ \\text{not closed}"
+      },
+      {
+       "label": "Sine maximum",
+       "tex": "\\max_{x\\in[0,2\\pi]}\\sin x=1"
+      },
+      {
+       "label": "Square root uniform",
+       "tex": "f(x)=\\sqrt{x}\\ \\text{on}\\ [0,1]\\ \\text{is uniformly continuous}"
+      },
+      {
+       "label": "Polynomial continuous",
+       "tex": "f(x)=x^3-2x\\ \\text{is continuous on}\\ \\mathbb{R}"
+      }
+     ],
+     "subtopic": "continuity-and-compactness",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "riemann-integral",
+   "title": "Riemann integral",
+   "cards": [
+    {
+     "id": "mathematical-analysis.riemann-integral-definitions",
+     "title": "Darboux sums",
+     "info": "$P$ is a partition of $[a,b]$; $L$ and $U$ are lower and upper sums.",
+     "formulas": [
+      {
+       "label": "Darboux inequality",
+       "tex": "L(f,P)\\le U(f,P)"
+      },
+      {
+       "label": "Integrability criterion",
+       "tex": "f\\ \\text{integrable}\\iff\\forall\\varepsilon>0\\ \\exists P\\ U(f,P)-L(f,P)<\\varepsilon"
+      },
+      {
+       "label": "Refinement lowers U",
+       "tex": "P'\\ \\text{refines}\\ P\\implies U(f,P')\\le U(f,P)"
+      },
+      {
+       "label": "Refinement raises L",
+       "tex": "P'\\ \\text{refines}\\ P\\implies L(f,P')\\ge L(f,P)"
+      },
+      {
+       "label": "Integral bounds",
+       "tex": "m\\le f\\le M\\implies m(b-a)\\le\\int_a^b f\\le M(b-a)"
+      }
+     ],
+     "subtopic": "riemann-integral",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.riemann-integral-theorems",
+     "title": "Integrability and FTC",
+     "info": "$f$ is bounded on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Continuous integrable",
+       "tex": "f\\ \\text{continuous on}\\ [a,b]\\implies f\\ \\text{integrable}"
+      },
+      {
+       "label": "Monotone integrable",
+       "tex": "f\\ \\text{monotone on}\\ [a,b]\\implies f\\ \\text{integrable}"
+      },
+      {
+       "label": "Lebesgue criterion",
+       "tex": "f\\ \\text{integrable}\\iff f\\ \\text{bounded}\\ \\land\\ f\\ \\text{continuous almost everywhere}"
+      },
+      {
+       "label": "FTC part one",
+       "tex": "f\\ \\text{continuous}\\implies\\dfrac{d}{dx}\\int_a^x f(t)\\,dt=f(x)"
+      },
+      {
+       "label": "FTC part two",
+       "tex": "F'=f\\ \\land\\ f\\ \\text{continuous}\\implies\\int_a^b f=F(b)-F(a)"
+      }
+     ],
+     "subtopic": "riemann-integral",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.riemann-integral-special-cases",
+     "title": "Integral inequalities",
+     "info": "$f,g$ are integrable on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Linearity",
+       "tex": "\\int_a^b(f+g)=\\int_a^b f+\\int_a^b g"
+      },
+      {
+       "label": "Monotonicity",
+       "tex": "f\\le g\\implies\\int_a^b f\\le\\int_a^b g"
+      },
+      {
+       "label": "Absolute integral",
+       "tex": "\\left|\\int_a^b f\\right|\\le\\int_a^b|f|"
+      },
+      {
+       "label": "Additivity",
+       "tex": "\\int_a^c f=\\int_a^b f+\\int_b^c f"
+      },
+      {
+       "label": "Cauchy-Schwarz integral",
+       "tex": "\\left(\\int_a^b fg\\right)^2\\le\\left(\\int_a^b f^2\\right)\\left(\\int_a^b g^2\\right)"
+      }
+     ],
+     "subtopic": "riemann-integral",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.riemann-integral-examples",
+     "title": "Integral evaluations",
+     "info": "All integrals are Riemann integrals.",
+     "formulas": [
+      {
+       "label": "Mean value integrals",
+       "tex": "f\\ \\text{continuous}\\implies\\exists c\\in[a,b]\\ \\int_a^b f=f(c)(b-a)"
+      },
+      {
+       "label": "Power integral",
+       "tex": "\\int_0^1 x^2\\,dx=\\dfrac{1}{3}"
+      },
+      {
+       "label": "Exponential integral",
+       "tex": "\\int_0^1 e^x\\,dx=e-1"
+      },
+      {
+       "label": "Sine integral",
+       "tex": "\\int_0^{\\pi}\\sin x\\,dx=2"
+      },
+      {
+       "label": "Dirichlet not integrable",
+       "tex": "f=\\mathbf{1}_{\\mathbb{Q}}\\implies f\\ \\text{not integrable}"
+      }
+     ],
+     "subtopic": "riemann-integral",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "differentiability",
+   "title": "Differentiability",
+   "cards": [
+    {
+     "id": "mathematical-analysis.differentiability-definitions",
+     "title": "Derivative as limit",
+     "info": "$f$ is defined near $a$.",
+     "formulas": [
+      {
+       "label": "Derivative definition",
+       "tex": "f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}"
+      },
+      {
+       "label": "Differentiable continuous",
+       "tex": "f\\ \\text{differentiable at}\\ a\\implies f\\ \\text{continuous at}\\ a"
+      },
+      {
+       "label": "Fermat extremum",
+       "tex": "f\\ \\text{differentiable at}\\ c\\ \\land\\ c\\ \\text{interior extremum}\\implies f'(c)=0"
+      },
+      {
+       "label": "Increasing derivative",
+       "tex": "f'>0\\ \\text{on}\\ (a,b)\\implies f\\ \\text{strictly increasing}"
+      },
+      {
+       "label": "Zero derivative constant",
+       "tex": "f'\\equiv0\\ \\text{on}\\ (a,b)\\implies f\\ \\text{constant}"
+      }
+     ],
+     "subtopic": "differentiability",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.differentiability-theorems",
+     "title": "Mean value theorems",
+     "info": "$f$ is continuous on $[a,b]$ and differentiable on $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Rolle",
+       "tex": "f(a)=f(b)\\implies\\exists c\\in(a,b)\\ f'(c)=0"
+      },
+      {
+       "label": "Mean value",
+       "tex": "\\exists c\\in(a,b)\\ f'(c)=\\dfrac{f(b)-f(a)}{b-a}"
+      },
+      {
+       "label": "Cauchy MVT",
+       "tex": "g'(x)\\ne0\\implies\\exists c\\in(a,b)\\ \\dfrac{f'(c)}{g'(c)}=\\dfrac{f(b)-f(a)}{g(b)-g(a)}"
+      },
+      {
+       "label": "Darboux derivatives",
+       "tex": "a<b\\ \\land\\ f'(a)<y<f'(b)\\implies\\exists c\\in(a,b)\\ f'(c)=y"
+      },
+      {
+       "label": "Taylor Lagrange",
+       "tex": "f\\in C^{n+1}\\implies f(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(a)}{k!}(x-a)^k+\\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}"
+      }
+     ],
+     "subtopic": "differentiability",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.differentiability-special-cases",
+     "title": "Inverse and product rules",
+     "info": "$f$ is differentiable; $f'(x)\\ne0$ for inverse.",
+     "formulas": [
+      {
+       "label": "Inverse derivative",
+       "tex": "y=f(x)\\ \\land\\ f'(x)\\ne0\\implies(f^{-1})'(y)=\\dfrac{1}{f'(x)}"
+      },
+      {
+       "label": "Leibniz rule",
+       "tex": "(fg)^{(n)}=\\sum_{k=0}^{n}\\binom{n}{k}f^{(k)}g^{(n-k)}"
+      },
+      {
+       "label": "Chain rule",
+       "tex": "(f\\circ g)'(x)=f'(g(x))g'(x)"
+      },
+      {
+       "label": "Derivative of inverse sine",
+       "tex": "\\dfrac{d}{dx}\\arcsin x=\\dfrac{1}{\\sqrt{1-x^2}}"
+      },
+      {
+       "label": "Exponential derivative",
+       "tex": "\\dfrac{d}{dx}e^x=e^x"
+      }
+     ],
+     "subtopic": "differentiability",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.differentiability-examples",
+     "title": "Delicate differentiability",
+     "info": "$f(x)=x^2\\sin(1/x)$ for $x\\ne0$, $f(0)=0$.",
+     "formulas": [
+      {
+       "label": "Oscillatory derivative at zero",
+       "tex": "f'(0)=0"
+      },
+      {
+       "label": "Oscillatory derivative formula",
+       "tex": "x\\ne0\\implies f'(x)=2x\\sin\\dfrac{1}{x}-\\cos\\dfrac{1}{x}"
+      },
+      {
+       "label": "Derivative not continuous",
+       "tex": "\\nexists\\lim_{x\\to0}f'(x)"
+      },
+      {
+       "label": "Square derivative",
+       "tex": "\\dfrac{d}{dx}x^2=2x"
+      },
+      {
+       "label": "Sine derivative",
+       "tex": "\\dfrac{d}{dx}\\sin x=\\cos x"
+      }
+     ],
+     "subtopic": "differentiability",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "series-tests",
+   "title": "Series tests",
+   "cards": [
+    {
+     "id": "mathematical-analysis.series-tests-definitions",
+     "title": "Advanced test statements",
+     "info": "All series are $\\sum a_n$ with $a_n\\ge0$ unless stated; $p$ is real.",
+     "formulas": [
+      {
+       "label": "Raabe test",
+       "tex": "\\lim_{n\\to\\infty}n\\left(1-\\dfrac{a_{n+1}}{a_n}\\right)=R>1\\implies\\sum a_n\\ \\text{converges}"
+      },
+      {
+       "label": "Raabe divergence",
+       "tex": "\\lim_{n\\to\\infty}n\\left(1-\\dfrac{a_{n+1}}{a_n}\\right)=R<1\\implies\\sum a_n\\ \\text{diverges}"
+      },
+      {
+       "label": "Bertrand series",
+       "tex": "\\sum_{n=2}^{\\infty}\\dfrac{1}{n(\\ln n)^p}\\ \\text{converges}\\iff p>1"
+      },
+      {
+       "label": "Kummer test",
+       "tex": "\\exists b_n>0\\ \\exists c>0\\ b_n\\dfrac{a_n}{a_{n+1}}-b_{n+1}\\ge c\\implies\\sum a_n\\ \\text{converges}"
+      },
+      {
+       "label": "Cauchy-Hadamard",
+       "tex": "\\dfrac{1}{R}=\\limsup_{n\\to\\infty}|a_n|^{1/n}"
+      }
+     ],
+     "subtopic": "series-tests",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.series-tests-theorems",
+     "title": "Dirichlet and Abel tests",
+     "info": "$a_n$ is monotone; partial sums of $b_n$ are bounded.",
+     "formulas": [
+      {
+       "label": "Dirichlet test",
+       "tex": "a_n\\downarrow0\\ \\land\\ \\left|\\sum_{n=1}^{N}b_n\\right|\\le M\\implies\\sum a_nb_n\\ \\text{converges}"
+      },
+      {
+       "label": "Abel test",
+       "tex": "a_n\\ \\text{monotone bounded}\\ \\land\\ \\sum b_n\\ \\text{converges}\\implies\\sum a_nb_n\\ \\text{converges}"
+      },
+      {
+       "label": "Dirichlet sine",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{\\sin n}{n}\\ \\text{converges}"
+      },
+      {
+       "label": "Conditional sqrt",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n}{\\sqrt{n}}\\ \\text{converges conditionally}"
+      },
+      {
+       "label": "Gauss test",
+       "tex": "\\dfrac{a_{n+1}}{a_n}=1-\\dfrac{s}{n}+O\\left(\\dfrac{1}{n^2}\\right)\\ \\land\\ s>1\\implies\\sum a_n\\ \\text{converges}"
+      }
+     ],
+     "subtopic": "series-tests",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.series-tests-special-cases",
+     "title": "Logarithmic and Bertrand variants",
+     "info": "$n\\ge2$; $p,q$ are real.",
+     "formulas": [
+      {
+       "label": "Bertrand double log",
+       "tex": "\\sum_{n=3}^{\\infty}\\dfrac{1}{n\\ln n(\\ln\\ln n)^p}\\ \\text{converges}\\iff p>1"
+      },
+      {
+       "label": "Log p-series",
+       "tex": "\\sum_{n=2}^{\\infty}\\dfrac{1}{(\\ln n)^p}\\ \\text{diverges}"
+      },
+      {
+       "label": "Factorial ratio",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{n!}{n^n}\\ \\text{converges}"
+      },
+      {
+       "label": "Root test form",
+       "tex": "\\limsup|a_n|^{1/n}<1\\implies\\sum a_n\\ \\text{converges absolutely}"
+      },
+      {
+       "label": "Ratio test form",
+       "tex": "\\lim\\left|\\dfrac{a_{n+1}}{a_n}\\right|<1\\implies\\sum a_n\\ \\text{converges absolutely}"
+      }
+     ],
+     "subtopic": "series-tests",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.series-tests-examples",
+     "title": "Worked test applications",
+     "info": "All sums start at $n=1$ unless stated.",
+     "formulas": [
+      {
+       "label": "Sine over n converges",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{\\sin(n)}{n}\\ \\text{converges}"
+      },
+      {
+       "label": "Alternating sqrt converges",
+       "tex": "\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n}{\\sqrt{n}}\\ \\text{converges}"
+      },
+      {
+       "label": "Harmonic log diverges",
+       "tex": "\\sum_{n=2}^{\\infty}\\dfrac{1}{n\\ln n}=+\\infty"
+      },
+      {
+       "label": "Bertrand p two",
+       "tex": "\\sum_{n=2}^{\\infty}\\dfrac{1}{n(\\ln n)^2}\\ \\text{converges}"
+      },
+      {
+       "label": "Exponential over factorial",
+       "tex": "\\sum_{n=0}^{\\infty}\\dfrac{2^n}{n!}=e^2"
+      }
+     ],
+     "subtopic": "series-tests",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "fourier-analysis-basics",
+   "title": "Fourier analysis basics",
+   "cards": [
+    {
+     "id": "mathematical-analysis.fourier-analysis-basics-definitions",
+     "title": "Orthogonality on [-pi,pi]",
+     "info": "Integrals are over $[-\\pi,\\pi]$; $m,n\\ge1$ integers.",
+     "formulas": [
+      {
+       "label": "Cos cos orthogonality",
+       "tex": "\\int_{-\\pi}^{\\pi}\\cos(mx)\\cos(nx)\\,dx=\\pi\\delta_{mn}"
+      },
+      {
+       "label": "Sin sin orthogonality",
+       "tex": "\\int_{-\\pi}^{\\pi}\\sin(mx)\\sin(nx)\\,dx=\\pi\\delta_{mn}"
+      },
+      {
+       "label": "Sin cos orthogonality",
+       "tex": "\\int_{-\\pi}^{\\pi}\\sin(mx)\\cos(nx)\\,dx=0"
+      },
+      {
+       "label": "Constant integral",
+       "tex": "\\int_{-\\pi}^{\\pi}1\\,dx=2\\pi"
+      },
+      {
+       "label": "Cos squared",
+       "tex": "\\int_{-\\pi}^{\\pi}\\cos^2(nx)\\,dx=\\pi"
+      }
+     ],
+     "subtopic": "fourier-analysis-basics",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.fourier-analysis-basics-theorems",
+     "title": "Fourier coefficients and convergence",
+     "info": "$f$ is piecewise smooth on $[-\\pi,\\pi]$.",
+     "formulas": [
+      {
+       "label": "Fourier series",
+       "tex": "f(x)\\sim\\dfrac{a_0}{2}+\\sum_{n=1}^{\\infty}(a_n\\cos(nx)+b_n\\sin(nx))"
+      },
+      {
+       "label": "Cosine coefficient",
+       "tex": "a_n=\\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\cos(nx)\\,dx"
+      },
+      {
+       "label": "Sine coefficient",
+       "tex": "b_n=\\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\sin(nx)\\,dx"
+      },
+      {
+       "label": "Dirichlet convergence",
+       "tex": "S_Nf(x)\\to\\dfrac{f(x^+)+f(x^-)}{2}"
+      },
+      {
+       "label": "Parseval identity",
+       "tex": "\\dfrac{a_0^2}{2}+\\sum_{n=1}^{\\infty}(a_n^2+b_n^2)=\\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)^2\\,dx"
+      }
+     ],
+     "subtopic": "fourier-analysis-basics",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.fourier-analysis-basics-special-cases",
+     "title": "Even odd and complex forms",
+     "info": "$c_n$ are complex Fourier coefficients.",
+     "formulas": [
+      {
+       "label": "Even function",
+       "tex": "f\\ \\text{even}\\implies b_n=0"
+      },
+      {
+       "label": "Odd function",
+       "tex": "f\\ \\text{odd}\\implies a_n=0"
+      },
+      {
+       "label": "Complex coefficient",
+       "tex": "c_n=\\dfrac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-inx}\\,dx"
+      },
+      {
+       "label": "Complex to real",
+       "tex": "a_n=c_n+c_{-n}\\ \\land\\ b_n=i(c_n-c_{-n})"
+      },
+      {
+       "label": "Bessel inequality",
+       "tex": "\\dfrac{a_0^2}{2}+\\sum_{n=1}^{N}(a_n^2+b_n^2)\\le\\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)^2\\,dx"
+      }
+     ],
+     "subtopic": "fourier-analysis-basics",
+     "formula_count": 5
+    },
+    {
+     "id": "mathematical-analysis.fourier-analysis-basics-examples",
+     "title": "Classic Fourier series",
+     "info": "$f(x)=x$ and $f(x)=|x|$ on $(-\\pi,\\pi)$.",
+     "formulas": [
+      {
+       "label": "Fourier of x",
+       "tex": "f(x)=x\\implies b_n=\\dfrac{2(-1)^{n+1}}{n}"
+      },
+      {
+       "label": "Fourier of abs x",
+       "tex": "f(x)=|x|\\implies a_0=\\pi\\ \\land\\ a_n=\\dfrac{2((-1)^n-1)}{\\pi n^2}"
+      },
+      {
+       "label": "Sign series",
+       "tex": "\\operatorname{sgn}(x)=\\dfrac{4}{\\pi}\\sum_{k=0}^{\\infty}\\dfrac{\\sin((2k+1)x)}{2k+1}"
+      },
+      {
+       "label": "Parseval Basel",
+       "tex": "\\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}x^2\\,dx=\\sum_{n=1}^{\\infty}\\dfrac{4}{n^2}"
+      },
+      {
+       "label": "Fourier of x squared",
+       "tex": "f(x)=x^2\\implies a_0=\\dfrac{2\\pi^2}{3}\\ \\land\\ a_n=\\dfrac{4(-1)^n}{n^2}"
+      }
+     ],
+     "subtopic": "fourier-analysis-basics",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

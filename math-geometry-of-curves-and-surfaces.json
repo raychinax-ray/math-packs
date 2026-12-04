@@ -1,0 +1,1457 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "curves",
+  "title": "Geometry of curves and surfaces"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 11,
+  "cards": 54,
+  "formulas": 218
+ },
+ "subtopics": [
+  {
+   "id": "curvature",
+   "title": "Curvature",
+   "cards": [
+    {
+     "id": "curves.cu-graph",
+     "title": "Plane curve $y=f(x)$",
+     "info": "$f$ twice differentiable.",
+     "formulas": [
+      {
+       "label": "Curvature",
+       "tex": "\\kappa=\\frac{|f''(x)|}{\\left(1+f'(x)^{2}\\right)^{3/2}}"
+      },
+      {
+       "label": "Signed curvature",
+       "tex": "\\kappa_s=\\frac{f''}{\\left(1+f'^{2}\\right)^{3/2}}"
+      },
+      {
+       "label": "Radius of curvature",
+       "tex": "R=\\frac1\\kappa"
+      },
+      {
+       "label": "Inflection point",
+       "tex": "f''(x)=0\\ \\text{with a sign change}"
+      }
+     ],
+     "example": {
+      "q": "y = x² at x = 0",
+      "a": "κ = 2 / 1 = 2, so R = 1/2."
+     },
+     "subtopic": "curvature",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.cu-param",
+     "title": "Parametric and space curves",
+     "info": "$\\mathbf r(t)$ with $\\mathbf r'\\ne\\mathbf0$.",
+     "formulas": [
+      {
+       "label": "Plane",
+       "tex": "\\kappa=\\frac{|x'y''-y'x''|}{(x'^{2}+y'^{2})^{3/2}}"
+      },
+      {
+       "label": "Space",
+       "tex": "\\kappa=\\frac{|\\mathbf r'\\times\\mathbf r''|}{|\\mathbf r'|^{3}}"
+      },
+      {
+       "label": "Arc length",
+       "tex": "\\kappa=\\left|\\frac{d\\mathbf T}{ds}\\right|=|\\mathbf r''(s)|"
+      },
+      {
+       "label": "Speed form",
+       "tex": "\\kappa=\\frac{|\\mathbf a\\times\\mathbf v|}{|\\mathbf v|^{3}}"
+      }
+     ],
+     "subtopic": "curvature",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.cu-polar",
+     "title": "Polar and implicit curves",
+     "info": "Other ways to describe a curve.",
+     "formulas": [
+      {
+       "label": "Polar $r(\\theta)$",
+       "tex": "\\kappa=\\frac{\\left|r^{2}+2r'^{2}-rr''\\right|}{\\left(r^{2}+r'^{2}\\right)^{3/2}}"
+      },
+      {
+       "label": "Implicit $F(x,y)=0$",
+       "tex": "\\kappa=\\frac{\\left|F_y^{2}F_{xx}-2F_xF_yF_{xy}+F_x^{2}F_{yy}\\right|}{\\left(F_x^{2}+F_y^{2}\\right)^{3/2}}"
+      },
+      {
+       "label": "Circle",
+       "tex": "\\kappa=\\frac1r"
+      },
+      {
+       "label": "Line",
+       "tex": "\\kappa=0"
+      }
+     ],
+     "subtopic": "curvature",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.cu-osc",
+     "title": "Osculating circle",
+     "info": "Best circle at a point.",
+     "formulas": [
+      {
+       "label": "Radius",
+       "tex": "R=\\frac1\\kappa"
+      },
+      {
+       "label": "Center",
+       "tex": "\\mathbf c=\\mathbf r+R\\,\\mathbf N"
+      },
+      {
+       "label": "Center, graph",
+       "tex": "\\left(x-\\frac{f'(1+f'^{2})}{f''},\\;y+\\frac{1+f'^{2}}{f''}\\right)"
+      },
+      {
+       "label": "Evolute",
+       "tex": "\\text{the locus of the centers of curvature}"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><path d=\"M30 170 Q150 -30 270 170\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"110\" r=\"54\" fill=\"none\" stroke=\"#ef7b7b\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"150\" cy=\"56\" r=\"4\" fill=\"#e6e6e6\"/><circle cx=\"150\" cy=\"110\" r=\"3\" fill=\"#ef7b7b\"/><line x1=\"150\" y1=\"110\" x2=\"150\" y2=\"56\" stroke=\"#ef7b7b\" stroke-width=\"2\"/><text x=\"162\" y=\"92\" fill=\"#ef7b7b\" text-anchor=\"start\">R</text><text x=\"150\" y=\"130\" fill=\"#ef7b7b\" text-anchor=\"middle\">center</text></svg>",
+     "subtopic": "curvature",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.cu-props",
+     "title": "Properties",
+     "info": "Facts about $\\kappa$.",
+     "formulas": [
+      {
+       "label": "Unit tangent",
+       "tex": "\\mathbf T'=\\kappa\\,\\mathbf N\\ (\\text{arc length})"
+      },
+      {
+       "label": "Turning angle",
+       "tex": "\\int\\kappa\\,ds=\\Delta\\varphi"
+      },
+      {
+       "label": "Total curvature of a circle",
+       "tex": "\\oint\\kappa\\,ds=2\\pi"
+      },
+      {
+       "label": "Scaling",
+       "tex": "\\text{scaling by }\\lambda\\text{ divides }\\kappa\\text{ by }\\lambda"
+      }
+     ],
+     "subtopic": "curvature",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "tangent-normal",
+   "title": "Tangent and normal lines",
+   "cards": [
+    {
+     "id": "curves.tn-graph",
+     "title": "For $y=f(x)$",
+     "info": "Point $(x_0,y_0)$ on the curve.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "y-y_0=f'(x_0)(x-x_0)"
+      },
+      {
+       "label": "Normal",
+       "tex": "y-y_0=-\\frac{1}{f'(x_0)}(x-x_0)"
+      },
+      {
+       "label": "Subtangent",
+       "tex": "\\frac{y_0}{f'(x_0)}"
+      },
+      {
+       "label": "Subnormal",
+       "tex": "y_0\\,f'(x_0)"
+      }
+     ],
+     "example": {
+      "q": "y = x² at (1, 1)",
+      "a": "Tangent y = 2x − 1, normal y = −x/2 + 3/2."
+     },
+     "subtopic": "tangent-normal",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.tn-param",
+     "title": "Parametric and implicit",
+     "info": "Other descriptions.",
+     "formulas": [
+      {
+       "label": "Parametric slope",
+       "tex": "\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}"
+      },
+      {
+       "label": "Parametric tangent",
+       "tex": "y-y_0=\\frac{y'(t_0)}{x'(t_0)}(x-x_0)"
+      },
+      {
+       "label": "Implicit tangent",
+       "tex": "F_x(x_0,y_0)(x-x_0)+F_y(x_0,y_0)(y-y_0)=0"
+      },
+      {
+       "label": "Implicit normal direction",
+       "tex": "\\nabla F=(F_x,F_y)"
+      }
+     ],
+     "subtopic": "tangent-normal",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.tn-space",
+     "title": "Space curves",
+     "info": "$\\mathbf r(t)$ at $t_0$.",
+     "formulas": [
+      {
+       "label": "Tangent line",
+       "tex": "\\mathbf x=\\mathbf r(t_0)+s\\,\\mathbf r'(t_0)"
+      },
+      {
+       "label": "Unit tangent",
+       "tex": "\\mathbf T=\\frac{\\mathbf r'}{|\\mathbf r'|}"
+      },
+      {
+       "label": "Normal plane",
+       "tex": "\\mathbf r'(t_0)\\cdot(\\mathbf x-\\mathbf r(t_0))=0"
+      },
+      {
+       "label": "Principal normal",
+       "tex": "\\mathbf N=\\frac{\\mathbf T'}{|\\mathbf T'|}"
+      }
+     ],
+     "subtopic": "tangent-normal",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.tn-surface",
+     "title": "Tangent plane to a surface",
+     "info": "Point $P_0=(x_0,y_0,z_0)$.",
+     "formulas": [
+      {
+       "label": "Graph $z=f(x,y)$",
+       "tex": "z-z_0=f_x(x-x_0)+f_y(y-y_0)"
+      },
+      {
+       "label": "Level surface $F=0$",
+       "tex": "F_x(x-x_0)+F_y(y-y_0)+F_z(z-z_0)=0"
+      },
+      {
+       "label": "Normal line",
+       "tex": "\\mathbf x=\\mathbf x_0+s\\,\\nabla F(\\mathbf x_0)"
+      },
+      {
+       "label": "Normal vector",
+       "tex": "\\mathbf n=(-f_x,-f_y,1)"
+      }
+     ],
+     "subtopic": "tangent-normal",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.tn-angle",
+     "title": "Angles between curves",
+     "info": "Angle between tangent lines.",
+     "formulas": [
+      {
+       "label": "Slopes",
+       "tex": "\\tan\\theta=\\left|\\frac{m_1-m_2}{1+m_1m_2}\\right|"
+      },
+      {
+       "label": "Orthogonal",
+       "tex": "m_1m_2=-1"
+      },
+      {
+       "label": "Tangent to the curve",
+       "tex": "\\mathbf r'(t_1)\\parallel\\mathbf r'(t_2)"
+      }
+     ],
+     "subtopic": "tangent-normal",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "revolution",
+   "title": "Surfaces of revolution",
+   "cards": [
+    {
+     "id": "curves.rv-x",
+     "title": "About the $x$-axis",
+     "info": "$y=f(x)\\ge0$ on $[a,b]$.",
+     "formulas": [
+      {
+       "label": "Surface area",
+       "tex": "S=2\\pi\\int_a^bf(x)\\sqrt{1+f'(x)^{2}}\\,dx"
+      },
+      {
+       "label": "Volume",
+       "tex": "V=\\pi\\int_a^bf(x)^{2}\\,dx"
+      },
+      {
+       "label": "Parametrization",
+       "tex": "\\mathbf r(u,v)=(u,\\;f(u)\\cos v,\\;f(u)\\sin v)"
+      },
+      {
+       "label": "Area element",
+       "tex": "dS=f\\sqrt{1+f'^{2}}\\,du\\,dv"
+      }
+     ],
+     "subtopic": "revolution",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.rv-y",
+     "title": "About the $y$-axis",
+     "info": "$y=f(x)$ with $0\\le a\\le x\\le b$.",
+     "formulas": [
+      {
+       "label": "Surface area",
+       "tex": "S=2\\pi\\int_a^bx\\sqrt{1+f'(x)^{2}}\\,dx"
+      },
+      {
+       "label": "Volume (shells)",
+       "tex": "V=2\\pi\\int_a^bx\\,f(x)\\,dx"
+      },
+      {
+       "label": "Washers",
+       "tex": "V=\\pi\\int(R^{2}-r^{2})\\,dy"
+      }
+     ],
+     "subtopic": "revolution",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.rv-param",
+     "title": "Parametric curves",
+     "info": "Curve $(x(t),y(t))$ revolved about the $x$-axis.",
+     "formulas": [
+      {
+       "label": "Surface area",
+       "tex": "S=2\\pi\\int y\\sqrt{x'^{2}+y'^{2}}\\,dt"
+      },
+      {
+       "label": "About the $y$-axis",
+       "tex": "S=2\\pi\\int x\\sqrt{x'^{2}+y'^{2}}\\,dt"
+      },
+      {
+       "label": "Polar",
+       "tex": "S=2\\pi\\int r\\sin\\theta\\sqrt{r^{2}+r'^{2}}\\,d\\theta"
+      }
+     ],
+     "subtopic": "revolution",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.rv-pappus",
+     "title": "Theorems of Pappus",
+     "info": "$L$: curve length; $A$: region area; $\\bar y$: centroid distance from the axis.",
+     "formulas": [
+      {
+       "label": "Surface",
+       "tex": "S=2\\pi\\,\\bar y\\,L"
+      },
+      {
+       "label": "Volume",
+       "tex": "V=2\\pi\\,\\bar y\\,A"
+      },
+      {
+       "label": "Torus",
+       "tex": "S=4\\pi^{2}Rr,\\quad V=2\\pi^{2}Rr^{2}"
+      }
+     ],
+     "subtopic": "revolution",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.rv-std",
+     "title": "Standard surfaces",
+     "info": "From a simple generating curve.",
+     "formulas": [
+      {
+       "label": "Sphere",
+       "tex": "S=4\\pi R^{2},\\ V=\\tfrac43\\pi R^{3}"
+      },
+      {
+       "label": "Cone",
+       "tex": "S_L=\\pi r\\ell,\\ V=\\tfrac13\\pi r^{2}h"
+      },
+      {
+       "label": "Cylinder",
+       "tex": "S_L=2\\pi rh,\\ V=\\pi r^{2}h"
+      },
+      {
+       "label": "Paraboloid $z=x^2+y^2$",
+       "tex": "S=\\frac{\\pi}{6}\\left[(1+4h)^{3/2}-1\\right]\\ (0\\le z\\le h)"
+      },
+      {
+       "label": "Catenoid",
+       "tex": "y=a\\cosh\\tfrac xa"
+      }
+     ],
+     "subtopic": "revolution",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "param-curves",
+   "title": "Parametric curves",
+   "cards": [
+    {
+     "id": "curves.pc-basic",
+     "title": "Basics",
+     "info": "$\\mathbf r(t)=(x(t),y(t))$.",
+     "formulas": [
+      {
+       "label": "Velocity",
+       "tex": "\\mathbf r'(t)=(x',y')"
+      },
+      {
+       "label": "Speed",
+       "tex": "|\\mathbf r'|=\\sqrt{x'^{2}+y'^{2}}"
+      },
+      {
+       "label": "Slope",
+       "tex": "\\frac{dy}{dx}=\\frac{y'}{x'}"
+      },
+      {
+       "label": "Second derivative",
+       "tex": "\\frac{d^{2}y}{dx^{2}}=\\frac{x'y''-y'x''}{x'^{3}}"
+      },
+      {
+       "label": "Regular curve",
+       "tex": "\\mathbf r'(t)\\ne\\mathbf0"
+      }
+     ],
+     "subtopic": "param-curves",
+     "formula_count": 5
+    },
+    {
+     "id": "curves.pc-std",
+     "title": "Standard plane curves",
+     "info": "Common parametrizations ($a,b>0$).",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "(a\\cos t,\\;a\\sin t)"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "(a\\cos t,\\;b\\sin t)"
+      },
+      {
+       "label": "Cycloid",
+       "tex": "(a(t-\\sin t),\\;a(1-\\cos t))"
+      },
+      {
+       "label": "Astroid",
+       "tex": "(a\\cos^{3}t,\\;a\\sin^{3}t)"
+      },
+      {
+       "label": "Cardioid",
+       "tex": "(a(1+\\cos t)\\cos t,\\;a(1+\\cos t)\\sin t)"
+      },
+      {
+       "label": "Lissajous",
+       "tex": "(a\\sin\\omega_1t,\\;b\\sin(\\omega_2t+\\delta))"
+      }
+     ],
+     "subtopic": "param-curves",
+     "formula_count": 6
+    },
+    {
+     "id": "curves.pc-roll",
+     "title": "Rolling curves",
+     "info": "A circle of radius $b$ rolls on a circle of radius $a$.",
+     "formulas": [
+      {
+       "label": "Epicycloid",
+       "tex": "x=(a+b)\\cos t-b\\cos\\tfrac{a+b}{b}t,\\;y=(a+b)\\sin t-b\\sin\\tfrac{a+b}{b}t"
+      },
+      {
+       "label": "Hypocycloid",
+       "tex": "x=(a-b)\\cos t+b\\cos\\tfrac{a-b}{b}t,\\;y=(a-b)\\sin t-b\\sin\\tfrac{a-b}{b}t"
+      },
+      {
+       "label": "Trochoid",
+       "tex": "x=at-d\\sin t,\\;y=a-d\\cos t"
+      }
+     ],
+     "subtopic": "param-curves",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.pc-space",
+     "title": "Space curves",
+     "info": "In three dimensions.",
+     "formulas": [
+      {
+       "label": "Helix",
+       "tex": "\\mathbf r(t)=(a\\cos t,\\;a\\sin t,\\;bt)"
+      },
+      {
+       "label": "Twisted cubic",
+       "tex": "(t,\\;t^{2},\\;t^{3})"
+      },
+      {
+       "label": "Line",
+       "tex": "\\mathbf r_0+t\\,\\mathbf d"
+      },
+      {
+       "label": "Viviani curve",
+       "tex": "(1+\\cos t,\\ \\sin t,\\ 2\\sin\\tfrac t2)"
+      }
+     ],
+     "subtopic": "param-curves",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.pc-reparam",
+     "title": "Reparametrization",
+     "info": "Same curve, new parameter.",
+     "formulas": [
+      {
+       "label": "Substitution",
+       "tex": "\\tilde{\\mathbf r}(u)=\\mathbf r(\\varphi(u)),\\ \\varphi'>0"
+      },
+      {
+       "label": "Speed rule",
+       "tex": "\\tilde{\\mathbf r}'(u)=\\mathbf r'(\\varphi)\\,\\varphi'(u)"
+      },
+      {
+       "label": "Arc-length parameter",
+       "tex": "|\\mathbf r'(s)|=1"
+      },
+      {
+       "label": "Eliminate $t$",
+       "tex": "t=x^{-1}(X)\\Rightarrow y=y\\big(x^{-1}(X)\\big)"
+      }
+     ],
+     "subtopic": "param-curves",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "arc-length",
+   "title": "Arc length",
+   "cards": [
+    {
+     "id": "curves.al-graph",
+     "title": "Graph of a function",
+     "info": "On $[a,b]$.",
+     "formulas": [
+      {
+       "label": "$y=f(x)$",
+       "tex": "L=\\int_a^b\\sqrt{1+f'(x)^{2}}\\,dx"
+      },
+      {
+       "label": "$x=g(y)$",
+       "tex": "L=\\int_c^d\\sqrt{1+g'(y)^{2}}\\,dy"
+      },
+      {
+       "label": "Differential",
+       "tex": "ds=\\sqrt{dx^{2}+dy^{2}}"
+      }
+     ],
+     "subtopic": "arc-length",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.al-param",
+     "title": "Parametric, space and polar",
+     "info": "General forms.",
+     "formulas": [
+      {
+       "label": "Plane",
+       "tex": "L=\\int_\\alpha^\\beta\\sqrt{x'^{2}+y'^{2}}\\,dt"
+      },
+      {
+       "label": "Space",
+       "tex": "L=\\int_\\alpha^\\beta|\\mathbf r'(t)|\\,dt"
+      },
+      {
+       "label": "Polar",
+       "tex": "L=\\int_\\alpha^\\beta\\sqrt{r^{2}+r'^{2}}\\,d\\theta"
+      },
+      {
+       "label": "Arc-length function",
+       "tex": "s(t)=\\int_{t_0}^{t}|\\mathbf r'(u)|\\,du"
+      }
+     ],
+     "subtopic": "arc-length",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.al-std",
+     "title": "Standard lengths",
+     "info": "Closed forms.",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "2\\pi r"
+      },
+      {
+       "label": "Helix, one turn",
+       "tex": "2\\pi\\sqrt{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Cycloid arch",
+       "tex": "8a"
+      },
+      {
+       "label": "Astroid (whole)",
+       "tex": "6a"
+      },
+      {
+       "label": "Cardioid $r=a(1+\\cos\\theta)$",
+       "tex": "8a"
+      },
+      {
+       "label": "Catenary $y=a\\cosh\\frac xa$",
+       "tex": "s=a\\sinh\\frac xa"
+      },
+      {
+       "label": "Parabola $y=x^2$ from $0$ to $1$",
+       "tex": "\\tfrac{\\sqrt5}{2}+\\tfrac14\\ln(2+\\sqrt5)"
+      }
+     ],
+     "subtopic": "arc-length",
+     "formula_count": 7
+    },
+    {
+     "id": "curves.al-num",
+     "title": "Estimating arc length",
+     "info": "Polygon approximation.",
+     "formulas": [
+      {
+       "label": "Chord sum",
+       "tex": "L\\approx\\sum_{i}\\sqrt{(\\Delta x_i)^{2}+(\\Delta y_i)^{2}}"
+      },
+      {
+       "label": "Limit",
+       "tex": "L=\\lim_{\\max\\Delta t_i\\to0}\\sum|\\mathbf r(t_i)-\\mathbf r(t_{i-1})|"
+      },
+      {
+       "label": "Lower bound",
+       "tex": "L\\ge|\\mathbf r(b)-\\mathbf r(a)|"
+      }
+     ],
+     "subtopic": "arc-length",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.al-reparam",
+     "title": "Natural parametrization",
+     "info": "Parametrize by arc length $s$.",
+     "formulas": [
+      {
+       "label": "Inverse function",
+       "tex": "t=t(s)"
+      },
+      {
+       "label": "Unit speed",
+       "tex": "\\left|\\frac{d\\mathbf r}{ds}\\right|=1"
+      },
+      {
+       "label": "Derivative",
+       "tex": "\\frac{d}{ds}=\\frac1{|\\mathbf r'|}\\frac{d}{dt}"
+      }
+     ],
+     "subtopic": "arc-length",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "torsion",
+   "title": "Torsion",
+   "cards": [
+    {
+     "id": "curves.to-def",
+     "title": "Definition and formula",
+     "info": "$\\mathbf r(t)$ with $\\kappa\\ne0$.",
+     "formulas": [
+      {
+       "label": "Torsion",
+       "tex": "\\tau=\\frac{(\\mathbf r'\\times\\mathbf r'')\\cdot\\mathbf r'''}{|\\mathbf r'\\times\\mathbf r''|^{2}}"
+      },
+      {
+       "label": "Determinant form",
+       "tex": "\\tau=\\frac{\\det[\\mathbf r',\\mathbf r'',\\mathbf r''']}{|\\mathbf r'\\times\\mathbf r''|^{2}}"
+      },
+      {
+       "label": "Binormal",
+       "tex": "\\mathbf B'=-\\tau\\,\\mathbf N"
+      },
+      {
+       "label": "Arc length",
+       "tex": "\\tau=-\\mathbf N\\cdot\\mathbf B'"
+      }
+     ],
+     "subtopic": "torsion",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.to-meaning",
+     "title": "Meaning",
+     "info": "How the curve leaves its osculating plane.",
+     "formulas": [
+      {
+       "label": "Planar curve",
+       "tex": "\\tau=0"
+      },
+      {
+       "label": "Sign",
+       "tex": "\\tau>0\\ \\text{right-handed},\\ \\tau<0\\ \\text{left-handed}"
+      },
+      {
+       "label": "Radius of torsion",
+       "tex": "\\frac1{|\\tau|}"
+      }
+     ],
+     "subtopic": "torsion",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.to-helix",
+     "title": "Helix",
+     "info": "$\\mathbf r=(a\\cos t,a\\sin t,bt)$.",
+     "formulas": [
+      {
+       "label": "Curvature",
+       "tex": "\\kappa=\\frac{a}{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Torsion",
+       "tex": "\\tau=\\frac{b}{a^{2}+b^{2}}"
+      },
+      {
+       "label": "Ratio",
+       "tex": "\\frac\\tau\\kappa=\\frac ba\\ (\\text{constant})"
+      }
+     ],
+     "subtopic": "torsion",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.to-lancret",
+     "title": "Special curves",
+     "info": "Relations between $\\kappa$ and $\\tau$.",
+     "formulas": [
+      {
+       "label": "General helix (Lancret)",
+       "tex": "\\frac\\tau\\kappa=\\text{constant}"
+      },
+      {
+       "label": "Spherical curve",
+       "tex": "\\frac\\tau\\kappa=\\left(\\frac{\\kappa'}{\\tau\\kappa^{2}}\\right)'"
+      },
+      {
+       "label": "Bertrand curve",
+       "tex": "a\\kappa+b\\tau=1"
+      }
+     ],
+     "subtopic": "torsion",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "frenet",
+   "title": "Frenet frames",
+   "cards": [
+    {
+     "id": "curves.fr-frame",
+     "title": "The frame",
+     "info": "Orthonormal vectors along a curve.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "\\mathbf T=\\frac{\\mathbf r'}{|\\mathbf r'|}"
+      },
+      {
+       "label": "Normal",
+       "tex": "\\mathbf N=\\frac{\\mathbf T'}{|\\mathbf T'|}"
+      },
+      {
+       "label": "Binormal",
+       "tex": "\\mathbf B=\\mathbf T\\times\\mathbf N"
+      },
+      {
+       "label": "Orthonormal",
+       "tex": "\\mathbf T\\cdot\\mathbf N=\\mathbf T\\cdot\\mathbf B=\\mathbf N\\cdot\\mathbf B=0"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><path d=\"M30 160 Q110 20 190 90 T280 70\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"64\" r=\"4\" fill=\"#e6e6e6\"/><line x1=\"130\" y1=\"64\" x2=\"200\" y2=\"74\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><line x1=\"130\" y1=\"64\" x2=\"120\" y2=\"24\" stroke=\"#ef7b7b\" stroke-width=\"3\"/><line x1=\"130\" y1=\"64\" x2=\"100\" y2=\"90\" stroke=\"#e6e6e6\" stroke-width=\"3\"/><text x=\"214\" y=\"80\" fill=\"#6cb8f6\" text-anchor=\"middle\">T</text><text x=\"114\" y=\"20\" fill=\"#ef7b7b\" text-anchor=\"middle\">N</text><text x=\"88\" y=\"104\" fill=\"#e6e6e6\" text-anchor=\"middle\">B</text></svg>",
+     "subtopic": "frenet",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.fr-serret",
+     "title": "Frenet–Serret equations",
+     "info": "Derivatives with respect to arc length.",
+     "formulas": [
+      {
+       "label": "Tangent",
+       "tex": "\\mathbf T'=\\kappa\\,\\mathbf N"
+      },
+      {
+       "label": "Normal",
+       "tex": "\\mathbf N'=-\\kappa\\,\\mathbf T+\\tau\\,\\mathbf B"
+      },
+      {
+       "label": "Binormal",
+       "tex": "\\mathbf B'=-\\tau\\,\\mathbf N"
+      },
+      {
+       "label": "Matrix form",
+       "tex": "\\begin{pmatrix}\\mathbf T\\\\\\mathbf N\\\\\\mathbf B\\end{pmatrix}'=\\begin{pmatrix}0&\\kappa&0\\\\-\\kappa&0&\\tau\\\\0&-\\tau&0\\end{pmatrix}\\begin{pmatrix}\\mathbf T\\\\\\mathbf N\\\\\\mathbf B\\end{pmatrix}"
+      }
+     ],
+     "subtopic": "frenet",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.fr-planes",
+     "title": "Planes of the frame",
+     "info": "Three coordinate planes.",
+     "formulas": [
+      {
+       "label": "Osculating plane",
+       "tex": "\\text{spanned by }\\mathbf T,\\mathbf N"
+      },
+      {
+       "label": "Normal plane",
+       "tex": "\\text{spanned by }\\mathbf N,\\mathbf B"
+      },
+      {
+       "label": "Rectifying plane",
+       "tex": "\\text{spanned by }\\mathbf T,\\mathbf B"
+      },
+      {
+       "label": "Darboux vector",
+       "tex": "\\boldsymbol\\omega=\\tau\\,\\mathbf T+\\kappa\\,\\mathbf B"
+      }
+     ],
+     "subtopic": "frenet",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.fr-acc",
+     "title": "Acceleration components",
+     "info": "Speed $v=|\\mathbf r'|$.",
+     "formulas": [
+      {
+       "label": "Acceleration",
+       "tex": "\\mathbf a=v'\\,\\mathbf T+\\kappa v^{2}\\,\\mathbf N"
+      },
+      {
+       "label": "Tangential",
+       "tex": "a_T=v'=\\frac{\\mathbf r'\\cdot\\mathbf r''}{|\\mathbf r'|}"
+      },
+      {
+       "label": "Normal",
+       "tex": "a_N=\\kappa v^{2}=\\sqrt{|\\mathbf a|^{2}-a_T^{2}}"
+      },
+      {
+       "label": "Curvature",
+       "tex": "\\kappa=\\frac{a_N}{v^{2}}"
+      }
+     ],
+     "subtopic": "frenet",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.fr-calc",
+     "title": "Computing the frame",
+     "info": "General parameter.",
+     "formulas": [
+      {
+       "label": "$\\mathbf B$",
+       "tex": "\\mathbf B=\\frac{\\mathbf r'\\times\\mathbf r''}{|\\mathbf r'\\times\\mathbf r''|}"
+      },
+      {
+       "label": "$\\mathbf N$",
+       "tex": "\\mathbf N=\\mathbf B\\times\\mathbf T"
+      },
+      {
+       "label": "Chain rule",
+       "tex": "\\frac{d}{ds}=\\frac1v\\frac{d}{dt}"
+      }
+     ],
+     "subtopic": "frenet",
+     "formula_count": 3
+    }
+   ]
+  },
+  {
+   "id": "gauss-curv",
+   "title": "Gaussian curvature",
+   "cards": [
+    {
+     "id": "curves.gc-def",
+     "title": "Principal, Gaussian and mean curvature",
+     "info": "$\\kappa_1,\\kappa_2$ are the principal curvatures.",
+     "formulas": [
+      {
+       "label": "Gaussian",
+       "tex": "K=\\kappa_1\\kappa_2"
+      },
+      {
+       "label": "Mean",
+       "tex": "H=\\tfrac12(\\kappa_1+\\kappa_2)"
+      },
+      {
+       "label": "Principal curvatures",
+       "tex": "\\kappa_{1,2}=H\\pm\\sqrt{H^{2}-K}"
+      },
+      {
+       "label": "Euler's theorem",
+       "tex": "\\kappa(\\theta)=\\kappa_1\\cos^{2}\\theta+\\kappa_2\\sin^{2}\\theta"
+      }
+     ],
+     "subtopic": "gauss-curv",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.gc-forms",
+     "title": "Fundamental forms",
+     "info": "$\\mathbf r(u,v)$, unit normal $\\mathbf n=\\frac{\\mathbf r_u\\times\\mathbf r_v}{|\\mathbf r_u\\times\\mathbf r_v|}$.",
+     "formulas": [
+      {
+       "label": "First form",
+       "tex": "E=\\mathbf r_u\\!\\cdot\\!\\mathbf r_u,\\ F=\\mathbf r_u\\!\\cdot\\!\\mathbf r_v,\\ G=\\mathbf r_v\\!\\cdot\\!\\mathbf r_v"
+      },
+      {
+       "label": "Second form",
+       "tex": "L=\\mathbf r_{uu}\\!\\cdot\\!\\mathbf n,\\ M=\\mathbf r_{uv}\\!\\cdot\\!\\mathbf n,\\ N=\\mathbf r_{vv}\\!\\cdot\\!\\mathbf n"
+      },
+      {
+       "label": "Line element",
+       "tex": "ds^{2}=E\\,du^{2}+2F\\,du\\,dv+G\\,dv^{2}"
+      },
+      {
+       "label": "Area element",
+       "tex": "dS=\\sqrt{EG-F^{2}}\\,du\\,dv"
+      }
+     ],
+     "subtopic": "gauss-curv",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.gc-formula",
+     "title": "Formulas for $K$ and $H$",
+     "info": "In terms of the fundamental forms.",
+     "formulas": [
+      {
+       "label": "Gaussian",
+       "tex": "K=\\frac{LN-M^{2}}{EG-F^{2}}"
+      },
+      {
+       "label": "Mean",
+       "tex": "H=\\frac{EN-2FM+GL}{2(EG-F^{2})}"
+      },
+      {
+       "label": "Graph $z=f(x,y)$",
+       "tex": "K=\\frac{f_{xx}f_{yy}-f_{xy}^{2}}{\\left(1+f_x^{2}+f_y^{2}\\right)^{2}}"
+      },
+      {
+       "label": "Graph, mean",
+       "tex": "H=\\frac{(1+f_y^{2})f_{xx}-2f_xf_yf_{xy}+(1+f_x^{2})f_{yy}}{2\\left(1+f_x^{2}+f_y^{2}\\right)^{3/2}}"
+      }
+     ],
+     "subtopic": "gauss-curv",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.gc-ex",
+     "title": "Examples",
+     "info": "Known surfaces.",
+     "formulas": [
+      {
+       "label": "Sphere of radius $R$",
+       "tex": "K=\\frac1{R^{2}},\\ H=\\frac1R"
+      },
+      {
+       "label": "Cylinder",
+       "tex": "K=0,\\ H=\\frac1{2r}"
+      },
+      {
+       "label": "Plane",
+       "tex": "K=0,\\ H=0"
+      },
+      {
+       "label": "Torus (outer / inner / top)",
+       "tex": "K>0,\\ K<0,\\ K=0"
+      },
+      {
+       "label": "Saddle $z=xy$ at the origin",
+       "tex": "K=-1"
+      }
+     ],
+     "subtopic": "gauss-curv",
+     "formula_count": 5
+    },
+    {
+     "id": "curves.gc-thm",
+     "title": "Theorems",
+     "info": "Intrinsic geometry.",
+     "formulas": [
+      {
+       "label": "Theorema Egregium",
+       "tex": "K\\text{ depends only on }E,F,G\\text{ and their derivatives}"
+      },
+      {
+       "label": "Gauss–Bonnet",
+       "tex": "\\iint_RK\\,dA+\\oint_{\\partial R}\\kappa_g\\,ds+\\sum\\theta_i=2\\pi\\chi(R)"
+      },
+      {
+       "label": "Closed surface",
+       "tex": "\\iint K\\,dA=2\\pi\\chi"
+      },
+      {
+       "label": "Sphere",
+       "tex": "\\iint K\\,dA=4\\pi"
+      }
+     ],
+     "subtopic": "gauss-curv",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.gc-types",
+     "title": "Types of points",
+     "info": "Sign of $K$.",
+     "formulas": [
+      {
+       "label": "Elliptic",
+       "tex": "K>0\\ (\\text{both curvatures same sign})"
+      },
+      {
+       "label": "Hyperbolic",
+       "tex": "K<0\\ (\\text{saddle})"
+      },
+      {
+       "label": "Parabolic",
+       "tex": "K=0,\\ H\\ne0"
+      },
+      {
+       "label": "Planar",
+       "tex": "K=H=0"
+      },
+      {
+       "label": "Minimal surface",
+       "tex": "H=0"
+      }
+     ],
+     "subtopic": "gauss-curv",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "polar-curves",
+   "title": "Polar curves",
+   "cards": [
+    {
+     "id": "curves.pcu-basic",
+     "title": "Conversion and slope",
+     "info": "$r=r(\\theta)$.",
+     "formulas": [
+      {
+       "label": "Cartesian",
+       "tex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta"
+      },
+      {
+       "label": "Polar",
+       "tex": "r=\\sqrt{x^{2}+y^{2}},\\quad\\tan\\theta=\\tfrac yx"
+      },
+      {
+       "label": "Slope",
+       "tex": "\\frac{dy}{dx}=\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}"
+      },
+      {
+       "label": "Angle with the radius",
+       "tex": "\\tan\\psi=\\frac{r}{r'}"
+      }
+     ],
+     "subtopic": "polar-curves",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.pcu-curves",
+     "title": "Standard curves",
+     "info": "$a>0$.",
+     "formulas": [
+      {
+       "label": "Circle",
+       "tex": "r=a,\\quad r=2a\\cos\\theta"
+      },
+      {
+       "label": "Cardioid",
+       "tex": "r=a(1\\pm\\cos\\theta)"
+      },
+      {
+       "label": "Limaçon",
+       "tex": "r=a+b\\cos\\theta"
+      },
+      {
+       "label": "Rose",
+       "tex": "r=a\\cos n\\theta\\ \\ (n\\text{ petals if odd},\\ 2n\\text{ if even})"
+      },
+      {
+       "label": "Lemniscate",
+       "tex": "r^{2}=a^{2}\\cos2\\theta"
+      },
+      {
+       "label": "Archimedean spiral",
+       "tex": "r=a\\theta"
+      },
+      {
+       "label": "Logarithmic spiral",
+       "tex": "r=ae^{b\\theta}"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 220\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><line x1=\"20\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"210\" stroke=\"#9a9a9a\" stroke-width=\"1\"/><path d=\"M130 110 C130 30 40 20 60 110 C80 200 130 170 130 110\" fill=\"none\" stroke=\"#6cb8f6\" stroke-width=\"3\"/><text x=\"206\" y=\"100\" fill=\"#e6e6e6\" text-anchor=\"start\">r = r(θ)</text></svg>",
+     "subtopic": "polar-curves",
+     "formula_count": 7
+    },
+    {
+     "id": "curves.pcu-conic",
+     "title": "Conics in polar form",
+     "info": "Focus at the origin; $\\ell$ semi-latus rectum; $e$ eccentricity.",
+     "formulas": [
+      {
+       "label": "Equation",
+       "tex": "r=\\frac{\\ell}{1+e\\cos\\theta}"
+      },
+      {
+       "label": "Ellipse",
+       "tex": "0<e<1"
+      },
+      {
+       "label": "Parabola",
+       "tex": "e=1"
+      },
+      {
+       "label": "Hyperbola",
+       "tex": "e>1"
+      },
+      {
+       "label": "Ellipse $\\ell$",
+       "tex": "\\ell=\\frac{b^{2}}{a}=a(1-e^{2})"
+      }
+     ],
+     "subtopic": "polar-curves",
+     "formula_count": 5
+    },
+    {
+     "id": "curves.pcu-sym",
+     "title": "Symmetry tests",
+     "info": "Replace and compare.",
+     "formulas": [
+      {
+       "label": "About the $x$-axis",
+       "tex": "(r,\\theta)\\to(r,-\\theta)"
+      },
+      {
+       "label": "About the $y$-axis",
+       "tex": "(r,\\theta)\\to(r,\\pi-\\theta)"
+      },
+      {
+       "label": "About the origin",
+       "tex": "(r,\\theta)\\to(r,\\theta+\\pi)"
+      },
+      {
+       "label": "Tangent at the pole",
+       "tex": "r=0\\ \\text{at}\\ \\theta=\\theta_0\\Rightarrow\\text{tangent line }\\theta=\\theta_0"
+      }
+     ],
+     "subtopic": "polar-curves",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.pcu-int",
+     "title": "Intersections and tangents",
+     "info": "Where polar curves meet.",
+     "formulas": [
+      {
+       "label": "Intersection",
+       "tex": "r_1(\\theta)=r_2(\\theta)"
+      },
+      {
+       "label": "Also check the pole",
+       "tex": "r_1=0\\ \\text{and}\\ r_2=0\\ \\text{for some angles}"
+      },
+      {
+       "label": "Horizontal tangent",
+       "tex": "\\frac{d}{d\\theta}(r\\sin\\theta)=0"
+      },
+      {
+       "label": "Vertical tangent",
+       "tex": "\\frac{d}{d\\theta}(r\\cos\\theta)=0"
+      }
+     ],
+     "subtopic": "polar-curves",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "polar-area",
+   "title": "Area in polar form",
+   "cards": [
+    {
+     "id": "curves.pa-basic",
+     "title": "Area of a region",
+     "info": "Swept by the radius from $\\alpha$ to $\\beta$.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12\\int_\\alpha^\\beta r(\\theta)^{2}\\,d\\theta"
+      },
+      {
+       "label": "Between two curves",
+       "tex": "A=\\tfrac12\\int_\\alpha^\\beta\\left(r_{\\text{out}}^{2}-r_{\\text{in}}^{2}\\right)d\\theta"
+      },
+      {
+       "label": "Sector",
+       "tex": "A=\\tfrac12r^{2}\\theta"
+      },
+      {
+       "label": "Cartesian check",
+       "tex": "dA=r\\,dr\\,d\\theta"
+      }
+     ],
+     "subtopic": "polar-area",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.pa-std",
+     "title": "Standard areas",
+     "info": "Whole curves.",
+     "formulas": [
+      {
+       "label": "Circle $r=a$",
+       "tex": "\\pi a^{2}"
+      },
+      {
+       "label": "Circle $r=2a\\cos\\theta$",
+       "tex": "\\pi a^{2}"
+      },
+      {
+       "label": "Cardioid $r=a(1+\\cos\\theta)$",
+       "tex": "\\tfrac32\\pi a^{2}"
+      },
+      {
+       "label": "Rose $r=a\\cos n\\theta$",
+       "tex": "\\tfrac{\\pi a^{2}}{4}\\ (n\\text{ odd}),\\ \\tfrac{\\pi a^{2}}{2}\\ (n\\text{ even})"
+      },
+      {
+       "label": "Lemniscate $r^2=a^2\\cos2\\theta$",
+       "tex": "a^{2}"
+      },
+      {
+       "label": "Spiral $r=a\\theta$, $0\\le\\theta\\le2\\pi$",
+       "tex": "\\tfrac{4\\pi^{3}a^{2}}{3}"
+      }
+     ],
+     "example": {
+      "q": "Cardioid r = 1 + cos θ",
+      "a": "½ ∫ (1 + cos θ)² dθ over 0..2π = ½(2π + π) = 3π/2."
+     },
+     "subtopic": "polar-area",
+     "formula_count": 6
+    },
+    {
+     "id": "curves.pa-between",
+     "title": "Region between curves",
+     "info": "Find the limits first.",
+     "formulas": [
+      {
+       "label": "Limits",
+       "tex": "r_1(\\theta)=r_2(\\theta)\\Rightarrow\\theta=\\alpha,\\beta"
+      },
+      {
+       "label": "Area",
+       "tex": "A=\\tfrac12\\int_\\alpha^\\beta\\left(r_2^{2}-r_1^{2}\\right)d\\theta"
+      },
+      {
+       "label": "Common region",
+       "tex": "A=\\tfrac12\\int\\min(r_1,r_2)^{2}\\,d\\theta"
+      }
+     ],
+     "subtopic": "polar-area",
+     "formula_count": 3
+    },
+    {
+     "id": "curves.pa-more",
+     "title": "Related polar integrals",
+     "info": "Length, centroid and revolution.",
+     "formulas": [
+      {
+       "label": "Arc length",
+       "tex": "L=\\int\\sqrt{r^{2}+r'^{2}}\\,d\\theta"
+      },
+      {
+       "label": "Centroid $\\bar x$",
+       "tex": "\\bar x=\\frac{\\tfrac13\\int r^{3}\\cos\\theta\\,d\\theta}{A}"
+      },
+      {
+       "label": "Centroid $\\bar y$",
+       "tex": "\\bar y=\\frac{\\tfrac13\\int r^{3}\\sin\\theta\\,d\\theta}{A}"
+      },
+      {
+       "label": "Volume about the polar axis",
+       "tex": "V=\\tfrac{2\\pi}{3}\\int r^{3}\\sin\\theta\\,d\\theta"
+      }
+     ],
+     "subtopic": "polar-area",
+     "formula_count": 4
+    }
+   ]
+  },
+  {
+   "id": "param-surf",
+   "title": "Parametric surfaces",
+   "cards": [
+    {
+     "id": "curves.ps-basic",
+     "title": "Basics",
+     "info": "$\\mathbf r(u,v)=(x,y,z)$.",
+     "formulas": [
+      {
+       "label": "Tangent vectors",
+       "tex": "\\mathbf r_u=\\frac{\\partial\\mathbf r}{\\partial u},\\quad\\mathbf r_v=\\frac{\\partial\\mathbf r}{\\partial v}"
+      },
+      {
+       "label": "Normal",
+       "tex": "\\mathbf N=\\mathbf r_u\\times\\mathbf r_v"
+      },
+      {
+       "label": "Area element",
+       "tex": "dS=|\\mathbf r_u\\times\\mathbf r_v|\\,du\\,dv=\\sqrt{EG-F^{2}}\\,du\\,dv"
+      },
+      {
+       "label": "Regular surface",
+       "tex": "\\mathbf r_u\\times\\mathbf r_v\\ne\\mathbf0"
+      }
+     ],
+     "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 200\" font-family=\"serif\" font-size=\"18\" fill=\"#e6e6e6\"><path d=\"M30 150 Q120 60 230 120 L230 170 Q120 110 30 190 Z\" fill=\"#6cb8f6\" fill-opacity=\".2\" stroke=\"#6cb8f6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"125\" r=\"4\" fill=\"#e6e6e6\"/><line x1=\"130\" y1=\"125\" x2=\"200\" y2=\"108\" stroke=\"#ef7b7b\" stroke-width=\"3\"/><line x1=\"130\" y1=\"125\" x2=\"120\" y2=\"76\" stroke=\"#ef7b7b\" stroke-width=\"3\"/><text x=\"212\" y=\"104\" fill=\"#ef7b7b\" text-anchor=\"start\">r_u</text><text x=\"112\" y=\"70\" fill=\"#ef7b7b\" text-anchor=\"end\">r_v</text></svg>",
+     "subtopic": "param-surf",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.ps-area",
+     "title": "Area and surface integrals",
+     "info": "Region $D$ in the $uv$-plane.",
+     "formulas": [
+      {
+       "label": "Area",
+       "tex": "A=\\iint_D|\\mathbf r_u\\times\\mathbf r_v|\\,du\\,dv"
+      },
+      {
+       "label": "Graph $z=f(x,y)$",
+       "tex": "A=\\iint\\sqrt{1+f_x^{2}+f_y^{2}}\\,dA"
+      },
+      {
+       "label": "Scalar integral",
+       "tex": "\\iint_Sg\\,dS=\\iint_Dg(\\mathbf r(u,v))\\,|\\mathbf r_u\\times\\mathbf r_v|\\,du\\,dv"
+      },
+      {
+       "label": "Flux",
+       "tex": "\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_D\\mathbf F\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,du\\,dv"
+      }
+     ],
+     "subtopic": "param-surf",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.ps-std",
+     "title": "Standard surfaces",
+     "info": "$R,r>0$.",
+     "formulas": [
+      {
+       "label": "Sphere",
+       "tex": "(R\\sin\\varphi\\cos\\theta,\\ R\\sin\\varphi\\sin\\theta,\\ R\\cos\\varphi),\\ dS=R^{2}\\sin\\varphi\\,d\\varphi\\,d\\theta"
+      },
+      {
+       "label": "Cylinder",
+       "tex": "(R\\cos\\theta,\\ R\\sin\\theta,\\ z),\\ dS=R\\,d\\theta\\,dz"
+      },
+      {
+       "label": "Cone",
+       "tex": "(u\\cos v,\\ u\\sin v,\\ ku),\\ dS=u\\sqrt{1+k^{2}}\\,du\\,dv"
+      },
+      {
+       "label": "Torus",
+       "tex": "\\big((R+r\\cos v)\\cos u,\\ (R+r\\cos v)\\sin u,\\ r\\sin v\\big),\\ dS=r(R+r\\cos v)\\,du\\,dv"
+      },
+      {
+       "label": "Helicoid",
+       "tex": "(u\\cos v,\\ u\\sin v,\\ bv)"
+      }
+     ],
+     "subtopic": "param-surf",
+     "formula_count": 5
+    },
+    {
+     "id": "curves.ps-forms",
+     "title": "Fundamental form quantities",
+     "info": "Metric on the surface.",
+     "formulas": [
+      {
+       "label": "$E$, $F$, $G$",
+       "tex": "E=|\\mathbf r_u|^{2},\\ F=\\mathbf r_u\\cdot\\mathbf r_v,\\ G=|\\mathbf r_v|^{2}"
+      },
+      {
+       "label": "Cross product norm",
+       "tex": "|\\mathbf r_u\\times\\mathbf r_v|=\\sqrt{EG-F^{2}}"
+      },
+      {
+       "label": "Length of a curve on the surface",
+       "tex": "L=\\int\\sqrt{E\\,u'^{2}+2F\\,u'v'+G\\,v'^{2}}\\,dt"
+      },
+      {
+       "label": "Angle between $u$- and $v$-curves",
+       "tex": "\\cos\\theta=\\frac{F}{\\sqrt{EG}}"
+      }
+     ],
+     "subtopic": "param-surf",
+     "formula_count": 4
+    },
+    {
+     "id": "curves.ps-tan",
+     "title": "Tangent plane and normal",
+     "info": "At a point of the surface.",
+     "formulas": [
+      {
+       "label": "Tangent plane",
+       "tex": "\\mathbf N\\cdot(\\mathbf x-\\mathbf r(u_0,v_0))=0"
+      },
+      {
+       "label": "Unit normal",
+       "tex": "\\mathbf n=\\frac{\\mathbf r_u\\times\\mathbf r_v}{|\\mathbf r_u\\times\\mathbf r_v|}"
+      },
+      {
+       "label": "Normal line",
+       "tex": "\\mathbf x=\\mathbf r(u_0,v_0)+s\\,\\mathbf N"
+      }
+     ],
+     "subtopic": "param-surf",
+     "formula_count": 3
+    }
+   ]
+  }
+ ]
+}

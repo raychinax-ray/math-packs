@@ -1,0 +1,1481 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "vector-calculus",
+  "title": "Vector calculus"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 12,
+  "cards": 48,
+  "formulas": 240
+ },
+ "subtopics": [
+  {
+   "id": "green-theorem",
+   "title": "Green theorem",
+   "cards": [
+    {
+     "id": "vector-calculus.green-theorem-statement",
+     "title": "Green theorem statement",
+     "info": "$D$ is bounded with piecewise smooth positively oriented boundary; $P,Q$ are $C^1$.",
+     "formulas": [
+      {
+       "label": "Green theorem",
+       "tex": "\\oint_{\\partial D}P\\,dx+Q\\,dy=\\iint_D\\left(\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}\\right)\\,dA"
+      },
+      {
+       "label": "Area via x dy",
+       "tex": "A(D)=\\oint_{\\partial D}x\\,dy"
+      },
+      {
+       "label": "Area via minus y dx",
+       "tex": "A(D)=-\\oint_{\\partial D}y\\,dx"
+      },
+      {
+       "label": "Area symmetric",
+       "tex": "A(D)=\\dfrac12\\oint_{\\partial D}(x\\,dy-y\\,dx)"
+      },
+      {
+       "label": "Green circulation",
+       "tex": "\\oint_{\\partial D}-y\\,dx+x\\,dy=2A(D)"
+      }
+     ],
+     "subtopic": "green-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.green-theorem-forms",
+     "title": "Circulation and flux forms",
+     "info": "$\\mathbf{F}=(P,Q)$; $\\hat{\\mathbf{n}}$ is outward unit normal.",
+     "formulas": [
+      {
+       "label": "Circulation form",
+       "tex": "\\oint_{\\partial D}\\mathbf{F}\\cdot d\\mathbf{r}=\\iint_D\\left(\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}\\right)\\,dA"
+      },
+      {
+       "label": "Flux form",
+       "tex": "\\oint_{\\partial D}\\mathbf{F}\\cdot\\hat{\\mathbf{n}}\\,ds=\\iint_D\\left(\\dfrac{\\partial P}{\\partial x}+\\dfrac{\\partial Q}{\\partial y}\\right)\\,dA"
+      },
+      {
+       "label": "Hole outer minus inner",
+       "tex": "\\oint_{\\partial D}\\mathbf{F}\\cdot d\\mathbf{r}=\\oint_{C_{\\text{out}}}\\mathbf{F}\\cdot d\\mathbf{r}-\\oint_{C_{\\text{in}}}\\mathbf{F}\\cdot d\\mathbf{r}"
+      },
+      {
+       "label": "Green first identity plane",
+       "tex": "\\iint_D(u\\nabla^2v+\\nabla u\\cdot\\nabla v)\\,dA=\\oint_{\\partial D}u\\,\\dfrac{\\partial v}{\\partial n}\\,ds"
+      },
+      {
+       "label": "Green second identity plane",
+       "tex": "\\iint_D(u\\nabla^2v-v\\nabla^2u)\\,dA=\\oint_{\\partial D}\\left(u\\dfrac{\\partial v}{\\partial n}-v\\dfrac{\\partial u}{\\partial n}\\right)\\,ds"
+      }
+     ],
+     "subtopic": "green-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.green-theorem-special",
+     "title": "Special cases",
+     "info": "$D$ is a disk or rectangle; $R$ is radius.",
+     "formulas": [
+      {
+       "label": "Circle area",
+       "tex": "D=\\{x^2+y^2\\le R^2\\}\\implies A(D)=\\pi R^2"
+      },
+      {
+       "label": "Circle circulation",
+       "tex": "\\oint_{x^2+y^2=R^2}-y\\,dx+x\\,dy=2\\pi R^2"
+      },
+      {
+       "label": "Constant field circulation",
+       "tex": "\\mathbf{F}=(a,b)\\implies\\oint_{\\partial D}\\mathbf{F}\\cdot d\\mathbf{r}=0"
+      },
+      {
+       "label": "Rotation field",
+       "tex": "\\mathbf{F}=(-y,x)\\implies\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}=2"
+      },
+      {
+       "label": "Rectangle area",
+       "tex": "\\oint_{\\partial[0,a]\\times[0,b]}x\\,dy=ab"
+      }
+     ],
+     "subtopic": "green-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.green-theorem-examples",
+     "title": "Worked Green examples",
+     "info": "All curves are positively oriented.",
+     "formulas": [
+      {
+       "label": "Unit circle area",
+       "tex": "\\dfrac12\\oint_{x^2+y^2=1}(x\\,dy-y\\,dx)=\\pi"
+      },
+      {
+       "label": "Circle radius two",
+       "tex": "\\oint_{x^2+y^2=4}-y\\,dx+x\\,dy=8\\pi"
+      },
+      {
+       "label": "Square circulation",
+       "tex": "\\oint_{\\partial[0,1]^2}-y\\,dx+x\\,dy=2"
+      },
+      {
+       "label": "Flux constant",
+       "tex": "\\oint_{\\partial D}(1,0)\\cdot\\hat{\\mathbf{n}}\\,ds=0"
+      },
+      {
+       "label": "Green integral example",
+       "tex": "\\oint_{\\partial[0,1]^2}x\\,dy-y\\,dx=2"
+      }
+     ],
+     "subtopic": "green-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "stokes-theorem",
+   "title": "Stokes theorem",
+   "cards": [
+    {
+     "id": "vector-calculus.stokes-theorem-statement",
+     "title": "Stokes theorem",
+     "info": "$S$ is oriented piecewise smooth; $\\partial S$ follows right-hand rule; $\\mathbf{F}$ is $C^1$.",
+     "formulas": [
+      {
+       "label": "Stokes theorem",
+       "tex": "\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=\\iint_S(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}"
+      },
+      {
+       "label": "Closed surface curl flux",
+       "tex": "S\\ \\text{closed}\\implies\\iint_S(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}=0"
+      },
+      {
+       "label": "Surface independence",
+       "tex": "\\partial S_1=\\partial S_2\\implies\\iint_{S_1}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}=\\iint_{S_2}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}"
+      },
+      {
+       "label": "Stokes flat case",
+       "tex": "\\mathbf{F}=(P,Q,R)\\ \\land\\ S\\subseteq\\{z=0\\}\\implies\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=\\iint_S\\left(\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}\\right)\\,dA"
+      },
+      {
+       "label": "Divergence of curl",
+       "tex": "\\nabla\\cdot(\\nabla\\times\\mathbf{F})=0"
+      }
+     ],
+     "subtopic": "stokes-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.stokes-theorem-forms",
+     "title": "Forms and orientation",
+     "info": "$\\hat{\\mathbf{n}}$ is unit normal to $S$.",
+     "formulas": [
+      {
+       "label": "Stokes with normal",
+       "tex": "\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=\\iint_S(\\nabla\\times\\mathbf{F})\\cdot\\hat{\\mathbf{n}}\\,dS"
+      },
+      {
+       "label": "Reversed boundary",
+       "tex": "\\oint_{-\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=-\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}"
+      },
+      {
+       "label": "Curl of gradient zero",
+       "tex": "\\nabla\\times(\\nabla f)=\\mathbf{0}"
+      },
+      {
+       "label": "Gradient circulation",
+       "tex": "\\oint_{\\partial S}\\nabla f\\cdot d\\mathbf{r}=0"
+      },
+      {
+       "label": "Reversed surface",
+       "tex": "\\iint_{-S}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}=-\\iint_S(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}"
+      }
+     ],
+     "subtopic": "stokes-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.stokes-theorem-special",
+     "title": "Special Stokes cases",
+     "info": "$\\mathbf{F}$ is $C^1$ on a neighbourhood of $S$.",
+     "formulas": [
+      {
+       "label": "Rotation field curl",
+       "tex": "\\mathbf{F}=(-y,x,0)\\implies\\nabla\\times\\mathbf{F}=(0,0,2)"
+      },
+      {
+       "label": "Unit disk Stokes",
+       "tex": "\\oint_{x^2+y^2=1}-y\\,dx+x\\,dy=2\\pi"
+      },
+      {
+       "label": "Constant curl",
+       "tex": "S\\subseteq\\{z=0\\}\\ \\land\\ \\nabla\\times\\mathbf{F}=(0,0,1)\\implies\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=A(S)"
+      },
+      {
+       "label": "Planar curl",
+       "tex": "\\nabla\\times(P,Q,0)=\\left(0,0,\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}\\right)"
+      },
+      {
+       "label": "Zero curl circulation",
+       "tex": "\\nabla\\times\\mathbf{F}=\\mathbf{0}\\implies\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=0"
+      }
+     ],
+     "subtopic": "stokes-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.stokes-theorem-examples",
+     "title": "Worked Stokes examples",
+     "info": "Disks lie in $z=0$ with upward normal.",
+     "formulas": [
+      {
+       "label": "Disk radius R",
+       "tex": "\\oint_{x^2+y^2=R^2}x\\,dy-y\\,dx=2\\pi R^2"
+      },
+      {
+       "label": "Hemisphere curl flux",
+       "tex": "S=\\{|\\mathbf{r}|=R,\\ z\\ge0\\}\\implies\\iint_S(0,0,2)\\cdot d\\mathbf{S}=2\\pi R^2"
+      },
+      {
+       "label": "Square loop",
+       "tex": "\\oint_{\\partial[0,1]^2}x\\,dy=1"
+      },
+      {
+       "label": "Triangle Stokes",
+       "tex": "\\oint_{\\partial T}x\\,dy= A(T)"
+      },
+      {
+       "label": "Unit disk flux",
+       "tex": "\\iint_{x^2+y^2\\le1}(0,0,2)\\cdot\\hat{\\mathbf{k}}\\,dA=2\\pi"
+      }
+     ],
+     "subtopic": "stokes-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "divergence-theorem",
+   "title": "Divergence theorem",
+   "cards": [
+    {
+     "id": "vector-calculus.divergence-theorem-statement",
+     "title": "Divergence theorem",
+     "info": "$E$ is bounded with piecewise smooth boundary; $S=\\partial E$ outward; $\\mathbf{F}$ is $C^1$.",
+     "formulas": [
+      {
+       "label": "Divergence theorem",
+       "tex": "\\oint_S\\mathbf{F}\\cdot d\\mathbf{S}=\\iiint_E\\nabla\\cdot\\mathbf{F}\\,dV"
+      },
+      {
+       "label": "Volume via flux",
+       "tex": "V(E)=\\dfrac13\\oint_S\\mathbf{r}\\cdot d\\mathbf{S}"
+      },
+      {
+       "label": "Constant divergence",
+       "tex": "\\nabla\\cdot\\mathbf{F}=c\\implies\\oint_S\\mathbf{F}\\cdot d\\mathbf{S}=c\\,V(E)"
+      },
+      {
+       "label": "Divergence of r",
+       "tex": "\\nabla\\cdot\\mathbf{r}=3"
+      },
+      {
+       "label": "Flux of r sphere",
+       "tex": "\\oint_{|\\mathbf{r}|=R}\\mathbf{r}\\cdot d\\mathbf{S}=4\\pi R^3"
+      }
+     ],
+     "subtopic": "divergence-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.divergence-theorem-identities",
+     "title": "Green identities in 3D",
+     "info": "$u,v$ are $C^2$; $\\partial_n$ is outward normal derivative.",
+     "formulas": [
+      {
+       "label": "Green first 3D",
+       "tex": "\\iiint_E(u\\nabla^2v+\\nabla u\\cdot\\nabla v)\\,dV=\\oint_S u\\,\\dfrac{\\partial v}{\\partial n}\\,dS"
+      },
+      {
+       "label": "Green second 3D",
+       "tex": "\\iiint_E(u\\nabla^2v-v\\nabla^2u)\\,dV=\\oint_S\\left(u\\dfrac{\\partial v}{\\partial n}-v\\dfrac{\\partial u}{\\partial n}\\right)\\,dS"
+      },
+      {
+       "label": "Harmonic energy",
+       "tex": "\\nabla^2u=0\\implies\\iiint_E|\\nabla u|^2\\,dV=\\oint_S u\\,\\dfrac{\\partial u}{\\partial n}\\,dS"
+      },
+      {
+       "label": "Divergence of gradient",
+       "tex": "\\nabla\\cdot(\\nabla f)=\\nabla^2f"
+      },
+      {
+       "label": "Divergence curl zero",
+       "tex": "\\nabla\\cdot(\\nabla\\times\\mathbf{F})\\equiv0"
+      }
+     ],
+     "subtopic": "divergence-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.divergence-theorem-special",
+     "title": "Gauss law and singular fields",
+     "info": "$\\mathbf{r}\\ne\\mathbf{0}$ for singular field; $S$ encloses origin.",
+     "formulas": [
+      {
+       "label": "Inverse square field",
+       "tex": "\\mathbf{r}\\ne\\mathbf{0}\\implies\\nabla\\cdot\\dfrac{\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert^3}=0"
+      },
+      {
+       "label": "Gauss law sphere",
+       "tex": "\\oint_{|\\mathbf{r}|=R}\\dfrac{\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert^3}\\cdot d\\mathbf{S}=4\\pi"
+      },
+      {
+       "label": "Unit sphere r flux",
+       "tex": "\\oint_{|\\mathbf{r}|=1}\\mathbf{r}\\cdot d\\mathbf{S}=4\\pi"
+      },
+      {
+       "label": "Sphere volume check",
+       "tex": "\\iiint_{|\\mathbf{r}|\\le R}3\\,dV=4\\pi R^3"
+      },
+      {
+       "label": "Flux zero field",
+       "tex": "\\nabla\\cdot\\mathbf{F}=0\\ \\text{in}\\ E\\implies\\oint_S\\mathbf{F}\\cdot d\\mathbf{S}=0"
+      }
+     ],
+     "subtopic": "divergence-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.divergence-theorem-examples",
+     "title": "Worked divergence examples",
+     "info": "$S$ is unit sphere outward.",
+     "formulas": [
+      {
+       "label": "Flux of z field",
+       "tex": "\\oint_{|\\mathbf{r}|=1}(0,0,z)\\cdot d\\mathbf{S}=\\dfrac{4\\pi}{3}"
+      },
+      {
+       "label": "Flux of x field",
+       "tex": "\\oint_{|\\mathbf{r}|=1}(x,0,0)\\cdot d\\mathbf{S}=\\dfrac{4\\pi}{3}"
+      },
+      {
+       "label": "Cube flux",
+       "tex": "\\oint_{\\partial[0,1]^3}(x,y,z)\\cdot d\\mathbf{S}=3"
+      },
+      {
+       "label": "Ball volume",
+       "tex": "V(\\{|\\mathbf{r}|\\le1\\})=\\dfrac{4\\pi}{3}"
+      },
+      {
+       "label": "Sphere area flux",
+       "tex": "\\oint_{|\\mathbf{r}|=R}\\hat{\\mathbf{n}}\\cdot d\\mathbf{S}=4\\pi R^2"
+      }
+     ],
+     "subtopic": "divergence-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "coordinate-systems",
+   "title": "Coordinate systems",
+   "cards": [
+    {
+     "id": "vector-calculus.coordinate-systems-definitions",
+     "title": "Orthogonal curvilinear coordinates",
+     "info": "$q_i$ are coordinates; $h_i$ are scale factors; $\\mathbf{e}_i$ are unit vectors.",
+     "formulas": [
+      {
+       "label": "Scale factor",
+       "tex": "h_i=\\left\\lVert\\dfrac{\\partial\\mathbf{r}}{\\partial q_i}\\right\\rVert"
+      },
+      {
+       "label": "Line element",
+       "tex": "ds^2=\\sum_{i=1}^{3}h_i^2\\,dq_i^2"
+      },
+      {
+       "label": "Volume element",
+       "tex": "dV=h_1h_2h_3\\,dq_1dq_2dq_3"
+      },
+      {
+       "label": "Position differential",
+       "tex": "d\\mathbf{r}=\\sum_{i=1}^{3}h_i\\,dq_i\\,\\mathbf{e}_i"
+      },
+      {
+       "label": "Orthogonality",
+       "tex": "\\mathbf{e}_i\\cdot\\mathbf{e}_j=\\delta_{ij}"
+      }
+     ],
+     "subtopic": "coordinate-systems",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.coordinate-systems-cylindrical",
+     "title": "Cylindrical coordinates",
+     "info": "$(r,\\theta,z)$ with $r\\ge0$; $\\mathbf{e}_r,\\mathbf{e}_\\theta,\\mathbf{e}_z$ are unit vectors.",
+     "formulas": [
+      {
+       "label": "Cylindrical scale",
+       "tex": "(h_r,h_{\\theta},h_z)=(1,r,1)"
+      },
+      {
+       "label": "Cylindrical e_r",
+       "tex": "\\mathbf{e}_r=(\\cos\\theta,\\sin\\theta,0)"
+      },
+      {
+       "label": "Cylindrical e_theta",
+       "tex": "\\mathbf{e}_{\\theta}=(-\\sin\\theta,\\cos\\theta,0)"
+      },
+      {
+       "label": "Cylindrical e_r derivative",
+       "tex": "\\dfrac{\\partial\\mathbf{e}_r}{\\partial\\theta}=\\mathbf{e}_{\\theta}"
+      },
+      {
+       "label": "Cylindrical e_theta derivative",
+       "tex": "\\dfrac{\\partial\\mathbf{e}_{\\theta}}{\\partial\\theta}=-\\mathbf{e}_r"
+      }
+     ],
+     "subtopic": "coordinate-systems",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.coordinate-systems-spherical",
+     "title": "Spherical coordinates",
+     "info": "$(\\rho,\\varphi,\\theta)$: distance, polar angle, azimuth; $\\rho\\ge0$.",
+     "formulas": [
+      {
+       "label": "Spherical scale",
+       "tex": "(h_{\\rho},h_{\\varphi},h_{\\theta})=(1,\\rho,\\rho\\sin\\varphi)"
+      },
+      {
+       "label": "Spherical e_rho",
+       "tex": "\\mathbf{e}_{\\rho}=(\\sin\\varphi\\cos\\theta,\\sin\\varphi\\sin\\theta,\\cos\\varphi)"
+      },
+      {
+       "label": "Spherical e_phi",
+       "tex": "\\mathbf{e}_{\\varphi}=(\\cos\\varphi\\cos\\theta,\\cos\\varphi\\sin\\theta,-\\sin\\varphi)"
+      },
+      {
+       "label": "Position spherical",
+       "tex": "\\mathbf{r}=\\rho\\,\\mathbf{e}_{\\rho}"
+      },
+      {
+       "label": "Spherical volume",
+       "tex": "dV=\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta"
+      }
+     ],
+     "subtopic": "coordinate-systems",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.coordinate-systems-elements",
+     "title": "Surface elements",
+     "info": "$R$ is radius; cylinder and sphere are standard.",
+     "formulas": [
+      {
+       "label": "Cylinder surface",
+       "tex": "dS=R\\,d\\theta\\,dz"
+      },
+      {
+       "label": "Sphere surface",
+       "tex": "dS=R^2\\sin\\varphi\\,d\\varphi\\,d\\theta"
+      },
+      {
+       "label": "Sphere normal",
+       "tex": "\\hat{\\mathbf{n}}=\\dfrac{\\mathbf{r}}{R}"
+      },
+      {
+       "label": "Cylindrical volume",
+       "tex": "dV=r\\,dr\\,d\\theta\\,dz"
+      },
+      {
+       "label": "Sphere area",
+       "tex": "\\iint_{|\\mathbf{r}|=R}dS=4\\pi R^2"
+      }
+     ],
+     "subtopic": "coordinate-systems",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "gradient",
+   "title": "Gradient",
+   "cards": [
+    {
+     "id": "vector-calculus.gradient-definitions",
+     "title": "Gradient definition",
+     "info": "$f$ is $C^1$; $\\mathbf{e}_i$ are orthonormal unit vectors.",
+     "formulas": [
+      {
+       "label": "Gradient Cartesian",
+       "tex": "\\nabla f=\\left(\\dfrac{\\partial f}{\\partial x},\\dfrac{\\partial f}{\\partial y},\\dfrac{\\partial f}{\\partial z}\\right)"
+      },
+      {
+       "label": "Gradient curvilinear",
+       "tex": "\\nabla f=\\sum_{i=1}^{3}\\dfrac{1}{h_i}\\dfrac{\\partial f}{\\partial q_i}\\mathbf{e}_i"
+      },
+      {
+       "label": "Gradient level",
+       "tex": "\\nabla f(\\mathbf{x})\\perp\\{f=f(\\mathbf{x})\\}"
+      },
+      {
+       "label": "Directional derivative",
+       "tex": "D_{\\mathbf{u}}f=\\nabla f\\cdot\\mathbf{u}"
+      },
+      {
+       "label": "Fundamental line integral",
+       "tex": "\\int_C\\nabla f\\cdot d\\mathbf{r}=f(\\mathbf{b})-f(\\mathbf{a})"
+      }
+     ],
+     "subtopic": "gradient",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.gradient-rules",
+     "title": "Gradient product rules",
+     "info": "$\\mathbf{a}$ is constant; $\\mathbf{A},\\mathbf{B}$ are $C^1$ fields.",
+     "formulas": [
+      {
+       "label": "Gradient product",
+       "tex": "\\nabla(fg)=g\\nabla f+f\\nabla g"
+      },
+      {
+       "label": "Gradient power r",
+       "tex": "\\nabla\\lVert\\mathbf{r}\\rVert^n=n\\lVert\\mathbf{r}\\rVert^{n-2}\\mathbf{r}"
+      },
+      {
+       "label": "Gradient dot constant",
+       "tex": "\\nabla(\\mathbf{a}\\cdot\\mathbf{r})=\\mathbf{a}"
+      },
+      {
+       "label": "Gradient dot product",
+       "tex": "\\nabla(\\mathbf{A}\\cdot\\mathbf{B})=(\\mathbf{A}\\cdot\\nabla)\\mathbf{B}+(\\mathbf{B}\\cdot\\nabla)\\mathbf{A}+\\mathbf{A}\\times(\\nabla\\times\\mathbf{B})+\\mathbf{B}\\times(\\nabla\\times\\mathbf{A})"
+      },
+      {
+       "label": "Gradient reciprocal",
+       "tex": "\\mathbf{r}\\ne\\mathbf{0}\\implies\\nabla\\dfrac{1}{\\lVert\\mathbf{r}\\rVert}=-\\dfrac{\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert^3}"
+      }
+     ],
+     "subtopic": "gradient",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.gradient-special",
+     "title": "Gradient examples",
+     "info": "$\\mathbf{r}=(x,y,z)$.",
+     "formulas": [
+      {
+       "label": "Gradient x squared",
+       "tex": "\\nabla(x^2+y^2)=(2x,2y,0)"
+      },
+      {
+       "label": "Gradient r squared",
+       "tex": "\\nabla\\lVert\\mathbf{r}\\rVert^2=2\\mathbf{r}"
+      },
+      {
+       "label": "Gradient r",
+       "tex": "\\mathbf{r}\\ne\\mathbf{0}\\implies\\nabla\\lVert\\mathbf{r}\\rVert=\\dfrac{\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert}"
+      },
+      {
+       "label": "Gradient z",
+       "tex": "\\nabla z=(0,0,1)"
+      },
+      {
+       "label": "Gradient constant zero",
+       "tex": "\\nabla c=\\mathbf{0}"
+      }
+     ],
+     "subtopic": "gradient",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.gradient-examples",
+     "title": "Worked gradient evaluations",
+     "info": "$\\mathbf{u}$ is a unit vector.",
+     "formulas": [
+      {
+       "label": "Gradient xy at point",
+       "tex": "f=xy\\ \\land\\ \\mathbf{u}=\\left(\\dfrac35,\\dfrac45,0\\right)\\implies D_{\\mathbf{u}}f(1,2)=2"
+      },
+      {
+       "label": "Gradient xyz",
+       "tex": "\\nabla(xyz)=(yz,xz,xy)"
+      },
+      {
+       "label": "Gradient exponential",
+       "tex": "\\nabla e^{x+y}=(e^{x+y},e^{x+y},0)"
+      },
+      {
+       "label": "Gradient sine",
+       "tex": "\\nabla\\sin(x)=( \\cos x,0,0)"
+      },
+      {
+       "label": "Level normal",
+       "tex": "f=x^2+y^2+z^2\\implies\\nabla f(1,0,0)=(2,0,0)"
+      }
+     ],
+     "subtopic": "gradient",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "divergence",
+   "title": "Divergence",
+   "cards": [
+    {
+     "id": "vector-calculus.divergence-definitions",
+     "title": "Divergence definition",
+     "info": "$\\mathbf{F}=(F_1,F_2,F_3)$ is $C^1$; $V$ is small volume.",
+     "formulas": [
+      {
+       "label": "Divergence Cartesian",
+       "tex": "\\nabla\\cdot\\mathbf{F}=\\dfrac{\\partial F_1}{\\partial x}+\\dfrac{\\partial F_2}{\\partial y}+\\dfrac{\\partial F_3}{\\partial z}"
+      },
+      {
+       "label": "Flux density",
+       "tex": "\\nabla\\cdot\\mathbf{F}=\\lim_{V\\to0}\\dfrac{1}{V}\\oint_S\\mathbf{F}\\cdot d\\mathbf{S}"
+      },
+      {
+       "label": "Divergence curvilinear",
+       "tex": "\\nabla\\cdot\\mathbf{F}=\\dfrac{1}{h_1h_2h_3}\\sum_{i=1}^{3}\\dfrac{\\partial}{\\partial q_i}\\left(\\dfrac{h_1h_2h_3}{h_i}F_i\\right)"
+      },
+      {
+       "label": "Divergence of r",
+       "tex": "\\nabla\\cdot(2\\mathbf{r})=6"
+      },
+      {
+       "label": "Solenoidal",
+       "tex": "\\mathbf{F}\\ \\text{solenoidal}\\iff\\nabla\\cdot\\mathbf{F}=0"
+      }
+     ],
+     "subtopic": "divergence",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.divergence-rules",
+     "title": "Divergence product rules",
+     "info": "$f$ is $C^1$; $\\mathbf{F},\\mathbf{G}$ are $C^1$.",
+     "formulas": [
+      {
+       "label": "Divergence fF",
+       "tex": "\\nabla\\cdot(f\\mathbf{F})=f\\nabla\\cdot\\mathbf{F}+\\nabla f\\cdot\\mathbf{F}"
+      },
+      {
+       "label": "Divergence cross",
+       "tex": "\\nabla\\cdot(\\mathbf{F}\\times\\mathbf{G})=\\mathbf{G}\\cdot(\\nabla\\times\\mathbf{F})-\\mathbf{F}\\cdot(\\nabla\\times\\mathbf{G})"
+      },
+      {
+       "label": "Divergence gradient",
+       "tex": "\\nabla\\cdot(\\nabla f)\\equiv\\nabla^2f"
+      },
+      {
+       "label": "Divergence f grad g",
+       "tex": "\\nabla\\cdot(f\\nabla g)=\\nabla f\\cdot\\nabla g+f\\nabla^2g"
+      },
+      {
+       "label": "Divergence constant",
+       "tex": "\\nabla\\cdot\\mathbf{a}=0"
+      }
+     ],
+     "subtopic": "divergence",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.divergence-special",
+     "title": "Divergence in cylindrical",
+     "info": "$\\mathbf{F}=(F_r,F_{\\theta},F_z)$ in cylindrical coordinates.",
+     "formulas": [
+      {
+       "label": "Divergence cylindrical",
+       "tex": "\\nabla\\cdot\\mathbf{F}=\\dfrac{1}{r}\\dfrac{\\partial(rF_r)}{\\partial r}+\\dfrac{1}{r}\\dfrac{\\partial F_{\\theta}}{\\partial\\theta}+\\dfrac{\\partial F_z}{\\partial z}"
+      },
+      {
+       "label": "Divergence radial",
+       "tex": "\\nabla\\cdot(r\\mathbf{e}_r)=2"
+      },
+      {
+       "label": "Divergence e_r",
+       "tex": "\\nabla\\cdot\\mathbf{e}_r=\\dfrac{1}{r}"
+      },
+      {
+       "label": "Divergence z field",
+       "tex": "\\nabla\\cdot(0,0,z)=1"
+      },
+      {
+       "label": "Divergence rotation",
+       "tex": "\\nabla\\cdot(-y,x,0)=0"
+      }
+     ],
+     "subtopic": "divergence",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.divergence-examples",
+     "title": "Worked divergence evaluations",
+     "info": "$\\mathbf{r}=(x,y,z)$.",
+     "formulas": [
+      {
+       "label": "Divergence xy field",
+       "tex": "\\nabla\\cdot(xy,yz,zx)=x+y+z"
+      },
+      {
+       "label": "Divergence x squared",
+       "tex": "\\nabla\\cdot(x^2,0,0)=2x"
+      },
+      {
+       "label": "Divergence r over r squared",
+       "tex": "\\mathbf{r}\\ne\\mathbf{0}\\implies\\nabla\\cdot\\dfrac{\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert^2}=\\dfrac{1}{\\lVert\\mathbf{r}\\rVert^2}"
+      },
+      {
+       "label": "Divergence r squared",
+       "tex": "\\nabla\\cdot(\\lVert\\mathbf{r}\\rVert^2\\mathbf{r})=5\\lVert\\mathbf{r}\\rVert^2"
+      },
+      {
+       "label": "Divergence linear",
+       "tex": "\\nabla\\cdot(2x,3y,4z)=9"
+      }
+     ],
+     "subtopic": "divergence",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "curl",
+   "title": "Curl",
+   "cards": [
+    {
+     "id": "vector-calculus.curl-definitions",
+     "title": "Curl definition",
+     "info": "$\\mathbf{F}$ is $C^1$; $C$ is small loop with area $A$.",
+     "formulas": [
+      {
+       "label": "Curl Cartesian",
+       "tex": "\\nabla\\times\\mathbf{F}=\\left(\\dfrac{\\partial F_3}{\\partial y}-\\dfrac{\\partial F_2}{\\partial z},\\dfrac{\\partial F_1}{\\partial z}-\\dfrac{\\partial F_3}{\\partial x},\\dfrac{\\partial F_2}{\\partial x}-\\dfrac{\\partial F_1}{\\partial y}\\right)"
+      },
+      {
+       "label": "Circulation density",
+       "tex": "(\\nabla\\times\\mathbf{F})\\cdot\\hat{\\mathbf{n}}=\\lim_{A\\to0}\\dfrac{1}{A}\\oint_C\\mathbf{F}\\cdot d\\mathbf{r}"
+      },
+      {
+       "label": "Curl of r",
+       "tex": "\\nabla\\times\\mathbf{r}=\\mathbf{0}"
+      },
+      {
+       "label": "Irrotational",
+       "tex": "\\mathbf{F}\\ \\text{irrotational}\\iff\\nabla\\times\\mathbf{F}=\\mathbf{0}"
+      },
+      {
+       "label": "Curl gradient zero",
+       "tex": "\\nabla\\times(\\nabla f)\\equiv\\mathbf{0}"
+      }
+     ],
+     "subtopic": "curl",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.curl-rules",
+     "title": "Curl product rules",
+     "info": "$f$ is $C^1$; $\\mathbf{F},\\mathbf{G}$ are $C^1$; $\\boldsymbol{\\omega}$ constant.",
+     "formulas": [
+      {
+       "label": "Curl fF",
+       "tex": "\\nabla\\times(f\\mathbf{F})=f\\nabla\\times\\mathbf{F}+\\nabla f\\times\\mathbf{F}"
+      },
+      {
+       "label": "Curl rotation",
+       "tex": "\\nabla\\times(\\boldsymbol{\\omega}\\times\\mathbf{r})=2\\boldsymbol{\\omega}"
+      },
+      {
+       "label": "Curl cross",
+       "tex": "\\nabla\\times(\\mathbf{F}\\times\\mathbf{G})=\\mathbf{F}(\\nabla\\cdot\\mathbf{G})-\\mathbf{G}(\\nabla\\cdot\\mathbf{F})+(\\mathbf{G}\\cdot\\nabla)\\mathbf{F}-(\\mathbf{F}\\cdot\\nabla)\\mathbf{G}"
+      },
+      {
+       "label": "Curl of curl",
+       "tex": "\\nabla\\times(\\nabla\\times\\mathbf{F})=\\nabla(\\nabla\\cdot\\mathbf{F})-\\nabla^2\\mathbf{F}"
+      },
+      {
+       "label": "Curl constant zero",
+       "tex": "\\nabla\\times\\mathbf{a}=\\mathbf{0}"
+      }
+     ],
+     "subtopic": "curl",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.curl-special",
+     "title": "Curl in cylindrical",
+     "info": "$\\mathbf{F}=(F_r,F_{\\theta},F_z)$ cylindrical.",
+     "formulas": [
+      {
+       "label": "Curl cylindrical r",
+       "tex": "(\\nabla\\times\\mathbf{F})_r=\\dfrac{1}{r}\\dfrac{\\partial F_z}{\\partial\\theta}-\\dfrac{\\partial F_{\\theta}}{\\partial z}"
+      },
+      {
+       "label": "Curl cylindrical theta",
+       "tex": "(\\nabla\\times\\mathbf{F})_{\\theta}=\\dfrac{\\partial F_r}{\\partial z}-\\dfrac{\\partial F_z}{\\partial r}"
+      },
+      {
+       "label": "Curl cylindrical z",
+       "tex": "(\\nabla\\times\\mathbf{F})_z=\\dfrac{1}{r}\\dfrac{\\partial(rF_{\\theta})}{\\partial r}-\\dfrac{1}{r}\\dfrac{\\partial F_r}{\\partial\\theta}"
+      },
+      {
+       "label": "Curl rotation cylindrical",
+       "tex": "\\nabla\\times(r\\mathbf{e}_{\\theta})=2\\mathbf{e}_z"
+      },
+      {
+       "label": "Curl e_theta",
+       "tex": "\\nabla\\times\\mathbf{e}_{\\theta}=\\dfrac{1}{r}\\mathbf{e}_z"
+      }
+     ],
+     "subtopic": "curl",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.curl-examples",
+     "title": "Worked curl evaluations",
+     "info": "Fields are on $\\mathbb{R}^3$.",
+     "formulas": [
+      {
+       "label": "Curl xy field",
+       "tex": "\\nabla\\times(xy,yz,zx)=(-y,-z,-x)"
+      },
+      {
+       "label": "Curl rotation field",
+       "tex": "\\nabla\\times(-y,x,0)=(0,0,2)"
+      },
+      {
+       "label": "Curl z field",
+       "tex": "\\nabla\\times(0,0,z)=\\mathbf{0}"
+      },
+      {
+       "label": "Curl linear",
+       "tex": "\\nabla\\times(2x,3y,4z)=\\mathbf{0}"
+      },
+      {
+       "label": "Curl y component field",
+       "tex": "\\nabla\\times(0,x,0)=(0,0,1)"
+      }
+     ],
+     "subtopic": "curl",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "laplacian",
+   "title": "Laplacian",
+   "cards": [
+    {
+     "id": "vector-calculus.laplacian-definitions",
+     "title": "Laplacian definition",
+     "info": "$f$ is $C^2$; $\\mathbf{F}$ is $C^2$ vector field.",
+     "formulas": [
+      {
+       "label": "Laplacian Cartesian",
+       "tex": "\\nabla^2f=\\dfrac{\\partial^2f}{\\partial x^2}+\\dfrac{\\partial^2f}{\\partial y^2}+\\dfrac{\\partial^2f}{\\partial z^2}"
+      },
+      {
+       "label": "Laplacian divergence gradient",
+       "tex": "\\nabla^2f=\\nabla\\cdot\\nabla f"
+      },
+      {
+       "label": "Harmonic",
+       "tex": "f\\ \\text{harmonic}\\iff\\nabla^2f=0"
+      },
+      {
+       "label": "Vector Laplacian",
+       "tex": "\\nabla^2\\mathbf{F}=\\nabla(\\nabla\\cdot\\mathbf{F})-\\nabla\\times(\\nabla\\times\\mathbf{F})"
+      },
+      {
+       "label": "Laplace equation",
+       "tex": "\\nabla^2u=0"
+      }
+     ],
+     "subtopic": "laplacian",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.laplacian-rules",
+     "title": "Laplacian identities",
+     "info": "$f,g$ are $C^2$; $\\mathbf{r}\\ne\\mathbf{0}$ where needed.",
+     "formulas": [
+      {
+       "label": "Laplacian product",
+       "tex": "\\nabla^2(fg)=g\\nabla^2f+2\\nabla f\\cdot\\nabla g+f\\nabla^2g"
+      },
+      {
+       "label": "Laplacian power rho",
+       "tex": "\\nabla^2\\rho^n=n(n+1)\\rho^{n-2}"
+      },
+      {
+       "label": "Laplacian inverse r",
+       "tex": "\\mathbf{r}\\ne\\mathbf{0}\\implies\\nabla^2\\dfrac{1}{\\lVert\\mathbf{r}\\rVert}=0"
+      },
+      {
+       "label": "Laplacian r squared",
+       "tex": "\\nabla^2\\lVert\\mathbf{r}\\rVert^2=6"
+      },
+      {
+       "label": "Laplacian linear",
+       "tex": "\\nabla^2(ax+by+cz)=0"
+      }
+     ],
+     "subtopic": "laplacian",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.laplacian-equations",
+     "title": "Classic PDEs",
+     "info": "$u$ depends on space and time; $k,c$ are constants.",
+     "formulas": [
+      {
+       "label": "Poisson equation",
+       "tex": "\\nabla^2u=f"
+      },
+      {
+       "label": "Heat equation",
+       "tex": "u_t=k\\nabla^2u"
+      },
+      {
+       "label": "Wave equation",
+       "tex": "u_{tt}=c^2\\nabla^2u"
+      },
+      {
+       "label": "Mean value harmonic",
+       "tex": "f\\ \\text{harmonic}\\implies f(\\mathbf{x})=\\dfrac{1}{4\\pi R^2}\\oint_{|\\mathbf{y}-\\mathbf{x}|=R}f(\\mathbf{y})\\,dS"
+      },
+      {
+       "label": "Maximum harmonic",
+       "tex": "f\\ \\text{harmonic}\\ \\land\\ f\\ \\text{nonconstant}\\implies f\\ \\text{no interior maximum}"
+      }
+     ],
+     "subtopic": "laplacian",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.laplacian-examples",
+     "title": "Worked Laplacian evaluations",
+     "info": "$f$ is on $\\mathbb{R}^3$.",
+     "formulas": [
+      {
+       "label": "Laplacian x squared",
+       "tex": "\\nabla^2(x^2+y^2+z^2)=6"
+      },
+      {
+       "label": "Laplacian xy",
+       "tex": "\\nabla^2(xy)=0"
+      },
+      {
+       "label": "Laplacian exponential",
+       "tex": "\\nabla^2e^{x}=e^{x}"
+      },
+      {
+       "label": "Laplacian sine",
+       "tex": "\\nabla^2\\sin(x)=-\\sin(x)"
+      },
+      {
+       "label": "Laplacian log",
+       "tex": "x^2+y^2>0\\implies\\nabla^2\\ln\\sqrt{x^2+y^2}=0"
+      }
+     ],
+     "subtopic": "laplacian",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "line-integrals",
+   "title": "Line integrals",
+   "cards": [
+    {
+     "id": "vector-calculus.line-integrals-definitions",
+     "title": "Line integral definitions",
+     "info": "$C$ is piecewise smooth oriented curve from $\\mathbf{a}$ to $\\mathbf{b}$.",
+     "formulas": [
+      {
+       "label": "Line integral vector",
+       "tex": "\\int_C\\mathbf{F}\\cdot d\\mathbf{r}=\\int_a^b\\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt"
+      },
+      {
+       "label": "Line integral scalar",
+       "tex": "\\int_Cf\\,ds=\\int_a^b f(\\mathbf{r}(t))\\lVert\\mathbf{r}'(t)\\rVert\\,dt"
+      },
+      {
+       "label": "Reversal sign",
+       "tex": "\\int_{-C}\\mathbf{F}\\cdot d\\mathbf{r}=-\\int_C\\mathbf{F}\\cdot d\\mathbf{r}"
+      },
+      {
+       "label": "Additivity",
+       "tex": "\\int_{C_1+C_2}\\mathbf{F}\\cdot d\\mathbf{r}=\\int_{C_1}\\mathbf{F}\\cdot d\\mathbf{r}+\\int_{C_2}\\mathbf{F}\\cdot d\\mathbf{r}"
+      },
+      {
+       "label": "Reparametrization invariance",
+       "tex": "\\mathbf{r}_2=\\mathbf{r}_1\\circ\\varphi\\ \\land\\ \\varphi'>0\\implies\\int_{C_2}\\mathbf{F}\\cdot d\\mathbf{r}=\\int_{C_1}\\mathbf{F}\\cdot d\\mathbf{r}"
+      }
+     ],
+     "subtopic": "line-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.line-integrals-bounds",
+     "title": "Bounds and work",
+     "info": "$L$ is length of $C$; $M=\\max_C\\lVert\\mathbf{F}\\rVert$.",
+     "formulas": [
+      {
+       "label": "Line integral bound",
+       "tex": "\\left|\\int_C\\mathbf{F}\\cdot d\\mathbf{r}\\right|\\le M\\cdot L"
+      },
+      {
+       "label": "Work integral",
+       "tex": "W=\\int_C\\mathbf{F}\\cdot d\\mathbf{r}"
+      },
+      {
+       "label": "Gradient line integral",
+       "tex": "\\int_C\\nabla f\\cdot d\\mathbf{r}=f(\\mathbf{b})-f(\\mathbf{a})\\ \\land\\ C\\ \\text{piecewise smooth}"
+      },
+      {
+       "label": "Closed gradient",
+       "tex": "\\oint_C\\nabla f\\cdot d\\mathbf{r}=0"
+      },
+      {
+       "label": "Circulation definition",
+       "tex": "\\text{Circulation}=\\oint_C\\mathbf{F}\\cdot d\\mathbf{r}"
+      }
+     ],
+     "subtopic": "line-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.line-integrals-special",
+     "title": "Circle circulation",
+     "info": "$C_R$ is circle radius $R$ counterclockwise.",
+     "formulas": [
+      {
+       "label": "Rotation circulation",
+       "tex": "\\oint_{C_R}(-y,x)\\cdot d\\mathbf{r}=2\\pi R^2"
+      },
+      {
+       "label": "Unit circle circulation",
+       "tex": "\\oint_{x^2+y^2=1}x\\,dy-y\\,dx=2\\pi"
+      },
+      {
+       "label": "Constant circulation",
+       "tex": "\\oint_C(a,b)\\cdot d\\mathbf{r}=0"
+      },
+      {
+       "label": "Radial circulation",
+       "tex": "\\oint_C(x,y)\\cdot d\\mathbf{r}=0"
+      },
+      {
+       "label": "Line integral ds circle",
+       "tex": "\\int_{C_R}1\\,ds=2\\pi R"
+      }
+     ],
+     "subtopic": "line-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.line-integrals-examples",
+     "title": "Worked line integrals",
+     "info": "Curves are positively oriented.",
+     "formulas": [
+      {
+       "label": "Segment integral",
+       "tex": "\\int_{[0,1]\\times\\{0\\}}x\\,dx=\\dfrac12"
+      },
+      {
+       "label": "Scalar integral on circle",
+       "tex": "\\oint_{x^2+y^2=1}x^2\\,ds=\\pi"
+      },
+      {
+       "label": "Helix length",
+       "tex": "\\mathbf{r}(t)=(\\cos t,\\sin t,t),\\ 0\\le t\\le2\\pi\\implies L=2\\pi\\sqrt{2}"
+      },
+      {
+       "label": "Line integral y",
+       "tex": "\\int_{[0,1]\\times\\{0\\}}y\\,ds=0"
+      },
+      {
+       "label": "Parabola integral",
+       "tex": "\\int_{y=x^2,\\ 0\\le x\\le1}x\\,dx=\\dfrac12"
+      }
+     ],
+     "subtopic": "line-integrals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "surface-integrals",
+   "title": "Surface integrals",
+   "cards": [
+    {
+     "id": "vector-calculus.surface-integrals-definitions",
+     "title": "Surface integral definitions",
+     "info": "$S$ is oriented piecewise smooth; $\\hat{\\mathbf{n}}$ is unit normal.",
+     "formulas": [
+      {
+       "label": "Flux integral",
+       "tex": "\\iint_S\\mathbf{F}\\cdot d\\mathbf{S}=\\iint_S\\mathbf{F}\\cdot\\hat{\\mathbf{n}}\\,dS"
+      },
+      {
+       "label": "Scalar surface",
+       "tex": "\\iint_Sf\\,dS=\\iint_Df(\\mathbf{r}(u,v))\\lVert\\mathbf{r}_u\\times\\mathbf{r}_v\\rVert\\,du\\,dv"
+      },
+      {
+       "label": "Graph surface",
+       "tex": "z=g(x,y)\\implies dS=\\sqrt{1+g_x^2+g_y^2}\\,dA"
+      },
+      {
+       "label": "Sphere element",
+       "tex": "dS_{\\text{sph}}=R^2\\sin\\varphi\\,d\\varphi\\,d\\theta"
+      },
+      {
+       "label": "Cylinder element",
+       "tex": "dS_{\\text{cyl}}=R\\,d\\theta\\,dz"
+      }
+     ],
+     "subtopic": "surface-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.surface-integrals-flux",
+     "title": "Flux through standard surfaces",
+     "info": "$S$ is outward oriented.",
+     "formulas": [
+      {
+       "label": "Sphere normal",
+       "tex": "\\hat{\\mathbf{n}}_{\\text{sph}}=\\dfrac{\\mathbf{r}}{R}"
+      },
+      {
+       "label": "Flux z sphere",
+       "tex": "\\iint_{|\\mathbf{r}|=1}(0,0,z)\\cdot d\\mathbf{S}=\\dfrac{4\\pi}{3}"
+      },
+      {
+       "label": "Flux r sphere",
+       "tex": "\\iint_{|\\mathbf{r}|=R}\\mathbf{r}\\cdot d\\mathbf{S}=4\\pi R^3"
+      },
+      {
+       "label": "Flux constant sphere",
+       "tex": "\\iint_{|\\mathbf{r}|=R}(0,0,1)\\cdot d\\mathbf{S}=0"
+      },
+      {
+       "label": "Sphere area",
+       "tex": "\\iint_{|\\mathbf{r}|=R}1\\,dS=4\\pi R^2"
+      }
+     ],
+     "subtopic": "surface-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.surface-integrals-special",
+     "title": "Cap area and centre",
+     "info": "Cap has height $h$ on sphere radius $R$; $\\sigma$ is surface density.",
+     "formulas": [
+      {
+       "label": "Spherical cap area",
+       "tex": "A=2\\pi Rh"
+      },
+      {
+       "label": "Hemisphere area",
+       "tex": "A=2\\pi R^2"
+      },
+      {
+       "label": "Surface mass",
+       "tex": "m=\\iint_S\\sigma\\,dS"
+      },
+      {
+       "label": "Surface centre x",
+       "tex": "\\bar{x}=\\dfrac{1}{m}\\iint_Sx\\sigma\\,dS"
+      },
+      {
+       "label": "Cylinder area",
+       "tex": "A_{\\text{cyl}}=2\\pi Rh"
+      }
+     ],
+     "subtopic": "surface-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.surface-integrals-examples",
+     "title": "Worked surface integrals",
+     "info": "$S$ is unit sphere outward.",
+     "formulas": [
+      {
+       "label": "Flux x sphere",
+       "tex": "\\iint_{|\\mathbf{r}|=1}(x,0,0)\\cdot d\\mathbf{S}=\\dfrac{4\\pi}{3}"
+      },
+      {
+       "label": "Flux y sphere",
+       "tex": "\\iint_{|\\mathbf{r}|=1}(0,y,0)\\cdot d\\mathbf{S}=\\dfrac{4\\pi}{3}"
+      },
+      {
+       "label": "Surface integral one",
+       "tex": "\\iint_{|\\mathbf{r}|=1}1\\,dS=4\\pi"
+      },
+      {
+       "label": "Cylinder flux",
+       "tex": "\\iint_{\\text{lateral}}(x,y,0)\\cdot d\\mathbf{S}=2\\pi R^2h"
+      },
+      {
+       "label": "Graph area",
+       "tex": "z=x+y\\implies\\iint_{[0,1]^2}\\sqrt{1+1+1}\\,dA=\\sqrt{3}"
+      }
+     ],
+     "subtopic": "surface-integrals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "conservative-fields",
+   "title": "Conservative fields",
+   "cards": [
+    {
+     "id": "vector-calculus.conservative-fields-definitions",
+     "title": "Conservative field equivalences",
+     "info": "$D$ is open simply connected; $\\mathbf{F}$ is $C^1$ on $D$.",
+     "formulas": [
+      {
+       "label": "Conservative equivalences",
+       "tex": "\\oint_C\\mathbf{F}\\cdot d\\mathbf{r}=0\\iff\\mathbf{F}=\\nabla f\\iff\\nabla\\times\\mathbf{F}=\\mathbf{0}"
+      },
+      {
+       "label": "Path independence",
+       "tex": "\\mathbf{F}=\\nabla f\\implies\\int_C\\mathbf{F}\\cdot d\\mathbf{r}=f(\\mathbf{b})-f(\\mathbf{a})"
+      },
+      {
+       "label": "Curl conservative",
+       "tex": "\\mathbf{F}=\\nabla f\\implies\\nabla\\times\\mathbf{F}=\\mathbf{0}"
+      },
+      {
+       "label": "Closed loop gradient",
+       "tex": "\\oint_C\\nabla f\\cdot d\\mathbf{r}=0\\ \\land\\ C\\ \\text{closed}"
+      },
+      {
+       "label": "Potential definition",
+       "tex": "\\mathbf{F}\\ \\text{conservative}\\iff\\exists f\\ \\mathbf{F}=\\nabla f"
+      }
+     ],
+     "subtopic": "conservative-fields",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.conservative-fields-potentials",
+     "title": "Constructing potentials",
+     "info": "$D$ is star-shaped about $\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Star potential",
+       "tex": "f(\\mathbf{x})=\\int_0^1\\mathbf{F}(t\\mathbf{x})\\cdot\\mathbf{x}\\,dt"
+      },
+      {
+       "label": "Potential gradient",
+       "tex": "\\mathbf{F}=\\nabla f\\implies f(\\mathbf{x})=f(\\mathbf{0})+\\int_0^1\\mathbf{F}(t\\mathbf{x})\\cdot\\mathbf{x}\\,dt"
+      },
+      {
+       "label": "Newton potential",
+       "tex": "\\nabla\\left(-\\dfrac{k}{\\lVert\\mathbf{r}\\rVert}\\right)=\\dfrac{k\\mathbf{r}}{\\lVert\\mathbf{r}\\rVert^3}"
+      },
+      {
+       "label": "Potential xy",
+       "tex": "\\mathbf{F}=(y,x,0)\\implies f=xy"
+      },
+      {
+       "label": "Potential linear",
+       "tex": "\\mathbf{F}=(2x,2y,2z)\\implies f=x^2+y^2+z^2"
+      }
+     ],
+     "subtopic": "conservative-fields",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.conservative-fields-counterexample",
+     "title": "Non-conservative curl-free field",
+     "info": "$\\mathbf{F}$ is defined for $(x,y)\\ne(0,0)$.",
+     "formulas": [
+      {
+       "label": "Punctured curl",
+       "tex": "\\mathbf{F}=\\dfrac{(-y,x)}{x^2+y^2}\\implies\\nabla\\times\\mathbf{F}=\\mathbf{0}"
+      },
+      {
+       "label": "Punctured circulation",
+       "tex": "\\oint_{x^2+y^2=1}\\mathbf{F}\\cdot d\\mathbf{r}=2\\pi"
+      },
+      {
+       "label": "Punctured no potential",
+       "tex": "\\mathbf{F}=\\dfrac{(-y,x)}{x^2+y^2}\\implies\\nexists f\\ \\mathbf{F}=\\nabla f"
+      },
+      {
+       "label": "Simply connected needed",
+       "tex": "\\nabla\\times\\mathbf{F}=\\mathbf{0}\\ \\land\\ D\\ \\text{not simply connected}\\ \\nRightarrow\\ \\mathbf{F}\\ \\text{conservative}"
+      },
+      {
+       "label": "Angle is multivalued",
+       "tex": "\\oint_{x^2+y^2=1}d\\theta=2\\pi\\ne0"
+      }
+     ],
+     "subtopic": "conservative-fields",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.conservative-fields-vector-potential",
+     "title": "Vector potentials and Helmholtz",
+     "info": "$\\mathbf{B}$ is $C^1$ on star-shaped $D$.",
+     "formulas": [
+      {
+       "label": "Vector potential",
+       "tex": "\\nabla\\cdot\\mathbf{B}=0\\implies\\exists\\mathbf{A}\\ \\mathbf{B}=\\nabla\\times\\mathbf{A}"
+      },
+      {
+       "label": "Divergence curl zero",
+       "tex": "\\nabla\\cdot(\\nabla\\times\\mathbf{A})=0"
+      },
+      {
+       "label": "Helmholtz",
+       "tex": "\\mathbf{F}=-\\nabla\\phi+\\nabla\\times\\mathbf{A}"
+      },
+      {
+       "label": "Vector potential formula",
+       "tex": "\\nabla\\cdot\\mathbf{B}=0\\implies\\mathbf{A}(\\mathbf{x})=\\int_0^1t\\,\\mathbf{B}(t\\mathbf{x})\\times\\mathbf{x}\\,dt\\ \\text{satisfies}\\ \\nabla\\times\\mathbf{A}=\\mathbf{B}"
+      },
+      {
+       "label": "Gauge freedom",
+       "tex": "\\mathbf{B}=\\nabla\\times\\mathbf{A}\\implies\\nabla\\times(\\mathbf{A}+\\nabla f)=\\mathbf{B}"
+      }
+     ],
+     "subtopic": "conservative-fields",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "cylindrical-and-spherical-operators",
+   "title": "Cylindrical and spherical operators",
+   "cards": [
+    {
+     "id": "vector-calculus.cylindrical-and-spherical-operators-cylindrical",
+     "title": "Cylindrical gradient and divergence",
+     "info": "$(r,\\theta,z)$; $\\mathbf{F}=(F_r,F_{\\theta},F_z)$.",
+     "formulas": [
+      {
+       "label": "Cylindrical gradient",
+       "tex": "\\nabla f=\\dfrac{\\partial f}{\\partial r}\\mathbf{e}_r+\\dfrac{1}{r}\\dfrac{\\partial f}{\\partial\\theta}\\mathbf{e}_{\\theta}+\\dfrac{\\partial f}{\\partial z}\\mathbf{e}_z"
+      },
+      {
+       "label": "Cylindrical divergence",
+       "tex": "\\nabla\\cdot\\mathbf{F}=\\dfrac{\\partial F_r}{\\partial r}+\\dfrac{F_r}{r}+\\dfrac{1}{r}\\dfrac{\\partial F_{\\theta}}{\\partial\\theta}+\\dfrac{\\partial F_z}{\\partial z}"
+      },
+      {
+       "label": "Cylindrical Laplacian",
+       "tex": "\\nabla^2f=\\dfrac{1}{r}\\dfrac{\\partial}{\\partial r}\\left(r\\dfrac{\\partial f}{\\partial r}\\right)+\\dfrac{1}{r^2}\\dfrac{\\partial^2f}{\\partial\\theta^2}+\\dfrac{\\partial^2f}{\\partial z^2}"
+      },
+      {
+       "label": "Cylindrical gradient r",
+       "tex": "\\nabla r=\\mathbf{e}_r"
+      },
+      {
+       "label": "Cylindrical gradient theta",
+       "tex": "\\nabla\\theta=\\dfrac{1}{r}\\mathbf{e}_{\\theta}"
+      }
+     ],
+     "subtopic": "cylindrical-and-spherical-operators",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.cylindrical-and-spherical-operators-cylindrical-curl",
+     "title": "Cylindrical curl",
+     "info": "$\\mathbf{F}=(F_r,F_{\\theta},F_z)$ cylindrical.",
+     "formulas": [
+      {
+       "label": "Cylindrical curl r",
+       "tex": "(\\nabla\\times\\mathbf{F})_r=\\dfrac{1}{r}\\left(\\dfrac{\\partial F_z}{\\partial\\theta}-r\\dfrac{\\partial F_{\\theta}}{\\partial z}\\right)"
+      },
+      {
+       "label": "Curl of radial field",
+       "tex": "\\nabla\\times(f(r)\\,\\mathbf{e}_r)=\\mathbf{0}"
+      },
+      {
+       "label": "Cylindrical curl z",
+       "tex": "(\\nabla\\times\\mathbf{F})_z=\\dfrac{\\partial F_{\\theta}}{\\partial r}+\\dfrac{F_{\\theta}}{r}-\\dfrac{1}{r}\\dfrac{\\partial F_r}{\\partial\\theta}"
+      },
+      {
+       "label": "Cylindrical curl e_z",
+       "tex": "\\nabla\\times\\mathbf{e}_z=\\mathbf{0}"
+      },
+      {
+       "label": "Cylindrical curl test",
+       "tex": "\\nabla\\times(2r\\mathbf{e}_{\\theta})=4\\mathbf{e}_z"
+      }
+     ],
+     "subtopic": "cylindrical-and-spherical-operators",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.cylindrical-and-spherical-operators-spherical",
+     "title": "Spherical gradient and divergence",
+     "info": "$(\\rho,\\varphi,\\theta)$; $\\mathbf{F}=(F_{\\rho},F_{\\varphi},F_{\\theta})$.",
+     "formulas": [
+      {
+       "label": "Spherical gradient",
+       "tex": "\\nabla f=\\dfrac{\\partial f}{\\partial\\rho}\\mathbf{e}_{\\rho}+\\dfrac{1}{\\rho}\\dfrac{\\partial f}{\\partial\\varphi}\\mathbf{e}_{\\varphi}+\\dfrac{1}{\\rho\\sin\\varphi}\\dfrac{\\partial f}{\\partial\\theta}\\mathbf{e}_{\\theta}"
+      },
+      {
+       "label": "Spherical divergence",
+       "tex": "\\nabla\\cdot\\mathbf{F}=\\dfrac{1}{\\rho^2}\\dfrac{\\partial(\\rho^2F_{\\rho})}{\\partial\\rho}+\\dfrac{1}{\\rho\\sin\\varphi}\\dfrac{\\partial(\\sin\\varphi F_{\\varphi})}{\\partial\\varphi}+\\dfrac{1}{\\rho\\sin\\varphi}\\dfrac{\\partial F_{\\theta}}{\\partial\\theta}"
+      },
+      {
+       "label": "Spherical Laplacian",
+       "tex": "\\nabla^2f=\\dfrac{1}{\\rho^2}\\dfrac{\\partial}{\\partial\\rho}\\left(\\rho^2\\dfrac{\\partial f}{\\partial\\rho}\\right)+\\dfrac{1}{\\rho^2\\sin\\varphi}\\dfrac{\\partial}{\\partial\\varphi}\\left(\\sin\\varphi\\dfrac{\\partial f}{\\partial\\varphi}\\right)+\\dfrac{1}{\\rho^2\\sin^2\\varphi}\\dfrac{\\partial^2f}{\\partial\\theta^2}"
+      },
+      {
+       "label": "Spherical gradient rho",
+       "tex": "\\nabla\\rho=\\mathbf{e}_{\\rho}"
+      },
+      {
+       "label": "Spherical gradient phi",
+       "tex": "\\nabla\\varphi=\\dfrac{1}{\\rho}\\mathbf{e}_{\\varphi}"
+      }
+     ],
+     "subtopic": "cylindrical-and-spherical-operators",
+     "formula_count": 5
+    },
+    {
+     "id": "vector-calculus.cylindrical-and-spherical-operators-spherical-curl",
+     "title": "Spherical curl",
+     "info": "$\\mathbf{F}=(F_{\\rho},F_{\\varphi},F_{\\theta})$ spherical.",
+     "formulas": [
+      {
+       "label": "Spherical curl rho",
+       "tex": "(\\nabla\\times\\mathbf{F})_{\\rho}=\\dfrac{1}{\\rho\\sin\\varphi}\\dfrac{\\partial(\\sin\\varphi F_{\\theta})}{\\partial\\varphi}-\\dfrac{1}{\\rho\\sin\\varphi}\\dfrac{\\partial F_{\\varphi}}{\\partial\\theta}"
+      },
+      {
+       "label": "Spherical curl phi",
+       "tex": "(\\nabla\\times\\mathbf{F})_{\\varphi}=\\dfrac{1}{\\rho\\sin\\varphi}\\dfrac{\\partial F_{\\rho}}{\\partial\\theta}-\\dfrac{1}{\\rho}\\dfrac{\\partial(\\rho F_{\\theta})}{\\partial\\rho}"
+      },
+      {
+       "label": "Spherical curl theta",
+       "tex": "(\\nabla\\times\\mathbf{F})_{\\theta}=\\dfrac{1}{\\rho}\\dfrac{\\partial(\\rho F_{\\varphi})}{\\partial\\rho}-\\dfrac{1}{\\rho}\\dfrac{\\partial F_{\\rho}}{\\partial\\varphi}"
+      },
+      {
+       "label": "Spherical curl test",
+       "tex": "\\nabla\\times(\\rho\\sin\\varphi\\,\\mathbf{e}_{\\theta})=2\\cos\\varphi\\,\\mathbf{e}_{\\rho}-2\\sin\\varphi\\,\\mathbf{e}_{\\varphi}"
+      },
+      {
+       "label": "Spherical divergence rho",
+       "tex": "\\nabla\\cdot(\\rho\\mathbf{e}_{\\rho})=3"
+      }
+     ],
+     "subtopic": "cylindrical-and-spherical-operators",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

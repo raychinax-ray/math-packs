@@ -1,0 +1,1652 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "probability-combinatorics",
+  "title": "Probability and combinatorics"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 13,
+  "cards": 53,
+  "formulas": 265
+ },
+ "subtopics": [
+  {
+   "id": "permutations",
+   "title": "Permutations",
+   "cards": [
+    {
+     "id": "probability-combinatorics.permutations-permutations-without-repetition",
+     "title": "Permutations without repetition",
+     "info": "A permutation orders $k$ distinct objects chosen from $n$; $P(n,k)$ counts ordered selections with no repeats.",
+     "formulas": [
+      {
+       "label": "Permutations formula",
+       "tex": "P(n,k)=\\frac{n!}{(n-k)!}"
+      },
+      {
+       "label": "Permutations of all n",
+       "tex": "P(n,n)=n!"
+      },
+      {
+       "label": "Permutations of zero",
+       "tex": "P(n,0)=1"
+      },
+      {
+       "label": "Permutations recurrence",
+       "tex": "P(n,k)=P(n-1,k)+k\\cdot P(n-1,k-1)"
+      },
+      {
+       "label": "Factorial definition",
+       "tex": "n!=n\\cdot (n-1)\\cdots 2\\cdot 1"
+      }
+     ],
+     "subtopic": "permutations",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.permutations-permutations-with-repetition",
+     "title": "Permutations with repetition",
+     "info": "When each position can reuse any of $n$ symbols, choices multiply; with identical objects, divide by factorials of multiplicities.",
+     "formulas": [
+      {
+       "label": "Permutations with repetition",
+       "tex": "n^{k}"
+      },
+      {
+       "label": "Permutations with identical objects",
+       "tex": "P=\\frac{n!}{n_1!n_2!\\cdots n_r!}"
+      },
+      {
+       "label": "Permutations with all identical",
+       "tex": "\\frac{n!}{n!}=1"
+      },
+      {
+       "label": "Permutations of multiset example",
+       "tex": "\\frac{4!}{2!2!}=6"
+      },
+      {
+       "label": "Permutations with repetition of two types",
+       "tex": "N=\\frac{n!}{k!(n-k)!}"
+      }
+     ],
+     "subtopic": "permutations",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.permutations-circular-permutations",
+     "title": "Circular permutations",
+     "info": "In a circular arrangement only relative order matters; rotations of the same circle are identified.",
+     "formulas": [
+      {
+       "label": "Circular permutations",
+       "tex": "(n-1)!"
+      },
+      {
+       "label": "Two people adjacent in a circle",
+       "tex": "2\\,(n-2)!"
+      },
+      {
+       "label": "Circular permutations of two",
+       "tex": "(2-1)!=1"
+      },
+      {
+       "label": "Linear versus circular",
+       "tex": "\\frac{n!}{n}=(n-1)!"
+      },
+      {
+       "label": "Necklace with flip",
+       "tex": "\\frac{(n-1)!}{2},\\quad n\\ge3"
+      }
+     ],
+     "subtopic": "permutations",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.permutations-permutations-derangements-intro",
+     "title": "Permutations and fixed points",
+     "info": "A derangement has no fixed point; $!n$ counts derangements of $n$ objects, and the number with exactly $k$ fixed points uses $\\binom{n}{k}$.",
+     "formulas": [
+      {
+       "label": "Derangement count",
+       "tex": "!n=n!\\sum_{i=0}^{n}\\frac{(-1)^i}{i!}"
+      },
+      {
+       "label": "Derangement recurrence",
+       "tex": "!n=(n-1)(!(n-1)+!(n-2))"
+      },
+      {
+       "label": "Derangement of 3",
+       "tex": "!3=2"
+      },
+      {
+       "label": "Permutations with k fixed points",
+       "tex": "N_k=\\binom{n}{k}\\cdot !(n-k)"
+      },
+      {
+       "label": "Permutations with at least one fixed",
+       "tex": "N_{\\ge 1}=n!-!n"
+      }
+     ],
+     "subtopic": "permutations",
+     "formula_count": 5,
+     "example": {
+      "q": "How many derangements of $4$ objects?",
+      "a": "$!4=9$."
+     }
+    }
+   ]
+  },
+  {
+   "id": "combinations",
+   "title": "Combinations",
+   "cards": [
+    {
+     "id": "probability-combinatorics.combinations-combinations-without-repetition",
+     "title": "Combinations without repetition",
+     "info": "A combination chooses $k$ objects from $n$ without order; $\\binom{n}{k}$ is read as $n$ choose $k$.",
+     "formulas": [
+      {
+       "label": "Combinations via permutations",
+       "tex": "\\binom{n}{k}=\\frac{P(n,k)}{k!}"
+      },
+      {
+       "label": "Combinations shift identity",
+       "tex": "\\binom{n}{k}=\\frac{n}{n-k}\\binom{n-1}{k}"
+      },
+      {
+       "label": "Combinations of all n expanded",
+       "tex": "\\binom{n}{n}=\\frac{n!}{n!0!}=1"
+      },
+      {
+       "label": "Combinations of zero",
+       "tex": "\\binom{n}{0}=1"
+      },
+      {
+       "label": "Combinations of one expanded",
+       "tex": "\\binom{n}{1}=\\frac{n!}{1!(n-1)!}=n"
+      }
+     ],
+     "subtopic": "combinations",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $\\binom{5}{2}$.",
+      "a": "$\\binom{5}{2}=10$."
+     }
+    },
+    {
+     "id": "probability-combinatorics.combinations-combinations-with-repetition",
+     "title": "Combinations with repetition",
+     "info": "Choosing $k$ objects from $n$ types with repetition allowed counts multisets; stars and bars gives the count.",
+     "formulas": [
+      {
+       "label": "Combinations with repetition",
+       "tex": "C=\\binom{n+k-1}{k}"
+      },
+      {
+       "label": "Combinations with repetition symmetric",
+       "tex": "C=\\binom{n+k-1}{n-1}"
+      },
+      {
+       "label": "Stars and bars solutions",
+       "tex": "|\\{x_1+\\cdots+x_n=k, x_i\\ge 0\\}|=\\binom{n+k-1}{k}"
+      },
+      {
+       "label": "Combinations with repetition of 2 types",
+       "tex": "\\binom{k+1}{k}=k+1"
+      },
+      {
+       "label": "Multiset count",
+       "tex": "\\binom{n+k-1}{k}"
+      }
+     ],
+     "subtopic": "combinations",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.combinations-combinations-subsets",
+     "title": "Combinations and subsets",
+     "info": "Choosing a subset is a combination; the total number of subsets and the sum of binomial coefficients follow from this.",
+     "formulas": [
+      {
+       "label": "Total subsets via binomial theorem",
+       "tex": "\\sum_{k=0}^{n}\\binom{n}{k}=(1+1)^n"
+      },
+      {
+       "label": "Even subsets",
+       "tex": "\\sum_{k \\text{ even}}\\binom{n}{k}=2^{n-1}"
+      },
+      {
+       "label": "Odd subsets",
+       "tex": "\\sum_{k \\text{ odd}}\\binom{n}{k}=2^{n-1}"
+      },
+      {
+       "label": "Subsets containing a fixed element",
+       "tex": "N=\\binom{n-1}{k-1}"
+      },
+      {
+       "label": "Subsets avoiding a fixed element",
+       "tex": "N=\\binom{n-1}{k}"
+      }
+     ],
+     "subtopic": "combinations",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.combinations-combinations-applications",
+     "title": "Combinations in probability and counting",
+     "info": "Combinations count hands, committees, and samples; hypergeometric probabilities are ratios of combinations.",
+     "formulas": [
+      {
+       "label": "Committee count",
+       "tex": "N=\\binom{n}{k}"
+      },
+      {
+       "label": "Hand count",
+       "tex": "\\binom{52}{5}=2598960"
+      },
+      {
+       "label": "Lottery count",
+       "tex": "\\binom{49}{6}=13983816"
+      },
+      {
+       "label": "Combinations with one distinguished",
+       "tex": "k\\binom{n}{k}=n\\binom{n-1}{k-1}"
+      },
+      {
+       "label": "Combinations recurrence",
+       "tex": "\\binom{n}{k}=\\frac{n-k+1}{k}\\binom{n}{k-1}"
+      }
+     ],
+     "subtopic": "combinations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "conditional-probability",
+   "title": "Conditional probability",
+   "cards": [
+    {
+     "id": "probability-combinatorics.conditional-probability-conditional-definition",
+     "title": "Conditional probability definition",
+     "info": "For events $A,B$ with $P(B)>0$, $P(A\\mid B)$ is the probability of $A$ given that $B$ occurred.",
+     "formulas": [
+      {
+       "label": "Conditional probability",
+       "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+      },
+      {
+       "label": "Conditional probability rearranged",
+       "tex": "P(A\\cap B)=P(A\\mid B)P(B)"
+      },
+      {
+       "label": "Conditional complement",
+       "tex": "P(A^c\\mid B)=1-P(A\\mid B)"
+      },
+      {
+       "label": "Conditional with zero denominator",
+       "tex": "P(B)=0 \\implies P(A\\mid B) \\text{ undefined}"
+      },
+      {
+       "label": "Conditional probability bounds",
+       "tex": "0\\le P(A\\mid B)\\le 1"
+      }
+     ],
+     "subtopic": "conditional-probability",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.conditional-probability-bayes-theorem",
+     "title": "Bayes' theorem",
+     "info": "Bayes' theorem reverses conditioning; $P(B)$ is expanded by the law of total probability over a partition.",
+     "formulas": [
+      {
+       "label": "Bayes theorem",
+       "tex": "P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}"
+      },
+      {
+       "label": "Bayes with total probability",
+       "tex": "P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B\\mid A)P(A)+P(B\\mid A^c)P(A^c)}"
+      },
+      {
+       "label": "Bayes odds form",
+       "tex": "\\frac{P(A\\mid B)}{P(A^c\\mid B)}=\\frac{P(B\\mid A)}{P(B\\mid A^c)}\\cdot\\frac{P(A)}{P(A^c)}"
+      },
+      {
+       "label": "Bayes partition form",
+       "tex": "P(A_i\\mid B)=\\frac{P(B\\mid A_i)P(A_i)}{\\sum_j P(B\\mid A_j)P(A_j)}"
+      },
+      {
+       "label": "Bayes with prior",
+       "tex": "P(A\\mid B)\\propto P(B\\mid A)P(A)"
+      }
+     ],
+     "subtopic": "conditional-probability",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.conditional-probability-total-probability",
+     "title": "Law of total probability",
+     "info": "If $B_1,\\dots,B_k$ partition the sample space, $P(A)$ is the weighted sum of $P(A\\mid B_i)$.",
+     "formulas": [
+      {
+       "label": "Total probability two cases",
+       "tex": "P(A)=P(A\\mid B)P(B)+P(A\\mid B^c)P(B^c)"
+      },
+      {
+       "label": "Total probability partition",
+       "tex": "P(A)=\\sum_{i=1}^{k} P(A\\mid B_i)P(B_i)"
+      },
+      {
+       "label": "Total probability with partition sum",
+       "tex": "\\sum_{i=1}^{k} P(B_i)=1"
+      },
+      {
+       "label": "Total probability conditional",
+       "tex": "P(A\\mid C)=\\sum_i P(A\\mid B_i\\cap C)P(B_i\\mid C)"
+      },
+      {
+       "label": "Total probability disjoint",
+       "tex": "B_i\\cap B_j=\\emptyset \\text{ for } i\\ne j"
+      }
+     ],
+     "subtopic": "conditional-probability",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.conditional-probability-chain-rule-conditional",
+     "title": "Chain rule and conditioning",
+     "info": "The chain rule factors a joint probability into successive conditionals; conditioning on more events can be done stepwise.",
+     "formulas": [
+      {
+       "label": "Chain rule two events reversed",
+       "tex": "P(A\\cap B)=P(B\\mid A)P(A)"
+      },
+      {
+       "label": "Chain rule three events reversed",
+       "tex": "P(A\\cap B\\cap C)=P(C\\mid A\\cap B)P(B\\mid A)P(A)"
+      },
+      {
+       "label": "Chain rule general",
+       "tex": "P\\left(\\bigcap_{i=1}^{n} A_i\\right)=\\prod_{i=1}^{n} P\\left(A_i\\mid \\bigcap_{j<i} A_j\\right)"
+      },
+      {
+       "label": "Conditioning on intersection",
+       "tex": "P(A\\mid B\\cap C)=\\frac{P(A\\cap B\\mid C)}{P(B\\mid C)}"
+      },
+      {
+       "label": "Iterated conditioning",
+       "tex": "P(A\\mid B)= \\frac{P(A\\cap B\\cap C)+P(A\\cap B\\cap C^c)}{P(B)}"
+      }
+     ],
+     "subtopic": "conditional-probability",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "expected-value",
+   "title": "Expected value",
+   "cards": [
+    {
+     "id": "probability-combinatorics.expected-value-expected-value-definition",
+     "title": "Expected value definition",
+     "info": "For a discrete random variable $X$ with pmf $p(x)$, $\\mathbb E[X]$ is the probability-weighted average of values.",
+     "formulas": [
+      {
+       "label": "Expected value discrete",
+       "tex": "\\mathbb{E}[X]=\\sum_{x} x\\,P(X=x)"
+      },
+      {
+       "label": "Expected value continuous",
+       "tex": "\\mathbb{E}[X]=\\int_{-\\infty}^{\\infty} x f(x)\\,dx"
+      },
+      {
+       "label": "Expected value of constant",
+       "tex": "\\mathbb{E}[c]=c"
+      },
+      {
+       "label": "Expected value of indicator",
+       "tex": "\\mathbb{E}[\\mathbf{1}_A]=P(A)"
+      },
+      {
+       "label": "Expected value existence",
+       "tex": "\\mathbb{E}[X] \\text{ exists if } \\sum_x |x|P(X=x)<\\infty"
+      }
+     ],
+     "subtopic": "expected-value",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.expected-value-linearity-expectation",
+     "title": "Linearity of expectation",
+     "info": "Expectation is linear even when variables are dependent; this makes sums of indicators easy to handle.",
+     "formulas": [
+      {
+       "label": "Linearity of expectation",
+       "tex": "\\mathbb{E}[X+Y]=\\mathbb{E}[X]+\\mathbb{E}[Y]"
+      },
+      {
+       "label": "Linearity with constants",
+       "tex": "\\mathbb{E}[aX+b]=a\\mathbb{E}[X]+b"
+      },
+      {
+       "label": "Linearity for sum",
+       "tex": "\\mathbb{E}\\left[\\sum_{i=1}^{n} X_i\\right]=\\sum_{i=1}^{n}\\mathbb{E}[X_i]"
+      },
+      {
+       "label": "Linearity with product by constant",
+       "tex": "\\mathbb{E}[aX]=a\\mathbb{E}[X]"
+      },
+      {
+       "label": "Expectation of sum of indicators",
+       "tex": "\\mathbb{E}\\left[\\sum_i \\mathbf{1}_{A_i}\\right]=\\sum_i P(A_i)"
+      }
+     ],
+     "subtopic": "expected-value",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $\\mathbb E[X+Y]$ if $\\mathbb E[X]=2$, $\\mathbb E[Y]=3$.",
+      "a": "$\\mathbb E[X+Y]=5$ by linearity."
+     }
+    },
+    {
+     "id": "probability-combinatorics.expected-value-expected-value-functions",
+     "title": "Expected value of functions",
+     "info": "The law of the unconscious statistician computes $\\mathbb E[g(X)]$ from the distribution of $X$ without finding the distribution of $g(X)$.",
+     "formulas": [
+      {
+       "label": "LOTUS discrete",
+       "tex": "\\mathbb{E}[g(X)]=\\sum_{x} g(x)P(X=x)"
+      },
+      {
+       "label": "LOTUS continuous",
+       "tex": "\\mathbb{E}[g(X)]=\\int_{-\\infty}^{\\infty} g(x)f(x)\\,dx"
+      },
+      {
+       "label": "Expected value of square",
+       "tex": "\\mathbb{E}[X^2]=\\sum_x x^2P(X=x)"
+      },
+      {
+       "label": "Expected value of absolute",
+       "tex": "\\mathbb{E}[|X|]=\\sum_x |x|P(X=x)"
+      },
+      {
+       "label": "Jensen inequality",
+       "tex": "\\mathbb{E}[\\phi(X)]\\ge \\phi(\\mathbb{E}[X]) \\text{ for convex } \\phi"
+      }
+     ],
+     "subtopic": "expected-value",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.expected-value-conditional-expectation",
+     "title": "Conditional expectation",
+     "info": "The conditional expectation $\\mathbb E[X\\mid Y]$ is a random variable in $Y$; its expectation is $\\mathbb E[X]$.",
+     "formulas": [
+      {
+       "label": "Tower property",
+       "tex": "\\mathbb{E}[\\mathbb{E}[X\\mid Y]]=\\mathbb{E}[X]"
+      },
+      {
+       "label": "Conditional expectation linear",
+       "tex": "\\mathbb{E}[aX+bY\\mid Z]=a\\mathbb{E}[X\\mid Z]+b\\mathbb{E}[Y\\mid Z]"
+      },
+      {
+       "label": "Conditional expectation of constant",
+       "tex": "\\mathbb{E}[c\\mid Y]=c"
+      },
+      {
+       "label": "Taking out known factor",
+       "tex": "\\mathbb{E}[h(Y)X\\mid Y]=h(Y)\\mathbb{E}[X\\mid Y]"
+      },
+      {
+       "label": "Conditional expectation partition",
+       "tex": "\\mathbb{E}[X]=\\sum_y \\mathbb{E}[X\\mid Y=y]P(Y=y)"
+      }
+     ],
+     "subtopic": "expected-value",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "probability-distributions",
+   "title": "Probability distributions",
+   "cards": [
+    {
+     "id": "probability-combinatorics.probability-distributions-bernoulli-binomial-distributions",
+     "title": "Bernoulli and binomial distributions",
+     "info": "A Bernoulli trial has success probability $p$; $X\\sim \\text{Bin}(n,p)$ counts successes in $n$ independent trials.",
+     "formulas": [
+      {
+       "label": "Bernoulli pmf",
+       "tex": "P(X=1)=p,\\quad P(X=0)=1-p"
+      },
+      {
+       "label": "Binomial pmf",
+       "tex": "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}"
+      },
+      {
+       "label": "Binomial support",
+       "tex": "k=0,1,\\dots,n"
+      },
+      {
+       "label": "Binomial pmf sum",
+       "tex": "\\sum_{k=0}^{n}\\binom{n}{k}p^k(1-p)^{n-k}=1"
+      },
+      {
+       "label": "Bernoulli as binomial",
+       "tex": "\\text{Bernoulli}(p)=\\text{Bin}(1,p)"
+      }
+     ],
+     "subtopic": "probability-distributions",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.probability-distributions-poisson-geometric-distributions",
+     "title": "Poisson and geometric distributions",
+     "info": "Poisson counts events in a fixed interval with rate $\\lambda$; geometric counts trials until the first success.",
+     "formulas": [
+      {
+       "label": "Poisson pmf",
+       "tex": "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}"
+      },
+      {
+       "label": "Poisson support",
+       "tex": "k=0,1,2,\\dots"
+      },
+      {
+       "label": "Geometric pmf trials",
+       "tex": "P(X=k)=(1-p)^{k-1}p"
+      },
+      {
+       "label": "Geometric support",
+       "tex": "k=1,2,\\dots"
+      },
+      {
+       "label": "Geometric tail",
+       "tex": "P(X>k)=(1-p)^k"
+      }
+     ],
+     "subtopic": "probability-distributions",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.probability-distributions-hypergeometric-uniform-discrete",
+     "title": "Hypergeometric and discrete uniform distributions",
+     "info": "Hypergeometric samples without replacement from a finite population; discrete uniform assigns equal probability to each outcome.",
+     "formulas": [
+      {
+       "label": "Hypergeometric pmf",
+       "tex": "P(X=k)=\\frac{\\binom{K}{k}\\binom{N-K}{n-k}}{\\binom{N}{n}}"
+      },
+      {
+       "label": "Hypergeometric support",
+       "tex": "\\max(0,n-(N-K))\\le k\\le \\min(n,K)"
+      },
+      {
+       "label": "Discrete uniform pmf",
+       "tex": "P(X=k)=\\frac{1}{n}"
+      },
+      {
+       "label": "Discrete uniform support",
+       "tex": "k=1,\\dots,n"
+      },
+      {
+       "label": "Hypergeometric normalization",
+       "tex": "\\sum_{k}\\binom Kk\\binom{N-K}{n-k}=\\binom Nn"
+      }
+     ],
+     "subtopic": "probability-distributions",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.probability-distributions-continuous-distributions",
+     "title": "Continuous uniform, exponential, and normal distributions",
+     "info": "A continuous variable has a density $f$ with $\\int f=1$; $U(a,b)$ is uniform, $\\text{Exp}(\\lambda)$ is memoryless, and $N(\\mu,\\sigma^2)$ is normal.",
+     "formulas": [
+      {
+       "label": "Uniform continuous pdf",
+       "tex": "f(x)=\\frac{1}{b-a} \\text{ for } a\\le x\\le b"
+      },
+      {
+       "label": "Exponential pdf",
+       "tex": "f(x)=\\lambda e^{-\\lambda x} \\text{ for } x\\ge 0"
+      },
+      {
+       "label": "Normal pdf",
+       "tex": "f(x)=\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}"
+      },
+      {
+       "label": "Normal standard pdf",
+       "tex": "\\phi(x)=\\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}"
+      },
+      {
+       "label": "Exponential cdf",
+       "tex": "P(X\\le x)=1-e^{-\\lambda x}"
+      }
+     ],
+     "subtopic": "probability-distributions",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "addition-and-multiplication-rules",
+   "title": "Addition and multiplication rules",
+   "cards": [
+    {
+     "id": "probability-combinatorics.addition-and-multiplication-rules-addition-rule",
+     "title": "Addition rule",
+     "info": "The addition rule corrects for overlap; for disjoint events it reduces to the sum of probabilities.",
+     "formulas": [
+      {
+       "label": "Addition rule",
+       "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+      },
+      {
+       "label": "Addition rule disjoint",
+       "tex": "A\\cap B=\\emptyset \\implies P(A\\cup B)=P(A)+P(B)"
+      },
+      {
+       "label": "Addition rule three events",
+       "tex": "P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(A\\cap B)-P(A\\cap C)-P(B\\cap C)+P(A\\cap B\\cap C)"
+      },
+      {
+       "label": "Addition rule complement",
+       "tex": "P(A\\cup B)=1-P(A^c\\cap B^c)"
+      },
+      {
+       "label": "Addition rule bound",
+       "tex": "P(A\\cup B)\\le P(A)+P(B)"
+      }
+     ],
+     "subtopic": "addition-and-multiplication-rules",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.addition-and-multiplication-rules-multiplication-rule",
+     "title": "Multiplication rule",
+     "info": "The multiplication rule factors a joint probability; for independent events it becomes a product of marginals.",
+     "formulas": [
+      {
+       "label": "Multiplication rule",
+       "tex": "P(A\\cap B)=P(A)P(B\\mid A)"
+      },
+      {
+       "label": "Multiplication rule symmetric",
+       "tex": "P(A\\cap B)=P(B)P(A\\mid B)"
+      },
+      {
+       "label": "Multiplication rule independent",
+       "tex": "A,B \\text{ independent} \\implies P(A\\cap B)=P(A)P(B)"
+      },
+      {
+       "label": "Multiplication rule three events",
+       "tex": "P(A\\cap B\\cap C)=P(A)P(B\\mid A)P(C\\mid A\\cap B)"
+      },
+      {
+       "label": "Multiplication rule complement",
+       "tex": "P(A^c\\cap B^c)=1-P(A\\cup B)"
+      }
+     ],
+     "subtopic": "addition-and-multiplication-rules",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.addition-and-multiplication-rules-complement-rule",
+     "title": "Complement rule",
+     "info": "The complement $A^c$ is the event that $A$ does not occur; complement probabilities sum to $1$.",
+     "formulas": [
+      {
+       "label": "Complement rule",
+       "tex": "P(A^c)=1-P(A)"
+      },
+      {
+       "label": "Complement of union",
+       "tex": "P((A\\cup B)^c)=P(A^c\\cap B^c)"
+      },
+      {
+       "label": "Complement of intersection",
+       "tex": "P((A\\cap B)^c)=P(A^c\\cup B^c)"
+      },
+      {
+       "label": "At least one complement",
+       "tex": "P\\left(\\bigcup_iA_i\\right)=1-P\\left(\\bigcap_iA_i^{c}\\right)"
+      },
+      {
+       "label": "Complement of empty",
+       "tex": "P(\\emptyset)=0"
+      }
+     ],
+     "subtopic": "addition-and-multiplication-rules",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.addition-and-multiplication-rules-union-intersection-bounds",
+     "title": "Union and intersection bounds",
+     "info": "Boole's inequality bounds a union by the sum of probabilities; Fréchet bounds limit an intersection.",
+     "formulas": [
+      {
+       "label": "Union bound",
+       "tex": "P\\left(\\bigcup_{i=1}^{n} A_i\\right)\\le \\sum_{i=1}^{n} P(A_i)"
+      },
+      {
+       "label": "Intersection lower bound",
+       "tex": "P(A\\cap B)\\ge P(A)+P(B)-1"
+      },
+      {
+       "label": "Intersection upper bound",
+       "tex": "P(A\\cap B)\\le \\min(P(A),P(B))"
+      },
+      {
+       "label": "Union lower bound",
+       "tex": "P(A\\cup B)\\ge \\max(P(A),P(B))"
+      },
+      {
+       "label": "Monotonicity",
+       "tex": "A\\subseteq B \\implies P(A)\\le P(B)"
+      }
+     ],
+     "subtopic": "addition-and-multiplication-rules",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "independent-events",
+   "title": "Independent events",
+   "cards": [
+    {
+     "id": "probability-combinatorics.independent-events-independence-definition",
+     "title": "Independence definition",
+     "info": "Events $A,B$ are independent when occurrence of one does not change the probability of the other.",
+     "formulas": [
+      {
+       "label": "Independence product",
+       "tex": "P(A\\cap B)=P(A)P(B)"
+      },
+      {
+       "label": "Independence conditional",
+       "tex": "P(B)>0 \\implies A,B \\text{ independent} \\iff P(A\\mid B)=P(A)"
+      },
+      {
+       "label": "Independence is symmetric",
+       "tex": "P(A\\mid B)=P(A)\\iff P(B\\mid A)=P(B)"
+      },
+      {
+       "label": "Independence with complement",
+       "tex": "A,B \\text{ independent} \\implies A,B^c \\text{ independent}"
+      },
+      {
+       "label": "Independence of complements",
+       "tex": "A,B \\text{ independent} \\implies A^c,B^c \\text{ independent}"
+      }
+     ],
+     "subtopic": "independent-events",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.independent-events-pairwise-mutual-independence",
+     "title": "Pairwise and mutual independence",
+     "info": "Mutual independence requires the product rule for every subcollection, which is stronger than pairwise independence.",
+     "formulas": [
+      {
+       "label": "Pairwise independence",
+       "tex": "P(A_i\\cap A_j)=P(A_i)P(A_j) \\text{ for all } i\\ne j"
+      },
+      {
+       "label": "Mutual independence",
+       "tex": "P\\left(\\bigcap_{i\\in S} A_i\\right)=\\prod_{i\\in S} P(A_i) \\text{ for all } S"
+      },
+      {
+       "label": "Mutual implies pairwise",
+       "tex": "P\\Big(\\bigcap_{i\\in S}A_i\\Big)=\\prod_{i\\in S}P(A_i)\\ \\ \\forall S\\implies P(A_i\\cap A_j)=P(A_i)P(A_j)"
+      },
+      {
+       "label": "Pairwise but not mutual (example)",
+       "tex": "P(A\\cap B\\cap C)=0\\ne\\frac18=P(A)P(B)P(C)"
+      },
+      {
+       "label": "Mutual independence three events",
+       "tex": "P(A\\cap B\\cap C)=P(A)P(B)P(C)"
+      }
+     ],
+     "subtopic": "independent-events",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.independent-events-independent-vs-disjoint",
+     "title": "Independent versus disjoint events",
+     "info": "Independent events can both occur; disjoint events cannot both occur unless one has probability zero.",
+     "formulas": [
+      {
+       "label": "Disjoint definition",
+       "tex": "A\\cap B=\\emptyset \\implies P(A\\cap B)=0"
+      },
+      {
+       "label": "Independent disjoint case",
+       "tex": "A\\cap B=\\emptyset,\\ P(A)P(B)>0\\implies P(A\\cap B)\\ne P(A)P(B)"
+      },
+      {
+       "label": "Independent not disjoint",
+       "tex": "P(A)>0, P(B)>0 \\text{ and independent} \\implies P(A\\cap B)>0"
+      },
+      {
+       "label": "Disjoint conditional",
+       "tex": "A,B \\text{ disjoint}, P(B)>0 \\implies P(A\\mid B)=0"
+      },
+      {
+       "label": "Independent coin tosses",
+       "tex": "P(\\text{two heads})=\\frac{1}{2}\\cdot\\frac{1}{2}"
+      }
+     ],
+     "subtopic": "independent-events",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.independent-events-independent-random-variables",
+     "title": "Independent random variables",
+     "info": "Random variables $X,Y$ are independent when joint probabilities factor into marginals for all values.",
+     "formulas": [
+      {
+       "label": "Independent variables joint pmf",
+       "tex": "P(X=x,Y=y)=P(X=x)P(Y=y)"
+      },
+      {
+       "label": "Independent variables joint cdf",
+       "tex": "F_{X,Y}(x,y)=F_X(x)F_Y(y)"
+      },
+      {
+       "label": "Independent expectation of product",
+       "tex": "X,Y \\text{ independent} \\implies \\mathbb{E}[XY]=\\mathbb{E}[X]\\mathbb{E}[Y]"
+      },
+      {
+       "label": "Independent variables functions",
+       "tex": "X,Y \\text{ independent} \\implies g(X),h(Y) \\text{ independent}"
+      },
+      {
+       "label": "Independent variables variance sum",
+       "tex": "X,Y \\text{ independent} \\implies \\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)"
+      }
+     ],
+     "subtopic": "independent-events",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "variance-of-a-distribution",
+   "title": "Variance of a distribution",
+   "cards": [
+    {
+     "id": "probability-combinatorics.variance-of-a-distribution-variance-definition",
+     "title": "Variance definition",
+     "info": "Variance measures spread around the mean $\\mu=\\mathbb E[X]$; the standard deviation is $\\sigma=\\sqrt{\\operatorname{Var}(X)}$.",
+     "formulas": [
+      {
+       "label": "Variance definition",
+       "tex": "\\operatorname{Var}(X)=\\mathbb{E}[(X-\\mu)^2]"
+      },
+      {
+       "label": "Variance computational",
+       "tex": "\\operatorname{Var}(X)=\\mathbb{E}[X^2]-(\\mathbb{E}[X])^2"
+      },
+      {
+       "label": "Variance discrete",
+       "tex": "\\operatorname{Var}(X)=\\sum_x (x-\\mu)^2P(X=x)"
+      },
+      {
+       "label": "Variance continuous",
+       "tex": "\\operatorname{Var}(X)=\\int_{-\\infty}^{\\infty} (x-\\mu)^2f(x)\\,dx"
+      },
+      {
+       "label": "Standard deviation",
+       "tex": "\\sigma=\\sqrt{\\operatorname{Var}(X)}"
+      }
+     ],
+     "subtopic": "variance-of-a-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.variance-of-a-distribution-variance-rules",
+     "title": "Variance rules",
+     "info": "Variance is not linear; shifting does not change it, scaling squares the scale, and covariance enters for sums.",
+     "formulas": [
+      {
+       "label": "Variance of constant",
+       "tex": "\\operatorname{Var}(c)=0"
+      },
+      {
+       "label": "Variance shift",
+       "tex": "\\operatorname{Var}(X+c)=\\operatorname{Var}(X)"
+      },
+      {
+       "label": "Variance scaling",
+       "tex": "\\operatorname{Var}(aX)=a^2\\operatorname{Var}(X)"
+      },
+      {
+       "label": "Variance linear",
+       "tex": "\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)"
+      },
+      {
+       "label": "Variance of sum",
+       "tex": "\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)+2\\operatorname{Cov}(X,Y)"
+      }
+     ],
+     "subtopic": "variance-of-a-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.variance-of-a-distribution-variance-covariance",
+     "title": "Covariance and correlation",
+     "info": "Covariance $\\operatorname{Cov}(X,Y)$ measures joint variation; correlation normalises it to $[-1,1]$.",
+     "formulas": [
+      {
+       "label": "Covariance definition",
+       "tex": "\\operatorname{Cov}(X,Y)=\\mathbb{E}[XY]-\\mathbb{E}[X]\\mathbb{E}[Y]"
+      },
+      {
+       "label": "Covariance symmetry",
+       "tex": "\\operatorname{Cov}(X,Y)=\\operatorname{Cov}(Y,X)"
+      },
+      {
+       "label": "Covariance with self",
+       "tex": "\\operatorname{Cov}(X,X)=\\operatorname{Var}(X)"
+      },
+      {
+       "label": "Correlation",
+       "tex": "\\rho_{X,Y}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y}"
+      },
+      {
+       "label": "Independent covariance",
+       "tex": "X,Y \\text{ independent} \\implies \\operatorname{Cov}(X,Y)=0"
+      }
+     ],
+     "subtopic": "variance-of-a-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.variance-of-a-distribution-variance-of-distributions",
+     "title": "Mean and variance of common distributions",
+     "info": "Here $p$ is success probability, $\\lambda$ is Poisson rate, and $n$ is the number of trials.",
+     "formulas": [
+      {
+       "label": "Binomial mean variance",
+       "tex": "X\\sim\\text{Bin}(n,p) \\implies \\mathbb{E}[X]=np, \\operatorname{Var}(X)=np(1-p)"
+      },
+      {
+       "label": "Poisson mean variance",
+       "tex": "X\\sim\\text{Pois}(\\lambda) \\implies \\mathbb{E}[X]=\\lambda, \\operatorname{Var}(X)=\\lambda"
+      },
+      {
+       "label": "Geometric mean variance",
+       "tex": "X\\sim\\text{Geom}(p) \\implies \\mathbb{E}[X]=\\frac{1}{p}, \\operatorname{Var}(X)=\\frac{1-p}{p^2}"
+      },
+      {
+       "label": "Uniform continuous mean variance",
+       "tex": "X\\sim U(a,b) \\implies \\mathbb{E}[X]=\\frac{a+b}{2}, \\operatorname{Var}(X)=\\frac{(b-a)^2}{12}"
+      },
+      {
+       "label": "Exponential mean variance",
+       "tex": "X\\sim\\text{Exp}(\\lambda) \\implies \\mathbb{E}[X]=\\frac{1}{\\lambda}, \\operatorname{Var}(X)=\\frac{1}{\\lambda^2}"
+      }
+     ],
+     "subtopic": "variance-of-a-distribution",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.variance-of-a-distribution-variance-more-distributions",
+     "title": "Mean and variance of hypergeometric, normal, and discrete uniform",
+     "info": "Here $N$ is population size, $K$ is number of successes, $n$ is draws, and $X\\sim N(\\mu,\\sigma^2)$ is normal.",
+     "formulas": [
+      {
+       "label": "Hypergeometric mean variance",
+       "tex": "X\\sim\\text{Hypergeometric}(N,K,n) \\implies \\mathbb{E}[X]=n\\frac{K}{N}, \\operatorname{Var}(X)=n\\frac{K}{N}\\left(1-\\frac{K}{N}\\right)\\frac{N-n}{N-1}"
+      },
+      {
+       "label": "Normal mean variance",
+       "tex": "X\\sim N(\\mu,\\sigma^2) \\implies \\mathbb{E}[X]=\\mu, \\operatorname{Var}(X)=\\sigma^2"
+      },
+      {
+       "label": "Discrete uniform mean variance",
+       "tex": "X\\sim U\\{1,\\dots,n\\} \\implies \\mathbb{E}[X]=\\frac{n+1}{2}, \\operatorname{Var}(X)=\\frac{n^2-1}{12}"
+      },
+      {
+       "label": "Bernoulli mean variance",
+       "tex": "X\\sim\\text{Bernoulli}(p) \\implies \\mathbb{E}[X]=p, \\operatorname{Var}(X)=p(1-p)"
+      },
+      {
+       "label": "Negative binomial mean",
+       "tex": "X\\sim\\text{NegBin}(r,p)\\implies\\mathbb E[X]=\\frac rp"
+      }
+     ],
+     "subtopic": "variance-of-a-distribution",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "binomial-coefficients",
+   "title": "Binomial coefficients",
+   "cards": [
+    {
+     "id": "probability-combinatorics.binomial-coefficients-binomial-coefficient-definition",
+     "title": "Binomial coefficient definition",
+     "info": "The binomial coefficient $\\binom{n}{k}$ counts $k$-subsets of an $n$-set; it is zero when $k<0$ or $k>n$.",
+     "formulas": [
+      {
+       "label": "Binomial coefficient",
+       "tex": "\\binom{n}{k}=\\frac{n!}{k!(n-k)!}"
+      },
+      {
+       "label": "Binomial coefficient zero",
+       "tex": "\\binom{n}{k}=0 \\text{ for } k<0 \\text{ or } k>n"
+      },
+      {
+       "label": "Binomial coefficient symmetry",
+       "tex": "\\binom{n}{k}=\\binom{n}{n-k}"
+      },
+      {
+       "label": "Binomial coefficient n choose n",
+       "tex": "\\binom{n}{n}=1"
+      },
+      {
+       "label": "Binomial coefficient n choose 1",
+       "tex": "\\binom{n}{1}=n"
+      }
+     ],
+     "subtopic": "binomial-coefficients",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $\\binom{5}{2}$.",
+      "a": "$\\binom{5}{2}=10$."
+     }
+    },
+    {
+     "id": "probability-combinatorics.binomial-coefficients-pascal-rule",
+     "title": "Pascal's rule",
+     "info": "Pascal's rule builds each coefficient from the two above it; it generates Pascal's triangle.",
+     "formulas": [
+      {
+       "label": "Pascal rule",
+       "tex": "\\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k}"
+      },
+      {
+       "label": "Pascal triangle row sum",
+       "tex": "\\sum_{k=0}^{n}\\binom{n}{k}=2^n"
+      },
+      {
+       "label": "Pascal triangle alternating",
+       "tex": "\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}=0"
+      },
+      {
+       "label": "Pascal hockey stick",
+       "tex": "\\sum_{i=k}^{n}\\binom{i}{k}=\\binom{n+1}{k+1}"
+      },
+      {
+       "label": "Pascal absorption",
+       "tex": "\\binom{n}{k}=\\frac{n}{k}\\binom{n-1}{k-1}"
+      }
+     ],
+     "subtopic": "binomial-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.binomial-coefficients-binomial-theorem",
+     "title": "Binomial theorem",
+     "info": "The binomial theorem expands $(x+y)^n$ as a sum of terms $\\binom{n}{k}x^{n-k}y^k$.",
+     "formulas": [
+      {
+       "label": "Binomial theorem",
+       "tex": "(x+y)^n=\\sum_{k=0}^{n}\\binom{n}{k}x^{n-k}y^k"
+      },
+      {
+       "label": "Binomial theorem with 1",
+       "tex": "(1+x)^n=\\sum_{k=0}^{n}\\binom{n}{k}x^k"
+      },
+      {
+       "label": "Binomial theorem with minus",
+       "tex": "(1-x)^n=\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}x^k"
+      },
+      {
+       "label": "Binomial theorem for 2",
+       "tex": "(1+1)^n=\\sum_{k=0}^{n}\\binom{n}{k}"
+      },
+      {
+       "label": "Binomial theorem coefficient",
+       "tex": "[x^k](1+x)^n=\\binom{n}{k}"
+      }
+     ],
+     "subtopic": "binomial-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.binomial-coefficients-vandermonde-hockey-stick",
+     "title": "Vandermonde and hockey-stick identities",
+     "info": "Vandermonde's identity convolves binomial coefficients; hockey-stick sums a diagonal of Pascal's triangle.",
+     "formulas": [
+      {
+       "label": "Vandermonde identity",
+       "tex": "\\sum_{k=0}^{r}\\binom{m}{k}\\binom{n}{r-k}=\\binom{m+n}{r}"
+      },
+      {
+       "label": "Vandermonde special",
+       "tex": "\\sum_{k=0}^{n}\\binom{n}{k}^2=\\binom{2n}{n}"
+      },
+      {
+       "label": "Hockey-stick identity",
+       "tex": "\\sum_{k=0}^{n}\\binom{r+k}{k}=\\binom{r+n+1}{n}"
+      },
+      {
+       "label": "Hockey-stick column",
+       "tex": "\\sum_{i=0}^{n}\\binom{i}{r}=\\binom{n+1}{r+1}"
+      },
+      {
+       "label": "Chu-Vandermonde",
+       "tex": "\\binom{-m}{k}=(-1)^k\\binom{m+k-1}{k}"
+      }
+     ],
+     "subtopic": "binomial-coefficients",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "multinomial-coefficients",
+   "title": "Multinomial coefficients",
+   "cards": [
+    {
+     "id": "probability-combinatorics.multinomial-coefficients-multinomial-definition",
+     "title": "Multinomial coefficient definition",
+     "info": "A multinomial coefficient counts ways to split $n$ objects into groups of sizes $k_1,\\dots,k_r$ with $\\sum k_i=n$.",
+     "formulas": [
+      {
+       "label": "Multinomial coefficient",
+       "tex": "\\binom{n}{k_1,k_2,\\dots,k_r}=\\frac{n!}{k_1!k_2!\\cdots k_r!}"
+      },
+      {
+       "label": "Multinomial sum condition",
+       "tex": "k_1+\\cdots+k_r=n"
+      },
+      {
+       "label": "Multinomial as binomial",
+       "tex": "\\binom{n}{k_1,k_2}=\\binom{n}{k_1}"
+      },
+      {
+       "label": "Multinomial two groups",
+       "tex": "\\binom{n}{k,n-k}=\\binom{n}{k}"
+      },
+      {
+       "label": "Multinomial total",
+       "tex": "\\sum_{k_1+\\cdots+k_r=n}\\binom{n}{k_1,\\dots,k_r}=r^n"
+      }
+     ],
+     "subtopic": "multinomial-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.multinomial-coefficients-multinomial-theorem",
+     "title": "Multinomial theorem",
+     "info": "The multinomial theorem expands $(x_1+\\cdots+x_r)^n$ as a sum over all compositions of $n$.",
+     "formulas": [
+      {
+       "label": "Multinomial theorem",
+       "tex": "(x_1+\\cdots+x_r)^n=\\sum_{k_1+\\cdots+k_r=n}\\binom{n}{k_1,\\dots,k_r}x_1^{k_1}\\cdots x_r^{k_r}"
+      },
+      {
+       "label": "Multinomial theorem three variables",
+       "tex": "(x+y+z)^n=\\sum_{i+j+k=n}\\binom{n}{i,j,k}x^iy^jz^k"
+      },
+      {
+       "label": "Multinomial theorem with ones",
+       "tex": "(1+\\cdots+1)^n=r^n"
+      },
+      {
+       "label": "Multinomial coefficient extraction",
+       "tex": "[x_1^{k_1}\\cdots x_r^{k_r}](x_1+\\cdots+x_r)^n=\\binom{n}{k_1,\\dots,k_r}"
+      },
+      {
+       "label": "Multinomial theorem for n=2",
+       "tex": "(x_1+x_2)^2=\\sum_{k_1+k_2=2}\\binom{2}{k_1,k_2}x_1^{k_1}x_2^{k_2}"
+      }
+     ],
+     "subtopic": "multinomial-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.multinomial-coefficients-multinomial-distribution",
+     "title": "Multinomial distribution",
+     "info": "The multinomial distribution generalises the binomial to $r$ categories with probabilities $p_1,\\dots,p_r$ summing to $1$.",
+     "formulas": [
+      {
+       "label": "Multinomial pmf",
+       "tex": "P(X_1=k_1,\\dots,X_r=k_r)=\\binom{n}{k_1,\\dots,k_r}p_1^{k_1}\\cdots p_r^{k_r}"
+      },
+      {
+       "label": "Multinomial probability sum",
+       "tex": "\\sum_i p_i=1"
+      },
+      {
+       "label": "Multinomial marginal",
+       "tex": "X_i\\sim\\text{Bin}(n,p_i)"
+      },
+      {
+       "label": "Multinomial mean",
+       "tex": "\\mathbb{E}[X_i]=np_i"
+      },
+      {
+       "label": "Multinomial variance",
+       "tex": "\\operatorname{Var}(X_i)=np_i(1-p_i)"
+      }
+     ],
+     "subtopic": "multinomial-coefficients",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.multinomial-coefficients-multinomial-counting",
+     "title": "Multinomial counting applications",
+     "info": "Multinomial coefficients count words with given letter counts, assignments to boxes, and expansions.",
+     "formulas": [
+      {
+       "label": "Word count",
+       "tex": "\\binom{n}{k_1,\\dots,k_r}=\\frac{n!}{k_1!\\cdots k_r!},\\quad k_1+\\cdots+k_r=n"
+      },
+      {
+       "label": "Sum of multinomial coefficients",
+       "tex": "\\sum_{k_1+\\cdots+k_r=n}\\binom{n}{k_1,\\dots,k_r}=r^{n}"
+      },
+      {
+       "label": "Multinomial with equal groups",
+       "tex": "\\binom{6}{2,2,2}=90"
+      },
+      {
+       "label": "Multinomial symmetry",
+       "tex": "\\binom{n}{k_1,\\dots,k_r} \\text{ symmetric in } k_i"
+      },
+      {
+       "label": "Multinomial recurrence",
+       "tex": "\\binom{n}{k_1,\\dots,k_r}=\\binom{n-1}{k_1-1,\\dots,k_r}+\\cdots+\\binom{n-1}{k_1,\\dots,k_r-1}"
+      }
+     ],
+     "subtopic": "multinomial-coefficients",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "inclusion-exclusion",
+   "title": "Inclusion-exclusion",
+   "cards": [
+    {
+     "id": "probability-combinatorics.inclusion-exclusion-inclusion-exclusion-two-three",
+     "title": "Inclusion-exclusion for two and three events",
+     "info": "Inclusion-exclusion adds single probabilities, subtracts pairwise intersections, and adds back higher intersections.",
+     "formulas": [
+      {
+       "label": "Intersection from union",
+       "tex": "P(A\\cap B)=P(A)+P(B)-P(A\\cup B)"
+      },
+      {
+       "label": "Three-event inclusion-exclusion",
+       "tex": "P(A_1\\cup A_2\\cup A_3)=\\sum_{i}P(A_i)-\\sum_{i<j}P(A_i\\cap A_j)+P(A_1\\cap A_2\\cap A_3)"
+      },
+      {
+       "label": "Inclusion-exclusion for sets two",
+       "tex": "|A\\cup B|=|A|+|B|-|A\\cap B|"
+      },
+      {
+       "label": "Inclusion-exclusion for sets three",
+       "tex": "|A\\cup B\\cup C|=|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|+|A\\cap B\\cap C|"
+      },
+      {
+       "label": "Disjoint events",
+       "tex": "A\\cap B=\\emptyset\\implies P(A\\cup B)=P(A)+P(B)"
+      }
+     ],
+     "subtopic": "inclusion-exclusion",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.inclusion-exclusion-inclusion-exclusion-general",
+     "title": "General inclusion-exclusion",
+     "info": "For $n$ events, the union probability is an alternating sum over all nonempty intersections.",
+     "formulas": [
+      {
+       "label": "General inclusion-exclusion",
+       "tex": "P\\left(\\bigcup_{i=1}^{n} A_i\\right)=\\sum_{k=1}^{n}(-1)^{k+1}\\sum_{|S|=k} P\\left(\\bigcap_{i\\in S} A_i\\right)"
+      },
+      {
+       "label": "General inclusion-exclusion sets",
+       "tex": "\\left|\\bigcup_{i=1}^{n} A_i\\right|=\\sum_{k=1}^{n}(-1)^{k+1}\\sum_{|S|=k}\\left|\\bigcap_{i\\in S} A_i\\right|"
+      },
+      {
+       "label": "Inclusion-exclusion none",
+       "tex": "P\\left(\\bigcap_{i=1}^{n} A_i^c\\right)=1-P\\left(\\bigcup_{i=1}^{n} A_i\\right)"
+      },
+      {
+       "label": "Bonferroni first bound",
+       "tex": "P\\left(\\bigcup_i A_i\\right)\\le \\sum_i P(A_i)"
+      },
+      {
+       "label": "Bonferroni second bound",
+       "tex": "P\\left(\\bigcup_i A_i\\right)\\ge \\sum_i P(A_i)-\\sum_{i<j} P(A_i\\cap A_j)"
+      }
+     ],
+     "subtopic": "inclusion-exclusion",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.inclusion-exclusion-derangements",
+     "title": "Derangements via inclusion-exclusion",
+     "info": "Let $A_i$ be the event that position $i$ is fixed; derangements avoid all $A_i$, and inclusion-exclusion counts them.",
+     "formulas": [
+      {
+       "label": "Derangements by inclusion-exclusion",
+       "tex": "!n=n!\\sum_{k=0}^{n}\\frac{(-1)^k}{k!}"
+      },
+      {
+       "label": "Derangements limit",
+       "tex": "\\frac{!n}{n!}\\to \\frac{1}{e}"
+      },
+      {
+       "label": "Derangements of 4",
+       "tex": "!4=9"
+      },
+      {
+       "label": "Fixed point events",
+       "tex": "P(A_i)=\\frac{1}{n}"
+      },
+      {
+       "label": "No fixed point probability",
+       "tex": "P(\\sigma(i)\\ne i\\ \\ \\forall i)=\\sum_{k=0}^{n}\\frac{(-1)^k}{k!}"
+      }
+     ],
+     "subtopic": "inclusion-exclusion",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.inclusion-exclusion-inclusion-exclusion-applications",
+     "title": "Inclusion-exclusion applications",
+     "info": "Inclusion-exclusion counts onto functions, integers coprime to $n$, and permutations with forbidden positions.",
+     "formulas": [
+      {
+       "label": "Onto functions",
+       "tex": "|\\text{Onto } f:[m]\\to[n]|=\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}(n-k)^m"
+      },
+      {
+       "label": "Euler totient via inclusion-exclusion",
+       "tex": "\\varphi(n)=n\\prod_{p\\mid n}\\left(1-\\frac{1}{p}\\right)"
+      },
+      {
+       "label": "Counting coprime",
+       "tex": "|\\{1\\le k\\le n : \\gcd(k,n)=1\\}|=\\varphi(n)"
+      },
+      {
+       "label": "Surjective probability",
+       "tex": "P(\\text{onto})=\\frac{1}{n^m}\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}(n-k)^m"
+      },
+      {
+       "label": "Onto functions via Stirling numbers",
+       "tex": "|\\text{Onto}|=n!\\,S(m,n)"
+      }
+     ],
+     "subtopic": "inclusion-exclusion",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "law-of-large-numbers",
+   "title": "Law of large numbers",
+   "cards": [
+    {
+     "id": "probability-combinatorics.law-of-large-numbers-markov-inequality",
+     "title": "Markov's inequality",
+     "info": "Markov's inequality bounds the tail of a nonnegative variable by its mean; it needs $a>0$ and $X\\ge 0$.",
+     "formulas": [
+      {
+       "label": "Markov inequality",
+       "tex": "P(X\\ge a)\\le \\frac{\\mathbb{E}[X]}{a}"
+      },
+      {
+       "label": "Markov inequality for a",
+       "tex": "a>0, X\\ge 0 \\implies P(X\\ge a)\\le \\frac{\\mathbb{E}[X]}{a}"
+      },
+      {
+       "label": "Markov for absolute",
+       "tex": "P(|X|\\ge a)\\le \\frac{\\mathbb{E}[|X|]}{a}"
+      },
+      {
+       "label": "Markov for square",
+       "tex": "P(X^2\\ge a^2)\\le \\frac{\\mathbb{E}[X^2]}{a^2}"
+      },
+      {
+       "label": "Markov equality case",
+       "tex": "X\\in\\{0,a\\}\\implies P(X\\ge a)=\\frac{\\mathbb E[X]}{a}"
+      }
+     ],
+     "subtopic": "law-of-large-numbers",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.law-of-large-numbers-chebyshev-inequality",
+     "title": "Chebyshev's inequality",
+     "info": "Chebyshev's inequality bounds deviation from the mean by variance; it follows from Markov applied to $(X-\\mu)^2$.",
+     "formulas": [
+      {
+       "label": "Chebyshev inequality",
+       "tex": "P(|X-\\mu|\\ge k\\sigma)\\le \\frac{1}{k^2}"
+      },
+      {
+       "label": "Chebyshev epsilon form",
+       "tex": "P(|X-\\mu|\\ge \\epsilon)\\le \\frac{\\operatorname{Var}(X)}{\\epsilon^2}"
+      },
+      {
+       "label": "Chebyshev complement",
+       "tex": "P(|X-\\mu|<\\epsilon)\\ge 1-\\frac{\\operatorname{Var}(X)}{\\epsilon^2}"
+      },
+      {
+       "label": "Chebyshev for sample mean",
+       "tex": "P(|\\bar{X}_n-\\mu|\\ge \\epsilon)\\le \\frac{\\sigma^2}{n\\epsilon^2}"
+      },
+      {
+       "label": "Chebyshev with k=2",
+       "tex": "P(|X-\\mu|\\ge 2\\sigma)\\le \\frac{1}{4}"
+      }
+     ],
+     "subtopic": "law-of-large-numbers",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.law-of-large-numbers-weak-law",
+     "title": "Weak law of large numbers",
+     "info": "The weak law says the sample mean $\\bar X_n$ converges in probability to the true mean $\\mu$ as $n$ grows.",
+     "formulas": [
+      {
+       "label": "Sample mean",
+       "tex": "\\bar X_n=\\frac1n\\sum_{i=1}^{n}X_i"
+      },
+      {
+       "label": "Weak law convergence",
+       "tex": "P(|\\bar{X}_n-\\mu|>\\epsilon)\\to 0"
+      },
+      {
+       "label": "Weak law for iid",
+       "tex": "X_i\\text{ iid},\\ \\mathbb E[X_i]=\\mu\\implies\\bar X_n\\xrightarrow{P}\\mu"
+      },
+      {
+       "label": "Weak law variance",
+       "tex": "\\operatorname{Var}(\\bar{X}_n)=\\frac{\\sigma^2}{n}"
+      },
+      {
+       "label": "Weak law Chebyshev proof",
+       "tex": "P(|\\bar{X}_n-\\mu|\\ge \\epsilon)\\le \\frac{\\sigma^2}{n\\epsilon^2}\\to 0"
+      }
+     ],
+     "subtopic": "law-of-large-numbers",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.law-of-large-numbers-strong-law-central",
+     "title": "Strong law and central limit theorem",
+     "info": "The strong law gives almost sure convergence; the central limit theorem says the standardised sample mean is approximately normal.",
+     "formulas": [
+      {
+       "label": "Strong law statement",
+       "tex": "P(\\bar{X}_n\\to \\mu)=1"
+      },
+      {
+       "label": "Strong law for iid",
+       "tex": "X_i\\text{ iid},\\ \\mathbb E|X_i|<\\infty\\implies\\bar X_n\\xrightarrow{\\text{a.s.}}\\mu"
+      },
+      {
+       "label": "Central limit theorem",
+       "tex": "\\frac{\\bar{X}_n-\\mu}{\\sigma/\\sqrt{n}}\\to N(0,1)"
+      },
+      {
+       "label": "CLT standardised sum",
+       "tex": "\\frac{S_n-n\\mu}{\\sigma\\sqrt{n}}\\to N(0,1)"
+      },
+      {
+       "label": "CLT approximation",
+       "tex": "P(a\\le \\bar{X}_n\\le b)\\approx \\Phi\\left(\\frac{b-\\mu}{\\sigma/\\sqrt{n}}\\right)-\\Phi\\left(\\frac{a-\\mu}{\\sigma/\\sqrt{n}}\\right)"
+      }
+     ],
+     "subtopic": "law-of-large-numbers",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "birthday-problem",
+   "title": "Birthday problem",
+   "cards": [
+    {
+     "id": "probability-combinatorics.birthday-problem-birthday-exact",
+     "title": "Birthday problem exact probability",
+     "info": "With $n$ people and $N=365$ equally likely birthdays, the no-match probability is a product of $n$ terms. Let $M$ be the event that at least two people share a birthday.",
+     "formulas": [
+      {
+       "label": "Birthday no match",
+       "tex": "P(\\text{no match})=\\frac{N}{N}\\cdot\\frac{N-1}{N}\\cdots\\frac{N-n+1}{N}"
+      },
+      {
+       "label": "Birthday no match product",
+       "tex": "P(\\text{no match})=\\prod_{k=0}^{n-1}\\left(1-\\frac{k}{N}\\right)"
+      },
+      {
+       "label": "Birthday at least one match",
+       "tex": "P(M)=1-\\prod_{k=0}^{n-1}\\left(1-\\frac kN\\right)"
+      },
+      {
+       "label": "Birthday no match factorial",
+       "tex": "P(\\text{no match})=\\frac{N!}{(N-n)!N^n}"
+      },
+      {
+       "label": "Birthday match for n=23",
+       "tex": "P(\\text{match})\\approx 0.507 \\text{ for } n=23, N=365"
+      }
+     ],
+     "subtopic": "birthday-problem",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.birthday-problem-birthday-approximation",
+     "title": "Birthday approximation",
+     "info": "Using $1-x\\approx e^{-x}$ turns the product into an exponential; the approximation is good when $n$ is small relative to $N$.",
+     "formulas": [
+      {
+       "label": "Birthday approximation",
+       "tex": "P(\\text{match})\\approx 1-e^{-n(n-1)/(2N)}"
+      },
+      {
+       "label": "Birthday no match approximation",
+       "tex": "P(\\text{no match})\\approx e^{-n(n-1)/(2N)}"
+      },
+      {
+       "label": "Birthday approximation exponent",
+       "tex": "\\sum_{k=0}^{n-1}\\frac{k}{N}=\\frac{n(n-1)}{2N}"
+      },
+      {
+       "label": "Birthday approximation log",
+       "tex": "\\ln P(\\text{no match})\\approx -\\frac{n(n-1)}{2N}"
+      },
+      {
+       "label": "Birthday approximation for large N",
+       "tex": "1-\\frac{k}{N}\\approx e^{-k/N}"
+      }
+     ],
+     "subtopic": "birthday-problem",
+     "formula_count": 5,
+     "example": {
+      "q": "Estimate match probability for $n=23$, $N=365$.",
+      "a": "$1-e^{-23\\cdot 22/(730)}\\approx 1-e^{-0.693}\\approx 0.50$."
+     }
+    },
+    {
+     "id": "probability-combinatorics.birthday-problem-birthday-threshold",
+     "title": "Birthday threshold and expected collisions",
+     "info": "The threshold for a $50\\%$ match is about $\\sqrt{2N\\ln 2}$; the expected number of matching pairs is $\\binom{n}{2}/N$.",
+     "formulas": [
+      {
+       "label": "Birthday 50 percent threshold",
+       "tex": "n\\approx \\sqrt{2N\\ln 2}"
+      },
+      {
+       "label": "Birthday threshold 365",
+       "tex": "\\sqrt{2\\cdot 365\\ln 2}\\approx 22.9"
+      },
+      {
+       "label": "Expected matching pairs",
+       "tex": "\\mathbb{E}[\\text{pairs}]=\\frac{\\binom{n}{2}}{N}"
+      },
+      {
+       "label": "Expected collisions",
+       "tex": "\\mathbb{E}[\\text{collisions}]=\\binom{n}{2}\\frac{1}{N}"
+      },
+      {
+       "label": "Birthday threshold general",
+       "tex": "P(\\text{match})=0.5 \\implies n\\approx 1.177\\sqrt{N}"
+      }
+     ],
+     "subtopic": "birthday-problem",
+     "formula_count": 5
+    },
+    {
+     "id": "probability-combinatorics.birthday-problem-birthday-generalizations",
+     "title": "Birthday generalizations",
+     "info": "The same product works for any $N$ equally likely values; hash collisions and the coupon collector are related problems.",
+     "formulas": [
+      {
+       "label": "Birthday general N",
+       "tex": "P(\\text{no match})=\\frac{(N)_n}{N^n}"
+      },
+      {
+       "label": "Birthday falling factorial",
+       "tex": "(N)_n=N(N-1)\\cdots(N-n+1)"
+      },
+      {
+       "label": "Birthday hash collision",
+       "tex": "P(\\text{collision})\\approx 1-e^{-n(n-1)/(2N)}"
+      },
+      {
+       "label": "Birthday with 366 days",
+       "tex": "N=366 \\implies P(\\text{match})\\approx 0.506 \\text{ for } n=23"
+      },
+      {
+       "label": "Birthday almost sure",
+       "tex": "n>N \\implies P(\\text{match})=1"
+      }
+     ],
+     "subtopic": "birthday-problem",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

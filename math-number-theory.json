@@ -1,0 +1,1537 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "number-theory",
+  "title": "Number theory"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 12,
+  "cards": 48,
+  "formulas": 240
+ },
+ "subtopics": [
+  {
+   "id": "divisibility-and-primes",
+   "title": "Divisibility and primes",
+   "cards": [
+    {
+     "id": "number-theory.divisibility-and-primes-division-algorithm",
+     "title": "Division algorithm",
+     "info": "For integers $a$ and $b$ with $b>0$, $q$ is the quotient and $r$ is the remainder.",
+     "formulas": [
+      {
+       "label": "Division algorithm",
+       "tex": "a=bq+r,\\quad 0\\le r<b"
+      },
+      {
+       "label": "Remainder uniqueness",
+       "tex": "a=bq_1+r_1=bq_2+r_2 \\implies q_1=q_2, r_1=r_2"
+      },
+      {
+       "label": "Divisibility as zero remainder",
+       "tex": "b\\mid a \\iff a\\bmod b=0"
+      },
+      {
+       "label": "Quotient-remainder bound",
+       "tex": "0\\le a-b\\left\\lfloor \\frac{a}{b}\\right\\rfloor < b"
+      },
+      {
+       "label": "Negative dividend form",
+       "tex": "a=b\\left\\lfloor \\frac{a}{b}\\right\\rfloor + \\left(a-b\\left\\lfloor \\frac{a}{b}\\right\\rfloor\\right)"
+      }
+     ],
+     "subtopic": "divisibility-and-primes",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $q$ and $r$ with $a=47$, $b=6$ in $a=bq+r$, $0\\le r<b$.",
+      "a": "$47=6\\cdot 7+5$, so $q=7$, $r=5$."
+     }
+    },
+    {
+     "id": "number-theory.divisibility-and-primes-divisibility-properties",
+     "title": "Divisibility properties",
+     "info": "Here $a,b,c$ are integers and $d$ is a common divisor; divisibility is transitive and respects linear combinations.",
+     "formulas": [
+      {
+       "label": "Reflexivity and transitivity",
+       "tex": "a\\mid a,\\quad a\\mid b \\text{ and } b\\mid c \\implies a\\mid c"
+      },
+      {
+       "label": "Linear combination",
+       "tex": "a\\mid b \\text{ and } a\\mid c \\implies a\\mid (bx+cy)"
+      },
+      {
+       "label": "Divisibility of sum",
+       "tex": "a\\mid b \\text{ and } a\\mid c \\implies a\\mid (b+c)"
+      },
+      {
+       "label": "Product divisibility",
+       "tex": "a\\mid b \\implies ac\\mid bc"
+      },
+      {
+       "label": "Divisor bound",
+       "tex": "a\\mid b \\text{ and } b\\ne 0 \\implies |a|\\le |b|"
+      }
+     ],
+     "subtopic": "divisibility-and-primes",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.divisibility-and-primes-divisibility-rules",
+     "title": "Divisibility rules",
+     "info": "Write $n$ in decimal; $s(n)$ is the sum of its decimal digits and $alt(n)$ is the alternating sum of its digits.",
+     "formulas": [
+      {
+       "label": "Divisibility by 2",
+       "tex": "2\\mid n \\iff n\\equiv 0 \\pmod{2}"
+      },
+      {
+       "label": "Divisibility by 3",
+       "tex": "3\\mid n \\iff 3\\mid s(n)"
+      },
+      {
+       "label": "Divisibility by 5",
+       "tex": "5\\mid n \\iff n\\equiv 0 \\pmod{5}"
+      },
+      {
+       "label": "Divisibility by 9",
+       "tex": "9\\mid n \\iff 9\\mid s(n)"
+      },
+      {
+       "label": "Divisibility by 11",
+       "tex": "11\\mid n \\iff 11\\mid alt(n)"
+      }
+     ],
+     "subtopic": "divisibility-and-primes",
+     "formula_count": 5,
+     "example": {
+      "q": "Is $273$ divisible by $3$?",
+      "a": "Digit sum $2+7+3=12$, and $3\\mid 12$, so $3\\mid 273$."
+     }
+    },
+    {
+     "id": "number-theory.divisibility-and-primes-primes-and-euclid-lemma",
+     "title": "Primes, Euclid's lemma, and infinitude",
+     "info": "Here $p$ is prime, meaning $p>1$ and its only positive divisors are $1$ and $p$.",
+     "formulas": [
+      {
+       "label": "Prime divisor property",
+       "tex": "p\\mid ab \\implies p\\mid a \\text{ or } p\\mid b"
+      },
+      {
+       "label": "Euclid's lemma for products",
+       "tex": "p\\mid a_1a_2\\cdots a_k \\implies p\\mid a_i \\text{ for some } i"
+      },
+      {
+       "label": "Composite divisor",
+       "tex": "n\\text{ composite}\\implies\\exists\\,p\\text{ prime}:\\ p\\mid n,\\ p\\le\\sqrt n"
+      },
+      {
+       "label": "Infinitude of primes",
+       "tex": "|\\{p : p \\text{ prime}\\}|=\\infty"
+      },
+      {
+       "label": "Euclid construction",
+       "tex": "N=p_1p_2\\cdots p_k+1\\implies\\exists\\,q\\text{ prime}:\\ q\\mid N,\\ q\\notin\\{p_1,\\dots,p_k\\}"
+      }
+     ],
+     "subtopic": "divisibility-and-primes",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "gcd-and-lcm",
+   "title": "GCD and LCM",
+   "cards": [
+    {
+     "id": "number-theory.gcd-and-lcm-gcd-definition-properties",
+     "title": "GCD definition and properties",
+     "info": "For integers $a,b$ not both zero, $\\gcd(a,b)$ is the greatest positive integer dividing both.",
+     "formulas": [
+      {
+       "label": "GCD divides linear combination",
+       "tex": "\\gcd(a,b)\\mid (ax+by)"
+      },
+      {
+       "label": "GCD symmetry",
+       "tex": "\\gcd(a,b)=\\gcd(b,a)=\\gcd(|a|,|b|)"
+      },
+      {
+       "label": "GCD with zero",
+       "tex": "\\gcd(a,0)=|a|"
+      },
+      {
+       "label": "GCD scaling",
+       "tex": "\\gcd(ca,cb)=|c|\\gcd(a,b)"
+      },
+      {
+       "label": "GCD division",
+       "tex": "d\\mid a \\text{ and } d\\mid b \\implies d\\mid \\gcd(a,b)"
+      }
+     ],
+     "subtopic": "gcd-and-lcm",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.gcd-and-lcm-bezout-identity",
+     "title": "Bezout's identity",
+     "info": "There exist integers $x,y$ with $ax+by=\\gcd(a,b)$; the set of all such combinations is exactly the multiples of $\\gcd(a,b)$.",
+     "formulas": [
+      {
+       "label": "Bezout identity",
+       "tex": "\\gcd(a,b)=ax+by \\text{ for some } x,y\\in\\mathbb{Z}"
+      },
+      {
+       "label": "All linear combinations",
+       "tex": "\\{ax+by : x,y\\in\\mathbb{Z}\\}=\\{k\\gcd(a,b) : k\\in\\mathbb{Z}\\}"
+      },
+      {
+       "label": "Coprime Bezout",
+       "tex": "\\gcd(a,b)=1 \\iff ax+by=1 \\text{ for some } x,y\\in\\mathbb{Z}"
+      },
+      {
+       "label": "GCD of coprime multiples",
+       "tex": "\\gcd(a,b)=1 \\implies \\gcd(a,bc)=\\gcd(a,c)"
+      },
+      {
+       "label": "Bezout for three integers",
+       "tex": "\\gcd(a,b,c)=ax+by+cz \\text{ for some } x,y,z\\in\\mathbb{Z}"
+      }
+     ],
+     "subtopic": "gcd-and-lcm",
+     "formula_count": 5,
+     "example": {
+      "q": "Write $\\gcd(12,18)$ as a combination of $12$ and $18$.",
+      "a": "$\\gcd(12,18)=6=18-12$, so $x=-1$, $y=1$."
+     }
+    },
+    {
+     "id": "number-theory.gcd-and-lcm-lcm-properties",
+     "title": "LCM properties",
+     "info": "For positive integers $a,b$, $\\operatorname{lcm}(a,b)$ is the smallest positive integer divisible by both.",
+     "formulas": [
+      {
+       "label": "GCD times LCM",
+       "tex": "\\gcd(a,b)\\cdot\\operatorname{lcm}(a,b)=ab"
+      },
+      {
+       "label": "LCM as quotient",
+       "tex": "\\operatorname{lcm}(a,b)=\\frac{ab}{\\gcd(a,b)}"
+      },
+      {
+       "label": "LCM divides common multiple",
+       "tex": "a\\mid m \\text{ and } b\\mid m \\implies \\operatorname{lcm}(a,b)\\mid m"
+      },
+      {
+       "label": "LCM scaling",
+       "tex": "\\operatorname{lcm}(ca,cb)=|c|\\operatorname{lcm}(a,b)"
+      },
+      {
+       "label": "LCM symmetry",
+       "tex": "\\operatorname{lcm}(a,b)=\\operatorname{lcm}(b,a)"
+      }
+     ],
+     "subtopic": "gcd-and-lcm",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.gcd-and-lcm-coprime-properties",
+     "title": "Coprime integers and Euclid's lemma",
+     "info": "Integers $a,b$ are coprime when $\\gcd(a,b)=1$; coprimality lets a divisor be cancelled from a product.",
+     "formulas": [
+      {
+       "label": "Coprime product divisor",
+       "tex": "\\gcd(a,b)=1 \\text{ and } a\\mid bc \\implies a\\mid c"
+      },
+      {
+       "label": "Coprime common divisor",
+       "tex": "\\gcd(a,b)=1 \\text{ and } \\gcd(a,c)=1 \\implies \\gcd(a,bc)=1"
+      },
+      {
+       "label": "Coprime divisor of product",
+       "tex": "\\gcd(a,b)=1 \\text{ and } a\\mid c \\text{ and } b\\mid c \\implies ab\\mid c"
+      },
+      {
+       "label": "GCD after removing common factor",
+       "tex": "\\gcd(a,b)=d \\implies \\gcd\\left(\\frac{a}{d},\\frac{b}{d}\\right)=1"
+      },
+      {
+       "label": "Pairwise coprime product",
+       "tex": "\\gcd(a,b)=\\gcd(b,c)=\\gcd(a,c)=1 \\implies \\gcd(a,bc)=1"
+      }
+     ],
+     "subtopic": "gcd-and-lcm",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "modular-arithmetic",
+   "title": "Modular arithmetic",
+   "cards": [
+    {
+     "id": "number-theory.modular-arithmetic-modular-operations",
+     "title": "Modular addition and multiplication",
+     "info": "Congruence is defined by $a\\equiv b\\pmod{n}$ when $n\\mid(a-b)$; operations may be done before or after reducing mod $n$.",
+     "formulas": [
+      {
+       "label": "Modular addition",
+       "tex": "a\\equiv b \\pmod{n} \\implies a+c\\equiv b+c \\pmod{n}"
+      },
+      {
+       "label": "Modular multiplication",
+       "tex": "a\\equiv b \\pmod{n} \\implies ac\\equiv bc \\pmod{n}"
+      },
+      {
+       "label": "Modular product of congruences",
+       "tex": "a\\equiv b \\pmod{n} \\text{ and } c\\equiv d \\pmod{n} \\implies ac\\equiv bd \\pmod{n}"
+      },
+      {
+       "label": "Modular power",
+       "tex": "a\\equiv b \\pmod{n} \\implies a^k\\equiv b^k \\pmod{n}"
+      },
+      {
+       "label": "Modular reduction of sum",
+       "tex": "(a+b)\\bmod n = ((a\\bmod n)+(b\\bmod n))\\bmod n"
+      }
+     ],
+     "subtopic": "modular-arithmetic",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.modular-arithmetic-modular-inverses",
+     "title": "Modular inverses",
+     "info": "For $n\\ge 2$, $a$ has an inverse modulo $n$ exactly when $\\gcd(a,n)=1$; the inverse $a^{-1}$ satisfies $aa^{-1}\\equiv 1\\pmod{n}$.",
+     "formulas": [
+      {
+       "label": "Inverse existence",
+       "tex": "a^{-1}\\pmod{n} \\text{ exists} \\iff \\gcd(a,n)=1"
+      },
+      {
+       "label": "Inverse defining congruence",
+       "tex": "aa^{-1}\\equiv 1 \\pmod{n}"
+      },
+      {
+       "label": "Inverse uniqueness",
+       "tex": "\\gcd(a,n)=1 \\implies a^{-1}\\pmod{n} \\text{ is unique}"
+      },
+      {
+       "label": "Inverse of product",
+       "tex": "\\gcd(a,n)=\\gcd(b,n)=1 \\implies (ab)^{-1}\\equiv a^{-1}b^{-1} \\pmod{n}"
+      },
+      {
+       "label": "Double inverse",
+       "tex": "\\gcd(a,n)=1 \\implies (a^{-1})^{-1}\\equiv a \\pmod{n}"
+      }
+     ],
+     "subtopic": "modular-arithmetic",
+     "formula_count": 5,
+     "example": {
+      "q": "Find the inverse of $3$ modulo $7$.",
+      "a": "$3\\cdot 5=15\\equiv 1\\pmod{7}$, so $3^{-1}\\equiv 5\\pmod{7}$."
+     }
+    },
+    {
+     "id": "number-theory.modular-arithmetic-modular-exponentiation",
+     "title": "Modular exponentiation and powers",
+     "info": "Repeated squaring reduces large powers modulo $n$; $a^k\\pmod{n}$ depends only on $a\\pmod{n}$.",
+     "formulas": [
+      {
+       "label": "Power reduction",
+       "tex": "a^k \\pmod{n} = (a\\bmod n)^k \\pmod{n}"
+      },
+      {
+       "label": "Square splitting",
+       "tex": "a^{2k}\\equiv (a^k)^2 \\pmod{n}"
+      },
+      {
+       "label": "Odd power splitting",
+       "tex": "a^{2k+1}\\equiv a\\cdot (a^k)^2 \\pmod{n}"
+      },
+      {
+       "label": "Fermat power multiple",
+       "tex": "p \\text{ prime}, p\\nmid a \\implies a^{m(p-1)}\\equiv 1 \\pmod{p}"
+      },
+      {
+       "label": "Euler reduction for coprime base",
+       "tex": "\\gcd(a,n)=1 \\implies a^{k}\\equiv a^{k\\bmod \\varphi(n)} \\pmod{n}"
+      }
+     ],
+     "subtopic": "modular-arithmetic",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.modular-arithmetic-modular-division-cancellation",
+     "title": "Cancellation in modular arithmetic",
+     "info": "Cancellation modulo $n$ is valid only after dividing by $\\gcd(c,n)$; ordinary division is not valid in general.",
+     "formulas": [
+      {
+       "label": "Cancellation with coprime factor",
+       "tex": "\\gcd(c,n)=1 \\text{ and } ca\\equiv cb \\pmod{n} \\implies a\\equiv b \\pmod{n}"
+      },
+      {
+       "label": "General cancellation",
+       "tex": "ca\\equiv cb \\pmod{n} \\implies a\\equiv b \\pmod{\\frac{n}{\\gcd(c,n)}}"
+      },
+      {
+       "label": "Division by coprime",
+       "tex": "\\gcd(c,n)=1 \\implies \\frac{a}{c}\\equiv ac^{-1} \\pmod{n}"
+      },
+      {
+       "label": "Zero divisors",
+       "tex": "2\\cdot3\\equiv0\\pmod6,\\quad2\\not\\equiv0,\\quad3\\not\\equiv0\\pmod6"
+      },
+      {
+       "label": "Prime modulus cancellation",
+       "tex": "p \\text{ prime}, p\\nmid c \\text{ and } ca\\equiv cb \\pmod{p} \\implies a\\equiv b \\pmod{p}"
+      }
+     ],
+     "subtopic": "modular-arithmetic",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "diophantine-equations",
+   "title": "Diophantine equations",
+   "cards": [
+    {
+     "id": "number-theory.diophantine-equations-linear-diophantine-solvability",
+     "title": "Linear Diophantine solvability",
+     "info": "The equation $ax+by=c$ with integers $a,b,c$ is studied for integer solutions $(x,y)$; let $d=\\gcd(a,b)$.",
+     "formulas": [
+      {
+       "label": "Solvability condition",
+       "tex": "ax+by=c \\text{ solvable} \\iff \\gcd(a,b)\\mid c"
+      },
+      {
+       "label": "No solution case",
+       "tex": "\\gcd(a,b)\\nmid c\\implies\\nexists\\,(x,y)\\in\\mathbb Z^{2}:\\ ax+by=c"
+      },
+      {
+       "label": "Reduced equation",
+       "tex": "\\gcd(a,b)\\mid c \\implies \\frac{a}{d}x+\\frac{b}{d}y=\\frac{c}{d}"
+      },
+      {
+       "label": "Coprime solvability",
+       "tex": "\\gcd(a,b)=1 \\implies ax+by=c \\text{ always solvable}"
+      },
+      {
+       "label": "Particular solution existence",
+       "tex": "\\gcd(a,b)\\mid c \\implies ax_0+by_0=c \\text{ for some } x_0,y_0"
+      }
+     ],
+     "subtopic": "diophantine-equations",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.diophantine-equations-linear-diophantine-general-solution",
+     "title": "General solution of linear Diophantine equations",
+     "info": "If $(x_0,y_0)$ is one solution of $ax+by=c$ and $d=\\gcd(a,b)$, all solutions are obtained by shifting by multiples of $b/d$ and $a/d$.",
+     "formulas": [
+      {
+       "label": "General x",
+       "tex": "x=x_0+\\frac{b}{d}t"
+      },
+      {
+       "label": "General y",
+       "tex": "y=y_0-\\frac{a}{d}t"
+      },
+      {
+       "label": "Parameter range",
+       "tex": "t\\in\\mathbb{Z}"
+      },
+      {
+       "label": "Solution set",
+       "tex": "\\{(x_0+\\frac{b}{d}t, y_0-\\frac{a}{d}t) : t\\in\\mathbb{Z}\\}"
+      },
+      {
+       "label": "Uniqueness modulo",
+       "tex": "x\\equiv x_0 \\pmod{\\frac{b}{d}}"
+      }
+     ],
+     "subtopic": "diophantine-equations",
+     "formula_count": 5,
+     "example": {
+      "q": "Solve $6x+10y=14$.",
+      "a": "$d=2$, $3x+5y=7$, one solution $(4,-1)$, general $x=4+5t$, $y=-1-3t$."
+     }
+    },
+    {
+     "id": "number-theory.diophantine-equations-pythagorean-triples",
+     "title": "Pythagorean triples",
+     "info": "A primitive triple has $\\gcd(x,y,z)=1$; every primitive triple with $x$ odd and $y$ even comes from coprime $m>n$.",
+     "formulas": [
+      {
+       "label": "Pythagorean equation",
+       "tex": "x^2+y^2=z^2"
+      },
+      {
+       "label": "Primitive parametrization x",
+       "tex": "x=m^2-n^2"
+      },
+      {
+       "label": "Primitive parametrization y",
+       "tex": "y=2mn"
+      },
+      {
+       "label": "Primitive parametrization z",
+       "tex": "z=m^2+n^2"
+      },
+      {
+       "label": "Primitive conditions",
+       "tex": "\\gcd(m,n)=1, m>n, m\\not\\equiv n \\pmod{2}"
+      }
+     ],
+     "subtopic": "diophantine-equations",
+     "formula_count": 5,
+     "example": {
+      "q": "Give the triple from $m=2$, $n=1$.",
+      "a": "$x=3$, $y=4$, $z=5$, and $3^2+4^2=5^2$."
+     }
+    },
+    {
+     "id": "number-theory.diophantine-equations-nonlinear-diophantine",
+     "title": "Nonlinear Diophantine equations",
+     "info": "Modular obstructions and factorisation often show that a nonlinear Diophantine equation has no integer solution.",
+     "formulas": [
+      {
+       "label": "Sum of two squares obstruction",
+       "tex": "x^2+y^2\\not\\equiv3\\pmod4\\quad\\forall x,y\\in\\mathbb Z"
+      },
+      {
+       "label": "Square modulo 4",
+       "tex": "x^2\\equiv 0 \\text{ or } 1 \\pmod{4}"
+      },
+      {
+       "label": "Square modulo 3",
+       "tex": "x^2\\equiv 0 \\text{ or } 1 \\pmod{3}"
+      },
+      {
+       "label": "Difference of squares factorisation",
+       "tex": "x^2-y^2=(x-y)(x+y)"
+      },
+      {
+       "label": "Fermat's last theorem",
+       "tex": "x^{n}+y^{n}=z^{n},\\ n\\ge3\\implies xyz=0"
+      }
+     ],
+     "subtopic": "diophantine-equations",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "prime-factorization",
+   "title": "Prime factorization",
+   "cards": [
+    {
+     "id": "number-theory.prime-factorization-fundamental-theorem",
+     "title": "Fundamental theorem of arithmetic",
+     "info": "Every integer $n>1$ factors uniquely, up to order, into primes; write $n=\\prod p_i^{e_i}$ with $p_i$ distinct primes and $e_i\\ge 1$.",
+     "formulas": [
+      {
+       "label": "Prime factorization",
+       "tex": "n=\\prod_{i=1}^{k} p_i^{e_i}"
+      },
+      {
+       "label": "Uniqueness",
+       "tex": "n=\\prod p_i^{e_i}=\\prod q_j^{f_j} \\implies \\{p_i\\}=\\{q_j\\} \\text{ and } e_i=f_i"
+      },
+      {
+       "label": "Existence of prime factor",
+       "tex": "n>1\\implies\\exists\\,p\\text{ prime}:\\ p\\mid n"
+      },
+      {
+       "label": "Exponent of prime in n",
+       "tex": "v_p(n)=e \\iff p^e\\mid n \\text{ and } p^{e+1}\\nmid n"
+      },
+      {
+       "label": "Squarefree condition",
+       "tex": "n=\\prod p_i^{e_i}\\text{ squarefree}\\iff e_i=1\\ \\ \\forall i"
+      }
+     ],
+     "subtopic": "prime-factorization",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.prime-factorization-divisor-count-sum",
+     "title": "Divisor count and sum from factorization",
+     "info": "For $n=\\prod p_i^{e_i}$, $\\tau(n)$ counts positive divisors and $\\sigma(n)$ sums them.",
+     "formulas": [
+      {
+       "label": "Divisor count",
+       "tex": "\\tau(n)=\\prod_{i=1}^{k} (e_i+1)"
+      },
+      {
+       "label": "Divisor sum",
+       "tex": "\\sigma(n)=\\prod_{i=1}^{k} \\frac{p_i^{e_i+1}-1}{p_i-1}"
+      },
+      {
+       "label": "Divisor sum as sum",
+       "tex": "\\sigma(n)=\\sum_{d\\mid n} d"
+      },
+      {
+       "label": "Divisor count as sum",
+       "tex": "\\tau(n)=\\sum_{d\\mid n} 1"
+      },
+      {
+       "label": "Prime power divisor count",
+       "tex": "\\tau(p^e)=e+1"
+      }
+     ],
+     "subtopic": "prime-factorization",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $\\tau(12)$ and $\\sigma(12)$.",
+      "a": "$12=2^2\\cdot 3$, $\\tau=(2+1)(1+1)=6$, $\\sigma=\\frac{7}{1}\\cdot\\frac{3}{1}=28$."
+     }
+    },
+    {
+     "id": "number-theory.prime-factorization-gcd-lcm-from-factorization",
+     "title": "GCD and LCM from prime factorization",
+     "info": "If $a$ and $b$ share primes $p_i$ with exponents $e_i$ and $f_i$, their GCD and LCM take minima and maxima of exponents. Here $v_p(n)$ is the exponent of the prime $p$ in $n$.",
+     "formulas": [
+      {
+       "label": "GCD from exponents",
+       "tex": "\\gcd(a,b)=\\prod p_i^{\\min(e_i,f_i)}"
+      },
+      {
+       "label": "LCM from exponents",
+       "tex": "\\operatorname{lcm}(a,b)=\\prod p_i^{\\max(e_i,f_i)}"
+      },
+      {
+       "label": "Coprime factorization",
+       "tex": "\\gcd(a,b)=1\\iff\\min\\big(v_p(a),v_p(b)\\big)=0\\ \\ \\forall p"
+      },
+      {
+       "label": "Exponent of product",
+       "tex": "v_p(ab)=v_p(a)+v_p(b)"
+      },
+      {
+       "label": "Exponent of GCD",
+       "tex": "v_p(\\gcd(a,b))=\\min(v_p(a),v_p(b))"
+      }
+     ],
+     "subtopic": "prime-factorization",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.prime-factorization-prime-distribution",
+     "title": "Prime distribution and factorization bounds",
+     "info": "Here $\\pi(x)$ counts primes $\\le x$; trial division needs only primes up to $\\sqrt{n}$.",
+     "formulas": [
+      {
+       "label": "Divergence of prime reciprocals",
+       "tex": "\\sum_{p\\text{ prime}}\\dfrac1p=\\infty"
+      },
+      {
+       "label": "Prime number theorem",
+       "tex": "\\pi(x)\\sim \\frac{x}{\\ln x}"
+      },
+      {
+       "label": "Bertrand postulate",
+       "tex": "n>1\\implies\\exists\\,p\\text{ prime}:\\ n<p<2n"
+      },
+      {
+       "label": "Prime gaps",
+       "tex": "\\forall n,\\exists m:m,m+1,\\dots,m+n-1 \\text{ composite}"
+      },
+      {
+       "label": "Factorial prime exponent",
+       "tex": "v_p(n!)=\\sum_{k\\ge 1}\\left\\lfloor \\frac{n}{p^k}\\right\\rfloor"
+      }
+     ],
+     "subtopic": "prime-factorization",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "euclidean-algorithm",
+   "title": "Euclidean algorithm",
+   "cards": [
+    {
+     "id": "number-theory.euclidean-algorithm-euclidean-recursion",
+     "title": "Euclidean algorithm recursion",
+     "info": "For $a>b>0$, the GCD is unchanged by replacing $a$ with $a\\bmod b$; the algorithm repeats until the remainder is $0$. Here $r_0=b>r_1>\\cdots$ are the successive remainders.",
+     "formulas": [
+      {
+       "label": "Euclid step",
+       "tex": "\\gcd(a,b)=\\gcd(b,a\\bmod b)"
+      },
+      {
+       "label": "Euclid with subtraction",
+       "tex": "\\gcd(a,b)=\\gcd(b,a-b)"
+      },
+      {
+       "label": "Termination",
+       "tex": "\\gcd(a,0)=a"
+      },
+      {
+       "label": "Remainder strictly decreases",
+       "tex": "0\\le a\\bmod b < b"
+      },
+      {
+       "label": "GCD as last nonzero remainder",
+       "tex": "r_{k+1}=0,\\ r_k\\ne0\\implies\\gcd(a,b)=r_k"
+      }
+     ],
+     "subtopic": "euclidean-algorithm",
+     "formula_count": 5,
+     "example": {
+      "q": "Compute $\\gcd(48,36)$ by Euclid.",
+      "a": "$\\gcd(48,36)=\\gcd(36,12)=\\gcd(12,0)=12$."
+     }
+    },
+    {
+     "id": "number-theory.euclidean-algorithm-extended-euclidean",
+     "title": "Extended Euclidean algorithm",
+     "info": "The extended algorithm returns $x,y$ with $ax+by=\\gcd(a,b)$ by back-substituting the remainders.",
+     "formulas": [
+      {
+       "label": "Extended identity",
+       "tex": "ax+by=\\gcd(a,b)"
+      },
+      {
+       "label": "Back substitution step",
+       "tex": "r_{k-2}=q_k r_{k-1}+r_k \\implies r_k=r_{k-2}-q_k r_{k-1}"
+      },
+      {
+       "label": "Coefficient update",
+       "tex": "x_k=x_{k-2}-q_k x_{k-1}"
+      },
+      {
+       "label": "Coefficient update for y",
+       "tex": "y_k=y_{k-2}-q_k y_{k-1}"
+      },
+      {
+       "label": "Initial coefficients",
+       "tex": "1\\cdot a+0\\cdot b=a,\\quad 0\\cdot a+1\\cdot b=b"
+      }
+     ],
+     "subtopic": "euclidean-algorithm",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.euclidean-algorithm-euclidean-inverse",
+     "title": "Euclidean algorithm for modular inverses",
+     "info": "When $\\gcd(a,n)=1$, the extended algorithm gives $x$ with $ax+ny=1$, so $x$ is $a^{-1}\\pmod{n}$.",
+     "formulas": [
+      {
+       "label": "Inverse from Bezout",
+       "tex": "ax+ny=1 \\implies ax\\equiv 1 \\pmod{n}"
+      },
+      {
+       "label": "Inverse residue",
+       "tex": "a^{-1}\\equiv x \\pmod{n}"
+      },
+      {
+       "label": "Inverse existence via Euclid",
+       "tex": "\\gcd(a,n)=1\\implies ax+ny=1\\implies a^{-1}\\equiv x\\pmod n"
+      },
+      {
+       "label": "Solving linear congruence",
+       "tex": "ax\\equiv b \\pmod{n} \\implies x\\equiv a^{-1}b \\pmod{n}"
+      },
+      {
+       "label": "Inverse of remainder",
+       "tex": "\\gcd(a,n)=\\gcd(n\\bmod a,n)"
+      }
+     ],
+     "subtopic": "euclidean-algorithm",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.euclidean-algorithm-euclidean-efficiency",
+     "title": "Efficiency and Fibonacci worst case",
+     "info": "The number of steps is small: remainders fall at least by half every two steps, and Fibonacci numbers give the worst case.",
+     "formulas": [
+      {
+       "label": "Two-step halving",
+       "tex": "r_{k+2}<\\frac{r_k}{2}"
+      },
+      {
+       "label": "Logarithmic steps",
+       "tex": "\\text{steps}=O(\\log b)"
+      },
+      {
+       "label": "Fibonacci worst case",
+       "tex": "\\text{steps}(\\gcd(F_{k+1},F_k))=k-1"
+      },
+      {
+       "label": "Lame bound",
+       "tex": "k\\text{ steps}\\implies b\\ge F_{k+1}"
+      },
+      {
+       "label": "Consecutive Fibonacci GCD",
+       "tex": "\\gcd(F_{k+1},F_k)=1"
+      }
+     ],
+     "subtopic": "euclidean-algorithm",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "euler-totient-function",
+   "title": "Euler totient function",
+   "cards": [
+    {
+     "id": "number-theory.euler-totient-function-totient-definition-prime-power",
+     "title": "Totient definition and prime powers",
+     "info": "Here $\\varphi(n)$ counts integers $1\\le k\\le n$ with $\\gcd(k,n)=1$; for prime $p$, all residues except multiples of $p$ are counted.",
+     "formulas": [
+      {
+       "label": "Totient definition",
+       "tex": "\\varphi(n)=|\\{1\\le k\\le n : \\gcd(k,n)=1\\}|"
+      },
+      {
+       "label": "Totient of prime",
+       "tex": "\\varphi(p)=p-1"
+      },
+      {
+       "label": "Totient of prime power",
+       "tex": "\\varphi(p^e)=p^e-p^{e-1}"
+      },
+      {
+       "label": "Totient of prime power factored",
+       "tex": "\\varphi(p^e)=p^{e-1}(p-1)"
+      },
+      {
+       "label": "Totient of 2",
+       "tex": "\\varphi(2)=1"
+      }
+     ],
+     "subtopic": "euler-totient-function",
+     "formula_count": 5,
+     "example": {
+      "q": "Find $\\varphi(12)$.",
+      "a": "$12=2^2\\cdot 3$, $\\varphi(12)=12(1-1/2)(1-1/3)=4$."
+     }
+    },
+    {
+     "id": "number-theory.euler-totient-function-totient-product-formula",
+     "title": "Totient product formula and multiplicativity",
+     "info": "The product runs over distinct primes dividing $n$; $\\varphi$ is multiplicative but not completely multiplicative.",
+     "formulas": [
+      {
+       "label": "Totient product formula",
+       "tex": "\\varphi(n)=n\\prod_{p\\mid n}\\left(1-\\frac{1}{p}\\right)"
+      },
+      {
+       "label": "Multiplicativity",
+       "tex": "\\gcd(m,n)=1 \\implies \\varphi(mn)=\\varphi(m)\\varphi(n)"
+      },
+      {
+       "label": "Totient of product with common factor",
+       "tex": "\\varphi(mn)=\\varphi(m)\\varphi(n)\\cdot\\frac{\\gcd(m,n)}{\\varphi(\\gcd(m,n))}"
+      },
+      {
+       "label": "Totient of prime product",
+       "tex": "p\\ne q \\text{ primes} \\implies \\varphi(pq)=(p-1)(q-1)"
+      },
+      {
+       "label": "Totient divisibility",
+       "tex": "d\\mid n\\implies\\varphi(d)\\mid\\varphi(n)"
+      }
+     ],
+     "subtopic": "euler-totient-function",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.euler-totient-function-totient-divisor-sum",
+     "title": "Totient divisor sums",
+     "info": "Summing $\\varphi$ over divisors recovers $n$; this identity is proved by counting fractions with denominator $n$.",
+     "formulas": [
+      {
+       "label": "Divisor sum of totient",
+       "tex": "\\sum_{d\\mid n}\\varphi(d)=n"
+      },
+      {
+       "label": "Totient sum over divisors of prime power",
+       "tex": "\\sum_{i=0}^{e}\\varphi(p^i)=p^e"
+      },
+      {
+       "label": "Möbius inversion for totient",
+       "tex": "\\varphi(n)=\\sum_{d\\mid n}\\mu(d)\\frac{n}{d}"
+      },
+      {
+       "label": "Totient of even double",
+       "tex": "n>2 \\implies \\varphi(n) \\text{ is even}"
+      },
+      {
+       "label": "Totient iteration",
+       "tex": "\\varphi(\\varphi(n))<\\varphi(n) \\text{ for } n>2"
+      }
+     ],
+     "subtopic": "euler-totient-function",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.euler-totient-function-euler-theorem",
+     "title": "Euler's theorem",
+     "info": "Euler's theorem generalises Fermat's little theorem to any modulus coprime to the base.",
+     "formulas": [
+      {
+       "label": "Euler theorem",
+       "tex": "\\gcd(a,n)=1 \\implies a^{\\varphi(n)}\\equiv 1 \\pmod{n}"
+      },
+      {
+       "label": "Euler theorem with exponent",
+       "tex": "\\gcd(a,n)=1 \\implies a^{k+\\varphi(n)}\\equiv a^{k} \\pmod{n}"
+      },
+      {
+       "label": "Euler theorem at prime modulus via phi",
+       "tex": "p \\text{ prime}, p\\nmid a \\implies a^{\\varphi(p)}\\equiv 1 \\pmod{p}"
+      },
+      {
+       "label": "Reduced residue system size",
+       "tex": "|\\{a : 1\\le a\\le n, \\gcd(a,n)=1\\}|=\\varphi(n)"
+      },
+      {
+       "label": "Euler theorem for inverse",
+       "tex": "\\gcd(a,n)=1 \\implies a^{-1}\\equiv a^{\\varphi(n)-1} \\pmod{n}"
+      }
+     ],
+     "subtopic": "euler-totient-function",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "fermat-little-theorem",
+   "title": "Fermat little theorem",
+   "cards": [
+    {
+     "id": "number-theory.fermat-little-theorem-fermat-little-theorem",
+     "title": "Fermat's little theorem",
+     "info": "For prime $p$, $a^{p-1}\\equiv 1\\pmod{p}$ when $p\\nmid a$, and $a^p\\equiv a\\pmod{p}$ for every $a$.",
+     "formulas": [
+      {
+       "label": "Fermat little theorem",
+       "tex": "p \\text{ prime}, p\\nmid a \\implies a^{p-1}\\equiv 1 \\pmod{p}"
+      },
+      {
+       "label": "Fermat congruence for all a",
+       "tex": "p \\text{ prime} \\implies a^{p}\\equiv a \\pmod{p}"
+      },
+      {
+       "label": "Fermat exponent reduction",
+       "tex": "p \\text{ prime}, p\\nmid a \\implies a^{k}\\equiv a^{k\\bmod (p-1)} \\pmod{p}"
+      },
+      {
+       "label": "Fermat for p dividing a",
+       "tex": "p\\mid a \\implies a^{p-1}\\equiv 0 \\pmod{p}"
+      },
+      {
+       "label": "Fermat inverse",
+       "tex": "p \\text{ prime}, p\\nmid a \\implies a^{-1}\\equiv a^{p-2} \\pmod{p}"
+      }
+     ],
+     "subtopic": "fermat-little-theorem",
+     "formula_count": 5,
+     "example": {
+      "q": "Compute $2^{10}\\pmod{11}$.",
+      "a": "By Fermat, $2^{10}\\equiv 1\\pmod{11}$."
+     }
+    },
+    {
+     "id": "number-theory.fermat-little-theorem-wilson-theorem",
+     "title": "Wilson's theorem",
+     "info": "Wilson's theorem characterises primes by a factorial congruence; it is an if-and-only-if statement.",
+     "formulas": [
+      {
+       "label": "Wilson theorem",
+       "tex": "p \\text{ prime} \\implies (p-1)!\\equiv -1 \\pmod{p}"
+      },
+      {
+       "label": "Wilson converse",
+       "tex": "(p-1)!\\equiv -1 \\pmod{p} \\implies p \\text{ is prime}"
+      },
+      {
+       "label": "Wilson for composite",
+       "tex": "n>4 \\text{ composite} \\implies (n-1)!\\equiv 0 \\pmod{n}"
+      },
+      {
+       "label": "Wilson half factorial",
+       "tex": "p>2 \\text{ prime} \\implies \\left[\\left(\\frac{p-1}{2}\\right)!\\right]^2\\equiv -1 \\pmod{p}"
+      },
+      {
+       "label": "Wilson with p=2",
+       "tex": "(2-1)!\\equiv 1 \\pmod{2}"
+      }
+     ],
+     "subtopic": "fermat-little-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.fermat-little-theorem-fermat-primality",
+     "title": "Fermat primality testing",
+     "info": "A Fermat witness shows compositeness; a Carmichael number passes the Fermat test for every coprime base.",
+     "formulas": [
+      {
+       "label": "Fermat witness",
+       "tex": "a^{n-1}\\not\\equiv 1 \\pmod{n} \\implies n \\text{ composite}"
+      },
+      {
+       "label": "Fermat compositeness test",
+       "tex": "a^{n-1}\\not\\equiv1\\pmod n\\implies n\\text{ composite}"
+      },
+      {
+       "label": "Carmichael condition",
+       "tex": "a^{n-1}\\equiv1\\pmod n\\quad\\forall a:\\ \\gcd(a,n)=1"
+      },
+      {
+       "label": "Korselt criterion",
+       "tex": "n=p_1\\cdots p_k,\\ k\\ge2,\\ p_i\\text{ distinct primes}:\\ \\ n\\text{ Carmichael}\\iff(p_i-1)\\mid(n-1)\\ \\forall i"
+      },
+      {
+       "label": "Smallest Carmichael",
+       "tex": "561=3\\cdot 11\\cdot 17 \\text{ is Carmichael}"
+      }
+     ],
+     "subtopic": "fermat-little-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.fermat-little-theorem-fermat-euler-connection",
+     "title": "Fermat, Euler, and order",
+     "info": "The order of $a$ modulo $n$ is the smallest $t>0$ with $a^t\\equiv 1\\pmod{n}$; it divides $\\varphi(n)$.",
+     "formulas": [
+      {
+       "label": "Order divides phi",
+       "tex": "\\gcd(a,n)=1 \\implies \\operatorname{ord}_n(a)\\mid \\varphi(n)"
+      },
+      {
+       "label": "Order divides p-1",
+       "tex": "p \\text{ prime}, p\\nmid a \\implies \\operatorname{ord}_p(a)\\mid (p-1)"
+      },
+      {
+       "label": "Order power condition",
+       "tex": "a^k\\equiv 1 \\pmod{n} \\iff \\operatorname{ord}_n(a)\\mid k"
+      },
+      {
+       "label": "Primitive root order",
+       "tex": "\\{g^{j}\\bmod p:\\ 0\\le j<p-1\\}=\\{1,\\dots,p-1\\}\\iff\\operatorname{ord}_p(g)=p-1"
+      },
+      {
+       "label": "Order of inverse",
+       "tex": "\\operatorname{ord}_n(a^{-1})=\\operatorname{ord}_n(a)"
+      }
+     ],
+     "subtopic": "fermat-little-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "chinese-remainder-theorem",
+   "title": "Chinese remainder theorem",
+   "cards": [
+    {
+     "id": "number-theory.chinese-remainder-theorem-crt-statement",
+     "title": "Chinese remainder theorem statement",
+     "info": "For pairwise coprime moduli $m_1,\\dots,m_k$, the system $x\\equiv a_i\\pmod{m_i}$ has a unique solution modulo $M=\\prod m_i$.",
+     "formulas": [
+      {
+       "label": "CRT existence",
+       "tex": "\\gcd(m_i,m_j)=1\\ (i\\ne j)\\implies\\exists\\,x:\\ x\\equiv a_i\\pmod{m_i}\\ \\ \\forall i"
+      },
+      {
+       "label": "CRT modulus",
+       "tex": "M=\\prod_{i=1}^{k} m_i"
+      },
+      {
+       "label": "CRT uniqueness",
+       "tex": "x_1,x_2 \\text{ solutions} \\implies x_1\\equiv x_2 \\pmod{M}"
+      },
+      {
+       "label": "CRT two moduli",
+       "tex": "\\gcd(m,n)=1\\implies\\exists\\,x:\\ x\\equiv a\\pmod m,\\ x\\equiv b\\pmod n"
+      },
+      {
+       "label": "CRT bijection",
+       "tex": "\\mathbb{Z}_M \\cong \\mathbb{Z}_{m_1}\\times\\cdots\\times\\mathbb{Z}_{m_k}"
+      }
+     ],
+     "subtopic": "chinese-remainder-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.chinese-remainder-theorem-crt-explicit-solution",
+     "title": "CRT explicit solution formula",
+     "info": "Let $M_i=M/m_i$ and let $y_i$ be the inverse of $M_i$ modulo $m_i$; the solution is the weighted sum $\\sum a_iM_iy_i$.",
+     "formulas": [
+      {
+       "label": "CRT partial modulus",
+       "tex": "M_i=\\frac{M}{m_i}"
+      },
+      {
+       "label": "CRT inverse",
+       "tex": "M_i y_i\\equiv 1 \\pmod{m_i}"
+      },
+      {
+       "label": "CRT solution",
+       "tex": "x\\equiv \\sum_{i=1}^{k} a_i M_i y_i \\pmod{M}"
+      },
+      {
+       "label": "CRT two-modulus solution",
+       "tex": "x\\equiv a n y + b m z \\pmod{mn}"
+      },
+      {
+       "label": "CRT check",
+       "tex": "x\\equiv a_i \\pmod{m_i} \\text{ for each } i"
+      }
+     ],
+     "subtopic": "chinese-remainder-theorem",
+     "formula_count": 5,
+     "example": {
+      "q": "Solve $x\\equiv 2\\pmod{3}$, $x\\equiv 3\\pmod{5}$.",
+      "a": "$M=15$, $M_1=5$, $y_1=2$, $M_2=3$, $y_2=2$, $x\\equiv 2\\cdot5\\cdot2+3\\cdot3\\cdot2=38\\equiv 8\\pmod{15}$."
+     }
+    },
+    {
+     "id": "number-theory.chinese-remainder-theorem-crt-non-coprime",
+     "title": "CRT for non-coprime moduli",
+     "info": "When moduli are not coprime, the system is solvable exactly when the residues agree modulo each pairwise GCD.",
+     "formulas": [
+      {
+       "label": "Compatibility condition",
+       "tex": "x\\equiv a \\pmod{m}, x\\equiv b \\pmod{n} \\text{ solvable} \\iff a\\equiv b \\pmod{\\gcd(m,n)}"
+      },
+      {
+       "label": "Non-coprime modulus",
+       "tex": "\\text{Solution modulus}=\\operatorname{lcm}(m,n)"
+      },
+      {
+       "label": "General compatibility",
+       "tex": "a_i\\equiv a_j \\pmod{\\gcd(m_i,m_j)} \\text{ for all } i,j"
+      },
+      {
+       "label": "Incompatible system",
+       "tex": "a\\not\\equiv b \\pmod{\\gcd(m,n)} \\implies \\text{no solution}"
+      },
+      {
+       "label": "CRT with common factor",
+       "tex": "x\\equiv a \\pmod{m}, x\\equiv a \\pmod{n} \\implies x\\equiv a \\pmod{\\operatorname{lcm}(m,n)}"
+      }
+     ],
+     "subtopic": "chinese-remainder-theorem",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.chinese-remainder-theorem-crt-applications",
+     "title": "CRT applications and Garner form",
+     "info": "CRT splits a congruence modulo a composite into prime-power moduli and recombines them; Garner form avoids large $M$.",
+     "formulas": [
+      {
+       "label": "CRT for prime powers",
+       "tex": "n=\\prod p_i^{e_i} \\implies x\\bmod n \\text{ from } x\\bmod p_i^{e_i}"
+      },
+      {
+       "label": "Garner two moduli",
+       "tex": "x=a_1+m_1\\left((a_2-a_1)m_1^{-1}\\bmod m_2\\right)"
+      },
+      {
+       "label": "Euler theorem for CRT modulus",
+       "tex": "\\gcd(a,mn)=1 \\implies a^{\\varphi(mn)}\\equiv 1 \\pmod{mn}"
+      },
+      {
+       "label": "CRT and inverses",
+       "tex": "\\gcd(m,n)=1 \\implies a^{-1}\\pmod{mn} \\text{ from } a^{-1}\\pmod{m}, a^{-1}\\pmod{n}"
+      },
+      {
+       "label": "CRT counting",
+       "tex": "|\\mathbb{Z}_M|=\\prod_{i=1}^{k} m_i"
+      }
+     ],
+     "subtopic": "chinese-remainder-theorem",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "perfect-and-amicable-numbers",
+   "title": "Perfect and amicable numbers",
+   "cards": [
+    {
+     "id": "number-theory.perfect-and-amicable-numbers-divisor-functions",
+     "title": "Divisor functions sigma and tau",
+     "info": "For $n=\\prod p_i^{e_i}$, $\\sigma(n)$ is the sum of positive divisors and $\\tau(n)$ is their count; $s(n)=\\sigma(n)-n$ is the sum of proper divisors.",
+     "formulas": [
+      {
+       "label": "Proper divisor sum",
+       "tex": "s(n)=\\sigma(n)-n"
+      },
+      {
+       "label": "Perfect divisor condition",
+       "tex": "n \\text{ perfect} \\iff \\sigma(n)=2n"
+      },
+      {
+       "label": "Deficient condition",
+       "tex": "n \\text{ deficient} \\iff \\sigma(n)<2n"
+      },
+      {
+       "label": "Abundant condition",
+       "tex": "n \\text{ abundant} \\iff \\sigma(n)>2n"
+      },
+      {
+       "label": "Multiplicativity of sigma",
+       "tex": "\\gcd(m,n)=1 \\implies \\sigma(mn)=\\sigma(m)\\sigma(n)"
+      }
+     ],
+     "subtopic": "perfect-and-amicable-numbers",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.perfect-and-amicable-numbers-perfect-numbers-euclid-euler",
+     "title": "Perfect numbers and Euclid-Euler",
+     "info": "Even perfect numbers correspond exactly to Mersenne primes $2^p-1$; it is unknown whether any odd perfect number exists.",
+     "formulas": [
+      {
+       "label": "Euclid-Euler form",
+       "tex": "N=2^{p-1}(2^{p}-1) \\text{ with } 2^{p}-1 \\text{ prime}"
+      },
+      {
+       "label": "Even perfect characterization",
+       "tex": "2\\mid N,\\ \\sigma(N)=2N\\iff N=2^{p-1}(2^{p}-1),\\ 2^{p}-1\\text{ prime}"
+      },
+      {
+       "label": "Smallest perfect",
+       "tex": "6=1+2+3"
+      },
+      {
+       "label": "Second perfect",
+       "tex": "28=1+2+4+7+14"
+      },
+      {
+       "label": "Mersenne prime condition",
+       "tex": "2^{p}-1 \\text{ prime} \\implies p \\text{ prime}"
+      }
+     ],
+     "subtopic": "perfect-and-amicable-numbers",
+     "formula_count": 5,
+     "example": {
+      "q": "Give the perfect number from $p=3$.",
+      "a": "$2^{2}(2^{3}-1)=4\\cdot 7=28$, perfect."
+     }
+    },
+    {
+     "id": "number-theory.perfect-and-amicable-numbers-amicable-numbers",
+     "title": "Amicable numbers",
+     "info": "A pair $(a,b)$ with $a\\ne b$ is amicable when each equals the other's proper divisor sum.",
+     "formulas": [
+      {
+       "label": "Amicable definition",
+       "tex": "s(a)=b \\text{ and } s(b)=a"
+      },
+      {
+       "label": "Amicable sigma form",
+       "tex": "\\sigma(a)=\\sigma(b)=a+b"
+      },
+      {
+       "label": "Smallest amicable pair",
+       "tex": "\\sigma(220)=\\sigma(284)=504"
+      },
+      {
+       "label": "Amicable proper sums",
+       "tex": "s(220)=284,\\quad s(284)=220"
+      },
+      {
+       "label": "Sociable cycle",
+       "tex": "s(a_1)=a_2, s(a_2)=a_3,\\dots,s(a_k)=a_1"
+      }
+     ],
+     "subtopic": "perfect-and-amicable-numbers",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.perfect-and-amicable-numbers-mersenne-numbers",
+     "title": "Mersenne numbers and primes",
+     "info": "A Mersenne number is $M_p=2^p-1$; if $M_p$ is prime then $p$ is prime, and $M_p$ is tested with the Lucas-Lehmer test.",
+     "formulas": [
+      {
+       "label": "Mersenne number",
+       "tex": "M_p=2^{p}-1"
+      },
+      {
+       "label": "Mersenne composite exponent",
+       "tex": "p \\text{ composite} \\implies M_p \\text{ composite}"
+      },
+      {
+       "label": "Mersenne factor",
+       "tex": "p\\mid M_q \\implies p\\equiv 1 \\pmod{2q}"
+      },
+      {
+       "label": "Lucas-Lehmer recurrence",
+       "tex": "s_0=4,\\quad s_{k+1}=s_k^2-2"
+      },
+      {
+       "label": "Lucas-Lehmer test",
+       "tex": "M_p \\text{ prime} \\iff s_{p-2}\\equiv 0 \\pmod{M_p}"
+      }
+     ],
+     "subtopic": "perfect-and-amicable-numbers",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "congruences",
+   "title": "Congruences",
+   "cards": [
+    {
+     "id": "number-theory.congruences-linear-congruences",
+     "title": "Solving linear congruences",
+     "info": "The congruence $ax\\equiv b\\pmod{n}$ behaves like a linear Diophantine equation; let $d=\\gcd(a,n)$.",
+     "formulas": [
+      {
+       "label": "Linear congruence solvability",
+       "tex": "ax\\equiv b \\pmod{n} \\text{ solvable} \\iff d\\mid b"
+      },
+      {
+       "label": "Number of solutions",
+       "tex": "d\\mid b \\implies d \\text{ solutions modulo } n"
+      },
+      {
+       "label": "Reduced linear congruence",
+       "tex": "d\\mid b \\implies \\frac{a}{d}x\\equiv \\frac{b}{d} \\pmod{\\frac{n}{d}}"
+      },
+      {
+       "label": "Unique solution for coprime",
+       "tex": "\\gcd(a,n)=1 \\implies x\\equiv a^{-1}b \\pmod{n}"
+      },
+      {
+       "label": "Solution spacing",
+       "tex": "x_0 \\text{ solution} \\implies x_0+\\frac{n}{d}t \\text{ solutions}"
+      }
+     ],
+     "subtopic": "congruences",
+     "formula_count": 5,
+     "example": {
+      "q": "Solve $6x\\equiv 4\\pmod{10}$.",
+      "a": "$d=2$, $3x\\equiv 2\\pmod{5}$, $x\\equiv 4\\pmod{5}$, so $x\\equiv 4,9\\pmod{10}$."
+     }
+    },
+    {
+     "id": "number-theory.congruences-congruence-properties",
+     "title": "Congruence properties and cancellation",
+     "info": "Congruence modulo $n$ is an equivalence relation; it is preserved by addition, multiplication, and powers.",
+     "formulas": [
+      {
+       "label": "Congruence reflexivity",
+       "tex": "a\\equiv a \\pmod{n}"
+      },
+      {
+       "label": "Congruence symmetry",
+       "tex": "a\\equiv b \\pmod{n} \\implies b\\equiv a \\pmod{n}"
+      },
+      {
+       "label": "Congruence transitivity",
+       "tex": "a\\equiv b \\pmod{n} \\text{ and } b\\equiv c \\pmod{n} \\implies a\\equiv c \\pmod{n}"
+      },
+      {
+       "label": "Congruence sum of two congruences",
+       "tex": "a\\equiv b \\pmod{n} \\text{ and } c\\equiv d \\pmod{n} \\implies a+c\\equiv b+d \\pmod{n}"
+      },
+      {
+       "label": "Congruence and polynomials",
+       "tex": "a\\equiv b \\pmod{n} \\implies f(a)\\equiv f(b) \\pmod{n}"
+      }
+     ],
+     "subtopic": "congruences",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.congruences-systems-of-congruences",
+     "title": "Systems of congruences",
+     "info": "A system $x\\equiv a_i\\pmod{n_i}$ can be solved stepwise; see the Chinese remainder theorem card for the coprime case and its explicit formula.",
+     "formulas": [
+      {
+       "label": "Pairwise reduction",
+       "tex": "x\\equiv a \\pmod{m}, x\\equiv b \\pmod{n} \\implies x\\equiv a \\pmod{\\gcd(m,n)} \\text{ if solvable}"
+      },
+      {
+       "label": "System modulus",
+       "tex": "x\\equiv x_0\\pmod{\\operatorname{lcm}(n_1,\\dots,n_k)}"
+      },
+      {
+       "label": "Number of solutions",
+       "tex": "ax\\equiv b\\pmod n,\\ \\gcd(a,n)\\mid b\\implies\\gcd(a,n)\\text{ solutions mod }n"
+      },
+      {
+       "label": "System with common modulus",
+       "tex": "x\\equiv a \\pmod{n}, x\\equiv b \\pmod{n} \\implies a\\equiv b \\pmod{n}"
+      },
+      {
+       "label": "Nested congruences",
+       "tex": "x\\equiv a \\pmod{mn} \\implies x\\equiv a \\pmod{m}"
+      }
+     ],
+     "subtopic": "congruences",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.congruences-polynomial-congruences",
+     "title": "Polynomial congruences",
+     "info": "For prime $p$, a polynomial of degree $d$ has at most $d$ roots modulo $p$ unless all coefficients vanish mod $p$.",
+     "formulas": [
+      {
+       "label": "Polynomial root bound",
+       "tex": "p\\text{ prime},\\ f\\not\\equiv0\\pmod p\\implies\\#\\{x\\bmod p:\\ f(x)\\equiv0\\}\\le\\deg f"
+      },
+      {
+       "label": "Fermat polynomial",
+       "tex": "x^{p}\\equiv x \\pmod{p}"
+      },
+      {
+       "label": "Quadratic congruence form",
+       "tex": "ax^2+bx+c\\equiv 0 \\pmod{p}"
+      },
+      {
+       "label": "Hensel lifting of squares",
+       "tex": "p\\text{ odd prime},\\ p\\nmid a,\\ x^2\\equiv a\\pmod p\\text{ solvable}\\implies x^2\\equiv a\\pmod{p^{k}}\\text{ solvable}"
+      },
+      {
+       "label": "Hensel condition",
+       "tex": "f(x_0)\\equiv 0 \\pmod{p}, f'(x_0)\\not\\equiv 0 \\pmod{p} \\implies \\text{unique lift}"
+      }
+     ],
+     "subtopic": "congruences",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "quadratic-residues",
+   "title": "Quadratic residues",
+   "cards": [
+    {
+     "id": "number-theory.quadratic-residues-legendre-symbol",
+     "title": "Legendre symbol",
+     "info": "For odd prime $p$ and $p\\nmid a$, $\\left(\\frac{a}{p}\\right)$ is $1$ if $a$ is a quadratic residue mod $p$ and $-1$ otherwise.",
+     "formulas": [
+      {
+       "label": "Legendre symbol value 1",
+       "tex": "\\left(\\frac ap\\right)=1\\iff\\exists\\,x:\\ x^2\\equiv a\\pmod p"
+      },
+      {
+       "label": "Legendre symbol value -1",
+       "tex": "\\left(\\frac ap\\right)=-1\\iff\\nexists\\,x:\\ x^2\\equiv a\\pmod p"
+      },
+      {
+       "label": "Legendre zero",
+       "tex": "\\left(\\frac{a}{p}\\right)=0 \\iff p\\mid a"
+      },
+      {
+       "label": "Legendre multiplicativity",
+       "tex": "\\left(\\frac{ab}{p}\\right)=\\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)"
+      },
+      {
+       "label": "Legendre of 1",
+       "tex": "\\left(\\frac{1}{p}\\right)=1"
+      }
+     ],
+     "subtopic": "quadratic-residues",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.quadratic-residues-euler-criterion",
+     "title": "Euler's criterion",
+     "info": "Euler's criterion computes the Legendre symbol as $a^{(p-1)/2}$ modulo $p$; it detects whether $x^2\\equiv a\\pmod{p}$ is solvable.",
+     "formulas": [
+      {
+       "label": "Euler criterion",
+       "tex": "\\left(\\frac{a}{p}\\right)\\equiv a^{\\frac{p-1}{2}} \\pmod{p}"
+      },
+      {
+       "label": "Euler criterion residue",
+       "tex": "a^{\\frac{p-1}{2}}\\equiv1\\pmod p\\iff\\exists\\,x:\\ x^2\\equiv a\\pmod p"
+      },
+      {
+       "label": "Euler criterion nonresidue",
+       "tex": "a^{\\frac{p-1}{2}}\\equiv-1\\pmod p\\iff\\nexists\\,x:\\ x^2\\equiv a\\pmod p"
+      },
+      {
+       "label": "Euler criterion for squares",
+       "tex": "\\left(\\frac{a^2}{p}\\right)=1"
+      },
+      {
+       "label": "Euler criterion exponent",
+       "tex": "a^{p-1}\\equiv \\left[\\left(\\frac{a}{p}\\right)\\right]^2 \\pmod{p}"
+      }
+     ],
+     "subtopic": "quadratic-residues",
+     "formula_count": 5,
+     "example": {
+      "q": "Is $2$ a residue mod $7$?",
+      "a": "$2^{3}=8\\equiv 1\\pmod{7}$, so $\\left(\\frac{2}{7}\\right)=1$."
+     }
+    },
+    {
+     "id": "number-theory.quadratic-residues-quadratic-reciprocity",
+     "title": "Quadratic reciprocity",
+     "info": "For distinct odd primes $p,q$, the Legendre symbols $\\left(\\frac{p}{q}\\right)$ and $\\left(\\frac{q}{p}\\right)$ differ by a sign depending on $p,q\\pmod{4}$.",
+     "formulas": [
+      {
+       "label": "Quadratic reciprocity",
+       "tex": "\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right)=(-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}"
+      },
+      {
+       "label": "Reciprocity when 1 mod 4",
+       "tex": "p\\equiv 1 \\pmod{4} \\implies \\left(\\frac{p}{q}\\right)=\\left(\\frac{q}{p}\\right)"
+      },
+      {
+       "label": "Reciprocity when 3 mod 4",
+       "tex": "p\\equiv q\\equiv 3 \\pmod{4} \\implies \\left(\\frac{p}{q}\\right)=-\\left(\\frac{q}{p}\\right)"
+      },
+      {
+       "label": "Reciprocity product form",
+       "tex": "\\left(\\frac{p}{q}\\right)=(-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}\\left(\\frac{q}{p}\\right)"
+      },
+      {
+       "label": "Jacobi extension",
+       "tex": "\\left(\\frac{a}{mn}\\right)=\\left(\\frac{a}{m}\\right)\\left(\\frac{a}{n}\\right)"
+      }
+     ],
+     "subtopic": "quadratic-residues",
+     "formula_count": 5
+    },
+    {
+     "id": "number-theory.quadratic-residues-supplementary-laws",
+     "title": "Supplementary laws",
+     "info": "The supplementary laws give $\\left(\\frac{-1}{p}\\right)$ and $\\left(\\frac{2}{p}\\right)$ from $p\\pmod{4}$ and $p\\pmod{8}$.",
+     "formulas": [
+      {
+       "label": "First supplementary law",
+       "tex": "\\left(\\frac{-1}{p}\\right)=(-1)^{\\frac{p-1}{2}}"
+      },
+      {
+       "label": "Minus one when 1 mod 4",
+       "tex": "p\\equiv 1 \\pmod{4} \\implies \\left(\\frac{-1}{p}\\right)=1"
+      },
+      {
+       "label": "Minus one when 3 mod 4",
+       "tex": "p\\equiv 3 \\pmod{4} \\implies \\left(\\frac{-1}{p}\\right)=-1"
+      },
+      {
+       "label": "Second supplementary law",
+       "tex": "\\left(\\frac{2}{p}\\right)=(-1)^{\\frac{p^2-1}{8}}"
+      },
+      {
+       "label": "Two as residue condition",
+       "tex": "\\left(\\frac{2}{p}\\right)=1 \\iff p\\equiv \\pm 1 \\pmod{8}"
+      }
+     ],
+     "subtopic": "quadratic-residues",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1359 @@
+{
+ "schema": 1,
+ "version": 2,
+ "subject": "math",
+ "topic": {
+  "id": "optimization",
+  "title": "Optimization"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 11,
+  "cards": 44,
+  "formulas": 220
+ },
+ "subtopics": [
+  {
+   "id": "linear-programming",
+   "title": "Linear programming",
+   "cards": [
+    {
+     "id": "optimization.linear-programming-lp-standard-form",
+     "title": "Linear programming standard form",
+     "info": "$c$ is cost vector, $A$ is matrix, $b$ is right-hand side, $x\\ge0$.",
+     "formulas": [
+      {
+       "label": "Max form LP",
+       "tex": "\\max c^T x\\text{ subject to }Ax\\le b,\\ x\\ge0"
+      },
+      {
+       "label": "Min form LP",
+       "tex": "\\min c^T x\\text{ subject to }Ax\\ge b,\\ x\\ge0"
+      },
+      {
+       "label": "Equality form LP",
+       "tex": "\\max c^T x\\text{ subject to }Ax=b,\\ x\\ge0"
+      },
+      {
+       "label": "Feasible region LP",
+       "tex": "\\{x:Ax\\le b,\\ x\\ge0\\}"
+      },
+      {
+       "label": "Objective LP",
+       "tex": "z=c^T x"
+      }
+     ],
+     "subtopic": "linear-programming",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.linear-programming-lp-geometry",
+     "title": "Geometry and optimal vertices",
+     "info": "Feasible region is a convex polyhedron.",
+     "formulas": [
+      {
+       "label": "Vertex optimum LP",
+       "tex": "Optimum\\text{ at a vertex if bounded and feasible}"
+      },
+      {
+       "label": "Corner point theorem",
+       "tex": "Optimum\\text{ occurs at a vertex}"
+      },
+      {
+       "label": "Unbounded LP",
+       "tex": "\\text{Objective unbounded if feasible ray improves forever}"
+      },
+      {
+       "label": "Infeasible LP",
+       "tex": "No\\ x\\text{ satisfies constraints}"
+      },
+      {
+       "label": "Degenerate vertex LP",
+       "tex": "\\text{More than}\\ n\\text{ constraints active}"
+      }
+     ],
+     "subtopic": "linear-programming",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.linear-programming-lp-slack-canonical",
+     "title": "Slack, surplus, and canonical form",
+     "info": "Slack converts an inequality to an equality.",
+     "formulas": [
+      {
+       "label": "Slack for less-equal",
+       "tex": "Ax+s=b,\\ s\\ge0"
+      },
+      {
+       "label": "Surplus for greater-equal",
+       "tex": "Ax-s=b,\\ s\\ge0"
+      },
+      {
+       "label": "Canonical max form",
+       "tex": "\\max c^T x,\\ Ax\\le b,\\ x\\ge0,\\ b\\ge0"
+      },
+      {
+       "label": "Basic solution LP",
+       "tex": "\\text{Set }n-m\\text{ variables to }0,\\text{ solve for the rest}"
+      },
+      {
+       "label": "Basic feasible solution",
+       "tex": "\\text{Basic solution with all variables}\\ge0"
+      }
+     ],
+     "subtopic": "linear-programming",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.linear-programming-lp-two-variable",
+     "title": "Two-variable LP and graphical method",
+     "info": "Plot constraints and shade the feasible region.",
+     "formulas": [
+      {
+       "label": "Graphical optimum LP",
+       "tex": "Evaluate\\ z\\text{ at each vertex}"
+      },
+      {
+       "label": "Iso-profit line",
+       "tex": "c^T x=k"
+      },
+      {
+       "label": "Binding constraint LP",
+       "tex": "Equality\\text{ holds at optimum}"
+      },
+      {
+       "label": "Shadow price preview",
+       "tex": "\\text{Change in}\\ z\\text{ per unit increase in }b"
+      },
+      {
+       "label": "Sensitivity range LP",
+       "tex": "\\text{Range of}\\ c\\text{ where vertex stays optimal}"
+      }
+     ],
+     "subtopic": "linear-programming",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "lagrange-multipliers",
+   "title": "Lagrange multipliers",
+   "cards": [
+    {
+     "id": "optimization.lagrange-multipliers-lagrange-one-equality",
+     "title": "Lagrange with one equality constraint",
+     "info": "Minimize $f$ subject to $g=0$, smooth functions.",
+     "formulas": [
+      {
+       "label": "Lagrangian one constraint",
+       "tex": "\\mathcal{L}(x,\\lambda)=f(x)+\\lambda g(x)"
+      },
+      {
+       "label": "Stationarity one constraint",
+       "tex": "\\nabla f+\\lambda\\nabla g=0"
+      },
+      {
+       "label": "Feasibility one constraint",
+       "tex": "g(x)=0"
+      },
+      {
+       "label": "System one constraint",
+       "tex": "\\nabla_x\\mathcal{L}=0,\\ g=0"
+      },
+      {
+       "label": "Multiplier meaning",
+       "tex": "\\lambda=-\\frac{df^*}{db for }g=b"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.lagrange-multipliers-lagrange-multiple",
+     "title": "Multiple equality constraints",
+     "info": "One multiplier per constraint.",
+     "formulas": [
+      {
+       "label": "Lagrangian multiple constraints",
+       "tex": "\\mathcal{L}=f+\\sum_{i=1}^m\\lambda_i g_i"
+      },
+      {
+       "label": "Stationarity multiple",
+       "tex": "\\nabla f+\\sum\\lambda_i\\nabla g_i=0"
+      },
+      {
+       "label": "Feasibility multiple",
+       "tex": "g_i(x)=0\\text{ for all }i"
+      },
+      {
+       "label": "Regularity condition",
+       "tex": "\\text{Gradients of}\\ g_i\\text{ linearly independent}"
+      },
+      {
+       "label": "Second-order check Lagrange",
+       "tex": "\\text{Check bordered Hessian on tangent space}"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.lagrange-multipliers-lagrange-inequality-preview",
+     "title": "Lagrange with inequality preview",
+     "info": "Inequality leads to KKT, covered fully in the KKT subtopic.",
+     "formulas": [
+      {
+       "label": "Inequality form Lagrange",
+       "tex": "g(x)\\le0,\\ \\lambda\\ge0"
+      },
+      {
+       "label": "Complementary slackness preview",
+       "tex": "\\lambda g(x)=0"
+      },
+      {
+       "label": "Active set Lagrange",
+       "tex": "\\text{Constraints with}\\ g=0"
+      },
+      {
+       "label": "Inactive constraint",
+       "tex": "\\lambda=0\\text{ when }g<0"
+      },
+      {
+       "label": "Equality case active",
+       "tex": "Equality\\text{ case is active always}"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.lagrange-multipliers-lagrange-worked",
+     "title": "Worked Lagrange results",
+     "info": "Classic distance and utility examples.",
+     "formulas": [
+      {
+       "label": "Distance to plane Lagrange",
+       "tex": "\\min |x-a|^2\\text{ subject to }n^T x=b\\text{ gives }x=a-\\lambda n"
+      },
+      {
+       "label": "Cobb-Douglas Lagrange",
+       "tex": "\\max x^\\alpha y^\\beta\\text{ subject to }px+qy=M\\text{ gives spending shares }\\tfrac{\\alpha}{\\alpha+\\beta},\\ \\tfrac{\\beta}{\\alpha+\\beta}"
+      },
+      {
+       "label": "Entropy Lagrange",
+       "tex": "\\max -\\sum p_i\\ln p_i\\text{ subject to }\\sum p_i=1\\text{ gives uniform }p_i"
+      },
+      {
+       "label": "Circle Lagrange",
+       "tex": "\\max x+y\\text{ subject to }x^2+y^2=1\\text{ gives }(1\\div\\sqrt2,1\\div\\sqrt2)"
+      },
+      {
+       "label": "Sphere Lagrange",
+       "tex": "\\max c^T x\\text{ subject to }|x|=1\\text{ gives }x=c\\div|c|"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "maxima-minima",
+   "title": "Maxima and minima",
+   "cards": [
+    {
+     "id": "optimization.maxima-minima-global-one-variable",
+     "title": "Global maxima and minima in one variable",
+     "info": "$f$ continuous on a closed bounded interval, $a\\le x\\le b$.",
+     "formulas": [
+      {
+       "label": "Weierstrass theorem",
+       "tex": "\\text{Continuous on closed bounded attains max and min}"
+      },
+      {
+       "label": "Candidates global one variable",
+       "tex": "\\text{Critical points plus endpoints}"
+      },
+      {
+       "label": "Critical point definition",
+       "tex": "f'(x)=0\\text{ or }f'\\text{ undefined}"
+      },
+      {
+       "label": "Global maximum candidates",
+       "tex": "\\max\\{f(critical),\\ f(a),\\ f(b)\\}"
+      },
+      {
+       "label": "Global minimum candidates",
+       "tex": "\\min\\{f(critical),\\ f(a),\\ f(b)\\}"
+      }
+     ],
+     "subtopic": "maxima-minima",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.maxima-minima-multivariable-optima",
+     "title": "Maxima and minima in several variables",
+     "info": "Interior optimum has zero gradient.",
+     "formulas": [
+      {
+       "label": "Necessary interior optimum",
+       "tex": "\\nabla f(x^*)=0"
+      },
+      {
+       "label": "Candidates multivariable",
+       "tex": "\\text{Critical points plus boundary}"
+      },
+      {
+       "label": "Boundary reduction",
+       "tex": "\\text{Reduce to lower dimension or Lagrange}"
+      },
+      {
+       "label": "Global on compact set",
+       "tex": "\\text{Check critical plus boundary}"
+      },
+      {
+       "label": "Unbounded behaviour",
+       "tex": "\\text{Check behaviour as}\\ |x|\\to\\infty"
+      }
+     ],
+     "subtopic": "maxima-minima",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.maxima-minima-local-extrema",
+     "title": "Local maxima and minima",
+     "info": "Local means in some neighbourhood.",
+     "formulas": [
+      {
+       "label": "Local maximum definition",
+       "tex": "f(x^*)\\ge f(x)\\text{ near }x^*"
+      },
+      {
+       "label": "Local minimum definition",
+       "tex": "f(x^*)\\le f(x)\\text{ near }x^*"
+      },
+      {
+       "label": "Strict local extremum",
+       "tex": "\\text{Strict inequality for}\\ x\\ne x^*"
+      },
+      {
+       "label": "Isolated critical point",
+       "tex": "\\text{No other critical point nearby}"
+      },
+      {
+       "label": "Saddle definition",
+       "tex": "\\text{Not max nor min}"
+      }
+     ],
+     "subtopic": "maxima-minima",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.maxima-minima-applications-maxima",
+     "title": "Applications of maxima and minima",
+     "info": "Box, fence, and profit examples reduce to one-variable optimisation.",
+     "formulas": [
+      {
+       "label": "Box volume",
+       "tex": "V=x(a-2x)(b-2x),\\ \\text{maximise for}\\ 0<x<\\min(a,b)\\div2"
+      },
+      {
+       "label": "Fence problem",
+       "tex": "\\text{Minimise perimeter given area, or maximise area given perimeter}"
+      },
+      {
+       "label": "Profit function",
+       "tex": "\\max Profit(Q)=Revenue(Q)-Cost(Q)"
+      },
+      {
+       "label": "Marginal condition profit",
+       "tex": "Profit'=0\\Rightarrow MR=MC"
+      },
+      {
+       "label": "Least squares objective",
+       "tex": "\\min\\sum(y_i-a-bx_i)^2"
+      }
+     ],
+     "subtopic": "maxima-minima",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "gradient-descent",
+   "title": "Gradient descent",
+   "cards": [
+    {
+     "id": "optimization.gradient-descent-gd-update",
+     "title": "Gradient descent update",
+     "info": "$\\alpha>0$ step size, $f$ differentiable.",
+     "formulas": [
+      {
+       "label": "Gradient descent update",
+       "tex": "x_{k+1}=x_k-\\alpha\\nabla f(x_k)"
+      },
+      {
+       "label": "Gradient step",
+       "tex": "\\Delta x=-\\alpha\\nabla f"
+      },
+      {
+       "label": "Fixed point gradient descent",
+       "tex": "\\nabla f(x^*)=0\\text{ at gradient descent fixed point}"
+      },
+      {
+       "label": "Descent property",
+       "tex": "f(x_{k+1})<f(x_k)\\text{ for small }\\alpha"
+      },
+      {
+       "label": "Gradient ascent update",
+       "tex": "x_{k+1}=x_k+\\alpha\\nabla f(x_k)"
+      }
+     ],
+     "subtopic": "gradient-descent",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.gradient-descent-gd-step-convergence",
+     "title": "Step size and convergence",
+     "info": "$L$-smooth means gradient is Lipschitz with constant $L$.",
+     "formulas": [
+      {
+       "label": "Stable step gradient descent",
+       "tex": "0<\\alpha<2\\div L\\text{ for }L\\text{-smooth convex}"
+      },
+      {
+       "label": "Common step choice",
+       "tex": "\\alpha=1\\div L"
+      },
+      {
+       "label": "Convergence convex smooth",
+       "tex": "f(x_k)-f^*\\le |x_0-x^*|^2\\div(2\\alpha k)"
+      },
+      {
+       "label": "Strongly convex linear rate",
+       "tex": "|x_k-x^*|^2\\le(1-\\alpha\\mu)^k|x_0-x^*|^2\\text{ for }\\alpha\\le1/L"
+      },
+      {
+       "label": "Too large step",
+       "tex": "\\text{Diverges or oscillates}"
+      }
+     ],
+     "subtopic": "gradient-descent",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.gradient-descent-gd-variants",
+     "title": "Stochastic and momentum variants",
+     "info": "SGD uses one sample or batch gradient.",
+     "formulas": [
+      {
+       "label": "Stochastic gradient descent",
+       "tex": "x_{k+1}=x_k-\\alpha\\nabla f_{i_k}(x_k)"
+      },
+      {
+       "label": "Mini-batch gradient",
+       "tex": "\\text{Average gradient over batch}"
+      },
+      {
+       "label": "Momentum update",
+       "tex": "v_{k+1}=\\beta v_k+\\nabla f(x_k),\\ x_{k+1}=x_k-\\alpha v_{k+1}"
+      },
+      {
+       "label": "Heavy ball method",
+       "tex": "x_{k+1}=x_k-\\alpha\\nabla f(x_k)+\\beta(x_k-x_{k-1})"
+      },
+      {
+       "label": "Nesterov update",
+       "tex": "\\text{Evaluate gradient at}\\ x_k+\\beta(x_k-x_{k-1})"
+      }
+     ],
+     "subtopic": "gradient-descent",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.gradient-descent-gd-applications",
+     "title": "Gradient descent applications",
+     "info": "Used for least squares, logistic regression, and neural networks.",
+     "formulas": [
+      {
+       "label": "Least squares gradient",
+       "tex": "\\nabla f=2A^T(Ax-b)"
+      },
+      {
+       "label": "Logistic gradient",
+       "tex": "\\nabla f=\\sum(p_i-y_i)x_i"
+      },
+      {
+       "label": "Backpropagation",
+       "tex": "\\text{Chain rule computes gradients layer by layer}"
+      },
+      {
+       "label": "Stopping gradient descent",
+       "tex": "\\text{Stop when}\\ |\\nabla f|<\\epsilon\\text{ or step small}"
+      },
+      {
+       "label": "Preconditioning",
+       "tex": "\\text{Scale variables to improve conditioning}"
+      }
+     ],
+     "subtopic": "gradient-descent",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "convex-functions",
+   "title": "Convex functions",
+   "cards": [
+    {
+     "id": "optimization.convex-functions-convex-definition",
+     "title": "Convex functions definition",
+     "info": "Domain is convex and epigraph is convex.",
+     "formulas": [
+      {
+       "label": "Convex definition",
+       "tex": "f(tx+(1-t)y)\\le tf(x)+(1-t)f(y)\\text{ for }0<t<1"
+      },
+      {
+       "label": "Strict convex definition",
+       "tex": "\\text{Strict inequality for}\\ x\\ne y"
+      },
+      {
+       "label": "Concave definition",
+       "tex": "f(tx+(1-t)y)\\ge tf(x)+(1-t)f(y)"
+      },
+      {
+       "label": "Epigraph convex",
+       "tex": "\\{(x,t):t\\ge f(x)\\}\\text{ is convex}"
+      },
+      {
+       "label": "Jensen inequality",
+       "tex": "f(\\sum\\lambda_i x_i)\\le\\sum\\lambda_i f(x_i)"
+      }
+     ],
+     "subtopic": "convex-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.convex-functions-convex-calculus",
+     "title": "First and second-order characterisation",
+     "info": "For differentiable convex $f$.",
+     "formulas": [
+      {
+       "label": "First-order convex condition",
+       "tex": "f(y)\\ge f(x)+\\nabla f(x)^T(y-x)"
+      },
+      {
+       "label": "Gradient monotone convex",
+       "tex": "(\\nabla f(y)-\\nabla f(x))^T(y-x)\\ge0"
+      },
+      {
+       "label": "Hessian PSD convex",
+       "tex": "\\nabla^2 f(x)\\succeq0"
+      },
+      {
+       "label": "One-variable convex",
+       "tex": "f''(x)\\ge0"
+      },
+      {
+       "label": "Strict convex Hessian",
+       "tex": "\\text{Strict if Hessian positive definite}"
+      }
+     ],
+     "subtopic": "convex-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.convex-functions-convex-examples",
+     "title": "Examples of convex functions",
+     "info": "Norms, exponentials, and quadratics with PSD Hessian are convex.",
+     "formulas": [
+      {
+       "label": "Norm convex",
+       "tex": "f(x)=|x|\\text{ is convex}"
+      },
+      {
+       "label": "Exponential convex",
+       "tex": "f(x)=e^x\\text{ is convex}"
+      },
+      {
+       "label": "Quadratic convex",
+       "tex": "f(x)=x^TQx\\text{ with }Q\\succeq0\\text{ is convex}"
+      },
+      {
+       "label": "Log-sum-exp convex",
+       "tex": "f(x)=\\ln\\sum e^{x_i is convex}"
+      },
+      {
+       "label": "Maximum convex",
+       "tex": "\\max_i f_i\\text{ is convex if each }f_i\\text{ convex}"
+      }
+     ],
+     "subtopic": "convex-functions",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.convex-functions-convex-optimisation",
+     "title": "Convex optimisation",
+     "info": "Any local minimum is global for a convex problem.",
+     "formulas": [
+      {
+       "label": "Local implies global convex",
+       "tex": "\\text{Local min of convex}\\ f\\text{ is global min}"
+      },
+      {
+       "label": "Optimality convex unconstrained",
+       "tex": "\\nabla f(x^*)=0\\text{ for convex unconstrained}"
+      },
+      {
+       "label": "Unique convex minimiser",
+       "tex": "\\text{Strictly convex has at most one minimiser}"
+      },
+      {
+       "label": "Convex problem form",
+       "tex": "\\min f\\text{ subject to convex constraints}"
+      },
+      {
+       "label": "Duality gap convex",
+       "tex": "\\text{Duality gap zero under Slater for convex}"
+      }
+     ],
+     "subtopic": "convex-functions",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "simplex-method",
+   "title": "Simplex method",
+   "cards": [
+    {
+     "id": "optimization.simplex-method-simplex-tableau",
+     "title": "Simplex tableau and pivoting",
+     "info": "Standard form $\\max c^T x$, $Ax=b$, $x\\ge0$, $b\\ge0$.",
+     "formulas": [
+      {
+       "label": "Initial tableau simplex",
+       "tex": "\\text{Basis gives}\\ B^{-1}b"
+      },
+      {
+       "label": "Reduced cost simplex",
+       "tex": "\\bar c_j=c_j-c_B^T B^{-1}A_j"
+      },
+      {
+       "label": "Entering variable simplex",
+       "tex": "Choose\\ j\\text{ with }\\bar c_j>0\\text{ for max}"
+      },
+      {
+       "label": "Minimum ratio test",
+       "tex": "\\min\\{(B^{-1}b)_i\\div(B^{-1}A_j)_i:denominator>0\\}"
+      },
+      {
+       "label": "Pivot simplex",
+       "tex": "\\text{Gauss-Jordan on pivot element}"
+      }
+     ],
+     "subtopic": "simplex-method",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.simplex-method-simplex-phases",
+     "title": "Two-phase and Big-M",
+     "info": "Phase I finds a feasible basis when no obvious basis exists.",
+     "formulas": [
+      {
+       "label": "Phase I simplex",
+       "tex": "\\text{Minimise sum of artificial variables}"
+      },
+      {
+       "label": "Feasible Phase I",
+       "tex": "\\text{Feasible if Phase}\\ I\\ \\text{optimum is}\\ 0"
+      },
+      {
+       "label": "Big-M method",
+       "tex": "\\text{Penalise artificial variables by}\\ -M\\text{ in max}"
+      },
+      {
+       "label": "Artificial variable",
+       "tex": "Add\\ a_i\\ge0\\text{ to equality without basis}"
+      },
+      {
+       "label": "Remove artificials",
+       "tex": "\\text{Remove artificials before Phase II}"
+      }
+     ],
+     "subtopic": "simplex-method",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.simplex-method-simplex-optimality",
+     "title": "Optimality and unboundedness in simplex",
+     "info": "Tableau tells when to stop.",
+     "formulas": [
+      {
+       "label": "Optimality simplex max",
+       "tex": "\\text{Optimal max when all reduced costs }\\le0"
+      },
+      {
+       "label": "Unbounded simplex max",
+       "tex": "\\text{Entering column has no positive denominator}"
+      },
+      {
+       "label": "Degenerate pivot simplex",
+       "tex": "Ratio\\ 0,\\ \\text{basis changes but}\\ x\\ unchanged"
+      },
+      {
+       "label": "Cycling simplex",
+       "tex": "\\text{Degenerate pivots can cycle; Bland rule prevents}"
+      },
+      {
+       "label": "Bland rule",
+       "tex": "\\text{Choose smallest index entering and leaving}"
+      }
+     ],
+     "subtopic": "simplex-method",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.simplex-method-dual-simplex",
+     "title": "Dual simplex",
+     "info": "Keeps optimality and restores feasibility.",
+     "formulas": [
+      {
+       "label": "Dual feasible simplex",
+       "tex": "\\text{Reduced costs satisfy optimality}"
+      },
+      {
+       "label": "Primal infeasible simplex",
+       "tex": "\\text{Some RHS negative}"
+      },
+      {
+       "label": "Leaving dual simplex",
+       "tex": "\\text{Most negative RHS row}"
+      },
+      {
+       "label": "Entering dual simplex",
+       "tex": "\\text{Minimum ratio on reduced costs}"
+      },
+      {
+       "label": "Use dual simplex",
+       "tex": "\\text{Use when RHS becomes negative after adding cut}"
+      }
+     ],
+     "subtopic": "simplex-method",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "duality",
+   "title": "Duality",
+   "cards": [
+    {
+     "id": "optimization.duality-primal-dual-pair",
+     "title": "Primal and dual pair",
+     "info": "Primal is max with less-equal constraints.",
+     "formulas": [
+      {
+       "label": "Primal max duality",
+       "tex": "\\max_{primal} c^T x\\text{ subject to }Ax\\le b, x\\ge0"
+      },
+      {
+       "label": "Dual min duality",
+       "tex": "\\min b^T y\\text{ subject to }A^T y\\ge c,\\ y\\ge0"
+      },
+      {
+       "label": "Dual of dual",
+       "tex": "\\text{Dual of dual is primal}"
+      },
+      {
+       "label": "Dual variables",
+       "tex": "\\text{One dual variable per primal constraint}"
+      },
+      {
+       "label": "Dual constraints",
+       "tex": "\\text{One dual constraint per primal variable}"
+      }
+     ],
+     "subtopic": "duality",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.duality-weak-strong-duality",
+     "title": "Weak and strong duality",
+     "info": "For feasible primal and dual.",
+     "formulas": [
+      {
+       "label": "Weak duality",
+       "tex": "c^T x\\le b^T y\\text{ for feasible }x,y"
+      },
+      {
+       "label": "Strong duality",
+       "tex": "\\text{Optima equal if either is bounded and feasible}"
+      },
+      {
+       "label": "Duality gap",
+       "tex": "b^T y-c^T x\\ge0"
+      },
+      {
+       "label": "Zero gap at optimum",
+       "tex": "\\text{Gap is}\\ 0\\text{ when both optimal}"
+      },
+      {
+       "label": "Infeasible-unbounded duality",
+       "tex": "\\text{Primal unbounded}\\Rightarrow \\text{dual infeasible}"
+      }
+     ],
+     "subtopic": "duality",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.duality-complementary-slackness",
+     "title": "Complementary slackness",
+     "info": "Links primal and dual optima.",
+     "formulas": [
+      {
+       "label": "Primal slack duality",
+       "tex": "s=b-Ax\\ge0"
+      },
+      {
+       "label": "Dual slack duality",
+       "tex": "t=A^T y-c\\ge0"
+      },
+      {
+       "label": "Complementary slackness primal",
+       "tex": "y_i s_i=0\\text{ for all }i"
+      },
+      {
+       "label": "Complementary slackness dual",
+       "tex": "x_j t_j=0\\text{ for all }j"
+      },
+      {
+       "label": "Recover optimum duality",
+       "tex": "\\text{Use to recover one optimum from the other}"
+      }
+     ],
+     "subtopic": "duality",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.duality-economic-duality",
+     "title": "Economic interpretation",
+     "info": "Dual variables are shadow prices.",
+     "formulas": [
+      {
+       "label": "Shadow price duality",
+       "tex": "y_i=\\partial z^*\\div\\partial b_i"
+      },
+      {
+       "label": "Resource value duality",
+       "tex": "y_i\\text{ is value of one more unit of resource }i"
+      },
+      {
+       "label": "Reduced cost duality",
+       "tex": "t_j\\text{ is loss from increasing }x_j\\text{ by one}"
+      },
+      {
+       "label": "Sensitivity duality",
+       "tex": "\\text{Dual stays optimal for small}\\ b\\ changes"
+      },
+      {
+       "label": "Dual problem in words",
+       "tex": "\\text{Minimise resource valuation subject} \\text{to covering profits}"
+      }
+     ],
+     "subtopic": "duality",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "kkt-conditions",
+   "title": "KKT conditions",
+   "cards": [
+    {
+     "id": "optimization.kkt-conditions-kkt-conditions-list",
+     "title": "KKT conditions",
+     "info": "Minimise $f$ subject to $g_i\\le0$, $h_j=0$, smooth functions.",
+     "formulas": [
+      {
+       "label": "Primal feasibility KKT",
+       "tex": "g_i(x)\\le0,\\ h_j(x)=0"
+      },
+      {
+       "label": "Dual feasibility KKT",
+       "tex": "\\lambda_i\\ge0"
+      },
+      {
+       "label": "Stationarity KKT",
+       "tex": "\\nabla f+\\sum\\lambda_i\\nabla g_i+\\sum\\mu_j\\nabla h_j=0"
+      },
+      {
+       "label": "Complementary slackness KKT",
+       "tex": "\\lambda_i g_i(x)=0"
+      },
+      {
+       "label": "Lagrangian KKT",
+       "tex": "\\mathcal{L}=f+\\sum\\lambda_i g_i+\\sum\\mu_j h_j"
+      }
+     ],
+     "subtopic": "kkt-conditions",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.kkt-conditions-kkt-necessary-sufficient",
+     "title": "Necessary versus sufficient",
+     "info": "KKT is necessary under a constraint qualification; sufficient under convexity.",
+     "formulas": [
+      {
+       "label": "Necessary KKT",
+       "tex": "KKT\\text{ holds at local optimum if CQ holds}"
+      },
+      {
+       "label": "Constraint qualification KKT",
+       "tex": "\\text{LICQ, MFCQ, Slater}"
+      },
+      {
+       "label": "Sufficient KKT",
+       "tex": "KKT\\text{ plus convex }f,\\text{ convex }g,\\text{ affine }h\\Rightarrow \\text{global optimum}"
+      },
+      {
+       "label": "Nonconvex KKT",
+       "tex": "\\text{KKT point may be saddle or local max}"
+      },
+      {
+       "label": "Second-order sufficient KKT",
+       "tex": "\\text{Positive curvature on critical cone}"
+      }
+     ],
+     "subtopic": "kkt-conditions",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.kkt-conditions-kkt-active-set",
+     "title": "Active set and multipliers",
+     "info": "Active constraints have $g_i=0$.",
+     "formulas": [
+      {
+       "label": "Active constraint KKT",
+       "tex": "g_i(x)=0"
+      },
+      {
+       "label": "Inactive constraint KKT",
+       "tex": "g_i(x)<0\\Rightarrow\\lambda_i=0"
+      },
+      {
+       "label": "Multiplier sign KKT",
+       "tex": "\\lambda_i\\ge0\\text{ for min with }g_i\\le0"
+      },
+      {
+       "label": "Sign flips for max",
+       "tex": "\\text{Convert max to min or reverse inequality}"
+      },
+      {
+       "label": "Strict complementarity",
+       "tex": "\\lambda_i>0\\text{ when }g_i=0"
+      }
+     ],
+     "subtopic": "kkt-conditions",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.kkt-conditions-kkt-examples",
+     "title": "KKT examples",
+     "info": "Bound and simplex examples.",
+     "formulas": [
+      {
+       "label": "Nonnegativity KKT",
+       "tex": "\\min f(x)\\text{ subject to }-x\\le0\\text{ gives KKT with }\\lambda\\ge0"
+      },
+      {
+       "label": "Box KKT",
+       "tex": "l\\le x\\le u\\text{ gives two multipliers}"
+      },
+      {
+       "label": "Simplex KKT",
+       "tex": "\\min f\\text{ subject to }\\sum x_i=1,\\ x\\ge0"
+      },
+      {
+       "label": "Projection KKT",
+       "tex": "\\min\\frac12|x-a|^2\\text{ subject to }x\\ge0\\text{ gives }x=\\max(a,0)"
+      },
+      {
+       "label": "Support vector KKT",
+       "tex": "KKT\\text{ gives support vectors with }\\lambda_i>0"
+      }
+     ],
+     "subtopic": "kkt-conditions",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "newton-method",
+   "title": "Newton method",
+   "cards": [
+    {
+     "id": "optimization.newton-method-newton-optimisation",
+     "title": "Newton method for optimisation",
+     "info": "Uses gradient and Hessian, $f$ twice differentiable.",
+     "formulas": [
+      {
+       "label": "Newton update optimisation",
+       "tex": "x_{k+1}=x_k-(\\nabla^2 f(x_k))^{-1}\\nabla f(x_k)"
+      },
+      {
+       "label": "Newton direction",
+       "tex": "d_k=-(\\nabla^2 f)^{-1}\\nabla f"
+      },
+      {
+       "label": "Newton step",
+       "tex": "\\text{Full step}\\ 1,\\ \\text{or damped with line search}"
+      },
+      {
+       "label": "Newton fixed point",
+       "tex": "\\nabla f(x^*)=0\\text{ at Newton fixed point}"
+      },
+      {
+       "label": "Newton quadratic case",
+       "tex": "\\text{Converges in one step for quadratic}"
+      }
+     ],
+     "subtopic": "newton-method",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.newton-method-newton-root-finding",
+     "title": "Newton method for root finding",
+     "info": "Solve $g(x)=0$, $g$ differentiable.",
+     "formulas": [
+      {
+       "label": "Newton root update",
+       "tex": "x_{k+1}=x_k-g(x_k)\\div g'(x_k)"
+      },
+      {
+       "label": "Newton system root",
+       "tex": "x_{k+1}=x_k-J(x_k)^{-1}g(x_k)"
+      },
+      {
+       "label": "Tangent Newton",
+       "tex": "Linearise\\ g\\text{ at }x_k"
+      },
+      {
+       "label": "Divergence Newton",
+       "tex": "\\text{Fails if}\\ g'(x_k)=0\\text{ or far from root}"
+      },
+      {
+       "label": "Basins Newton",
+       "tex": "\\text{Different starts converge to different roots}"
+      }
+     ],
+     "subtopic": "newton-method",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.newton-method-newton-convergence",
+     "title": "Convergence of Newton method",
+     "info": "Local quadratic convergence near a simple root.",
+     "formulas": [
+      {
+       "label": "Quadratic convergence Newton",
+       "tex": "|x_{k+1}-x^*|\\le C|x_k-x^*|^2"
+      },
+      {
+       "label": "Requires Newton convergence",
+       "tex": "g'(x^*)\\ne0\\text{ and }g''\\text{ continuous}"
+      },
+      {
+       "label": "Damped Newton",
+       "tex": "\\text{Line search ensures descent when Hessian not PSD}"
+      },
+      {
+       "label": "Modified Hessian Newton",
+       "tex": "Add\\ \\tau I\\text{ to make positive definite}"
+      },
+      {
+       "label": "Quasi-Newton approximation",
+       "tex": "\\text{Approximate Hessian,}\\ e.g.\\ BFGS"
+      }
+     ],
+     "subtopic": "newton-method",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.newton-method-quasi-newton-bfgs",
+     "title": "Quasi-Newton and BFGS",
+     "info": "BFGS builds a Hessian approximation from gradients.",
+     "formulas": [
+      {
+       "label": "Secant condition BFGS",
+       "tex": "B_{k+1}s_k=y_k\\text{ where }s_k=x_{k+1}-x_k,\\ y_k=\\nabla f_{k+1}-\\nabla f_k"
+      },
+      {
+       "label": "BFGS inverse update",
+       "tex": "H_{k+1}=(I-\\rho s y^T)H_k(I-\\rho y s^T)+\\rho s s^T"
+      },
+      {
+       "label": "Rho BFGS",
+       "tex": "\\rho=1\\div(y^T s)"
+      },
+      {
+       "label": "Curvature BFGS",
+       "tex": "Require\\ y^T s>0"
+      },
+      {
+       "label": "Superlinear BFGS",
+       "tex": "\\text{BFGS converges superlinearly for smooth convex}"
+      }
+     ],
+     "subtopic": "newton-method",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "constrained-optimization",
+   "title": "Constrained optimization",
+   "cards": [
+    {
+     "id": "optimization.constrained-optimization-constrained-forms",
+     "title": "Forms of constrained optimisation",
+     "info": "Minimise $f$ over the feasible set.",
+     "formulas": [
+      {
+       "label": "General constrained form",
+       "tex": "\\min f(x)\\text{ subject to }g_i(x)\\le0,\\ h_j(x)=0"
+      },
+      {
+       "label": "Equality only constrained",
+       "tex": "\\min f\\text{ subject to }h(x)=0"
+      },
+      {
+       "label": "Inequality only constrained",
+       "tex": "\\min f\\text{ subject to }g(x)\\le0"
+      },
+      {
+       "label": "Box constrained form",
+       "tex": "\\min f\\text{ subject to }l\\le x\\le u"
+      },
+      {
+       "label": "Feasible set constrained",
+       "tex": "\\{x:g(x)\\le0,\\ h(x)=0\\}"
+      }
+     ],
+     "subtopic": "constrained-optimization",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.constrained-optimization-penalty-barrier",
+     "title": "Penalty and barrier methods",
+     "info": "Convert a constrained problem to a sequence of unconstrained problems.",
+     "formulas": [
+      {
+       "label": "Quadratic penalty",
+       "tex": "\\min f(x)+\\rho\\sum\\max(0,g_i(x))^2+\\rho\\sum h_j(x)^2"
+      },
+      {
+       "label": "Penalty grows",
+       "tex": "\\rho\\to\\infty"
+      },
+      {
+       "label": "Log barrier",
+       "tex": "\\min f(x)-\\mu\\sum\\ln(-g_i(x))"
+      },
+      {
+       "label": "Barrier shrinks",
+       "tex": "\\mu\\to0"
+      },
+      {
+       "label": "Interior barrier",
+       "tex": "\\text{Barrier keeps iterates strictly feasible}"
+      }
+     ],
+     "subtopic": "constrained-optimization",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.constrained-optimization-projected-gradient",
+     "title": "Projected gradient and feasible directions",
+     "info": "Project the step back onto the feasible set.",
+     "formulas": [
+      {
+       "label": "Projected gradient update",
+       "tex": "x_{k+1}=Proj_C(x_k-\\alpha\\nabla f(x_k))"
+      },
+      {
+       "label": "Projection definition",
+       "tex": "Proj_C(z)=\\arg\\min_{x\\in C}|x-z|"
+      },
+      {
+       "label": "Box projection",
+       "tex": "Proj_{box}(z)=\\text{clip}(z,l,u)"
+      },
+      {
+       "label": "Feasible direction",
+       "tex": "d\\text{ with }g_i(x)+\\nabla g_i^T d\\le0\\text{ for active }i"
+      },
+      {
+       "label": "Frank-Wolfe step",
+       "tex": "\\text{Minimise linearisation over}\\ C,\\ \\text{then step}"
+      }
+     ],
+     "subtopic": "constrained-optimization",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.constrained-optimization-constrained-applications",
+     "title": "Constrained optimisation applications",
+     "info": "Portfolio, resource, and design problems.",
+     "formulas": [
+      {
+       "label": "Portfolio constrained",
+       "tex": "\\min x^T\\Sigma x\\text{ subject to }\\mu^T x=R,\\ \\sum x_i=1"
+      },
+      {
+       "label": "Resource constrained",
+       "tex": "\\max profit\\text{ subject to resource limits}"
+      },
+      {
+       "label": "Design constrained",
+       "tex": "\\min weight\\text{ subject to stress}\\le allowable"
+      },
+      {
+       "label": "Support vector constrained",
+       "tex": "\\min\\frac12|w|^2\\text{ subject to }y_i(w^T x_i+b)\\ge1"
+      },
+      {
+       "label": "Lasso constrained",
+       "tex": "\\min\\frac12|Ax-b|^2+\\lambda|x|_1"
+      }
+     ],
+     "subtopic": "constrained-optimization",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "critical-point-tests",
+   "title": "Critical point tests",
+   "cards": [
+    {
+     "id": "optimization.critical-point-tests-first-derivative-test",
+     "title": "First derivative test",
+     "info": "$f$ differentiable, $c$ critical.",
+     "formulas": [
+      {
+       "label": "Critical point test",
+       "tex": "f'(c)=0\\text{ or }f'\\text{ undefined}"
+      },
+      {
+       "label": "Sign change to minimum",
+       "tex": "\\text{Sign change negative to positive: local min at}\\ c"
+      },
+      {
+       "label": "Sign change to maximum",
+       "tex": "\\text{Sign change positive to negative: local max at}\\ c"
+      },
+      {
+       "label": "No sign change test",
+       "tex": "\\text{No sign change: neither max nor min}"
+      },
+      {
+       "label": "Necessary first derivative",
+       "tex": "\\text{Interior local extremum}\\Rightarrow f'(c)=0\\text{ if differentiable}"
+      }
+     ],
+     "subtopic": "critical-point-tests",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.critical-point-tests-second-derivative-test",
+     "title": "Second derivative test in one variable",
+     "info": "$f''$ continuous near $c$, $f'(c)=0$.",
+     "formulas": [
+      {
+       "label": "Second test minimum",
+       "tex": "f''(c)>0\\Rightarrow \\text{local min}"
+      },
+      {
+       "label": "Second test maximum",
+       "tex": "f''(c)<0\\Rightarrow \\text{local max}"
+      },
+      {
+       "label": "Second test inconclusive",
+       "tex": "f''(c)=0"
+      },
+      {
+       "label": "Higher order even",
+       "tex": "\\text{If first nonzero derivative is even order and positive, local min}"
+      },
+      {
+       "label": "Higher order odd",
+       "tex": "\\text{First nonzero derivative odd order}\\Rightarrow \\text{inflection, not extremum}"
+      }
+     ],
+     "subtopic": "critical-point-tests",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.critical-point-tests-hessian-test",
+     "title": "Hessian test in several variables",
+     "info": "$x^*$ critical, Hessian $H=\\nabla^2 f(x^*)$.",
+     "formulas": [
+      {
+       "label": "Hessian positive definite test",
+       "tex": "\\text{Hessian positive definite: local min}"
+      },
+      {
+       "label": "Hessian negative definite test",
+       "tex": "\\text{Hessian negative definite: local max}"
+      },
+      {
+       "label": "Hessian indefinite test",
+       "tex": "\\text{Hessian indefinite: saddle point}"
+      },
+      {
+       "label": "Hessian semidefinite test",
+       "tex": "\\text{Hessian semidefinite: test inconclusive}"
+      },
+      {
+       "label": "Eigenvalues Hessian test",
+       "tex": "\\text{Signs of eigenvalues decide definite vs indefinite}"
+      }
+     ],
+     "subtopic": "critical-point-tests",
+     "formula_count": 5
+    },
+    {
+     "id": "optimization.critical-point-tests-bordered-hessian",
+     "title": "Bordered Hessian and constrained tests",
+     "info": "For equality-constrained problems.",
+     "formulas": [
+      {
+       "label": "Bordered Hessian matrix",
+       "tex": "\\text{Matrix with}\\ 0\\ \\text{block, gradients of constraints, and Hessian of Lagrangian}"
+      },
+      {
+       "label": "Sign pattern bordered",
+       "tex": "\\text{Sign pattern decides max vs min for one constraint in two variables}"
+      },
+      {
+       "label": "Bordered principal minors",
+       "tex": "\\text{Check signs of bordered principal minors}"
+      },
+      {
+       "label": "Second-order sufficient bordered",
+       "tex": "\\text{Positive definite on tangent space}\\Rightarrow \\text{local min}"
+      },
+      {
+       "label": "Second-order necessary bordered",
+       "tex": "\\text{Positive semidefinite on tangent space at local min}"
+      }
+     ],
+     "subtopic": "critical-point-tests",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}

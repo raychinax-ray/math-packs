@@ -1,0 +1,295 @@
+{
+ "schema": 1,
+ "packs": [
+  {
+   "id": "math-arithmetic",
+   "subject": "math",
+   "title": "Arithmetic and applications",
+   "file": "math-arithmetic.json",
+   "version": 1,
+   "subtopics": 18,
+   "cards": 116,
+   "formulas": 419
+  },
+  {
+   "id": "math-mental-arithmetic",
+   "subject": "math",
+   "title": "Mental arithmetic",
+   "file": "math-mental-arithmetic.json",
+   "version": 1,
+   "subtopics": 16,
+   "cards": 77,
+   "formulas": 208
+  },
+  {
+   "id": "math-geometry",
+   "subject": "math",
+   "title": "Geometry",
+   "file": "math-geometry.json",
+   "version": 1,
+   "subtopics": 21,
+   "cards": 114,
+   "formulas": 436
+  },
+  {
+   "id": "math-algebra",
+   "subject": "math",
+   "title": "Algebra",
+   "file": "math-algebra.json",
+   "version": 1,
+   "subtopics": 22,
+   "cards": 115,
+   "formulas": 448
+  },
+  {
+   "id": "math-trigonometry",
+   "subject": "math",
+   "title": "Trigonometry",
+   "file": "math-trigonometry.json",
+   "version": 1,
+   "subtopics": 19,
+   "cards": 93,
+   "formulas": 352
+  },
+  {
+   "id": "math-equations",
+   "subject": "math",
+   "title": "Equations",
+   "file": "math-equations.json",
+   "version": 2,
+   "subtopics": 17,
+   "cards": 85,
+   "formulas": 301
+  },
+  {
+   "id": "math-matrices",
+   "subject": "math",
+   "title": "Matrices",
+   "file": "math-matrices.json",
+   "version": 1,
+   "subtopics": 19,
+   "cards": 88,
+   "formulas": 405
+  },
+  {
+   "id": "math-analytic-geometry",
+   "subject": "math",
+   "title": "Analytic geometry",
+   "file": "math-analytic-geometry.json",
+   "version": 1,
+   "subtopics": 19,
+   "cards": 89,
+   "formulas": 387
+  },
+  {
+   "id": "math-vectors",
+   "subject": "math",
+   "title": "Vectors",
+   "file": "math-vectors.json",
+   "version": 1,
+   "subtopics": 15,
+   "cards": 67,
+   "formulas": 297
+  },
+  {
+   "id": "math-derivative",
+   "subject": "math",
+   "title": "Derivative",
+   "file": "math-derivative.json",
+   "version": 1,
+   "subtopics": 18,
+   "cards": 89,
+   "formulas": 448
+  },
+  {
+   "id": "math-integral",
+   "subject": "math",
+   "title": "Integral",
+   "file": "math-integral.json",
+   "version": 1,
+   "subtopics": 19,
+   "cards": 95,
+   "formulas": 474
+  },
+  {
+   "id": "math-statistics",
+   "subject": "math",
+   "title": "Statistics",
+   "file": "math-statistics.json",
+   "version": 1,
+   "subtopics": 22,
+   "cards": 88,
+   "formulas": 440
+  },
+  {
+   "id": "math-transforms",
+   "subject": "math",
+   "title": "Transforms",
+   "file": "math-transforms.json",
+   "version": 1,
+   "subtopics": 12,
+   "cards": 43,
+   "formulas": 221
+  },
+  {
+   "id": "math-recreational-mathematics",
+   "subject": "math",
+   "title": "Recreational mathematics",
+   "file": "math-recreational-mathematics.json",
+   "version": 1,
+   "subtopics": 15,
+   "cards": 48,
+   "formulas": 254
+  },
+  {
+   "id": "math-unit-conversion",
+   "subject": "math",
+   "title": "Unit conversion",
+   "file": "math-unit-conversion.json",
+   "version": 2,
+   "subtopics": 14,
+   "cards": 48,
+   "formulas": 192
+  },
+  {
+   "id": "math-functions-graphs",
+   "subject": "math",
+   "title": "Functions and graphs",
+   "file": "math-functions-graphs.json",
+   "version": 2,
+   "subtopics": 14,
+   "cards": 55,
+   "formulas": 220
+  },
+  {
+   "id": "math-financial",
+   "subject": "math",
+   "title": "Financial mathematics",
+   "file": "math-financial.json",
+   "version": 2,
+   "subtopics": 13,
+   "cards": 52,
+   "formulas": 260
+  },
+  {
+   "id": "math-optimization",
+   "subject": "math",
+   "title": "Optimization",
+   "file": "math-optimization.json",
+   "version": 2,
+   "subtopics": 11,
+   "cards": 44,
+   "formulas": 220
+  },
+  {
+   "id": "math-limits-and-series",
+   "subject": "math",
+   "title": "Limits and series",
+   "file": "math-limits-and-series.json",
+   "version": 1,
+   "subtopics": 13,
+   "cards": 31,
+   "formulas": 140
+  },
+  {
+   "id": "math-number-theory",
+   "subject": "math",
+   "title": "Number theory",
+   "file": "math-number-theory.json",
+   "version": 2,
+   "subtopics": 12,
+   "cards": 48,
+   "formulas": 240
+  },
+  {
+   "id": "math-discrete-mathematics",
+   "subject": "math",
+   "title": "Discrete mathematics",
+   "file": "math-discrete-mathematics.json",
+   "version": 2,
+   "subtopics": 12,
+   "cards": 48,
+   "formulas": 240
+  },
+  {
+   "id": "math-probability-combinatorics",
+   "subject": "math",
+   "title": "Probability and combinatorics",
+   "file": "math-probability-combinatorics.json",
+   "version": 2,
+   "subtopics": 13,
+   "cards": 53,
+   "formulas": 265
+  },
+  {
+   "id": "math-differential-equations",
+   "subject": "math",
+   "title": "Differential equations",
+   "file": "math-differential-equations.json",
+   "version": 1,
+   "subtopics": 12,
+   "cards": 48,
+   "formulas": 240
+  },
+  {
+   "id": "math-multivariable",
+   "subject": "math",
+   "title": "Multivariable calculus",
+   "file": "math-multivariable.json",
+   "version": 1,
+   "subtopics": 12,
+   "cards": 48,
+   "formulas": 240
+  },
+  {
+   "id": "math-linear-algebra",
+   "subject": "math",
+   "title": "Linear algebra",
+   "file": "math-linear-algebra.json",
+   "version": 1,
+   "subtopics": 13,
+   "cards": 52,
+   "formulas": 260
+  },
+  {
+   "id": "math-mathematical-logic-and-proofs",
+   "subject": "math",
+   "title": "Mathematical logic and proofs",
+   "file": "math-mathematical-logic-and-proofs.json",
+   "version": 1,
+   "subtopics": 11,
+   "cards": 52,
+   "formulas": 202
+  },
+  {
+   "id": "math-geometry-of-curves-and-surfaces",
+   "subject": "math",
+   "title": "Geometry of curves and surfaces",
+   "file": "math-geometry-of-curves-and-surfaces.json",
+   "version": 1,
+   "subtopics": 11,
+   "cards": 54,
+   "formulas": 218
+  },
+  {
+   "id": "math-mathematical-analysis",
+   "subject": "math",
+   "title": "Mathematical analysis",
+   "file": "math-mathematical-analysis.json",
+   "version": 1,
+   "subtopics": 11,
+   "cards": 44,
+   "formulas": 220
+  },
+  {
+   "id": "math-vector-calculus",
+   "subject": "math",
+   "title": "Vector calculus",
+   "file": "math-vector-calculus.json",
+   "version": 1,
+   "subtopics": 12,
+   "cards": 48,
+   "formulas": 240
+  }
+ ]
+}

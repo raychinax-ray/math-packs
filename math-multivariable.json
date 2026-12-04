@@ -1,0 +1,1481 @@
+{
+ "schema": 1,
+ "version": 1,
+ "subject": "math",
+ "topic": {
+  "id": "multivariable",
+  "title": "Multivariable calculus"
+ },
+ "info": "Strings may contain inline LaTeX between $...$. Formula 'tex' fields are KaTeX-compatible LaTeX. 'diagram' is optional inline SVG.",
+ "stats": {
+  "subtopics": 12,
+  "cards": 48,
+  "formulas": 240
+ },
+ "subtopics": [
+  {
+   "id": "partial-derivatives",
+   "title": "Partial derivatives",
+   "cards": [
+    {
+     "id": "multivariable.partial-derivatives-core",
+     "title": "Definition by limits",
+     "info": "$f$ defined near $(x,y)$.",
+     "formulas": [
+      {
+       "label": "Partial in x",
+       "tex": "f_x(x,y)=\\lim_{h\\to 0}\\dfrac{f(x+h,y)-f(x,y)}{h}"
+      },
+      {
+       "label": "Partial in y",
+       "tex": "f_y(x,y)=\\lim_{h\\to 0}\\dfrac{f(x,y+h)-f(x,y)}{h}"
+      },
+      {
+       "label": "Power rule",
+       "tex": "\\dfrac{\\partial}{\\partial x}\\left(x^{m}y^{n}\\right)=m\\,x^{m-1}y^{n}"
+      },
+      {
+       "label": "Differentiability criterion",
+       "tex": "f_x,f_y\\in C\\text{ near }(a,b)\\implies f\\text{ differentiable at }(a,b)"
+      },
+      {
+       "label": "Example gradient partial",
+       "tex": "\\nabla(x^2y)=(2xy,x^2)"
+      }
+     ],
+     "subtopic": "partial-derivatives",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.partial-derivatives-clairaut",
+     "title": "Clairaut theorem",
+     "info": "Second partials continuous on open disc.",
+     "formulas": [
+      {
+       "label": "Clairaut",
+       "tex": "f_{xy}=f_{yx}"
+      },
+      {
+       "label": "Clairaut example",
+       "tex": "f=x^{3}y^{2}\\implies f_{xy}=6x^{2}y=f_{yx}"
+      },
+      {
+       "label": "Third order",
+       "tex": "f_{xyz}=f_{xzy}"
+      },
+      {
+       "label": "Failure without continuity",
+       "tex": "f=\\dfrac{xy(x^{2}-y^{2})}{x^{2}+y^{2}},\\ f(0,0)=0\\implies f_{xy}(0,0)=-1,\\ f_{yx}(0,0)=1"
+      },
+      {
+       "label": "Continuity hypothesis",
+       "tex": "f_{xy},f_{yx}\\in C^0\\implies f_{xy}=f_{yx}"
+      }
+     ],
+     "subtopic": "partial-derivatives",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.partial-derivatives-approx",
+     "title": "Linear approximation",
+     "info": "$f$ differentiable at $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Linear approximation",
+       "tex": "L(x,y)=f(a,b)+\\nabla f(a,b)\\cdot(x-a,y-b)"
+      },
+      {
+       "label": "Total differential",
+       "tex": "df=f_x\\,dx+f_y\\,dy"
+      },
+      {
+       "label": "Differentiability definition",
+       "tex": "\\Delta z=f_x\\Delta x+f_y\\Delta y+\\varepsilon_1\\Delta x+\\varepsilon_2\\Delta y,\\quad\\varepsilon_1,\\varepsilon_2\\to0"
+      },
+      {
+       "label": "Relative error of a product",
+       "tex": "A=xy\\implies\\dfrac{dA}{A}=\\dfrac{dx}{x}+\\dfrac{dy}{y}"
+      },
+      {
+       "label": "Increment form",
+       "tex": "\\Delta z\\approx f_x\\Delta x+f_y\\Delta y"
+      }
+     ],
+     "subtopic": "partial-derivatives",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.partial-derivatives-higher",
+     "title": "Higher partials and examples",
+     "info": "$f$ smooth where stated.",
+     "formulas": [
+      {
+       "label": "Second partial xx",
+       "tex": "f_{xx}=\\dfrac{\\partial}{\\partial x}f_x"
+      },
+      {
+       "label": "Second partial xy",
+       "tex": "f_{xy}=\\dfrac{\\partial}{\\partial y}f_x"
+      },
+      {
+       "label": "Laplacian 2D",
+       "tex": "\\Delta f=f_{xx}+f_{yy}"
+      },
+      {
+       "label": "Harmonic",
+       "tex": "\\Delta f=0"
+      },
+      {
+       "label": "Harmonic example",
+       "tex": "f=x^{2}-y^{2}\\implies\\Delta f=0"
+      }
+     ],
+     "subtopic": "partial-derivatives",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "gradient-divergence-and-curl",
+   "title": "Gradient, divergence and curl",
+   "cards": [
+    {
+     "id": "multivariable.gradient-divergence-and-curl-core",
+     "title": "Gradient",
+     "info": "$f$ scalar, $C^1$. In the last two formulas $\\mathbf e_r,\\mathbf e_\\theta,\\mathbf e_z$ are cylindrical unit vectors and $\\mathbf r=(x,y,z)$.",
+     "formulas": [
+      {
+       "label": "Gradient 3D",
+       "tex": "\\nabla f=(f_x,f_y,f_z)"
+      },
+      {
+       "label": "Gradient operator",
+       "tex": "\\nabla=\\left(\\dfrac{\\partial}{\\partial x},\\dfrac{\\partial}{\\partial y},\\dfrac{\\partial}{\\partial z}\\right)"
+      },
+      {
+       "label": "Gradient dot",
+       "tex": "\\nabla f\\cdot\\mathbf{u}=D_{\\mathbf{u}}f"
+      },
+      {
+       "label": "Gradient in cylindrical coordinates",
+       "tex": "\\nabla f=f_r\\,\\mathbf e_r+\\dfrac1r f_\\theta\\,\\mathbf e_\\theta+f_z\\,\\mathbf e_z"
+      },
+      {
+       "label": "Gradient of the distance",
+       "tex": "\\nabla\\lVert\\mathbf r\\rVert=\\dfrac{\\mathbf r}{\\lVert\\mathbf r\\rVert},\\quad\\mathbf r\\ne\\mathbf 0"
+      }
+     ],
+     "subtopic": "gradient-divergence-and-curl",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.gradient-divergence-and-curl-divcurl",
+     "title": "Divergence and curl",
+     "info": "$\\mathbf{F}=(P,Q,R)$, $C^1$ components.",
+     "formulas": [
+      {
+       "label": "Divergence",
+       "tex": "\\nabla\\cdot\\mathbf{F}=P_x+Q_y+R_z"
+      },
+      {
+       "label": "Curl",
+       "tex": "\\nabla\\times\\mathbf{F}=(R_y-Q_z,P_z-R_x,Q_x-P_y)"
+      },
+      {
+       "label": "Curl determinant",
+       "tex": "\\nabla\\times\\mathbf{F}=\\det\\begin{pmatrix}\\mathbf{i} & \\mathbf{j} & \\mathbf{k}\\\\ \\partial_x & \\partial_y & \\partial_z\\\\ P & Q & R\\end{pmatrix}"
+      },
+      {
+       "label": "Divergence of the position field",
+       "tex": "\\nabla\\cdot(x,y,z)=3"
+      },
+      {
+       "label": "Laplacian formula",
+       "tex": "\\Delta f=f_{xx}+f_{yy}+f_{zz}"
+      }
+     ],
+     "subtopic": "gradient-divergence-and-curl",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.gradient-divergence-and-curl-identities",
+     "title": "Vector identities",
+     "info": "$f$ $C^2$, $\\mathbf{F}$ $C^2$.",
+     "formulas": [
+      {
+       "label": "Curl of gradient",
+       "tex": "\\nabla\\times(\\nabla f)=\\mathbf{0}"
+      },
+      {
+       "label": "Div of curl",
+       "tex": "\\nabla\\cdot(\\nabla\\times\\mathbf{F})=0"
+      },
+      {
+       "label": "Curl of curl",
+       "tex": "\\nabla\\times(\\nabla\\times\\mathbf F)=\\nabla(\\nabla\\cdot\\mathbf F)-\\nabla^{2}\\mathbf F"
+      },
+      {
+       "label": "Product div",
+       "tex": "\\nabla\\cdot(f\\mathbf{F})=f\\nabla\\cdot\\mathbf{F}+\\nabla f\\cdot\\mathbf{F}"
+      },
+      {
+       "label": "Product curl",
+       "tex": "\\nabla\\times(f\\mathbf{F})=f\\nabla\\times\\mathbf{F}+\\nabla f\\times\\mathbf{F}"
+      }
+     ],
+     "subtopic": "gradient-divergence-and-curl",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.gradient-divergence-and-curl-conservative",
+     "title": "Conservative fields",
+     "info": "Domain simply connected, $\\mathbf{F}$ $C^1$.",
+     "formulas": [
+      {
+       "label": "Conservative test",
+       "tex": "\\nabla\\times\\mathbf{F}=\\mathbf{0}\\implies \\mathbf{F}=\\nabla f"
+      },
+      {
+       "label": "Potential condition",
+       "tex": "\\mathbf{F}=\\nabla f\\implies \\nabla\\times\\mathbf{F}=\\mathbf{0}"
+      },
+      {
+       "label": "Component test",
+       "tex": "P_y=Q_x,\\ Q_z=R_y,\\ R_x=P_z"
+      },
+      {
+       "label": "Potential from components",
+       "tex": "\\nabla f=\\mathbf F\\iff f_x=P,\\ f_y=Q,\\ f_z=R"
+      },
+      {
+       "label": "Path independence",
+       "tex": "\\int_C\\mathbf F\\cdot d\\mathbf r\\text{ path independent}\\iff\\mathbf F=\\nabla f"
+      }
+     ],
+     "subtopic": "gradient-divergence-and-curl",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "double-integrals",
+   "title": "Double integrals",
+   "cards": [
+    {
+     "id": "multivariable.double-integrals-core",
+     "title": "Double integral",
+     "info": "$f$ continuous on bounded region $R$.",
+     "formulas": [
+      {
+       "label": "Riemann sum definition",
+       "tex": "\\iint_R f\\,dA=\\lim\\sum_{i,j}f(x_{ij}^{*},y_{ij}^{*})\\,\\Delta A"
+      },
+      {
+       "label": "Iterated integral",
+       "tex": "\\iint_R f\\,dA=\\int_a^b\\int_{g_1(x)}^{g_2(x)}f(x,y)\\,dy\\,dx"
+      },
+      {
+       "label": "Area",
+       "tex": "\\text{Area}(R)=\\iint_R 1\\,dA"
+      },
+      {
+       "label": "Average value",
+       "tex": "\\bar{f}=\\dfrac{1}{\\text{Area}(R)}\\iint_R f\\,dA"
+      },
+      {
+       "label": "Fubini",
+       "tex": "\\int_a^b\\int_c^d f\\,dy\\,dx=\\int_c^d\\int_a^b f\\,dx\\,dy"
+      }
+     ],
+     "subtopic": "double-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.double-integrals-regions",
+     "title": "Type I and II regions",
+     "info": "$g_1,g_2,h_1,h_2$ continuous.",
+     "formulas": [
+      {
+       "label": "Type I",
+       "tex": "R=\\{(x,y):a\\le x\\le b,\\ g_1(x)\\le y\\le g_2(x)\\}"
+      },
+      {
+       "label": "Type II",
+       "tex": "R=\\{(x,y):c\\le y\\le d,\\ h_1(y)\\le x\\le h_2(y)\\}"
+      },
+      {
+       "label": "Type I integral",
+       "tex": "\\iint_R f\\,dA=\\int_a^b\\int_{g_1(x)}^{g_2(x)}f\\,dy\\,dx"
+      },
+      {
+       "label": "Type II integral",
+       "tex": "\\iint_R f\\,dA=\\int_c^d\\int_{h_1(y)}^{h_2(y)}f\\,dx\\,dy"
+      },
+      {
+       "label": "Reversing the order of integration",
+       "tex": "\\int_0^1\\int_x^1f\\,dy\\,dx=\\int_0^1\\int_0^yf\\,dx\\,dy"
+      }
+     ],
+     "subtopic": "double-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.double-integrals-mass",
+     "title": "Mass and moments",
+     "info": "Density $\\rho\\ge 0$ continuous.",
+     "formulas": [
+      {
+       "label": "Mass",
+       "tex": "m=\\iint_R\\rho\\,dA"
+      },
+      {
+       "label": "Moment x",
+       "tex": "M_x=\\iint_R y\\rho\\,dA"
+      },
+      {
+       "label": "Moment y",
+       "tex": "M_y=\\iint_R x\\rho\\,dA"
+      },
+      {
+       "label": "Centroid x",
+       "tex": "\\bar{x}=\\dfrac{M_y}{m}"
+      },
+      {
+       "label": "Centroid y",
+       "tex": "\\bar{y}=\\dfrac{M_x}{m}"
+      }
+     ],
+     "subtopic": "double-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.double-integrals-symmetry",
+     "title": "Symmetry and examples",
+     "info": "Use symmetry only on symmetric $R$ and $f$. Here $R$ is symmetric about the $y$-axis and $R_+=R\\cap\\{x\\ge0\\}$.",
+     "formulas": [
+      {
+       "label": "Odd symmetry",
+       "tex": "f(-x,y)=-f(x,y)\\text{ on symmetric }R\\implies\\iint_Rf\\,dA=0"
+      },
+      {
+       "label": "Even symmetry",
+       "tex": "f(-x,y)=f(x,y)\\implies\\iint_Rf\\,dA=2\\iint_{R_+}f\\,dA"
+      },
+      {
+       "label": "Constant integral",
+       "tex": "\\iint_R c\\,dA=c\\,\\text{Area}(R)"
+      },
+      {
+       "label": "Disc area integral",
+       "tex": "\\int_0^{2\\pi}\\int_0^R r\\,dr\\,d\\theta=\\pi R^2,\\quad R>0"
+      },
+      {
+       "label": "Volume under graph",
+       "tex": "V=\\iint_R f\\,dA"
+      }
+     ],
+     "subtopic": "double-integrals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "triple-integrals",
+   "title": "Triple integrals",
+   "cards": [
+    {
+     "id": "multivariable.triple-integrals-core",
+     "title": "Triple integral",
+     "info": "$f$ continuous on bounded solid $E$.",
+     "formulas": [
+      {
+       "label": "Riemann sum definition",
+       "tex": "\\iiint_Ef\\,dV=\\lim\\sum_{i,j,k}f(x_{ijk}^{*},y_{ijk}^{*},z_{ijk}^{*})\\,\\Delta V"
+      },
+      {
+       "label": "Iterated triple",
+       "tex": "\\iiint_E f\\,dV=\\int_a^b\\int_{g_1(x)}^{g_2(x)}\\int_{h_1(x,y)}^{h_2(x,y)}f\\,dz\\,dy\\,dx"
+      },
+      {
+       "label": "Volume",
+       "tex": "V=\\iiint_E 1\\,dV"
+      },
+      {
+       "label": "Average value",
+       "tex": "\\bar{f}=\\dfrac{1}{V}\\iiint_E f\\,dV"
+      },
+      {
+       "label": "Fubini triple",
+       "tex": "\\iiint_{box}f\\,dV=\\int_a^b\\int_c^d\\int_p^q f\\,dz\\,dy\\,dx"
+      }
+     ],
+     "subtopic": "triple-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.triple-integrals-regions",
+     "title": "Triple regions",
+     "info": "Projections and bounds continuous.",
+     "formulas": [
+      {
+       "label": "Type 1 solid",
+       "tex": "E=\\{(x,y,z):(x,y)\\in D,\\ u_1(x,y)\\le z\\le u_2(x,y)\\}"
+      },
+      {
+       "label": "Type 1 integral",
+       "tex": "\\iiint_E f\\,dV=\\iint_D\\int_{u_1}^{u_2}f\\,dz\\,dA"
+      },
+      {
+       "label": "Box region",
+       "tex": "E=[a,b]\\times[c,d]\\times[p,q]"
+      },
+      {
+       "label": "Cross section",
+       "tex": "V=\\int_a^b A(x)\\,dx"
+      },
+      {
+       "label": "Type 2 solid",
+       "tex": "E=\\{(x,y,z):(y,z)\\in D,\\ u_1(y,z)\\le x\\le u_2(y,z)\\}"
+      }
+     ],
+     "subtopic": "triple-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.triple-integrals-mass",
+     "title": "Mass centroid moments",
+     "info": "Density $\\rho$ continuous.",
+     "formulas": [
+      {
+       "label": "Mass triple",
+       "tex": "m=\\iiint_E\\rho\\,dV"
+      },
+      {
+       "label": "First moment xy",
+       "tex": "M_{xy}=\\iiint_E z\\rho\\,dV"
+      },
+      {
+       "label": "Centroid z",
+       "tex": "\\bar{z}=\\dfrac{M_{xy}}{m}"
+      },
+      {
+       "label": "Moment of inertia z",
+       "tex": "I_z=\\iiint_E (x^2+y^2)\\rho\\,dV"
+      },
+      {
+       "label": "Moment of inertia x",
+       "tex": "I_x=\\iiint_E (y^2+z^2)\\rho\\,dV"
+      }
+     ],
+     "subtopic": "triple-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.triple-integrals-examples",
+     "title": "Ball volume and examples",
+     "info": "Ball radius $R$ centred at origin. Cylinder and cone have base radius $R$ and height $h$.",
+     "formulas": [
+      {
+       "label": "Ball volume",
+       "tex": "V=\\dfrac{4}{3}\\pi R^3"
+      },
+      {
+       "label": "Cylinder volume",
+       "tex": "V=\\pi R^{2}h"
+      },
+      {
+       "label": "Constant triple",
+       "tex": "\\iiint_E c\\,dV=cV"
+      },
+      {
+       "label": "Cone volume",
+       "tex": "V=\\dfrac13\\pi R^{2}h"
+      },
+      {
+       "label": "Hemisphere volume",
+       "tex": "V=\\dfrac23\\pi R^{3}"
+      }
+     ],
+     "subtopic": "triple-integrals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "line-and-surface-integrals",
+   "title": "Line and surface integrals",
+   "cards": [
+    {
+     "id": "multivariable.line-and-surface-integrals-core",
+     "title": "Scalar line integral",
+     "info": "$\\mathbf{r}$ $C^1$, $\\mathbf{r}'\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Scalar line integral",
+       "tex": "\\int_C f\\,ds=\\int_a^b f(\\mathbf{r}(t))\\lVert\\mathbf{r}'(t)\\rVert\\,dt"
+      },
+      {
+       "label": "Arc length",
+       "tex": "L=\\int_a^b\\lVert\\mathbf{r}'(t)\\rVert\\,dt"
+      },
+      {
+       "label": "Arc element",
+       "tex": "ds=\\lVert\\mathbf{r}'(t)\\rVert\\,dt"
+      },
+      {
+       "label": "Mass of wire",
+       "tex": "m=\\int_C\\rho\\,ds"
+      },
+      {
+       "label": "Average on curve",
+       "tex": "\\bar{f}=\\dfrac{1}{L}\\int_C f\\,ds"
+      }
+     ],
+     "subtopic": "line-and-surface-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.line-and-surface-integrals-vector",
+     "title": "Vector line integral",
+     "info": "$\\mathbf{F}$ continuous on $C$.",
+     "formulas": [
+      {
+       "label": "Work integral",
+       "tex": "\\int_C\\mathbf{F}\\cdot d\\mathbf{r}=\\int_a^b\\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt"
+      },
+      {
+       "label": "Differential form",
+       "tex": "\\int_C\\mathbf F\\cdot d\\mathbf r=\\int_CP\\,dx+Q\\,dy+R\\,dz"
+      },
+      {
+       "label": "Fundamental theorem",
+       "tex": "\\int_C\\nabla f\\cdot d\\mathbf{r}=f(B)-f(A)"
+      },
+      {
+       "label": "Closed conservative",
+       "tex": "\\oint_C\\nabla f\\cdot d\\mathbf{r}=0"
+      },
+      {
+       "label": "Reversing orientation",
+       "tex": "\\int_{-C}\\mathbf F\\cdot d\\mathbf r=-\\int_C\\mathbf F\\cdot d\\mathbf r"
+      }
+     ],
+     "subtopic": "line-and-surface-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.line-and-surface-integrals-surfacearea",
+     "title": "Surface area",
+     "info": "$\\mathbf{r}(u,v)$ $C^1$, $\\mathbf{r}_u\\times\\mathbf{r}_v\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Surface area",
+       "tex": "S=\\iint_D\\lVert\\mathbf{r}_u\\times\\mathbf{r}_v\\rVert\\,dA"
+      },
+      {
+       "label": "Graph surface area",
+       "tex": "S=\\iint_D\\sqrt{1+g_x^2+g_y^2}\\,dA"
+      },
+      {
+       "label": "Surface element",
+       "tex": "dS=\\lVert\\mathbf{r}_u\\times\\mathbf{r}_v\\rVert\\,dA"
+      },
+      {
+       "label": "Scalar surface integral",
+       "tex": "\\iint_S f\\,dS=\\iint_D f(\\mathbf{r}(u,v))\\lVert\\mathbf{r}_u\\times\\mathbf{r}_v\\rVert\\,dA"
+      },
+      {
+       "label": "Sphere surface area",
+       "tex": "S=4\\pi R^{2}"
+      }
+     ],
+     "subtopic": "line-and-surface-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.line-and-surface-integrals-flux",
+     "title": "Flux integral",
+     "info": "Orientation given by $\\mathbf{r}_u\\times\\mathbf{r}_v$. For the graph formula $S$ is $z=g(x,y)$ over $D$, oriented upward, and $\\mathbf F=(P,Q,R)$.",
+     "formulas": [
+      {
+       "label": "Flux",
+       "tex": "\\iint_S\\mathbf{F}\\cdot d\\mathbf{S}=\\iint_D\\mathbf{F}\\cdot(\\mathbf{r}_u\\times\\mathbf{r}_v)\\,dA"
+      },
+      {
+       "label": "Flux with unit normal",
+       "tex": "\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_S\\mathbf F\\cdot\\hat{\\mathbf n}\\,dS"
+      },
+      {
+       "label": "Unit normal",
+       "tex": "\\hat{\\mathbf{n}}=\\dfrac{\\mathbf{r}_u\\times\\mathbf{r}_v}{\\lVert\\mathbf{r}_u\\times\\mathbf{r}_v\\rVert}"
+      },
+      {
+       "label": "Flux through a graph (upward)",
+       "tex": "\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_D\\left(-Pg_x-Qg_y+R\\right)dA"
+      },
+      {
+       "label": "Surface mass",
+       "tex": "m=\\iint_S\\rho\\,dS"
+      }
+     ],
+     "subtopic": "line-and-surface-integrals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "directional-derivative",
+   "title": "Directional derivative",
+   "cards": [
+    {
+     "id": "multivariable.directional-derivative-core",
+     "title": "Directional derivative",
+     "info": "$\\mathbf{u}$ unit vector.",
+     "formulas": [
+      {
+       "label": "Directional derivative",
+       "tex": "D_{\\mathbf{u}}f=\\nabla f\\cdot\\mathbf{u}"
+      },
+      {
+       "label": "Derivative along a line",
+       "tex": "D_{\\mathbf u}f(\\mathbf a)=\\dfrac{d}{dt}f(\\mathbf a+t\\mathbf u)\\Big|_{t=0}"
+      },
+      {
+       "label": "Limit definition",
+       "tex": "D_{\\mathbf{u}}f(\\mathbf{a})=\\lim_{h\\to 0}\\dfrac{f(\\mathbf{a}+h\\mathbf{u})-f(\\mathbf{a})}{h}"
+      },
+      {
+       "label": "Two variable form",
+       "tex": "D_{\\mathbf{u}}f=f_xu_1+f_yu_2"
+      },
+      {
+       "label": "Gradient dot",
+       "tex": "D_{\\mathbf{u}}f=\\lVert\\nabla f\\rVert\\cos\\theta"
+      }
+     ],
+     "subtopic": "directional-derivative",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.directional-derivative-max",
+     "title": "Maximum rate",
+     "info": "$\\nabla f\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Max rate",
+       "tex": "\\max D_{\\mathbf{u}}f=\\lVert\\nabla f\\rVert"
+      },
+      {
+       "label": "Max direction",
+       "tex": "\\mathbf{u}=\\dfrac{\\nabla f}{\\lVert\\nabla f\\rVert}"
+      },
+      {
+       "label": "Min rate",
+       "tex": "\\min D_{\\mathbf{u}}f=-\\lVert\\nabla f\\rVert"
+      },
+      {
+       "label": "Min direction",
+       "tex": "\\mathbf{u}=-\\dfrac{\\nabla f}{\\lVert\\nabla f\\rVert}"
+      },
+      {
+       "label": "Zero rate",
+       "tex": "D_{\\mathbf{u}}f=0\\text{ if }\\mathbf{u}\\perp\\nabla f"
+      }
+     ],
+     "subtopic": "directional-derivative",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.directional-derivative-level",
+     "title": "Gradient and level sets",
+     "info": "$f$ $C^1$, $\\nabla f\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Normal to level curve",
+       "tex": "\\nabla f\\perp\\text{ level curve}"
+      },
+      {
+       "label": "Normal to level surface",
+       "tex": "\\nabla f\\perp\\text{ level surface}"
+      },
+      {
+       "label": "Tangent to level curve",
+       "tex": "\\nabla f\\cdot\\mathbf{r}'=0"
+      },
+      {
+       "label": "Tangent line to a level curve",
+       "tex": "f_x(a,b)(x-a)+f_y(a,b)(y-b)=0"
+      },
+      {
+       "label": "Product rule for gradients",
+       "tex": "\\nabla(fg)=f\\nabla g+g\\nabla f"
+      }
+     ],
+     "subtopic": "directional-derivative",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.directional-derivative-examples",
+     "title": "Examples",
+     "info": "Unit vectors only.",
+     "formulas": [
+      {
+       "label": "Example directional",
+       "tex": "f=x^2+y^2\\implies D_{(1,0)}f=2x"
+      },
+      {
+       "label": "Non-unit correction",
+       "tex": "D_{\\mathbf{v}}f=\\nabla f\\cdot\\dfrac{\\mathbf{v}}{\\lVert\\mathbf{v}\\rVert}"
+      },
+      {
+       "label": "Example directional derivative",
+       "tex": "f=xy,\\ \\mathbf u=\\left(\\tfrac35,\\tfrac45\\right)\\implies D_{\\mathbf u}f(1,2)=2"
+      },
+      {
+       "label": "Example max",
+       "tex": "\\lVert\\nabla f(1,0)\\rVert=2"
+      },
+      {
+       "label": "Zero gradient",
+       "tex": "\\nabla f=\\mathbf{0}\\implies D_{\\mathbf{u}}f=0"
+      }
+     ],
+     "subtopic": "directional-derivative",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "chain-rule-several-variables",
+   "title": "Chain rule (several variables)",
+   "cards": [
+    {
+     "id": "multivariable.chain-rule-several-variables-core",
+     "title": "Chain rule path",
+     "info": "$x=x(t),y=y(t)$ differentiable.",
+     "formulas": [
+      {
+       "label": "Path chain rule",
+       "tex": "\\dfrac{dz}{dt}=f_x\\dfrac{dx}{dt}+f_y\\dfrac{dy}{dt}"
+      },
+      {
+       "label": "Vector chain",
+       "tex": "\\dfrac{dz}{dt}=\\nabla f\\cdot\\mathbf{r}'(t)"
+      },
+      {
+       "label": "Three variable path",
+       "tex": "\\dfrac{dw}{dt}=w_x\\dfrac{dx}{dt}+w_y\\dfrac{dy}{dt}+w_z\\dfrac{dz}{dt}"
+      },
+      {
+       "label": "Second derivative along a path",
+       "tex": "\\dfrac{d^{2}z}{dt^{2}}=f_{xx}x'^{2}+2f_{xy}x'y'+f_{yy}y'^{2}+f_xx''+f_yy''"
+      },
+      {
+       "label": "One-variable chain rule",
+       "tex": "z=f(x,y),\\ y=h(x)\\implies\\dfrac{dz}{dx}=f_x+f_y\\,h'(x)"
+      }
+     ],
+     "subtopic": "chain-rule-several-variables",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.chain-rule-several-variables-twovars",
+     "title": "Two parameters",
+     "info": "$x=x(s,t),y=y(s,t)$.",
+     "formulas": [
+      {
+       "label": "Chain rule s",
+       "tex": "\\dfrac{\\partial z}{\\partial s}=f_x\\dfrac{\\partial x}{\\partial s}+f_y\\dfrac{\\partial y}{\\partial s}"
+      },
+      {
+       "label": "Chain rule t",
+       "tex": "\\dfrac{\\partial z}{\\partial t}=f_x\\dfrac{\\partial x}{\\partial t}+f_y\\dfrac{\\partial y}{\\partial t}"
+      },
+      {
+       "label": "Matrix chain",
+       "tex": "\\begin{pmatrix}z_s\\\\ z_t\\end{pmatrix}=\\begin{pmatrix}x_s & y_s\\\\ x_t & y_t\\end{pmatrix}\\begin{pmatrix}f_x\\\\ f_y\\end{pmatrix}"
+      },
+      {
+       "label": "Jacobian chain",
+       "tex": "D(\\mathbf{g}\\circ\\mathbf{f})=D\\mathbf{g}\\cdot D\\mathbf{f}"
+      },
+      {
+       "label": "Polar chain rule",
+       "tex": "x=r\\cos\\theta,\\ y=r\\sin\\theta\\implies z_r=f_x\\cos\\theta+f_y\\sin\\theta"
+      }
+     ],
+     "subtopic": "chain-rule-several-variables",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.chain-rule-several-variables-implicit",
+     "title": "Implicit differentiation",
+     "info": "$F$ $C^1$, $F_y\\ne 0$.",
+     "formulas": [
+      {
+       "label": "Implicit y",
+       "tex": "F(x,y)=0\\implies \\dfrac{dy}{dx}=-\\dfrac{F_x}{F_y}"
+      },
+      {
+       "label": "Implicit z x",
+       "tex": "F(x,y,z)=0\\implies \\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x}{F_z}"
+      },
+      {
+       "label": "Implicit z y",
+       "tex": "F(x,y,z)=0\\implies \\dfrac{\\partial z}{\\partial y}=-\\dfrac{F_y}{F_z}"
+      },
+      {
+       "label": "Second implicit derivative",
+       "tex": "F(x,y)=0\\implies y''=-\\dfrac{F_{xx}F_y^{2}-2F_{xy}F_xF_y+F_{yy}F_x^{2}}{F_y^{3}}"
+      },
+      {
+       "label": "Cyclic rule",
+       "tex": "\\dfrac{\\partial x}{\\partial y}\\dfrac{\\partial y}{\\partial z}\\dfrac{\\partial z}{\\partial x}=-1"
+      }
+     ],
+     "subtopic": "chain-rule-several-variables",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.chain-rule-several-variables-examples",
+     "title": "Worked chain examples",
+     "info": "All functions differentiable.",
+     "formulas": [
+      {
+       "label": "Example path",
+       "tex": "z=x^2y,\\ x=t,\\ y=t^2\\implies \\dfrac{dz}{dt}=4t^3"
+      },
+      {
+       "label": "Example two parameters",
+       "tex": "z=x^{2}+y^{2},\\ x=s+t,\\ y=s-t\\implies z_s=4s"
+      },
+      {
+       "label": "Example implicit",
+       "tex": "x^2+y^2=1\\implies \\dfrac{dy}{dx}=-\\dfrac{x}{y}"
+      },
+      {
+       "label": "Example sphere",
+       "tex": "x^2+y^2+z^2=1\\implies z_x=-\\dfrac{x}{z}"
+      },
+      {
+       "label": "Example total",
+       "tex": "w=xy\\implies dw=y\\,dx+x\\,dy"
+      }
+     ],
+     "subtopic": "chain-rule-several-variables",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "tangent-plane",
+   "title": "Tangent plane",
+   "cards": [
+    {
+     "id": "multivariable.tangent-plane-core",
+     "title": "Tangent plane to graph",
+     "info": "$f$ differentiable at $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Tangent plane",
+       "tex": "z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)"
+      },
+      {
+       "label": "Example tangent plane",
+       "tex": "z=x^{2}+y^{2}\\text{ at }(1,1,2):\\ z=2x+2y-2"
+      },
+      {
+       "label": "Normal vector graph",
+       "tex": "\\mathbf{n}=(-f_x,-f_y,1)"
+      },
+      {
+       "label": "Linearization",
+       "tex": "L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)"
+      },
+      {
+       "label": "Tangent plane to a parametric surface",
+       "tex": "(\\mathbf r_u\\times\\mathbf r_v)\\cdot(\\mathbf r-\\mathbf r(u_0,v_0))=0"
+      }
+     ],
+     "subtopic": "tangent-plane",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.tangent-plane-levelsurface",
+     "title": "Level surface plane",
+     "info": "$F$ $C^1$, $\\nabla F(\\mathbf{r}_0)\\ne\\mathbf{0}$.",
+     "formulas": [
+      {
+       "label": "Level tangent plane",
+       "tex": "\\nabla F(\\mathbf{r}_0)\\cdot(\\mathbf{r}-\\mathbf{r}_0)=0"
+      },
+      {
+       "label": "Level normal",
+       "tex": "\\mathbf{n}=\\nabla F(\\mathbf{r}_0)"
+      },
+      {
+       "label": "Normal line",
+       "tex": "\\mathbf{r}=\\mathbf{r}_0+t\\nabla F(\\mathbf{r}_0)"
+      },
+      {
+       "label": "Normal line components",
+       "tex": "\\dfrac{x-x_0}{F_x}=\\dfrac{y-y_0}{F_y}=\\dfrac{z-z_0}{F_z}"
+      },
+      {
+       "label": "Tangent plane to a sphere",
+       "tex": "x^{2}+y^{2}+z^{2}=R^{2}\\implies x_0x+y_0y+z_0z=R^{2}"
+      }
+     ],
+     "subtopic": "tangent-plane",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.tangent-plane-linear",
+     "title": "Linearization and error",
+     "info": "$f$ differentiable.",
+     "formulas": [
+      {
+       "label": "Linearization 2D",
+       "tex": "L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b),\\quad (x,y)\\approx(a,b)"
+      },
+      {
+       "label": "Linearization 3D",
+       "tex": "L(\\mathbf{x})=f(\\mathbf{a})+\\nabla f(\\mathbf{a})\\cdot(\\mathbf{x}-\\mathbf{a})"
+      },
+      {
+       "label": "Differential approximation",
+       "tex": "f(\\mathbf{a}+\\mathbf{h})\\approx f(\\mathbf{a})+\\nabla f(\\mathbf{a})\\cdot\\mathbf{h}"
+      },
+      {
+       "label": "Tangent line 1D",
+       "tex": "y=f(a)+f'(a)(x-a)"
+      },
+      {
+       "label": "Normal line graph",
+       "tex": "\\mathbf{r}=(a,b,f(a,b))+t(-f_x,-f_y,1)"
+      }
+     ],
+     "subtopic": "tangent-plane",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.tangent-plane-examples",
+     "title": "Worked tangent examples",
+     "info": "$f$ and $F$ are differentiable; each example gives the tangent plane or normal at the stated point.",
+     "formulas": [
+      {
+       "label": "Example plane",
+       "tex": "f=x^2+y^2\\implies z=1+2(x-1)+0(y-0)"
+      },
+      {
+       "label": "Example tangent plane (graph)",
+       "tex": "z=xy\\text{ at }(1,2):\\ z=2x+y-2"
+      },
+      {
+       "label": "Example tangent plane (sphere)",
+       "tex": "x^{2}+y^{2}+z^{2}=3\\text{ at }(1,1,1):\\ x+y+z=3"
+      },
+      {
+       "label": "Example normal",
+       "tex": "\\mathbf{n}=(2x,2y,-1)"
+      },
+      {
+       "label": "Example linearization",
+       "tex": "\\sqrt{1+x}\\approx 1+\\dfrac{x}{2}"
+      }
+     ],
+     "subtopic": "tangent-plane",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "lagrange-multipliers",
+   "title": "Lagrange multipliers",
+   "cards": [
+    {
+     "id": "multivariable.lagrange-multipliers-core",
+     "title": "One constraint",
+     "info": "$f,g$ $C^1$, $\\nabla g\\ne\\mathbf{0}$ on $g=c$.",
+     "formulas": [
+      {
+       "label": "Lagrange equation",
+       "tex": "\\nabla f=\\lambda\\nabla g"
+      },
+      {
+       "label": "Existence of extrema",
+       "tex": "g(x,y)=c\\text{ compact}\\implies\\exists\\,\\max f,\\ \\min f"
+      },
+      {
+       "label": "Lagrange system",
+       "tex": "f_x=\\lambda g_x,\\quad f_y=\\lambda g_y"
+      },
+      {
+       "label": "Meaning of the multiplier",
+       "tex": "\\lambda=\\dfrac{dM}{dc},\\quad M(c)=\\max_{g=c}f"
+      },
+      {
+       "label": "Parallel gradients (2D)",
+       "tex": "f_xg_y-f_yg_x=0"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.lagrange-multipliers-lagrangian",
+     "title": "Lagrangian function",
+     "info": "$\\mathcal L(x,y,\\lambda)=f-\\lambda(g-c)$ for one constraint $g=c$.",
+     "formulas": [
+      {
+       "label": "Lagrangian",
+       "tex": "\\mathcal{L}=f-\\lambda(g-c)"
+      },
+      {
+       "label": "Lagrangian x",
+       "tex": "\\mathcal{L}_x=f_x-\\lambda g_x=0"
+      },
+      {
+       "label": "Lagrangian y",
+       "tex": "\\mathcal{L}_y=f_y-\\lambda g_y=0"
+      },
+      {
+       "label": "Lagrangian lambda",
+       "tex": "\\mathcal{L}_{\\lambda}=-(g-c)=0"
+      },
+      {
+       "label": "Stationary Lagrangian",
+       "tex": "\\nabla\\mathcal{L}=\\mathbf{0}"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.lagrange-multipliers-two",
+     "title": "Two constraints",
+     "info": "$\\nabla g,\\nabla h$ independent.",
+     "formulas": [
+      {
+       "label": "Two constraints",
+       "tex": "\\nabla f=\\lambda\\nabla g+\\mu\\nabla h"
+      },
+      {
+       "label": "Lagrangian with two constraints",
+       "tex": "\\mathcal L=f-\\lambda(g-c)-\\mu(h-d)"
+      },
+      {
+       "label": "Independent constraints (3D)",
+       "tex": "\\nabla g\\times\\nabla h\\ne\\mathbf 0"
+      },
+      {
+       "label": "Three variable system",
+       "tex": "f_x=\\lambda g_x+\\mu h_x"
+      },
+      {
+       "label": "Geometric form",
+       "tex": "\\nabla f\\in\\operatorname{span}\\{\\nabla g,\\nabla h\\}"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.lagrange-multipliers-examples",
+     "title": "Worked Lagrange examples",
+     "info": "Closed bounded feasible sets attain extrema.",
+     "formulas": [
+      {
+       "label": "Example circle",
+       "tex": "f=x+y,\\ g=x^2+y^2=1"
+      },
+      {
+       "label": "Example system",
+       "tex": "1=2\\lambda x,\\quad 1=2\\lambda y"
+      },
+      {
+       "label": "Example maximum",
+       "tex": "\\max f=\\sqrt{2}"
+      },
+      {
+       "label": "Example minimum",
+       "tex": "\\min f=-\\sqrt{2}"
+      },
+      {
+       "label": "Example distance",
+       "tex": "f=x^{2}+y^{2},\\ x+y=2\\implies\\min f=2\\text{ at }(1,1)"
+      }
+     ],
+     "subtopic": "lagrange-multipliers",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "jacobian",
+   "title": "Jacobian",
+   "cards": [
+    {
+     "id": "multivariable.jacobian-core",
+     "title": "Jacobian determinant",
+     "info": "$x=x(u,v),y=y(u,v)$ $C^1$.",
+     "formulas": [
+      {
+       "label": "Jacobian 2D",
+       "tex": "\\dfrac{\\partial(x,y)}{\\partial(u,v)}=\\det\\begin{pmatrix}x_u & x_v\\\\ y_u & y_v\\end{pmatrix}"
+      },
+      {
+       "label": "Jacobian expanded",
+       "tex": "\\dfrac{\\partial(x,y)}{\\partial(u,v)}=x_uy_v-x_vy_u"
+      },
+      {
+       "label": "Jacobian 3D",
+       "tex": "\\dfrac{\\partial(x,y,z)}{\\partial(u,v,w)}=\\det\\begin{pmatrix}x_u & x_v & x_w\\\\ y_u & y_v & y_w\\\\ z_u & z_v & z_w\\end{pmatrix}"
+      },
+      {
+       "label": "Jacobian matrix",
+       "tex": "J=\\begin{pmatrix}x_u & x_v\\\\ y_u & y_v\\end{pmatrix}"
+      },
+      {
+       "label": "Jacobian in n dimensions",
+       "tex": "J=\\det\\left(\\dfrac{\\partial x_i}{\\partial u_j}\\right)_{i,j=1}^{n}"
+      }
+     ],
+     "subtopic": "jacobian",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.jacobian-change",
+     "title": "Change of variables",
+     "info": "Transformation one-to-one, $C^1$, Jacobian nonzero.",
+     "formulas": [
+      {
+       "label": "Change variables 2D",
+       "tex": "\\iint_R f\\,dA=\\iint_S f(x(u,v),y(u,v))\\left|\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\right|\\,du\\,dv"
+      },
+      {
+       "label": "Change variables 3D",
+       "tex": "\\iiint_E f\\,dV=\\iiint_S f\\left|\\dfrac{\\partial(x,y,z)}{\\partial(u,v,w)}\\right|\\,du\\,dv\\,dw"
+      },
+      {
+       "label": "Area of the image",
+       "tex": "\\operatorname{Area}(T(S))=\\iint_S|J|\\,du\\,dv"
+      },
+      {
+       "label": "One-to-one",
+       "tex": "(u,v)\\mapsto(x,y)\\text{ injective}"
+      },
+      {
+       "label": "Inverse function theorem",
+       "tex": "J(\\mathbf a)\\ne0,\\ T\\in C^{1}\\implies T\\text{ locally invertible}"
+      }
+     ],
+     "subtopic": "jacobian",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.jacobian-inverse",
+     "title": "Inverse Jacobian",
+     "info": "$T$ invertible $C^1$.",
+     "formulas": [
+      {
+       "label": "Inverse Jacobian",
+       "tex": "\\dfrac{\\partial(u,v)}{\\partial(x,y)}=\\dfrac{1}{\\dfrac{\\partial(x,y)}{\\partial(u,v)}}"
+      },
+      {
+       "label": "Chain rule for Jacobians",
+       "tex": "\\dfrac{\\partial(x,y)}{\\partial(s,t)}=\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\cdot\\dfrac{\\partial(u,v)}{\\partial(s,t)}"
+      },
+      {
+       "label": "Linear map Jacobian",
+       "tex": "T(\\mathbf{u})=A\\mathbf{u}\\implies J=\\det A"
+      },
+      {
+       "label": "Area scaling",
+       "tex": "\\text{Area}=|\\det A|\\cdot\\text{Area}_0"
+      },
+      {
+       "label": "Volume scaling",
+       "tex": "V=|\\det A|\\cdot V_0"
+      }
+     ],
+     "subtopic": "jacobian",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.jacobian-examples",
+     "title": "Standard Jacobians and examples",
+     "info": "$x=r\\cos\\theta$, $y=r\\sin\\theta$.",
+     "formulas": [
+      {
+       "label": "Polar Jacobian",
+       "tex": "\\dfrac{\\partial(x,y)}{\\partial(r,\\theta)}=r"
+      },
+      {
+       "label": "Example with halves",
+       "tex": "x=\\dfrac{u+v}{2},\\ y=\\dfrac{u-v}{2}\\implies\\dfrac{\\partial(x,y)}{\\partial(u,v)}=-\\dfrac12"
+      },
+      {
+       "label": "Cylindrical Jacobian",
+       "tex": "\\dfrac{\\partial(x,y,z)}{\\partial(r,\\theta,z)}=r"
+      },
+      {
+       "label": "Spherical Jacobian",
+       "tex": "\\dfrac{\\partial(x,y,z)}{\\partial(\\rho,\\varphi,\\theta)}=\\rho^2\\sin\\varphi"
+      },
+      {
+       "label": "Example linear change",
+       "tex": "x=u+v,\\ y=u-v\\implies\\dfrac{\\partial(x,y)}{\\partial(u,v)}=-2"
+      }
+     ],
+     "subtopic": "jacobian",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "polar-cylindrical-and-spherical-integrals",
+   "title": "Polar, cylindrical and spherical integrals",
+   "cards": [
+    {
+     "id": "multivariable.polar-cylindrical-and-spherical-integrals-core",
+     "title": "Polar coordinates",
+     "info": "$r\\ge 0$, $\\theta$ angle.",
+     "formulas": [
+      {
+       "label": "Polar x",
+       "tex": "x=r\\cos\\theta"
+      },
+      {
+       "label": "Polar y",
+       "tex": "y=r\\sin\\theta"
+      },
+      {
+       "label": "Polar radius",
+       "tex": "r^2=x^2+y^2"
+      },
+      {
+       "label": "Polar angle",
+       "tex": "\\tan\\theta=\\dfrac{y}{x}"
+      },
+      {
+       "label": "Polar area",
+       "tex": "dA=r\\,dr\\,d\\theta"
+      }
+     ],
+     "subtopic": "polar-cylindrical-and-spherical-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.polar-cylindrical-and-spherical-integrals-cylindrical",
+     "title": "Cylindrical coordinates",
+     "info": "$r\\ge 0$.",
+     "formulas": [
+      {
+       "label": "Cylindrical x",
+       "tex": "x=r\\cos\\theta,\\quad r\\ge 0"
+      },
+      {
+       "label": "Cylindrical y",
+       "tex": "y=r\\sin\\theta,\\quad r\\ge 0"
+      },
+      {
+       "label": "Cylinder volume check",
+       "tex": "\\int_0^{2\\pi}\\int_0^R\\int_0^h r\\,dz\\,dr\\,d\\theta=\\pi R^{2}h"
+      },
+      {
+       "label": "Cylindrical volume",
+       "tex": "dV=r\\,dr\\,d\\theta\\,dz"
+      },
+      {
+       "label": "Cylindrical integral",
+       "tex": "\\iiint_Ef\\,dV=\\iiint f(r\\cos\\theta,r\\sin\\theta,z)\\,r\\,dz\\,dr\\,d\\theta"
+      }
+     ],
+     "subtopic": "polar-cylindrical-and-spherical-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.polar-cylindrical-and-spherical-integrals-spherical",
+     "title": "Spherical coordinates",
+     "info": "Convention: $\\rho$ distance, $\\varphi$ from positive $z$-axis, $\\theta$ azimuth.",
+     "formulas": [
+      {
+       "label": "Spherical x",
+       "tex": "x=\\rho\\sin\\varphi\\cos\\theta"
+      },
+      {
+       "label": "Spherical y",
+       "tex": "y=\\rho\\sin\\varphi\\sin\\theta"
+      },
+      {
+       "label": "Spherical z",
+       "tex": "z=\\rho\\cos\\varphi"
+      },
+      {
+       "label": "Spherical volume",
+       "tex": "dV=\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta"
+      },
+      {
+       "label": "Spherical radius",
+       "tex": "\\rho^2=x^2+y^2+z^2"
+      }
+     ],
+     "subtopic": "polar-cylindrical-and-spherical-integrals",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.polar-cylindrical-and-spherical-integrals-results",
+     "title": "Standard results",
+     "info": "$R>0$.",
+     "formulas": [
+      {
+       "label": "Disc area",
+       "tex": "\\int_0^{2\\pi}\\int_0^R r\\,dr\\,d\\theta=\\pi R^2"
+      },
+      {
+       "label": "Ball volume spherical",
+       "tex": "\\int_0^{2\\pi}\\int_0^{\\pi}\\int_0^R\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta=\\dfrac{4}{3}\\pi R^3"
+      },
+      {
+       "label": "Gaussian integral",
+       "tex": "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt{\\pi}"
+      },
+      {
+       "label": "Gaussian squared",
+       "tex": "\\left(\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx\\right)^2=\\pi"
+      },
+      {
+       "label": "Sphere surface area",
+       "tex": "\\int_0^{2\\pi}\\int_0^{\\pi}R^{2}\\sin\\varphi\\,d\\varphi\\,d\\theta=4\\pi R^{2}"
+      }
+     ],
+     "subtopic": "polar-cylindrical-and-spherical-integrals",
+     "formula_count": 5
+    }
+   ]
+  },
+  {
+   "id": "critical-points-of-surfaces",
+   "title": "Critical points of surfaces",
+   "cards": [
+    {
+     "id": "multivariable.critical-points-of-surfaces-core",
+     "title": "Critical points",
+     "info": "$f$ $C^1$.",
+     "formulas": [
+      {
+       "label": "Critical condition",
+       "tex": "f_x=0,\\quad f_y=0"
+      },
+      {
+       "label": "Critical point",
+       "tex": "\\nabla f(a,b)=\\mathbf{0}"
+      },
+      {
+       "label": "Example critical point",
+       "tex": "f=x^{2}-y^{2}\\implies\\nabla f=(2x,-2y)=\\mathbf 0\\text{ at }(0,0)"
+      },
+      {
+       "label": "Interior extrema",
+       "tex": "\\text{local extremum}\\implies \\nabla f=\\mathbf{0}"
+      },
+      {
+       "label": "Critical point in n variables",
+       "tex": "\\nabla f(\\mathbf a)=\\mathbf 0\\iff f_{x_i}(\\mathbf a)=0,\\ i=1,\\dots,n"
+      }
+     ],
+     "subtopic": "critical-points-of-surfaces",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.critical-points-of-surfaces-second",
+     "title": "Second derivative test",
+     "info": "$f$ $C^2$, critical point $(a,b)$.",
+     "formulas": [
+      {
+       "label": "Discriminant D",
+       "tex": "D=f_{xx}f_{yy}-f_{xy}^2"
+      },
+      {
+       "label": "Minimum test",
+       "tex": "D>0,\\ f_{xx}>0\\implies\\text{ local minimum}"
+      },
+      {
+       "label": "Maximum test",
+       "tex": "D>0,\\ f_{xx}<0\\implies\\text{ local maximum}"
+      },
+      {
+       "label": "Saddle test",
+       "tex": "D<0\\implies\\text{ saddle}"
+      },
+      {
+       "label": "Inconclusive",
+       "tex": "D=0\\implies\\text{ inconclusive}"
+      }
+     ],
+     "subtopic": "critical-points-of-surfaces",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.critical-points-of-surfaces-hessian",
+     "title": "Hessian form",
+     "info": "Hessian symmetric at critical point. At a critical point, $\\lambda_1,\\lambda_2$ are the eigenvalues of $H$ and $\\mathbf h$ is a nonzero vector.",
+     "formulas": [
+      {
+       "label": "Hessian matrix",
+       "tex": "H=\\begin{pmatrix}f_{xx} & f_{xy}\\\\ f_{xy} & f_{yy}\\end{pmatrix}"
+      },
+      {
+       "label": "Hessian determinant",
+       "tex": "\\det H=D"
+      },
+      {
+       "label": "Positive definite Hessian",
+       "tex": "\\mathbf h^{\\mathsf T}H\\mathbf h>0\\ \\ \\forall\\mathbf h\\ne\\mathbf 0\\implies\\text{local min}"
+      },
+      {
+       "label": "Eigenvalue test for minimum",
+       "tex": "\\lambda_1,\\lambda_2>0\\implies\\text{local min}"
+      },
+      {
+       "label": "Eigenvalue test for saddle",
+       "tex": "\\lambda_1\\lambda_2<0\\implies\\text{saddle}"
+      }
+     ],
+     "subtopic": "critical-points-of-surfaces",
+     "formula_count": 5
+    },
+    {
+     "id": "multivariable.critical-points-of-surfaces-extreme",
+     "title": "Extreme value theorem",
+     "info": "$D$ closed bounded, $f$ continuous.",
+     "formulas": [
+      {
+       "label": "Extreme value",
+       "tex": "\\exists\\,\\max f,\\ \\min f\\text{ on }D"
+      },
+      {
+       "label": "Interior candidates",
+       "tex": "\\nabla f(a,b)=(0,0)"
+      },
+      {
+       "label": "Closed-region procedure",
+       "tex": "\\max_Df=\\max\\left\\{\\max_{\\text{crit}}f,\\ \\max_{\\partial D}f\\right\\}"
+      },
+      {
+       "label": "Example saddle",
+       "tex": "f=x^{2}-y^{2}\\implies D=-4<0\\text{ at }(0,0)"
+      },
+      {
+       "label": "Example inconclusive case",
+       "tex": "f=x^{4}+y^{4}\\implies D=0\\text{ at }(0,0)\\text{ yet minimum}"
+      }
+     ],
+     "subtopic": "critical-points-of-surfaces",
+     "formula_count": 5
+    }
+   ]
+  }
+ ]
+}
